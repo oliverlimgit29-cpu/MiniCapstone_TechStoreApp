@@ -98,7 +98,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private void linkLblLogin_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             this.Hide();
-            LoginForm loginForm = new LoginForm(authService);
+            LoginForm loginForm = new LoginForm(services);
             loginForm.ShowDialog();
         }
     }
