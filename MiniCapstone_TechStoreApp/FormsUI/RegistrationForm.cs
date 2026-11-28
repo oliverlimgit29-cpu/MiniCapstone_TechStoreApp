@@ -1,7 +1,9 @@
-﻿using MiniCapstone_TechStoreApp.Services;
+﻿using MiniCapstone_TechStoreApp.Helper;
+using MiniCapstone_TechStoreApp.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.Design;
 using System.Data;
 using System.Drawing;
 using System.Linq;
@@ -14,11 +16,13 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     public partial class RegistrationForm : Form
     {
         private readonly AuthenticatorService authService;
+        private ServiceHelper services;
 
-        public RegistrationForm(AuthenticatorService authService)
+        public RegistrationForm(ServiceHelper services)
         {
             InitializeComponent();
-            this.authService = authService;
+            this.services = services;
+            this.authService = services.AuthService;
             CenterRegisterPanel();
             this.Resize += RegistrationForm_Resize;
         }
@@ -77,7 +81,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 MessageBox.Show("Verification code sent to your email.");
 
-                VerifyEmailForm verifyForm = new VerifyEmailForm(authService, username, email, password);
+                VerifyEmailForm verifyForm = new VerifyEmailForm(services, username, email, password);
 
                 verifyForm.ShowDialog();
             }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
+using MiniCapstone_TechStoreApp.Helper;
 using MiniCapstone_TechStoreApp.Services;
 
 namespace MiniCapstone_TechStoreApp.FormsUI
@@ -7,14 +8,16 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     public partial class VerifyEmailForm : Form
     {
         private readonly AuthenticatorService authService;
+        private ServiceHelper services;
         private readonly string username;
         private readonly string email;
         private readonly string password;
 
-        public VerifyEmailForm(AuthenticatorService authService, string username, string email, string password)
+        public VerifyEmailForm(ServiceHelper services, string username, string email, string password)
         {
             InitializeComponent();
-            this.authService = authService;
+            this.services = services;
+            this.authService = services.AuthService;
             this.username = username;
             this.email = email;
             this.password = password;
@@ -56,7 +59,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 this.DialogResult = DialogResult.OK;
 
-                LoginForm loginForm = new LoginForm(authService);
+                LoginForm loginForm = new LoginForm(services);
 
                 loginForm.FormClosed += (s, args) => this.Close();
 

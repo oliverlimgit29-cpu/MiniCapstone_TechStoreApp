@@ -30,7 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminDashboardForm));
             this.pnlSidebar = new ReaLTaiizor.Controls.ParrotSlidingPanel();
-            this.button1 = new ReaLTaiizor.Controls.Button();
+            this.btnLogOut = new ReaLTaiizor.Controls.Button();
             this.btnFeedback = new ReaLTaiizor.Controls.Button();
             this.btnClose = new ReaLTaiizor.Controls.Button();
             this.label1 = new System.Windows.Forms.Label();
@@ -41,7 +41,9 @@
             this.btnDashboard = new ReaLTaiizor.Controls.Button();
             this.frmRounder = new ReaLTaiizor.Controls.ParrotFormEllipse();
             this.pnlContent = new ReaLTaiizor.Controls.Panel();
+            this.pnlBottomSidebar = new System.Windows.Forms.Panel();
             this.pnlSidebar.SuspendLayout();
+            this.pnlBottomSidebar.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlSidebar
@@ -51,9 +53,8 @@
             this.pnlSidebar.CollapseControl = null;
             this.pnlSidebar.Collapsed = true;
             this.pnlSidebar.CompositingQualityType = System.Drawing.Drawing2D.CompositingQuality.HighQuality;
-            this.pnlSidebar.Controls.Add(this.button1);
+            this.pnlSidebar.Controls.Add(this.pnlBottomSidebar);
             this.pnlSidebar.Controls.Add(this.btnFeedback);
-            this.pnlSidebar.Controls.Add(this.btnClose);
             this.pnlSidebar.Controls.Add(this.label1);
             this.pnlSidebar.Controls.Add(this.btnDiscount);
             this.pnlSidebar.Controls.Add(this.btnCustomer);
@@ -69,7 +70,7 @@
             this.pnlSidebar.PanelWidthExpanded = 200;
             this.pnlSidebar.PixelOffsetType = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
             this.pnlSidebar.PrimerColor = System.Drawing.Color.White;
-            this.pnlSidebar.Size = new System.Drawing.Size(155, 551);
+            this.pnlSidebar.Size = new System.Drawing.Size(155, 590);
             this.pnlSidebar.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             this.pnlSidebar.Style = ReaLTaiizor.Controls.ParrotGradientPanel.GradientStyle.Horizontal;
             this.pnlSidebar.TabIndex = 0;
@@ -77,26 +78,26 @@
             this.pnlSidebar.TopLeft = System.Drawing.Color.DarkBlue;
             this.pnlSidebar.TopRight = System.Drawing.Color.DarkBlue;
             // 
-            // button1
+            // btnLogOut
             // 
-            this.button1.BackColor = System.Drawing.Color.Transparent;
-            this.button1.BorderColor = System.Drawing.Color.Transparent;
-            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.button1.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.button1.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
-            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button1.InactiveColor = System.Drawing.Color.Transparent;
-            this.button1.Location = new System.Drawing.Point(0, 480);
-            this.button1.Name = "button1";
-            this.button1.PressedBorderColor = System.Drawing.Color.Blue;
-            this.button1.PressedColor = System.Drawing.Color.Blue;
-            this.button1.Size = new System.Drawing.Size(155, 36);
-            this.button1.TabIndex = 10;
-            this.button1.Text = "         Log Out";
-            this.button1.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnLogOut.BackColor = System.Drawing.Color.Transparent;
+            this.btnLogOut.BorderColor = System.Drawing.Color.Transparent;
+            this.btnLogOut.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogOut.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.btnLogOut.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.btnLogOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnLogOut.Image = ((System.Drawing.Image)(resources.GetObject("btnLogOut.Image")));
+            this.btnLogOut.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLogOut.InactiveColor = System.Drawing.Color.Transparent;
+            this.btnLogOut.Location = new System.Drawing.Point(9, 3);
+            this.btnLogOut.Name = "btnLogOut";
+            this.btnLogOut.PressedBorderColor = System.Drawing.Color.Blue;
+            this.btnLogOut.PressedColor = System.Drawing.Color.Blue;
+            this.btnLogOut.Size = new System.Drawing.Size(137, 59);
+            this.btnLogOut.TabIndex = 10;
+            this.btnLogOut.Text = "         Log Out";
+            this.btnLogOut.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnLogOut.Click += new System.EventHandler(this.btnLogOut_Click);
             // 
             // btnFeedback
             // 
@@ -117,27 +118,28 @@
             this.btnFeedback.TabIndex = 9;
             this.btnFeedback.Text = "         Feedbacks";
             this.btnFeedback.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnFeedback.Click += new System.EventHandler(this.btnFeedback_Click);
             // 
             // btnClose
             // 
             this.btnClose.BackColor = System.Drawing.Color.Transparent;
             this.btnClose.BorderColor = System.Drawing.Color.Transparent;
             this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnClose.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.btnClose.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
             this.btnClose.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.btnClose.Image = ((System.Drawing.Image)(resources.GetObject("btnClose.Image")));
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClose.InactiveColor = System.Drawing.Color.Transparent;
-            this.btnClose.Location = new System.Drawing.Point(0, 516);
+            this.btnClose.Location = new System.Drawing.Point(9, 68);
             this.btnClose.Name = "btnClose";
             this.btnClose.PressedBorderColor = System.Drawing.Color.Blue;
             this.btnClose.PressedColor = System.Drawing.Color.Blue;
-            this.btnClose.Size = new System.Drawing.Size(155, 35);
+            this.btnClose.Size = new System.Drawing.Size(137, 59);
             this.btnClose.TabIndex = 8;
             this.btnClose.Text = "         Close";
             this.btnClose.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // label1
             // 
@@ -170,6 +172,7 @@
             this.btnDiscount.TabIndex = 6;
             this.btnDiscount.Text = "         Discounts";
             this.btnDiscount.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnDiscount.Click += new System.EventHandler(this.btnDiscount_Click);
             // 
             // btnCustomer
             // 
@@ -190,6 +193,7 @@
             this.btnCustomer.TabIndex = 5;
             this.btnCustomer.Text = "         Customers";
             this.btnCustomer.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnCustomer.Click += new System.EventHandler(this.btnCustomer_Click);
             // 
             // btnInventory
             // 
@@ -210,6 +214,7 @@
             this.btnInventory.TabIndex = 4;
             this.btnInventory.Text = "         Inventory";
             this.btnInventory.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnInventory.Click += new System.EventHandler(this.btnInventory_Click);
             // 
             // btnOrder
             // 
@@ -231,6 +236,7 @@
             this.btnOrder.TabIndex = 3;
             this.btnOrder.Text = "         Orders";
             this.btnOrder.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnOrder.Click += new System.EventHandler(this.btnOrder_Click);
             // 
             // btnDashboard
             // 
@@ -252,6 +258,7 @@
             this.btnDashboard.TabIndex = 1;
             this.btnDashboard.Text = "         Dashboard";
             this.btnDashboard.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
             // 
             // frmRounder
             // 
@@ -267,17 +274,28 @@
             this.pnlContent.Location = new System.Drawing.Point(155, 0);
             this.pnlContent.Name = "pnlContent";
             this.pnlContent.Padding = new System.Windows.Forms.Padding(5);
-            this.pnlContent.Size = new System.Drawing.Size(729, 551);
+            this.pnlContent.Size = new System.Drawing.Size(729, 590);
             this.pnlContent.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlContent.TabIndex = 1;
             this.pnlContent.Text = "panel1";
+            // 
+            // pnlBottomSidebar
+            // 
+            this.pnlBottomSidebar.BackColor = System.Drawing.Color.Transparent;
+            this.pnlBottomSidebar.Controls.Add(this.btnLogOut);
+            this.pnlBottomSidebar.Controls.Add(this.btnClose);
+            this.pnlBottomSidebar.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlBottomSidebar.Location = new System.Drawing.Point(0, 479);
+            this.pnlBottomSidebar.Name = "pnlBottomSidebar";
+            this.pnlBottomSidebar.Size = new System.Drawing.Size(155, 111);
+            this.pnlBottomSidebar.TabIndex = 11;
             // 
             // AdminDashboardForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(884, 551);
+            this.ClientSize = new System.Drawing.Size(884, 590);
             this.Controls.Add(this.pnlContent);
             this.Controls.Add(this.pnlSidebar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -291,6 +309,7 @@
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.pnlSidebar.ResumeLayout(false);
             this.pnlSidebar.PerformLayout();
+            this.pnlBottomSidebar.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -308,6 +327,7 @@
         private ReaLTaiizor.Controls.Panel pnlContent;
         private ReaLTaiizor.Controls.Button btnClose;
         private ReaLTaiizor.Controls.Button btnFeedback;
-        private ReaLTaiizor.Controls.Button button1;
+        private ReaLTaiizor.Controls.Button btnLogOut;
+        private System.Windows.Forms.Panel pnlBottomSidebar;
     }
 }

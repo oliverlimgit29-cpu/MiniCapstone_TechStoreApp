@@ -1,5 +1,5 @@
 ﻿using MiniCapstone_TechStoreApp.DatabaseMongoDB;
-using MiniCapstone_TechStoreApp.Services;
+using MiniCapstone_TechStoreApp.Helper;
 using MiniCapstone_TechStoreApp.FormsUI;
 using System;
 using System.Collections.Generic;
@@ -22,23 +22,28 @@ namespace MiniCapstone_TechStoreApp
 
             try
             {
+                
                 MongoDBConnector db = new MongoDBConnector();
 
                 // Create indexes before showing the application.
                 //db.CreateIndexesAsync().GetAwaiter().GetResult();
 
-                EmailService emailService = new EmailService();
+                //EmailService emailService = new EmailService();
 
-                EmailVerificationService verificationService = new EmailVerificationService(db, emailService);
+                //EmailVerificationService verificationService = new EmailVerificationService(db, emailService);
 
-                AuthenticatorService authService = new AuthenticatorService(db, verificationService);
+                //AuthenticatorService authService = new AuthenticatorService(db, verificationService);
+
+                ServiceHelper services = new ServiceHelper(db);
+
+                LoginForm loginForm = new LoginForm(services);
 
                 //Application.Run(new RegistrationForm(authService));
 
                 //Test Form UI
                 //Application.Run(new VerifyEmailForm(authService, "a", "b", "c"));
                 //Application.Run(new LoginForm(authService));
-                Application.Run(new AdminDashboardForm("admin", "12345678", true, db));
+                Application.Run(new AdminDashboardForm("admin", "12345678", true, services, loginForm));
                 //Application.Run(new AdminDashboardContent());
                 //Application.Run(new UserDashboardForm());
 

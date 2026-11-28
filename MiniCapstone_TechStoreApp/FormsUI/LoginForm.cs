@@ -22,12 +22,13 @@ namespace MiniCapstone_TechStoreApp
         //admin - 12345678
         //lim - 12345678
         private AuthenticatorService authService;
+        private ServiceHelper services;
 
-        public LoginForm(AuthenticatorService authService)
+        public LoginForm(ServiceHelper services)
         {
             InitializeComponent();
-
-            this.authService = authService;
+            this.services = services;
+            this.authService = services.AuthService;
 
             CenterLoginPanel();
             this.Resize += RegistrationForm_Resize;
@@ -80,7 +81,7 @@ namespace MiniCapstone_TechStoreApp
                 }
                 else if (UserSession.IsAdmin)
                 {
-                    AdminDashboardForm adminForm = new AdminDashboardForm();
+                    AdminDashboardForm adminForm = new AdminDashboardForm(services, this);
 
                     adminForm.FormClosed += (s, args) => { this.Show(); };
 
