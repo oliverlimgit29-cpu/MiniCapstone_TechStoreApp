@@ -31,7 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserProductDetails));
             this.pbProductDetailsImage = new System.Windows.Forms.PictureBox();
             this.panel1 = new ReaLTaiizor.Controls.Panel();
-            this.btn = new ReaLTaiizor.Controls.Button();
+            this.button1 = new ReaLTaiizor.Controls.Button();
             this.btnReturn = new ReaLTaiizor.Controls.Button();
             this.lblProductSpecification = new System.Windows.Forms.Label();
             this.lblStock = new System.Windows.Forms.Label();
@@ -40,15 +40,16 @@
             this.lblProductBrand = new System.Windows.Forms.Label();
             this.lblProductDescription = new System.Windows.Forms.Label();
             this.lblProductName = new System.Windows.Forms.Label();
+            this.btn = new ReaLTaiizor.Controls.Button();
             this.panel2 = new ReaLTaiizor.Controls.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.cbRating = new System.Windows.Forms.ComboBox();
             this.panel3 = new ReaLTaiizor.Controls.Panel();
             this.panel4 = new ReaLTaiizor.Controls.Panel();
-            this.button1 = new ReaLTaiizor.Controls.Button();
             this.panel5 = new ReaLTaiizor.Controls.Panel();
-            this.label2 = new System.Windows.Forms.Label();
             this.txtFeedback = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.lblProductCategory = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pbProductDetailsImage)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -68,6 +69,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panel1.Controls.Add(this.lblProductCategory);
             this.panel1.Controls.Add(this.button1);
             this.panel1.Controls.Add(this.btnReturn);
             this.panel1.Controls.Add(this.lblProductSpecification);
@@ -81,31 +83,31 @@
             this.panel1.Location = new System.Drawing.Point(409, 12);
             this.panel1.Name = "panel1";
             this.panel1.Padding = new System.Windows.Forms.Padding(5);
-            this.panel1.Size = new System.Drawing.Size(885, 627);
+            this.panel1.Size = new System.Drawing.Size(956, 705);
             this.panel1.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.panel1.TabIndex = 1;
             this.panel1.Text = "panel1";
             // 
-            // btn
+            // button1
             // 
-            this.btn.BackColor = System.Drawing.Color.Transparent;
-            this.btn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btn.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.btn.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btn.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btn.Image = ((System.Drawing.Image)(resources.GetObject("btn.Image")));
-            this.btn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
-            this.btn.Location = new System.Drawing.Point(5, 253);
-            this.btn.Name = "btn";
-            this.btn.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btn.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btn.Size = new System.Drawing.Size(391, 55);
-            this.btn.TabIndex = 9;
-            this.btn.Text = "   Submit Rate/Feedback";
-            this.btn.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.button1.BackColor = System.Drawing.Color.Transparent;
+            this.button1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.button1.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.button1.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.button1.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
+            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button1.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
+            this.button1.Location = new System.Drawing.Point(5, 590);
+            this.button1.Name = "button1";
+            this.button1.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.button1.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.button1.Size = new System.Drawing.Size(946, 55);
+            this.button1.TabIndex = 9;
+            this.button1.Text = "   Add to Cart";
+            this.button1.TextAlignment = System.Drawing.StringAlignment.Center;
             // 
             // btnReturn
             // 
@@ -119,21 +121,23 @@
             this.btnReturn.Image = ((System.Drawing.Image)(resources.GetObject("btnReturn.Image")));
             this.btnReturn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnReturn.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
-            this.btnReturn.Location = new System.Drawing.Point(5, 567);
+            this.btnReturn.Location = new System.Drawing.Point(5, 645);
             this.btnReturn.Name = "btnReturn";
             this.btnReturn.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
             this.btnReturn.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnReturn.Size = new System.Drawing.Size(875, 55);
+            this.btnReturn.Size = new System.Drawing.Size(946, 55);
             this.btnReturn.TabIndex = 8;
             this.btnReturn.Text = "   Return";
             this.btnReturn.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
             // 
             // lblProductSpecification
             // 
+            this.lblProductSpecification.AutoSize = true;
             this.lblProductSpecification.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblProductSpecification.Location = new System.Drawing.Point(11, 233);
+            this.lblProductSpecification.Location = new System.Drawing.Point(13, 309);
             this.lblProductSpecification.Name = "lblProductSpecification";
-            this.lblProductSpecification.Size = new System.Drawing.Size(866, 102);
+            this.lblProductSpecification.Size = new System.Drawing.Size(192, 22);
             this.lblProductSpecification.TabIndex = 7;
             this.lblProductSpecification.Text = "lblProductSpecification";
             // 
@@ -160,10 +164,10 @@
             // lblProductPrice
             // 
             this.lblProductPrice.AutoSize = true;
-            this.lblProductPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblProductPrice.Location = new System.Drawing.Point(11, 97);
+            this.lblProductPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblProductPrice.Location = new System.Drawing.Point(10, 141);
             this.lblProductPrice.Name = "lblProductPrice";
-            this.lblProductPrice.Size = new System.Drawing.Size(123, 20);
+            this.lblProductPrice.Size = new System.Drawing.Size(157, 25);
             this.lblProductPrice.TabIndex = 3;
             this.lblProductPrice.Text = "lblProductPrice";
             // 
@@ -171,7 +175,7 @@
             // 
             this.lblProductBrand.AutoSize = true;
             this.lblProductBrand.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblProductBrand.Location = new System.Drawing.Point(11, 64);
+            this.lblProductBrand.Location = new System.Drawing.Point(10, 64);
             this.lblProductBrand.Name = "lblProductBrand";
             this.lblProductBrand.Size = new System.Drawing.Size(129, 20);
             this.lblProductBrand.TabIndex = 2;
@@ -180,9 +184,9 @@
             // lblProductDescription
             // 
             this.lblProductDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblProductDescription.Location = new System.Drawing.Point(11, 122);
+            this.lblProductDescription.Location = new System.Drawing.Point(13, 187);
             this.lblProductDescription.Name = "lblProductDescription";
-            this.lblProductDescription.Size = new System.Drawing.Size(866, 102);
+            this.lblProductDescription.Size = new System.Drawing.Size(930, 102);
             this.lblProductDescription.TabIndex = 1;
             this.lblProductDescription.Text = "lblProductDescription";
             // 
@@ -190,11 +194,32 @@
             // 
             this.lblProductName.AutoSize = true;
             this.lblProductName.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblProductName.Location = new System.Drawing.Point(8, 12);
+            this.lblProductName.Location = new System.Drawing.Point(10, 12);
             this.lblProductName.Name = "lblProductName";
             this.lblProductName.Size = new System.Drawing.Size(263, 38);
             this.lblProductName.TabIndex = 0;
             this.lblProductName.Text = "lblProductName";
+            // 
+            // btn
+            // 
+            this.btn.BackColor = System.Drawing.Color.Transparent;
+            this.btn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.btn.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btn.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn.Image = ((System.Drawing.Image)(resources.GetObject("btn.Image")));
+            this.btn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
+            this.btn.Location = new System.Drawing.Point(5, 331);
+            this.btn.Name = "btn";
+            this.btn.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btn.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btn.Size = new System.Drawing.Size(391, 55);
+            this.btn.TabIndex = 9;
+            this.btn.Text = "   Submit Rate/Feedback";
+            this.btn.TextAlignment = System.Drawing.StringAlignment.Center;
             // 
             // panel2
             // 
@@ -253,31 +278,10 @@
             this.panel4.Location = new System.Drawing.Point(4, 326);
             this.panel4.Name = "panel4";
             this.panel4.Padding = new System.Windows.Forms.Padding(5);
-            this.panel4.Size = new System.Drawing.Size(401, 313);
+            this.panel4.Size = new System.Drawing.Size(401, 391);
             this.panel4.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.panel4.TabIndex = 3;
             this.panel4.Text = "panel4";
-            // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.Color.Transparent;
-            this.button1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.button1.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.button1.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
-            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button1.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
-            this.button1.Location = new System.Drawing.Point(5, 512);
-            this.button1.Name = "button1";
-            this.button1.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.button1.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.button1.Size = new System.Drawing.Size(875, 55);
-            this.button1.TabIndex = 9;
-            this.button1.Text = "   Add to Cart";
-            this.button1.TextAlignment = System.Drawing.StringAlignment.Center;
             // 
             // panel5
             // 
@@ -288,10 +292,20 @@
             this.panel5.Location = new System.Drawing.Point(8, 42);
             this.panel5.Name = "panel5";
             this.panel5.Padding = new System.Windows.Forms.Padding(5);
-            this.panel5.Size = new System.Drawing.Size(385, 205);
+            this.panel5.Size = new System.Drawing.Size(385, 283);
             this.panel5.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.panel5.TabIndex = 12;
             this.panel5.Text = "panel5";
+            // 
+            // txtFeedback
+            // 
+            this.txtFeedback.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtFeedback.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFeedback.Location = new System.Drawing.Point(5, 25);
+            this.txtFeedback.Multiline = true;
+            this.txtFeedback.Name = "txtFeedback";
+            this.txtFeedback.Size = new System.Drawing.Size(375, 253);
+            this.txtFeedback.TabIndex = 11;
             // 
             // label2
             // 
@@ -304,21 +318,21 @@
             this.label2.TabIndex = 10;
             this.label2.Text = "Write Feedback";
             // 
-            // txtFeedback
+            // lblProductCategory
             // 
-            this.txtFeedback.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtFeedback.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFeedback.Location = new System.Drawing.Point(5, 25);
-            this.txtFeedback.Multiline = true;
-            this.txtFeedback.Name = "txtFeedback";
-            this.txtFeedback.Size = new System.Drawing.Size(375, 175);
-            this.txtFeedback.TabIndex = 11;
+            this.lblProductCategory.AutoSize = true;
+            this.lblProductCategory.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblProductCategory.Location = new System.Drawing.Point(10, 97);
+            this.lblProductCategory.Name = "lblProductCategory";
+            this.lblProductCategory.Size = new System.Drawing.Size(151, 20);
+            this.lblProductCategory.TabIndex = 10;
+            this.lblProductCategory.Text = "lblProductCategory";
             // 
             // UserProductDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1301, 647);
+            this.ClientSize = new System.Drawing.Size(1366, 720);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel4);
@@ -363,5 +377,6 @@
         private ReaLTaiizor.Controls.Panel panel5;
         private System.Windows.Forms.TextBox txtFeedback;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblProductCategory;
     }
 }
