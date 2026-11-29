@@ -1,10 +1,12 @@
-﻿using MiniCapstone_TechStoreApp.DatabaseMongoDB;
+﻿
+using MiniCapstone_TechStoreApp.DatabaseMongoDB;
 using MiniCapstone_TechStoreApp.Helper;
 using MiniCapstone_TechStoreApp.Models;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace MiniCapstone_TechStoreApp.FormsUI
@@ -13,91 +15,161 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     {
         private MongoDBConnector _db;
         private bool _productsLoaded;
-        //private List<ProductDB> _allProducts = new List<ProductDB>();
+        private List<ProductDB> _allProducts = new List<ProductDB>();
+        private bool _isExitingApp = false;
 
         public UserDashboardForm()
         {
             InitializeComponent();
             DisplayLoggedInUser();
-            //WireUpFilterCheckboxes();
+            WireUpFilterCheckboxes();
+            WireUpSearchControls();
         }
+
+        // ==========================================
+        // USER DISPLAY
+        // ==========================================
 
         private void DisplayLoggedInUser()
         {
-            // Change CurrentUser?.Username to match the property in your UserSession class
             string username = UserSession.CurrentUser?.Username;
 
             if (!string.IsNullOrWhiteSpace(username))
             {
-                btnUser.Text = "       " +username;
+                btnUser.Text = "       " + username;
             }
         }
 
-        //private void WireUpFilterCheckboxes()
-        //{
-        //    // Product type / category checkboxes (add your remaining cbFilter* controls here)
-        //    cbFilterDesktop.CheckedChanged += FilterChanged;
-        //    cbFilterKeyboard.CheckedChanged += FilterChanged;
-        //    cbFilterMouse.CheckedChanged += FilterChanged;
-        //    cbFilterLaptop.CheckedChanged += FilterChanged;
-        //    cbFilterPhone.CheckedChanged += FilterChanged;
-        //    cbFilterMonitor.CheckedChanged += FilterChanged;
+        // ==========================================
+        // SEARCH AND FILTER
+        // ==========================================
 
-        //    // Brand checkboxes (add your remaining cbBrand* controls here)
-        //    cbBrandSamsung.CheckedChanged += FilterChanged;
-        //    cbBrandHuawei.CheckedChanged += FilterChanged;
-        //    cbBrandApple.CheckedChanged += FilterChanged;
-        //    cbBrandAsus.CheckedChanged += FilterChanged;
-        //    cbBrandXiaomi.CheckedChanged += FilterChanged;
-        //    cbBrandLenovo.CheckedChanged += FilterChanged;
-        //}
+        private void WireUpFilterCheckboxes()
+        {
+            cbFilterDesktop.CheckedChanged += FilterChanged;
+            cbFilterKeyboard.CheckedChanged += FilterChanged;
+            cbFilterMouse.CheckedChanged += FilterChanged;
+            cbFilterLaptop.CheckedChanged += FilterChanged;
+            cbFilterPhone.CheckedChanged += FilterChanged;
+            cbFilterMonitor.CheckedChanged += FilterChanged;
 
-        //private void FilterChanged(object sender, EventArgs e)
-        //{
-        //    ApplyFilters();
-        //}
+            cbBrandSamsung.CheckedChanged += FilterChanged;
+            cbBrandHuawei.CheckedChanged += FilterChanged;
+            cbBrandApple.CheckedChanged += FilterChanged;
+            cbBrandAsus.CheckedChanged += FilterChanged;
+            cbBrandXiaomi.CheckedChanged += FilterChanged;
+            cbBrandLenovo.CheckedChanged += FilterChanged;
+        }
 
-        //private void ApplyFilters()
-        //{
-        //    if (_allProducts == null)
-        //    {
-        //        return;
-        //    }
+        private void WireUpSearchControls()
+        {
+            btnSearch.Click += btnSearch_Click;
+            txtSearchBar.TextChanged += txtSearchBar_TextChanged;
+            txtSearchBar.KeyDown += txtSearchBar_KeyDown;
+        }
 
-        //    List<string> selectedCategories = new List<string>();
-        //    if (cbFilterDesktop.Checked) selectedCategories.Add("Desktop");
-        //    if (cbFilterKeyboard.Checked) selectedCategories.Add("Keyboard");
-        //    if (cbFilterMouse.Checked) selectedCategories.Add("Mouse");
-        //    if (cbFilterLaptop.Checked) selectedCategories.Add("Laptop");
-        //    if (cbFilterPhone.Checked) selectedCategories.Add("Phone");
-        //    if (cbFilterMonitor.Checked) selectedCategories.Add("Monitor");
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
 
-        //    List<string> selectedBrands = new List<string>();
-        //    if (cbBrandSamsung.Checked) selectedBrands.Add("Samsung");
-        //    if (cbBrandHuawei.Checked) selectedBrands.Add("Huawei");
-        //    if (cbBrandApple.Checked) selectedBrands.Add("Apple");
-        //    if (cbBrandAsus.Checked) selectedBrands.Add("Asus");
-        //    if (cbBrandXiaomi.Checked) selectedBrands.Add("Xiaomi");
-        //    if (cbBrandLenovo.Checked) selectedBrands.Add("Lenovo");
+        private void txtSearchBar_TextChanged(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSearchBar.Text))
+            {
+                ApplyFilters();
+            }
+        }
 
-        //    IEnumerable<ProductDB> filtered = _allProducts;
+        private void txtSearchBar_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                ApplyFilters();
+            }
+        }
 
-        //    if (selectedCategories.Count > 0)
-        //    {
-        //        filtered = filtered.Where(p =>
-        //            !string.IsNullOrWhiteSpace(p.Category) &&
-        //            selectedCategories.Any(c => string.Equals(p.Category.Trim(), c, StringComparison.OrdinalIgnoreCase)));
-        //    }
+        private void FilterChanged(object sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
 
-        //    if (selectedBrands.Count > 0)
-        //    {
-        //        filtered = filtered.Where(p =>
-        //            !string.IsNullOrWhiteSpace(p.Brand) &&
-        //            selectedBrands.Any(b => string.Equals(p.Brand.Trim(), b, StringComparison.OrdinalIgnoreCase)));
-        //    }
+        private void ApplyFilters()
+        {
+            // ---> ADDED: Exception handling
+            try
+            {
+                if (_allProducts == null)
+                {
+                    return;
+                }
 
-        //    RenderProducts(filtered.ToList());
-        //}
+                List<string> selectedCategories = new List<string>();
+                if (cbFilterDesktop.Checked) selectedCategories.Add("Desktop");
+                if (cbFilterKeyboard.Checked) selectedCategories.Add("Keyboard");
+                if (cbFilterMouse.Checked) selectedCategories.Add("Mouse");
+                if (cbFilterLaptop.Checked) selectedCategories.Add("Laptop");
+                if (cbFilterPhone.Checked) selectedCategories.Add("Phone");
+                if (cbFilterMonitor.Checked) selectedCategories.Add("Monitor");
+
+                List<string> selectedBrands = new List<string>();
+                if (cbBrandSamsung.Checked) selectedBrands.Add("Samsung");
+                if (cbBrandHuawei.Checked) selectedBrands.Add("Huawei");
+                if (cbBrandApple.Checked) selectedBrands.Add("Apple");
+                if (cbBrandAsus.Checked) selectedBrands.Add("Asus");
+                if (cbBrandXiaomi.Checked) selectedBrands.Add("Xiaomi");
+                if (cbBrandLenovo.Checked) selectedBrands.Add("Lenovo");
+
+                IEnumerable<ProductDB> filtered = _allProducts;
+
+                if (selectedCategories.Count > 0)
+                {
+                    filtered = filtered.Where(p =>
+                        !string.IsNullOrWhiteSpace(p.Category) &&
+                        selectedCategories.Any(c => string.Equals(
+                            p.Category.Trim(), c,
+                            StringComparison.OrdinalIgnoreCase)));
+                }
+
+                if (selectedBrands.Count > 0)
+                {
+                    filtered = filtered.Where(p =>
+                        !string.IsNullOrWhiteSpace(p.Brand) &&
+                        selectedBrands.Any(b => string.Equals(
+                            p.Brand.Trim(), b,
+                            StringComparison.OrdinalIgnoreCase)));
+                }
+
+                string searchText = txtSearchBar.Text.Trim();
+
+                if (!string.IsNullOrWhiteSpace(searchText))
+                {
+                    Regex searchRegex = new Regex(
+                        Regex.Escape(searchText),
+                        RegexOptions.IgnoreCase);
+
+                    filtered = filtered.Where(p =>
+                        !string.IsNullOrWhiteSpace(p.ProductName) &&
+                        searchRegex.IsMatch(p.ProductName));
+                }
+
+                RenderProducts(filtered.ToList());
+            }
+            // ---> ADDED: Catches errors during searching and filtering
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error applying filters: " + ex.Message,
+                    "Filter Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        // ==========================================
+        // PRODUCT LOADING AND DISPLAY
+        // ==========================================
 
         protected override async void OnShown(EventArgs e)
         {
@@ -114,52 +186,230 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             {
                 _db = new MongoDBConnector();
 
-                List<ProductDB> products = await _db.Products
+                _allProducts = await _db.Products
                     .Find(p => p.IsActive)
                     .ToListAsync();
 
-                MessageBox.Show("Products loaded: " + products.Count);
+                MessageBox.Show("Products loaded: " + _allProducts.Count);
 
-                RenderProducts(products);
+                ApplyFilters();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading products: " + ex.Message);
+                MessageBox.Show(
+                    "Error loading products: " + ex.Message,
+                    "Loading Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
         private void RenderProducts(IEnumerable<ProductDB> products)
         {
-            flpProducts.Visible = true;
-            flpProducts.BringToFront();
-
+            // ---> ADDED: Exception handling
             flpProducts.SuspendLayout();
-            flpProducts.Controls.Clear();
 
-            foreach (ProductDB product in products)
+            try
             {
-                ProductCard card = new ProductCard();
-                card.Margin = new Padding(8);
-                card.BindProduct(product);
-                card.AddToCartClicked += OnProductAddToCartClicked;
-                card.ViewProductClicked += OnProductViewClicked;
+                flpProducts.Visible = true;
+                flpProducts.BringToFront();
 
-                flpProducts.Controls.Add(card);
+                flpProducts.Controls.Clear();
+
+                foreach (ProductDB product in products)
+                {
+                    ProductCard card = new ProductCard();
+                    card.Margin = new Padding(8);
+                    card.BindProduct(product);
+                    card.AddToCartClicked += OnProductAddToCartClicked;
+                    card.ViewProductClicked += OnProductViewClicked;
+
+                    flpProducts.Controls.Add(card);
+                }
             }
-
-            flpProducts.ResumeLayout();
+            // ---> ADDED: Catches errors during product card creation
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error displaying products: " + ex.Message,
+                    "Display Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            finally
+            {
+                // ---> ADDED: Ensures layout updates resume even if an error occurs
+                flpProducts.ResumeLayout();
+            }
         }
+
+        // ==========================================
+        // PRODUCT CARD EVENTS
+        // ==========================================
 
         private void OnProductAddToCartClicked(object sender, ProductDB product)
         {
-            MessageBox.Show("Added to cart: " + product.ProductName);
+            // ---> ADDED: Exception handling
+            try
+            {
+                MessageBox.Show("Added to cart: " + product.ProductName);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error adding product to cart: " + ex.Message,
+                    "Cart Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void OnProductViewClicked(object sender, ProductDB product)
         {
-            using (UserProductDetails detailsForm = new UserProductDetails())
+            try
             {
-                detailsForm.ShowDialog(this);
+                if (product == null)
+                {
+                    return;
+                }
+
+                UserProductDetails detailsForm = new UserProductDetails(product); // ---> CHANGED: passes clicked product
+
+                detailsForm.FormClosed += (s, args) =>
+                {
+                    this.Show();
+                };
+
+                this.Hide();
+                detailsForm.Show();
+            }
+            catch (Exception ex)
+            {
+                this.Show();
+                MessageBox.Show(
+                    "Error opening product details: " + ex.Message,
+                    "Product Details Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        // ==========================================
+        // CART AND USER PROFILE NAVIGATION
+        // ==========================================
+
+        private void btnCart_Click(object sender, EventArgs e)
+        {
+            // ---> ADDED: Exception handling
+            try
+            {
+                UserCart cartForm = new UserCart();
+
+                cartForm.FormClosed += (s, args) =>
+                {
+                    this.Show();
+                };
+
+                this.Hide();
+                cartForm.Show();
+            }
+            catch (Exception ex)
+            {
+                this.Show(); // ---> ADDED: Restores dashboard if navigation fails
+
+                MessageBox.Show(
+                    "Error opening cart: " + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnUser_Click(object sender, EventArgs e)
+        {
+            // ---> ADDED: Exception handling
+            try
+            {
+                UserProfile profileForm = new UserProfile();
+
+                profileForm.FormClosed += (s, args) =>
+                {
+                    DisplayLoggedInUser();
+                    this.Show();
+                };
+
+                this.Hide();
+                profileForm.Show();
+            }
+            catch (Exception ex)
+            {
+                this.Show(); // ---> ADDED: Restores dashboard if navigation fails
+
+                MessageBox.Show(
+                    "Error opening user profile: " + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        // ==========================================
+        // LOGOUT AND CLOSE APPLICATION
+        // ==========================================
+
+        private void btnLogOut_Click(object sender, EventArgs e)
+        {
+            // ---> ADDED: Exception handling
+            try
+            {
+                DialogResult confirm = MessageBox.Show(
+                    "Do you want to log out?",
+                    "Confirm Logout",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (confirm == DialogResult.Yes)
+                {
+                    UserSession.Logout();
+                    _isExitingApp = false;
+                    this.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error logging out: " + ex.Message,
+                    "Logout Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            // ---> ADDED: Exception handling
+            try
+            {
+                DialogResult confirm = MessageBox.Show(
+                    "Are you sure you want to exit the application?",
+                    "Exit App",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (confirm == DialogResult.Yes)
+                {
+                    _isExitingApp = true;
+                    UserSession.Logout();
+                    Application.Exit();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error closing application: " + ex.Message,
+                    "Exit Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
     }

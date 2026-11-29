@@ -75,6 +75,9 @@ namespace MiniCapstone_TechStoreApp
                         this.Show();
                     };
 
+                    //Added so when the user logs out, the username and password fields are cleared for security reasons.
+                    txtPassword.Text = string.Empty; 
+                    txtUsername.Text = string.Empty; 
                     this.Hide();
                     buyerForm.Show();
                 }
