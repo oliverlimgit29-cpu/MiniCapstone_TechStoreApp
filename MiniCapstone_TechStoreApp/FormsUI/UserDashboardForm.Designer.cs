@@ -114,6 +114,7 @@
             this.btnUser.TabIndex = 1;
             this.btnUser.Text = "     User";
             this.btnUser.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnUser.Click += new System.EventHandler(this.btnUser_Click);
             // 
             // panel5
             // 
@@ -157,6 +158,7 @@
             this.btnCart.TabIndex = 0;
             this.btnCart.Text = "   Cart";
             this.btnCart.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.btnCart.Click += new System.EventHandler(this.btnCart_Click);
             // 
             // btnSearch
             // 
@@ -256,6 +258,7 @@
             this.btnLogOut.TabIndex = 13;
             this.btnLogOut.Text = "         Log Out";
             this.btnLogOut.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnLogOut.Click += new System.EventHandler(this.btnLogOut_Click);
             // 
             // btnClose
             // 
@@ -276,6 +279,7 @@
             this.btnClose.TabIndex = 12;
             this.btnClose.Text = "         Close";
             this.btnClose.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // cbBrandXiaomi
             // 

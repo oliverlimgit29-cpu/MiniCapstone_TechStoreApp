@@ -117,7 +117,64 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <metadata name="CheckItem.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Image.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="ItemName.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="ItemPrice.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="MinusButton.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="ItemQuantity.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="AddButton.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="ItemSubtotal.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="ItemRemove.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="ItemID.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <metadata name="lblMerchendiseCost.GenerateMember" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>False</value>
   </metadata>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="btnReturn.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAaJJREFUSEvF
+        1c+LjXEUx/ExJEKWSinJhoWUP4AsWJHFlLK3UsqPhf9AytRka6VmachOfsQkWVvQIAtZkBQbjMRL5+lc
+        vvfM6N64N++6dZ/v53PO+T7fc57nmZj4n2AVbuBm1UYCZiRV+2cw1Us+8gLYgU9jKYD1eJF5z4yjwFzm
+        vJrXPe7jOqbz+NbV2IHgbCZbiDvJtXtNkZavMV04WPMsC/biBz5HD4q2BluwG0cwW3p0MUa6jekDm/Eu
+        zUervhxYi5P4knGPsLH6OjCfppmqDQJb8TDj48gmqydMD/ANx6s2DDl5L7PIdNXDsAnv0zBV9WHALixm
+        jm1VD8M+fM/m9TV5WHApC5yvWkczps+xIdeiP7GzN3iSx3kF53C4bSz2ZPxrrOhL3gPX0jSX14OIu46i
+        J7AaT3P9QM3dETvHszSdbhLFEcZvP47hFC7jQ+OJnd/K/7M19y+wMx+4ePA6qqcHVuIQ7v6u07FQvX38
+        zesaF5qQV1VfQjMVwxaYxOMMeVv1JTSfzNtV+xPNK/5j1UYCtmeBxaqNjBzbO3V9LPwErry5i3kV7ngA
+        AAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="btnRemove.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAG7SURBVEhLxdVPyA9xEMfxpyQXTtzc3J1IODgoJYfnRIrcnihJcXUTJwcpF3KRJFJyIeXxEEny
+        ryQUkoO4KMqfRC9NZrVmf+t5NsW7pna+35nP7H53dnZs7H+DTbiBF/iIT3iJm9he4weBlX7yGmdxEAdw
+        JosE62rejME9vMWCEXtz86meY1bdnxaM5x3uqHsN2JgxE3WvAxbiQyb8De9Dq+pHgdnYk0HXcWSgXcvc
+        vaFV9X+BLziJJQMtigRzquZv4H4+QRWYzi7iVdXrgFPZgu3kVVjT8uM61toxjzBZ9TrkGX7H8lbyhWzZ
+        xn+Qa+0C8REernodsDnPcn0rOV7g05Yf11fLEwU7q14HLM3g3QMKTGTO2qrXAfMy+NCAAnGswaKqNxK8
+        wfkBBY7jW9XpBVPZro3AZHZJ4z/Otca/EvtVp5f8aN61BGJkb23523Kt8Z/hXNXpJQZcnmm79/tsRRwP
+        9lWdXrAsC+waIVhtS8aOV51ecvB9xdERgtX2Z4H5VeeP4HR2UxWs9gSXa/60YHHe2UPcxqWcstGSMdju
+        tP4fq2v+jMiXfAy3cgDGvPkcUxN3cQIbat4/5QfY1B+9P8IGXAAAAABJRU5ErkJggg==
+</value>
+  </data>
 </root>
