@@ -36,14 +36,18 @@ namespace MiniCapstone_TechStoreApp
 
                 ServiceHelper services = new ServiceHelper(db);
 
-                LoginForm loginForm = new LoginForm(services);
+                //RegistrationForm registrationForm = new RegistrationForm(services);
+                //LoginForm loginForm = new LoginForm(services, registrationForm);
 
-                //Application.Run(new RegistrationForm(authService));
+                FormNavigator navigator = new FormNavigator(services);
+
+
+                Application.Run(navigator.RegistrationForm);
 
                 //Test Form UI
-                //Application.Run(new VerifyEmailForm(authService, "a", "b", "c"));
-                //Application.Run(new LoginForm(authService));
-                Application.Run(new AdminDashboardForm("admin", "12345678", true, services, loginForm));
+                //Application.Run(new VerifyEmailForm(services, "a", "b", "c"));
+                //Application.Run(new LoginForm(services));
+                //Application.Run(new AdminDashboardForm("admin", "12345678", true, services, loginForm));
                 //Application.Run(new AdminDashboardContent());
                 //Application.Run(new UserDashboardForm());
 

@@ -9,22 +9,28 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     {
         private readonly AuthenticatorService authService;
         private ServiceHelper services;
-        private readonly string username;
-        private readonly string email;
-        private readonly string password;
+        private string username;
+        private string email;
+        private string password;
+        private FormNavigator navigator;
 
-        public VerifyEmailForm(ServiceHelper services, string username, string email, string password)
+        public VerifyEmailForm(ServiceHelper services, FormNavigator navigator)
         {
             InitializeComponent();
             this.services = services;
             this.authService = services.AuthService;
-            this.username = username;
-            this.email = email;
-            this.password = password;
+            this.navigator = navigator;
 
             CenterVerifyEmailPanel();
             this.Resize += VerifyEmailForm_Resize;
             this.Shown += VerifyEmailForm_Shown;
+        }
+
+        public void SetRegistrationData(string username, string email, string password)
+        {
+            this.username = username;
+            this.email = email;
+            this.password = password;
         }
 
         private void CenterVerifyEmailPanel()
@@ -59,11 +65,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 this.DialogResult = DialogResult.OK;
 
-                LoginForm loginForm = new LoginForm(services);
-
-                loginForm.FormClosed += (s, args) => this.Close();
-
-                loginForm.Show();
+                navigator.ShowLogin();
             }
             catch (Exception ex)
             {

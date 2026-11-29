@@ -23,15 +23,15 @@ namespace MiniCapstone_TechStoreApp
         //lim - 12345678
         private AuthenticatorService authService;
         private ServiceHelper services;
-
-        public LoginForm(ServiceHelper services)
+        private FormNavigator navigator;
+        public LoginForm(ServiceHelper services, FormNavigator navigator)
         {
             InitializeComponent();
             this.services = services;
             this.authService = services.AuthService;
+            this.navigator = navigator;
 
             CenterLoginPanel();
-            this.Resize += RegistrationForm_Resize;
         }
 
         private void CenterLoginPanel()
@@ -41,14 +41,9 @@ namespace MiniCapstone_TechStoreApp
             FormLayoutHelper.CenterPanel(this, pnlLogin, panelWidth, panelHeight);
         }
 
-        private void RegistrationForm_Resize(object sender, EventArgs e)
+        private void LoginForm_Resize(object sender, EventArgs e)
         {
             CenterLoginPanel();
-        }
-
-        private void LoginForm_Load(object sender, EventArgs e)
-        {
-
         }
 
         private async void btnLogin_Click(object sender, EventArgs e)
@@ -66,34 +61,7 @@ namespace MiniCapstone_TechStoreApp
                 // Store the logged-in user
                 UserSession.Login(user);
 
-                // Open the appropriate dashboard
-                if (UserSession.IsBuyer)
-                {
-                    UserDashboardForm buyerForm = new UserDashboardForm();
-
-                    buyerForm.FormClosed += (s, args) =>
-                    {
-                        this.Show();
-                    };
-
-                    this.Hide();
-                    buyerForm.Show();
-                }
-                else if (UserSession.IsAdmin)
-                {
-                    AdminDashboardForm adminForm = new AdminDashboardForm(services, this);
-
-                    adminForm.FormClosed += (s, args) => { this.Show(); };
-
-                    this.Hide();
-                    adminForm.Show();
-                }
-                else
-                {
-                    UserSession.Logout();
-
-                    MessageBox.Show("Invalid user role.");
-                }
+                navigator.ShowDashboard(user.Role);
             }
             catch (Exception ex)
             {
@@ -103,6 +71,11 @@ namespace MiniCapstone_TechStoreApp
             {
                 btnLogin.Enabled = true;
             }
+        }
+
+        private void linkLblRegister_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            navigator.ShowRegistration();
         }
     }
 }

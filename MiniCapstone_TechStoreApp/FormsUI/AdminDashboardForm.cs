@@ -16,22 +16,12 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     {
         private MongoDBConnector db;
         private ServiceHelper services;
-        private LoginForm loginForm;
-        public AdminDashboardForm(ServiceHelper services, LoginForm loginForm)
+        private FormNavigator navigator;
+        public AdminDashboardForm(ServiceHelper services, FormNavigator navigator)
         {
             InitializeComponent();
             this.services = services;
-            this.loginForm = loginForm;
-        }
-
-        public AdminDashboardForm(string username, string password, bool isAdmin, ServiceHelper services, LoginForm loginForm)
-        {
-            InitializeComponent();
-            //OpenChildForm(new AdminDashboardContent());
-            //OpenChildForm(new AdminInventoryContent(db));
-            //OpenChildForm(new AdminCustomerContent());
-            this.services = services;
-            this.loginForm = loginForm;
+            this.navigator = navigator;
         }
 
         private Form activeForm = null;
@@ -92,12 +82,26 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void btnLogOut_Click(object sender, EventArgs e)
         {
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to logout?",
+                "Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
 
+            if (result == DialogResult.Yes)
+            {
+                // Clear logged-in user
+                UserSession.Logout();
+
+                navigator.ShowLogin();
+            }
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-
+            UserSession.Logout();
+            Close();
         }
     }
 }

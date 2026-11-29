@@ -17,14 +17,17 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     {
         private readonly AuthenticatorService authService;
         private ServiceHelper services;
+        private FormNavigator navigator;
 
-        public RegistrationForm(ServiceHelper services)
+
+        public RegistrationForm(ServiceHelper services, FormNavigator navigator)
         {
             InitializeComponent();
             this.services = services;
             this.authService = services.AuthService;
+            this.navigator = navigator;
+
             CenterRegisterPanel();
-            this.Resize += RegistrationForm_Resize;
         }
 
         private void CenterRegisterPanel()
@@ -79,11 +82,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 await authService.SendRegistrationCodeAsync(email);
 
-                MessageBox.Show("Verification code sent to your email.");
+                MessageBox.Show("Verification code has been succesfully sent to your email.");
 
-                VerifyEmailForm verifyForm = new VerifyEmailForm(services, username, email, password);
-
-                verifyForm.ShowDialog();
+                navigator.ShowVerification(username, email, password);
             }
             catch (Exception ex)
             {
@@ -97,9 +98,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void linkLblLogin_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            this.Hide();
-            LoginForm loginForm = new LoginForm(services);
-            loginForm.ShowDialog();
+            navigator.ShowLogin();
         }
     }
 }
