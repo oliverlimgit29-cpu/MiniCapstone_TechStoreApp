@@ -1,0 +1,29 @@
+﻿using MiniCapstone_TechStoreApp.DatabaseMongoDB;
+using MiniCapstone_TechStoreApp.Services;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MiniCapstone_TechStoreApp.Helper
+{
+    public class ServiceHelper
+    {
+        public AuthenticatorService AuthService { get; private set; }
+        public EmailService EmailService { get; private set; }
+        public EmailVerificationService EmailVerificationService { get; private set; }
+        public AdminInventoryService AdminInventoryService { get; private set; }
+
+        public ServiceHelper(MongoDBConnector db)
+        {
+            EmailService = new EmailService();
+
+            EmailVerificationService = new EmailVerificationService(db, EmailService);
+
+            AuthService = new AuthenticatorService(db, EmailVerificationService);
+
+            AdminInventoryService = new AdminInventoryService(db);
+        }
+    }
+}

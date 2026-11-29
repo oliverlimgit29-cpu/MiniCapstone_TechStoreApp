@@ -89,7 +89,7 @@
             this.panel3.Size = new System.Drawing.Size(1013, 624);
             this.panel3.TabIndex = 1;
             // 
-            // dgvUserCart
+            // lblItemDiscount
             // 
             this.dgvUserCart.AllowUserToAddRows = false;
             this.dgvUserCart.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -219,7 +219,7 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Payment Method";
             // 
-            // cbPaymentMethod
+            // lblTotalPayment
             // 
             this.cbPaymentMethod.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbPaymentMethod.FormattingEnabled = true;
@@ -230,7 +230,7 @@
             this.cbPaymentMethod.Size = new System.Drawing.Size(188, 28);
             this.cbPaymentMethod.TabIndex = 1;
             // 
-            // label2
+            // label5
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -241,7 +241,7 @@
             this.label2.TabIndex = 2;
             this.label2.Text = "Payment Details";
             // 
-            // lblTotalCost
+            // label4
             // 
             this.lblTotalCost.AutoSize = true;
             this.lblTotalCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -259,7 +259,7 @@
             this.label3.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.label3.Location = new System.Drawing.Point(36, 89);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(118, 20);
+            this.label3.Size = new System.Drawing.Size(97, 17);
             this.label3.TabIndex = 4;
             this.label3.Text = "Item Discount:";
             // 
@@ -285,7 +285,7 @@
             this.label5.TabIndex = 6;
             this.label5.Text = "Total Payment:";
             // 
-            // lblTotalPayment
+            // label2
             // 
             this.lblTotalPayment.AutoSize = true;
             this.lblTotalPayment.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -296,7 +296,7 @@
             this.lblTotalPayment.TabIndex = 7;
             this.lblTotalPayment.Text = "00.00";
             // 
-            // lblShippingCost
+            // cbPaymentMethod
             // 
             this.lblShippingCost.AutoSize = true;
             this.lblShippingCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -307,7 +307,7 @@
             this.lblShippingCost.TabIndex = 8;
             this.lblShippingCost.Text = "00.00";
             // 
-            // lblItemDiscount
+            // label1
             // 
             this.lblItemDiscount.AutoSize = true;
             this.lblItemDiscount.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -318,7 +318,7 @@
             this.lblItemDiscount.TabIndex = 9;
             this.lblItemDiscount.Text = "00.00";
             // 
-            // lblMerchendiseCost
+            // panel3
             // 
             lblMerchendiseCost.AutoSize = true;
             lblMerchendiseCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -329,7 +329,7 @@
             lblMerchendiseCost.TabIndex = 10;
             lblMerchendiseCost.Text = "00.00";
             // 
-            // label6
+            // dgvUserCart
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -529,7 +529,7 @@
             // 
             // UserCart
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1366, 720);
             this.Controls.Add(this.cbSelectAll);
@@ -538,6 +538,7 @@
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.MaximumSize = new System.Drawing.Size(1366, 720);
             this.Name = "UserCart";
             this.Text = "UserCart";

@@ -302,7 +302,9 @@
       <DependentUpon>VerifyEmailForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Helper\FormLayoutHelper.cs" />
+    <Compile Include="Helper\FormNavigator.cs" />
     <Compile Include="Helper\ImageHelper.cs" />
+    <Compile Include="Helper\ServiceHelper.cs" />
     <Compile Include="Helper\UserSession.cs" />
     <Compile Include="Models\AdminInventoryRow.cs" />
     <Compile Include="Models\CartDB.cs" />
