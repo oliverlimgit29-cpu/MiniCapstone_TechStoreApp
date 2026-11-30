@@ -340,8 +340,10 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminInventoryAddProduct.resx">
       <DependentUpon>AdminInventoryAddProduct.cs</DependentUpon>
+	</EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminFeedbackContent.resx">
       <DependentUpon>AdminFeedbackContent.cs</DependentUpon>
+	</EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminDiscountContent.resx">
       <DependentUpon>AdminDiscountContent.cs</DependentUpon>
     </EmbeddedResource>
