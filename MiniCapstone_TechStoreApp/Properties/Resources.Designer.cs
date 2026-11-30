@@ -63,6 +63,9 @@ namespace MiniCapstone_TechStoreApp.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap pngtree_positive_feedback_line_icon_vector_png_image_1885964 {
+            get {
+                object obj = ResourceManager.GetObject("pngtree-positive-feedback-line-icon-vector-png-image_1885964", resourceCulture);
         internal static System.Drawing.Bitmap download_removebg_preview {
             get {
                 object obj = ResourceManager.GetObject("download-removebg-preview", resourceCulture);
@@ -73,6 +76,9 @@ namespace MiniCapstone_TechStoreApp.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Thumbs_Up_and_Chat_Bubble {
+            get {
+                object obj = ResourceManager.GetObject("Thumbs-Up and Chat Bubble", resourceCulture);
         internal static System.Drawing.Bitmap Mentahan_foto_removebg_preview {
             get {
                 object obj = ResourceManager.GetObject("Mentahan_foto-removebg-preview", resourceCulture);
@@ -83,6 +89,9 @@ namespace MiniCapstone_TechStoreApp.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap White_Chat_Bubble_Icon {
+            get {
+                object obj = ResourceManager.GetObject("White Chat Bubble Icon", resourceCulture);
         internal static System.Drawing.Bitmap ordericon_removebg_preview {
             get {
                 object obj = ResourceManager.GetObject("ordericon-removebg-preview", resourceCulture);

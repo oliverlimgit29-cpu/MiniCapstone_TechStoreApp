@@ -344,6 +344,8 @@
     <EmbeddedResource Include="FormsUI\AdminDashboardForm.resx">
       <DependentUpon>AdminDashboardForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormsUI\AdminFeedbackContent.resx">
+      <DependentUpon>AdminFeedbackContent.cs</DependentUpon>
     <EmbeddedResource Include="FormsUI\AdminDiscountContent.resx">
       <DependentUpon>AdminDiscountContent.cs</DependentUpon>
     </EmbeddedResource>
@@ -423,6 +425,13 @@
     <None Include="Resources\White Two-Person Group Icon %281%291.png" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\pngtree-positive-feedback-line-icon-vector-png-image_1885964.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Thumbs-Up and Chat Bubble.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\White Chat Bubble Icon.png" />
     <None Include="Resources\download-removebg-preview.png" />
   </ItemGroup>
   <ItemGroup>
