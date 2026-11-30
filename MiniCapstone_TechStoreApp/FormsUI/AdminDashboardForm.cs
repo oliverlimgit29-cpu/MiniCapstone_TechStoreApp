@@ -14,7 +14,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 {
     public partial class AdminDashboardForm : Form
     {
-        private MongoDBConnector db;
         private ServiceHelper services;
         private FormNavigator navigator;
         public AdminDashboardForm(ServiceHelper services, FormNavigator navigator)
