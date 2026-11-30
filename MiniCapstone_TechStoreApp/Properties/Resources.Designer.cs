@@ -83,6 +83,16 @@ namespace MiniCapstone_TechStoreApp.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap ordericon_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("ordericon-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap White_Two_Person_Group_Icon__1_ {
             get {
                 object obj = ResourceManager.GetObject("White Two-Person Group Icon (1)", resourceCulture);
