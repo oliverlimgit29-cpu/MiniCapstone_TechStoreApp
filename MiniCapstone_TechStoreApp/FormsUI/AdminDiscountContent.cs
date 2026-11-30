@@ -16,5 +16,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         {
             InitializeComponent();
         }
+
+        private void cbDiscountPercentage_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

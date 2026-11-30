@@ -21,32 +21,15 @@ namespace MiniCapstone_TechStoreApp
             Application.SetCompatibleTextRenderingDefault(false);
 
             try
-            {
-                
+            {   
                 MongoDBConnector db = new MongoDBConnector();
-
-                // Create indexes before showing the application.
-                //db.CreateIndexesAsync().GetAwaiter().GetResult();
-
-                //EmailService emailService = new EmailService();
-
-                //EmailVerificationService verificationService = new EmailVerificationService(db, emailService);
-
-                //AuthenticatorService authService = new AuthenticatorService(db, verificationService);
-
                 ServiceHelper services = new ServiceHelper(db);
-
-                //RegistrationForm registrationForm = new RegistrationForm(services);
-                //LoginForm loginForm = new LoginForm(services, registrationForm);
-
                 FormNavigator navigator = new FormNavigator(services);
 
-
                 //Application.Run(navigator.RegistrationForm);
-
-                //Test Form UI
-                //Application.Run(navigator.LoginForm);
-                Application.Run(navigator.AdminDashboard);
+                //Application.Run(navigator.AdminDashboard);
+                //Application.Run(navigator.UserDashboard);
+                Application.Run(navigator.LoginForm);
 
             }
             catch (Exception ex)

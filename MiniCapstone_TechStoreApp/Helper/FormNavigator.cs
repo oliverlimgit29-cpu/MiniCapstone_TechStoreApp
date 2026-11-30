@@ -26,7 +26,7 @@ namespace MiniCapstone_TechStoreApp.Helper
             VerifyEmailForm = new VerifyEmailForm(services, this);
             LoginForm = new LoginForm(services, this);
             AdminDashboard = new AdminDashboardForm(services, this);
-            UserDashboard = new UserDashboardForm();
+            UserDashboard = new UserDashboardForm(this);
 
             allForms = new Form[]
             {

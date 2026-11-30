@@ -340,12 +340,19 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminInventoryAddProduct.resx">
       <DependentUpon>AdminInventoryAddProduct.cs</DependentUpon>
+    <EmbeddedResource Include="FormsUI\AdminFeedbackContent.resx">
+      <DependentUpon>AdminFeedbackContent.cs</DependentUpon>
+    <EmbeddedResource Include="FormsUI\AdminDiscountContent.resx">
+      <DependentUpon>AdminDiscountContent.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminInventoryContent.resx">
       <DependentUpon>AdminInventoryContent.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminOrderContent.resx">
       <DependentUpon>AdminOrderContent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsUI\ChangePasswordForm.resx">
+      <DependentUpon>ChangePasswordForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
@@ -415,6 +422,22 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\White Two-Person Group Icon %281%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\pngtree-positive-feedback-line-icon-vector-png-image_1885964.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Thumbs-Up and Chat Bubble.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\White Chat Bubble Icon.png" />
+    <None Include="Resources\download-removebg-preview.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Mentahan_foto-removebg-preview.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ordericon-removebg-preview.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />

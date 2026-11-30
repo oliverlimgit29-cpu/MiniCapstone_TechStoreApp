@@ -79,7 +79,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void btnFeedback_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new AdminFeedbackContent());
+            OpenChildForm(new tableLayoutPanel1());
         }
 
         private void btnLogOut_Click(object sender, EventArgs e)

@@ -70,6 +70,8 @@ namespace MiniCapstone_TechStoreApp
             finally
             {
                 btnLogin.Enabled = true;
+                txtPassword.Text = string.Empty;
+                txtUsername.Text = string.Empty;
             }
         }
 

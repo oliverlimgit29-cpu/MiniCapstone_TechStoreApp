@@ -1,5 +1,4 @@
-﻿
-using MiniCapstone_TechStoreApp.DatabaseMongoDB;
+﻿using MiniCapstone_TechStoreApp.DatabaseMongoDB;
 using MiniCapstone_TechStoreApp.Helper;
 using MiniCapstone_TechStoreApp.Models;
 using MongoDB.Driver;
@@ -16,14 +15,16 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private MongoDBConnector _db;
         private bool _productsLoaded;
         private List<ProductDB> _allProducts = new List<ProductDB>();
-        private bool _isExitingApp = false;
+        private FormNavigator navigator;
 
-        public UserDashboardForm()
+
+        public UserDashboardForm(FormNavigator navigator)
         {
             InitializeComponent();
             DisplayLoggedInUser();
             WireUpFilterCheckboxes();
             WireUpSearchControls();
+            this.navigator = navigator;
         }
 
         // ==========================================
@@ -175,6 +176,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         {
             base.OnShown(e);
 
+            DisplayLoggedInUser();
+
             if (DesignMode || _productsLoaded)
             {
                 return;
@@ -247,12 +250,111 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         // PRODUCT CARD EVENTS
         // ==========================================
 
-        private void OnProductAddToCartClicked(object sender, ProductDB product)
+        private async void OnProductAddToCartClicked(object sender, ProductDB product) // ---> CHANGED: added async for await calls
         {
-            // ---> ADDED: Exception handling
             try
             {
-                MessageBox.Show("Added to cart: " + product.ProductName);
+                if (product == null)
+                {
+                    return;
+                }
+
+                string buyerId = UserSession.CurrentUser?.Id;
+                if (string.IsNullOrWhiteSpace(buyerId))
+                {
+                    MessageBox.Show(
+                        "Please log in again to add items to your cart.",
+                        "Session Required",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (product.StockQuantity <= 0)
+                {
+                    MessageBox.Show(
+                        $"{product.ProductName} is currently out of stock.",
+                        "Out of Stock",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    return;
+                }
+
+                if (_db == null)
+                {
+                    _db = new MongoDBConnector();
+                }
+
+                CartDB cart = await _db.Carts
+                    .Find(c => c.BuyerId == buyerId)
+                    .FirstOrDefaultAsync();
+
+                if (cart == null)
+                {
+                    cart = new CartDB
+                    {
+                        BuyerId = buyerId,
+                        Items = new List<CartItemDB>
+                        {
+                            new CartItemDB
+                            {
+                                ProductId = product.Id,
+                                ProductName = product.ProductName,
+                                Quantity = 1,
+                                UnitPrice = product.Price
+                            }
+                        },
+                        UpdatedAt = DateTime.UtcNow
+                    };
+
+                    await _db.Carts.InsertOneAsync(cart);
+                }
+                else
+                {
+                    if (cart.Items == null) // ---> CHANGED: C# 7.3 compatible null check instead of ??=
+                    {
+                        cart.Items = new List<CartItemDB>(); // ---> ADDED
+                    }
+
+                    CartItemDB existingItem = cart.Items.FirstOrDefault(i => i.ProductId == product.Id);
+
+                    if (existingItem != null)
+                    {
+                        if (existingItem.Quantity >= product.StockQuantity)
+                        {
+                            MessageBox.Show(
+                                $"You already have the maximum available stock ({product.StockQuantity}) of {product.ProductName} in your cart.",
+                                "Stock Limit Reached",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+                            return;
+                        }
+
+                        existingItem.Quantity += 1;
+                        existingItem.UnitPrice = product.Price;
+                        existingItem.ProductName = product.ProductName;
+                    }
+                    else
+                    {
+                        cart.Items.Add(new CartItemDB
+                        {
+                            ProductId = product.Id,
+                            ProductName = product.ProductName,
+                            Quantity = 1,
+                            UnitPrice = product.Price
+                        });
+                    }
+
+                    cart.UpdatedAt = DateTime.UtcNow;
+
+                    await _db.Carts.ReplaceOneAsync(c => c.Id == cart.Id, cart);
+                }
+
+                MessageBox.Show(
+                    $"Added \"{product.ProductName}\" to cart.",
+                    "Added to Cart",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -359,58 +461,26 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void btnLogOut_Click(object sender, EventArgs e)
         {
-            // ---> ADDED: Exception handling
-            try
-            {
-                DialogResult confirm = MessageBox.Show(
-                    "Do you want to log out?",
-                    "Confirm Logout",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to logout?",
+                "Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
 
-                if (confirm == DialogResult.Yes)
-                {
-                    UserSession.Logout();
-                    _isExitingApp = false;
-                    this.Close();
-                }
-            }
-            catch (Exception ex)
+            if (result == DialogResult.Yes)
             {
-                MessageBox.Show(
-                    "Error logging out: " + ex.Message,
-                    "Logout Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                // Clear logged-in user
+                UserSession.Logout();
+
+                navigator.ShowLogin();
             }
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            // ---> ADDED: Exception handling
-            try
-            {
-                DialogResult confirm = MessageBox.Show(
-                    "Are you sure you want to exit the application?",
-                    "Exit App",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-                if (confirm == DialogResult.Yes)
-                {
-                    _isExitingApp = true;
-                    UserSession.Logout();
-                    Application.Exit();
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Error closing application: " + ex.Message,
-                    "Exit Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            }
+            UserSession.Logout();
+            Close();
         }
     }
 }
