@@ -19,6 +19,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     public partial class AdminInventoryContent : Form
     {
         private readonly AdminInventoryService adminInventoryService;
+        private readonly AdminProductService adminProductService;
         private List<ProductDB> allProducts = new List<ProductDB>();
         private ServiceHelper services;
 
@@ -30,6 +31,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             this.services = services;
             adminInventoryService = services.AdminInventoryService;
+            adminProductService = services.AdminProductService;
 
         }
 
@@ -72,6 +74,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 DataGridViewRow row = dgvInventory.Rows[rowIndex];
 
+                
                 row.Cells["ProductImage"].Value = productImage;
                 row.Cells["ProductName"].Value = p.ProductName;
                 row.Cells["SKU"].Value = p.SKU;
@@ -81,6 +84,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 row.Cells["Stock"].Value = p.StockQuantity;
                 row.Cells["Status"].Value = stockStatus;
                 row.Cells["Actions"].Value = "Edit";
+                row.Cells["ManageStock"].Value = "Manage Stock";
+
+                row.Tag = p.Id;
             }
         }
 
@@ -114,15 +120,49 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             ApplyFilters();
         }
 
-        private AdminInventoryAddProduct adminInventoryAddProduct;
-        private void btnAddProduct_Click(object sender, EventArgs e)
+        private async void btnAddProduct_Click(object sender, EventArgs e)
         {
-            adminInventoryAddProduct = new AdminInventoryAddProduct(services);
-            adminInventoryAddProduct.ShowDialog();
+            using (AdminInventoryAddProduct form = new AdminInventoryAddProduct(services))
+            {
+                DialogResult result = form.ShowDialog(this);
+
+                if (result == DialogResult.OK)
+                {
+                    await LoadProductsAsync();
+                }
+            }
         }
 
+        private async void dgvInventory_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
 
+            if (dgvInventory.Columns[e.ColumnIndex].Name == "Actions")
+            {
+                dgvInventory.Enabled = false;
+                string productId = dgvInventory.Rows[e.RowIndex].Tag.ToString();
 
+                ProductDB product = await adminProductService.GetProductByIdAsync(productId);
+
+                if (product == null)
+                {
+                    MessageBox.Show("Product not found.");
+                    return;
+                }
+
+                using (AdminInventoryAddProduct form = new AdminInventoryAddProduct(services, product))
+                {
+                    DialogResult result = form.ShowDialog(this);
+
+                    if (result == DialogResult.OK)
+                    {
+                        await LoadProductsAsync();
+                    }
+                }
+                dgvInventory.Enabled = true;
+            }
+        }
         //private void btnConvertImage_Click(object sender, EventArgs e)
         //{
         //    if (picProduct.Image == null)

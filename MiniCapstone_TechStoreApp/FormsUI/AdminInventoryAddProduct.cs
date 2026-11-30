@@ -15,18 +15,41 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     {
         private readonly AdminProductService adminProductService;
         private Image selectedProductImage;
-        private bool isLoadingOptions;
 
         private ServiceHelper services;
+        private bool isEditMode;
+        private string editingProductId;
 
+        //add
         public AdminInventoryAddProduct(ServiceHelper services)
         {
             InitializeComponent();
             this.services = services;
             adminProductService = services.AdminProductService;
+            isEditMode = false;
+            numStock.Visible = true;
+            lblStock.Visible = true;
+            btnSaveProduct.Text = "Add Product";
 
             cbBrand.SelectedIndex = -1;
             cbCategory.SelectedIndex = -1;
+        }
+
+        //edit
+        public AdminInventoryAddProduct(ServiceHelper services, ProductDB product)
+        {
+            InitializeComponent();
+
+            this.services = services;
+            adminProductService = services.AdminProductService;
+            isEditMode = true;
+            numStock.Visible = false;
+            lblStock.Visible = false;
+            editingProductId = product.Id;
+
+            LoadProductData(product);
+
+            btnSaveProduct.Text = "Save Changes";
         }
 
         public AdminInventoryAddProduct()
@@ -34,9 +57,47 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             InitializeComponent();
         }
 
-        private async Task GenerateSkuForSelectionAsync()
+
+        private void LoadProductData(ProductDB product)
         {
-            if (isLoadingOptions || adminProductService == null)
+            txtProductName.Text = product.ProductName;
+            txtDescription.Text = product.Description;
+            txtSKU.Text = product.SKU;
+
+            cbCategory.SelectedItem = product.Category;
+            cbBrand.SelectedItem = product.Brand;
+
+            txtPrice.Text = product.Price.ToString();
+            numStock.Value = product.StockQuantity;
+
+            if (product.ImageData != null && product.ImageData.Length > 0)
+            {
+                selectedProductImage =
+                    ImageHelper.ConvertBytesToImage(product.ImageData);
+
+                picProduct.Image = selectedProductImage;
+            }
+
+            dgvSpecifications.Rows.Clear();
+
+            if (product.Specifications != null)
+            {
+                foreach (var specification in product.Specifications)
+                {
+                    int rowIndex = dgvSpecifications.Rows.Add();
+
+                    dgvSpecifications.Rows[rowIndex]
+                        .Cells["colSpecName"].Value = specification.Name;
+
+                    dgvSpecifications.Rows[rowIndex]
+                        .Cells["colSpecValue"].Value = specification.Value;
+                }
+            }
+        }
+
+        private async Task GenerateSKUForSelectionAsync()
+        {
+            if (adminProductService == null)
                 return;
 
             if (cbCategory.SelectedIndex < 0 ||
@@ -50,7 +111,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             {
                 btnGenerateSKU.Enabled = false;
 
-                string sku = await adminProductService.GenerateSkuAsync(
+                string sku = await adminProductService.GenerateSKUAsync(
                     cbCategory.Text,
                     cbBrand.Text);
 
@@ -140,7 +201,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 selectedProductImage = newImage;
                 picProduct.Image = selectedProductImage;
-                lblImageHint.Text = Path.GetFileName(path);
+                //lblImageHint.Text = Path.GetFileName(path);
             }
             catch (Exception ex)
             {
@@ -322,9 +383,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     Price = price,
                     StockQuantity = Decimal.ToInt32(numStock.Value),
 
-                    // Reuses your existing ImageHelper.
-                    ImageData = ImageHelper.ConvertImageToBytes(
-                        selectedProductImage),
+                    // Reuse existing ImageHelper.
+                    ImageData = ImageHelper.ConvertImageToBytes(selectedProductImage),
 
                     Specifications = specifications,
                     IsActive = true,
@@ -332,13 +392,35 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     UpdatedAt = DateTime.Now
                 };
 
-                await adminProductService.AddProductAsync(product);
+                if (isEditMode)
+                {
+                    await adminProductService.UpdateProductAsync(
+                        editingProductId,
+                        product);
+                }
+                else
+                {
+                    await adminProductService.AddProductAsync(product);
+                }
 
-                MessageBox.Show(
-                    "Product added successfully.",
-                    "Success",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+
+                if (isEditMode)
+                {
+                    MessageBox.Show(
+                        "Product updated successfully.",
+                        "Success",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                } else
+                {
+                    MessageBox.Show(
+                        "Product added successfully.",
+                        "Success",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
 
                 DialogResult = DialogResult.OK;
                 Close();
@@ -395,16 +477,16 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async void btnGenerateSKU_Click(object sender, EventArgs e)
         {
-            await GenerateSkuForSelectionAsync();
+            await GenerateSKUForSelectionAsync();
         }
         private async void cbCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
-            await GenerateSkuForSelectionAsync();
+            await GenerateSKUForSelectionAsync();
         }
 
         private async void cbBrand_SelectedIndexChanged(object sender, EventArgs e)
         {
-            await GenerateSkuForSelectionAsync();
+            await GenerateSKUForSelectionAsync();
         }
     }
 }

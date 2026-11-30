@@ -24,7 +24,7 @@ namespace MiniCapstone_TechStoreApp.Services
         }
 
         // Generates the first available SKU number for a category and brand.
-        public async Task<string> GenerateSkuAsync(
+        public async Task<string> GenerateSKUAsync(
             string category,
             string brand)
         {
@@ -118,6 +118,38 @@ namespace MiniCapstone_TechStoreApp.Services
 
                 throw;
             }
+        }
+
+        public async Task UpdateProductAsync(string productId, ProductDB product)
+        {
+            if (string.IsNullOrWhiteSpace(productId))
+                throw new ArgumentException("Invalid product ID.");
+
+            if (product == null)
+                throw new ArgumentNullException("product");
+
+            var filter = Builders<ProductDB>.Filter.Eq(
+                x => x.Id, productId);
+
+            var update = Builders<ProductDB>.Update
+                .Set(x => x.ProductName, product.ProductName)
+                .Set(x => x.Description, product.Description)
+                .Set(x => x.SKU, product.SKU)
+                .Set(x => x.Category, product.Category)
+                .Set(x => x.Brand, product.Brand)
+                .Set(x => x.Price, product.Price)
+                .Set(x => x.ImageData, product.ImageData)
+                .Set(x => x.Specifications, product.Specifications)
+                .Set(x => x.UpdatedAt, DateTime.Now);
+
+            await db.Products.UpdateOneAsync(filter, update);
+        }
+
+        public async Task<ProductDB> GetProductByIdAsync(string productId)
+        {
+            return await db.Products.Find(
+                x => x.Id == productId
+            ).FirstOrDefaultAsync();
         }
 
         private void ValidateProduct(ProductDB product)
@@ -215,5 +247,7 @@ namespace MiniCapstone_TechStoreApp.Services
                 "[^A-Z0-9]",
                 "");
         }
+
+
     }
 }
