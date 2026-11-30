@@ -219,7 +219,7 @@
             this.btnAddProduct.InactiveColor = System.Drawing.Color.DodgerBlue;
             this.btnAddProduct.Location = new System.Drawing.Point(0, 0);
             this.btnAddProduct.Name = "btnAddProduct";
-            this.btnAddProduct.Padding = new System.Windows.Forms.Padding(12);
+            this.btnAddProduct.Padding = new System.Windows.Forms.Padding(18, 18, 18, 18);
             this.btnAddProduct.PressedBorderColor = System.Drawing.Color.Transparent;
             this.btnAddProduct.PressedColor = System.Drawing.Color.Blue;
             this.btnAddProduct.Size = new System.Drawing.Size(192, 38);
