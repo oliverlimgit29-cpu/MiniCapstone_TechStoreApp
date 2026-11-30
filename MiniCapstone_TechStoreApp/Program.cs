@@ -42,14 +42,11 @@ namespace MiniCapstone_TechStoreApp
                 FormNavigator navigator = new FormNavigator(services);
 
 
-                Application.Run(navigator.RegistrationForm);
+                //Application.Run(navigator.RegistrationForm);
 
                 //Test Form UI
-                //Application.Run(new VerifyEmailForm(services, "a", "b", "c"));
-                //Application.Run(new LoginForm(services));
-                //Application.Run(new AdminDashboardForm("admin", "12345678", true, services, loginForm));
-                //Application.Run(new AdminDashboardContent());
-                //Application.Run(new UserDashboardForm());
+                //Application.Run(navigator.LoginForm);
+                Application.Run(navigator.AdminDashboard);
 
             }
             catch (Exception ex)

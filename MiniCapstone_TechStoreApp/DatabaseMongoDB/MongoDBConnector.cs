@@ -75,17 +75,10 @@ namespace MiniCapstone_TechStoreApp.DatabaseMongoDB
             get { return database.GetCollection<StockHistoryDB>("StockHistory"); }
         }
 
-        public IMongoCollection<FeedbackDB> Feedback
+        public IMongoCollection<FeedbackDB> Feedbacks
         {
-            get { return database.GetCollection<FeedbackDB>("Feedback"); }
+            get { return database.GetCollection<FeedbackDB>("Feedbacks"); }
         }
-
-        //added
-        public IMongoCollection<ProductDB> ProductDB
-        {
-            get { return database.GetCollection<ProductDB>("Products"); }
-        }
-
 
         //backup indexes pag nawala database
         //public async Task CreateIndexesAsync()

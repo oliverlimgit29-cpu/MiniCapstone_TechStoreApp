@@ -20,6 +20,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     {
         private readonly AdminInventoryService adminInventoryService;
         private List<ProductDB> allProducts = new List<ProductDB>();
+        private ServiceHelper services;
 
         public AdminInventoryContent(ServiceHelper services)
         {
@@ -27,6 +28,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             dgvInventory.AutoGenerateColumns = false;
 
+            this.services = services;
             adminInventoryService = services.AdminInventoryService;
 
         }
@@ -110,6 +112,13 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private void filterOrSearchChange(object sender, EventArgs e)
         {
             ApplyFilters();
+        }
+
+        private AdminInventoryAddProduct adminInventoryAddProduct;
+        private void btnAddProduct_Click(object sender, EventArgs e)
+        {
+            adminInventoryAddProduct = new AdminInventoryAddProduct(services);
+            adminInventoryAddProduct.ShowDialog();
         }
 
 

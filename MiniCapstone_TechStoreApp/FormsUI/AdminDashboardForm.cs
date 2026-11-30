@@ -22,6 +22,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             InitializeComponent();
             this.services = services;
             this.navigator = navigator;
+
+            OpenChildForm(new AdminInventoryContent(services));
         }
 
         private Form activeForm = null;
