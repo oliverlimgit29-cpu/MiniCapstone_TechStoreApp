@@ -313,7 +313,6 @@
     <Compile Include="Models\FeedbackDB.cs" />
     <Compile Include="Models\OrderDB.cs" />
     <Compile Include="Models\PaymentDB.cs" />
-    <Compile Include="Models\Product.cs" />
     <Compile Include="Models\ProductDB.cs" />
     <Compile Include="Models\StockHistoryDB.cs" />
     <Compile Include="Models\UserDB.cs" />
@@ -354,6 +353,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminOrderContent.resx">
       <DependentUpon>AdminOrderContent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsUI\ChangePasswordForm.resx">
+      <DependentUpon>ChangePasswordForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>

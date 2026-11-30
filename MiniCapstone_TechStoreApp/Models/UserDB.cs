@@ -33,6 +33,9 @@ namespace MiniCapstone_TechStoreApp.Models
         [BsonElement("CreatedAt")]
         public DateTime CreatedAt { get; set; }
 
+        [BsonElement("Address")]
+        public string Address { get; set; }
+
         public UserDB()
         {
             Id = ObjectId.GenerateNewId().ToString();
@@ -42,6 +45,7 @@ namespace MiniCapstone_TechStoreApp.Models
             Role = "Buyer";
             IsActive = true;
             CreatedAt = DateTime.UtcNow;
+            Address = "";
         }
     }
 }

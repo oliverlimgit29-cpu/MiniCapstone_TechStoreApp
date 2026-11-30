@@ -39,10 +39,11 @@
             // 
             // pbProduct
             // 
+            this.pbProduct.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pbProduct.Location = new System.Drawing.Point(14, 3);
             this.pbProduct.Name = "pbProduct";
             this.pbProduct.Size = new System.Drawing.Size(150, 98);
-            this.pbProduct.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbProduct.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.pbProduct.TabIndex = 0;
             this.pbProduct.TabStop = false;
             // 
