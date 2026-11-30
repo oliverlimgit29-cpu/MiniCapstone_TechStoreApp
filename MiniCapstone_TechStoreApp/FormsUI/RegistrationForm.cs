@@ -1,7 +1,9 @@
-﻿using MiniCapstone_TechStoreApp.Services;
+﻿using MiniCapstone_TechStoreApp.Helper;
+using MiniCapstone_TechStoreApp.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.Design;
 using System.Data;
 using System.Drawing;
 using System.Linq;
@@ -14,13 +16,18 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     public partial class RegistrationForm : Form
     {
         private readonly AuthenticatorService authService;
+        private ServiceHelper services;
+        private FormNavigator navigator;
 
-        public RegistrationForm(AuthenticatorService authService)
+
+        public RegistrationForm(ServiceHelper services, FormNavigator navigator)
         {
             InitializeComponent();
-            this.authService = authService;
+            this.services = services;
+            this.authService = services.AuthService;
+            this.navigator = navigator;
+
             CenterRegisterPanel();
-            this.Resize += RegistrationForm_Resize;
         }
 
         private void CenterRegisterPanel()
@@ -75,11 +82,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 await authService.SendRegistrationCodeAsync(email);
 
-                MessageBox.Show("Verification code sent to your email.");
+                MessageBox.Show("Verification code has been succesfully sent to your email.");
 
-                VerifyEmailForm verifyForm = new VerifyEmailForm(authService, username, email, password);
-
-                verifyForm.ShowDialog();
+                navigator.ShowVerification(username, email, password);
             }
             catch (Exception ex)
             {
@@ -93,9 +98,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void linkLblLogin_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            this.Hide();
-            LoginForm loginForm = new LoginForm(authService);
-            loginForm.ShowDialog();
+            navigator.ShowLogin();
         }
     }
 }

@@ -21,13 +21,13 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private readonly AdminInventoryService adminInventoryService;
         private List<ProductDB> allProducts = new List<ProductDB>();
 
-        public AdminInventoryContent(MongoDBConnector db)
+        public AdminInventoryContent(ServiceHelper services)
         {
             InitializeComponent();
 
             dgvInventory.AutoGenerateColumns = false;
 
-            adminInventoryService = new AdminInventoryService(db);
+            adminInventoryService = services.AdminInventoryService;
 
         }
 
