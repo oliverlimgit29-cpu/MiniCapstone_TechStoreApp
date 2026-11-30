@@ -145,6 +145,46 @@ namespace MiniCapstone_TechStoreApp.Services
             await db.Products.UpdateOneAsync(filter, update);
         }
 
+        public async Task<bool> ArchiveProductAsync(string productId)
+        {
+            if (string.IsNullOrWhiteSpace(productId))
+                throw new ArgumentException("Invalid product ID.");
+
+            var filter = Builders<ProductDB>.Filter.And(
+                Builders<ProductDB>.Filter.Eq(x => x.Id, productId),
+                Builders<ProductDB>.Filter.Eq(x => x.IsActive, true)
+            );
+
+            var update = Builders<ProductDB>.Update
+                .Set(x => x.IsActive, false)
+                .Set(x => x.UpdatedAt, DateTime.Now);
+
+            UpdateResult result = await db.Products.UpdateOneAsync(
+                filter, update);
+
+            return result.ModifiedCount > 0;
+        }
+
+        public async Task<bool> RestoreProductAsync(string productId)
+        {
+            if (string.IsNullOrWhiteSpace(productId))
+                throw new ArgumentException("Invalid product ID.");
+
+            var filter = Builders<ProductDB>.Filter.And(
+                Builders<ProductDB>.Filter.Eq(x => x.Id, productId),
+                Builders<ProductDB>.Filter.Eq(x => x.IsActive, false)
+            );
+
+            var update = Builders<ProductDB>.Update
+                .Set(x => x.IsActive, true)
+                .Set(x => x.UpdatedAt, DateTime.Now);
+
+            UpdateResult result = await db.Products.UpdateOneAsync(
+                filter, update);
+
+            return result.ModifiedCount > 0;
+        }
+
         public async Task<ProductDB> GetProductByIdAsync(string productId)
         {
             return await db.Products.Find(

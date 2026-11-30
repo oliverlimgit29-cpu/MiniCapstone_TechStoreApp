@@ -48,6 +48,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             {
                 allProducts = await adminInventoryService.GetAllProductsAsync();
 
+                allProducts = allProducts
+                            .OrderByDescending(p => p.IsActive)
+                            .ThenBy(p => p.ProductName)
+                            .ToList();
+
                 DisplayProducts(allProducts);
             }
             catch (Exception ex)
@@ -74,7 +79,16 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 DataGridViewRow row = dgvInventory.Rows[rowIndex];
 
-                
+                row.Cells["IsActive"].Value = p.IsActive;
+
+                if (!p.IsActive)
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightGray;
+                    row.DefaultCellStyle.ForeColor = Color.DarkGray;
+                    row.DefaultCellStyle.SelectionBackColor = Color.Gray;
+                    row.DefaultCellStyle.SelectionForeColor = Color.White;
+                }
+
                 row.Cells["ProductImage"].Value = productImage;
                 row.Cells["ProductName"].Value = p.ProductName;
                 row.Cells["SKU"].Value = p.SKU;
@@ -85,7 +99,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 row.Cells["Status"].Value = stockStatus;
                 row.Cells["Actions"].Value = "Edit";
                 row.Cells["ManageStock"].Value = "Manage Stock";
-
+                row.Cells["ArchiveRestoreProduct"].Value = p.IsActive ? "🗑️" : "↩";
                 row.Tag = p.Id;
             }
         }
@@ -135,13 +149,84 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async void dgvInventory_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0)
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
                 return;
 
-            if (dgvInventory.Columns[e.ColumnIndex].Name == "Actions")
+            DataGridViewRow row = dgvInventory.Rows[e.RowIndex];
+
+            string productId = Convert.ToString(row.Tag);
+
+            bool isActive = Convert.ToBoolean(dgvInventory.Rows[e.RowIndex].Cells["isActive"].Value);
+
+            string columnName = dgvInventory.Columns[e.ColumnIndex].Name;
+
+            if (!isActive)
+            {
+                if (columnName == "ArchiveRestoreProduct")
+                {
+                    DialogResult confirmation = MessageBox.Show(
+                        "Are you sure you want to restore this product?",
+                        "Confirm Restore",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question
+                        );
+
+                    if (confirmation != DialogResult.Yes)
+                        return;
+
+                    try
+                    {
+                        bool restored = await adminProductService
+                            .RestoreProductAsync(productId);
+
+                        if (restored)
+                        {
+                            MessageBox.Show("Product restored successfully.");
+
+                            await LoadProductsAsync();
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Failed to restore product: " + ex.Message);
+                    }
+                }
+
+                return;
+            }
+
+            if (isActive && columnName == "ArchiveRestoreProduct")
+            {
+                DialogResult confirmation = MessageBox.Show(
+                    "Are you sure you want to archive this product?",
+                    "Confirm Archive",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                    );
+
+                if (confirmation != DialogResult.Yes)
+                    return;
+
+                try
+                {
+                    bool archived = await adminProductService.ArchiveProductAsync(productId);
+
+                    if (archived)
+                    {
+                        MessageBox.Show("Product archived successfully.");
+
+                        await LoadProductsAsync();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Failed to archive product: " + ex.Message);
+                }
+            }
+
+            if (columnName == "Actions")
             {
                 dgvInventory.Enabled = false;
-                string productId = dgvInventory.Rows[e.RowIndex].Tag.ToString();
 
                 ProductDB product = await adminProductService.GetProductByIdAsync(productId);
 
@@ -162,6 +247,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 }
                 dgvInventory.Enabled = true;
             }
+
         }
         //private void btnConvertImage_Click(object sender, EventArgs e)
         //{
