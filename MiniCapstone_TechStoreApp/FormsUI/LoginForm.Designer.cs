@@ -54,7 +54,7 @@
             this.pnlLogin.EdgeColor = System.Drawing.Color.White;
             this.pnlLogin.Location = new System.Drawing.Point(210, 26);
             this.pnlLogin.Name = "pnlLogin";
-            this.pnlLogin.Padding = new System.Windows.Forms.Padding(5);
+            this.pnlLogin.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.pnlLogin.Size = new System.Drawing.Size(396, 327);
             this.pnlLogin.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlLogin.TabIndex = 10;
@@ -146,7 +146,7 @@
             this.dungeonLabel5.BackColor = System.Drawing.Color.Transparent;
             this.dungeonLabel5.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.dungeonLabel5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
-            this.dungeonLabel5.Location = new System.Drawing.Point(88, 281);
+            this.dungeonLabel5.Location = new System.Drawing.Point(87, 281);
             this.dungeonLabel5.Name = "dungeonLabel5";
             this.dungeonLabel5.Size = new System.Drawing.Size(163, 20);
             this.dungeonLabel5.TabIndex = 7;
@@ -160,13 +160,14 @@
             this.linkLblRegister.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.linkLblRegister.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
             this.linkLblRegister.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.linkLblRegister.Location = new System.Drawing.Point(245, 281);
+            this.linkLblRegister.Location = new System.Drawing.Point(247, 281);
             this.linkLblRegister.Name = "linkLblRegister";
             this.linkLblRegister.Size = new System.Drawing.Size(63, 20);
             this.linkLblRegister.TabIndex = 8;
             this.linkLblRegister.TabStop = true;
             this.linkLblRegister.Text = "Register";
             this.linkLblRegister.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(119)))), ((int)(((byte)(70)))));
+            this.linkLblRegister.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLblRegister_LinkClicked);
             // 
             // airForm1
             // 
@@ -183,11 +184,12 @@
             this.airForm1.Movable = true;
             this.airForm1.Name = "airForm1";
             this.airForm1.NoRounding = false;
-            this.airForm1.Sizable = true;
+            this.airForm1.Sizable = false;
             this.airForm1.Size = new System.Drawing.Size(817, 382);
-            this.airForm1.SmartBounds = true;
+            this.airForm1.SmartBounds = false;
             this.airForm1.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.airForm1.TabIndex = 0;
+            this.airForm1.Text = "Login";
             this.airForm1.TransparencyKey = System.Drawing.Color.Fuchsia;
             this.airForm1.Transparent = false;
             // 
@@ -205,7 +207,7 @@
             this.Text = "Login";
             this.TransparencyKey = System.Drawing.Color.Fuchsia;
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-            this.Load += new System.EventHandler(this.LoginForm_Load);
+            this.Resize += new System.EventHandler(this.LoginForm_Resize);
             this.pnlLogin.ResumeLayout(false);
             this.pnlLogin.PerformLayout();
             this.airForm1.ResumeLayout(false);

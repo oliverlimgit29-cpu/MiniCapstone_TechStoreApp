@@ -28,12 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserDashboardForm));
             this.panel1 = new System.Windows.Forms.Panel();
-            this.btnCart = new System.Windows.Forms.Button();
+            this.panel7 = new System.Windows.Forms.Panel();
+            this.btnUser = new ReaLTaiizor.Controls.Button();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.panel6 = new System.Windows.Forms.Panel();
+            this.btnCart = new ReaLTaiizor.Controls.Button();
             this.btnSearch = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.txtSearchBar = new System.Windows.Forms.TextBox();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.btnLogOut = new ReaLTaiizor.Controls.Button();
+            this.btnClose = new ReaLTaiizor.Controls.Button();
             this.cbBrandXiaomi = new System.Windows.Forms.CheckBox();
             this.cbBrandLenovo = new System.Windows.Forms.CheckBox();
             this.cbBrandHuawei = new System.Windows.Forms.CheckBox();
@@ -50,38 +59,112 @@
             this.lblFilter = new System.Windows.Forms.Label();
             this.flpProducts = new System.Windows.Forms.FlowLayoutPanel();
             this.panel1.SuspendLayout();
+            this.panel7.SuspendLayout();
+            this.panel5.SuspendLayout();
+            this.panel6.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.panel3.SuspendLayout();
+            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
             // 
             this.panel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.panel1.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.panel1.Controls.Add(this.btnCart);
+            this.panel1.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel1.Controls.Add(this.panel7);
+            this.panel1.Controls.Add(this.panel5);
             this.panel1.Controls.Add(this.btnSearch);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.txtSearchBar);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Margin = new System.Windows.Forms.Padding(2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(978, 39);
+            this.panel1.Size = new System.Drawing.Size(1024, 39);
             this.panel1.TabIndex = 0;
+            // 
+            // panel7
+            // 
+            this.panel7.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel7.Controls.Add(this.btnUser);
+            this.panel7.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel7.Location = new System.Drawing.Point(0, 0);
+            this.panel7.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel7.Name = "panel7";
+            this.panel7.Size = new System.Drawing.Size(222, 39);
+            this.panel7.TabIndex = 15;
+            // 
+            // btnUser
+            // 
+            this.btnUser.BackColor = System.Drawing.Color.Transparent;
+            this.btnUser.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnUser.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUser.EnteredBorderColor = System.Drawing.Color.Transparent;
+            this.btnUser.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnUser.Image = ((System.Drawing.Image)(resources.GetObject("btnUser.Image")));
+            this.btnUser.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnUser.InactiveColor = System.Drawing.SystemColors.Highlight;
+            this.btnUser.Location = new System.Drawing.Point(16, 6);
+            this.btnUser.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnUser.Name = "btnUser";
+            this.btnUser.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnUser.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnUser.Size = new System.Drawing.Size(158, 32);
+            this.btnUser.TabIndex = 1;
+            this.btnUser.Text = "     User";
+            this.btnUser.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnUser.Click += new System.EventHandler(this.btnUser_Click);
+            // 
+            // panel5
+            // 
+            this.panel5.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel5.Controls.Add(this.panel6);
+            this.panel5.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel5.Location = new System.Drawing.Point(935, 0);
+            this.panel5.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(89, 39);
+            this.panel5.TabIndex = 5;
+            // 
+            // panel6
+            // 
+            this.panel6.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel6.Controls.Add(this.btnCart);
+            this.panel6.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel6.Location = new System.Drawing.Point(0, 0);
+            this.panel6.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel6.Name = "panel6";
+            this.panel6.Size = new System.Drawing.Size(89, 39);
+            this.panel6.TabIndex = 6;
             // 
             // btnCart
             // 
-            this.btnCart.Location = new System.Drawing.Point(923, 0);
-            this.btnCart.Margin = new System.Windows.Forms.Padding(2);
+            this.btnCart.BackColor = System.Drawing.Color.Transparent;
+            this.btnCart.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnCart.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCart.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnCart.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnCart.Image = ((System.Drawing.Image)(resources.GetObject("btnCart.Image")));
+            this.btnCart.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCart.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
+            this.btnCart.Location = new System.Drawing.Point(5, 6);
+            this.btnCart.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnCart.Name = "btnCart";
-            this.btnCart.Size = new System.Drawing.Size(55, 39);
-            this.btnCart.TabIndex = 5;
-            this.btnCart.Text = "Cart";
-            this.btnCart.UseVisualStyleBackColor = true;
+            this.btnCart.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnCart.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnCart.Size = new System.Drawing.Size(82, 32);
+            this.btnCart.TabIndex = 0;
+            this.btnCart.Text = "   Cart";
+            this.btnCart.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.btnCart.Click += new System.EventHandler(this.btnCart_Click);
             // 
             // btnSearch
             // 
-            this.btnSearch.Location = new System.Drawing.Point(668, 10);
-            this.btnSearch.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSearch.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnSearch.Location = new System.Drawing.Point(692, 11);
+            this.btnSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.Size = new System.Drawing.Size(56, 19);
             this.btnSearch.TabIndex = 4;
@@ -99,9 +182,10 @@
             // 
             // txtSearchBar
             // 
+            this.txtSearchBar.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.txtSearchBar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchBar.Location = new System.Drawing.Point(340, 7);
-            this.txtSearchBar.Margin = new System.Windows.Forms.Padding(2);
+            this.txtSearchBar.Location = new System.Drawing.Point(351, 9);
+            this.txtSearchBar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtSearchBar.Name = "txtSearchBar";
             this.txtSearchBar.Size = new System.Drawing.Size(324, 23);
             this.txtSearchBar.TabIndex = 2;
@@ -110,6 +194,7 @@
             // 
             this.panel2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.panel2.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.panel2.Controls.Add(this.panel3);
             this.panel2.Controls.Add(this.cbBrandXiaomi);
             this.panel2.Controls.Add(this.cbBrandLenovo);
             this.panel2.Controls.Add(this.cbBrandHuawei);
@@ -126,19 +211,83 @@
             this.panel2.Controls.Add(this.lblFilter);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel2.Location = new System.Drawing.Point(0, 39);
-            this.panel2.Margin = new System.Windows.Forms.Padding(2);
-            this.panel2.MaximumSize = new System.Drawing.Size(188, 325);
+            this.panel2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(182, 325);
+            this.panel2.Size = new System.Drawing.Size(189, 546);
             this.panel2.TabIndex = 1;
+            // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel3.Controls.Add(this.panel4);
+            this.panel3.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel3.Location = new System.Drawing.Point(0, 467);
+            this.panel3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(189, 79);
+            this.panel3.TabIndex = 0;
+            // 
+            // panel4
+            // 
+            this.panel4.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel4.Controls.Add(this.btnLogOut);
+            this.panel4.Controls.Add(this.btnClose);
+            this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel4.Location = new System.Drawing.Point(0, 0);
+            this.panel4.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(189, 79);
+            this.panel4.TabIndex = 14;
+            // 
+            // btnLogOut
+            // 
+            this.btnLogOut.BackColor = System.Drawing.Color.Transparent;
+            this.btnLogOut.BorderColor = System.Drawing.Color.Transparent;
+            this.btnLogOut.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogOut.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.btnLogOut.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.btnLogOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnLogOut.Image = ((System.Drawing.Image)(resources.GetObject("btnLogOut.Image")));
+            this.btnLogOut.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLogOut.InactiveColor = System.Drawing.Color.Transparent;
+            this.btnLogOut.Location = new System.Drawing.Point(10, 3);
+            this.btnLogOut.Name = "btnLogOut";
+            this.btnLogOut.PressedBorderColor = System.Drawing.Color.Blue;
+            this.btnLogOut.PressedColor = System.Drawing.Color.Blue;
+            this.btnLogOut.Size = new System.Drawing.Size(167, 36);
+            this.btnLogOut.TabIndex = 13;
+            this.btnLogOut.Text = "         Log Out";
+            this.btnLogOut.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnLogOut.Click += new System.EventHandler(this.btnLogOut_Click);
+            // 
+            // btnClose
+            // 
+            this.btnClose.BackColor = System.Drawing.Color.Transparent;
+            this.btnClose.BorderColor = System.Drawing.Color.Transparent;
+            this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnClose.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.btnClose.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnClose.Image = ((System.Drawing.Image)(resources.GetObject("btnClose.Image")));
+            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnClose.InactiveColor = System.Drawing.Color.Transparent;
+            this.btnClose.Location = new System.Drawing.Point(10, 41);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.PressedBorderColor = System.Drawing.Color.Blue;
+            this.btnClose.PressedColor = System.Drawing.Color.Blue;
+            this.btnClose.Size = new System.Drawing.Size(164, 35);
+            this.btnClose.TabIndex = 12;
+            this.btnClose.Text = "         Close";
+            this.btnClose.TextAlignment = System.Drawing.StringAlignment.Near;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // cbBrandXiaomi
             // 
             this.cbBrandXiaomi.AutoSize = true;
             this.cbBrandXiaomi.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbBrandXiaomi.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbBrandXiaomi.Location = new System.Drawing.Point(94, 215);
-            this.cbBrandXiaomi.Margin = new System.Windows.Forms.Padding(2);
+            this.cbBrandXiaomi.Location = new System.Drawing.Point(102, 215);
+            this.cbBrandXiaomi.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbBrandXiaomi.Name = "cbBrandXiaomi";
             this.cbBrandXiaomi.Size = new System.Drawing.Size(75, 22);
             this.cbBrandXiaomi.TabIndex = 14;
@@ -150,8 +299,8 @@
             this.cbBrandLenovo.AutoSize = true;
             this.cbBrandLenovo.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbBrandLenovo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbBrandLenovo.Location = new System.Drawing.Point(94, 190);
-            this.cbBrandLenovo.Margin = new System.Windows.Forms.Padding(2);
+            this.cbBrandLenovo.Location = new System.Drawing.Point(102, 190);
+            this.cbBrandLenovo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbBrandLenovo.Name = "cbBrandLenovo";
             this.cbBrandLenovo.Size = new System.Drawing.Size(80, 22);
             this.cbBrandLenovo.TabIndex = 13;
@@ -163,8 +312,8 @@
             this.cbBrandHuawei.AutoSize = true;
             this.cbBrandHuawei.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbBrandHuawei.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbBrandHuawei.Location = new System.Drawing.Point(6, 190);
-            this.cbBrandHuawei.Margin = new System.Windows.Forms.Padding(2);
+            this.cbBrandHuawei.Location = new System.Drawing.Point(14, 190);
+            this.cbBrandHuawei.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbBrandHuawei.Name = "cbBrandHuawei";
             this.cbBrandHuawei.Size = new System.Drawing.Size(79, 22);
             this.cbBrandHuawei.TabIndex = 12;
@@ -176,8 +325,8 @@
             this.cbBrandSamsung.AutoSize = true;
             this.cbBrandSamsung.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbBrandSamsung.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbBrandSamsung.Location = new System.Drawing.Point(6, 215);
-            this.cbBrandSamsung.Margin = new System.Windows.Forms.Padding(2);
+            this.cbBrandSamsung.Location = new System.Drawing.Point(14, 215);
+            this.cbBrandSamsung.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbBrandSamsung.Name = "cbBrandSamsung";
             this.cbBrandSamsung.Size = new System.Drawing.Size(92, 22);
             this.cbBrandSamsung.TabIndex = 11;
@@ -189,8 +338,8 @@
             this.cbBrandApple.AutoSize = true;
             this.cbBrandApple.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbBrandApple.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbBrandApple.Location = new System.Drawing.Point(6, 165);
-            this.cbBrandApple.Margin = new System.Windows.Forms.Padding(2);
+            this.cbBrandApple.Location = new System.Drawing.Point(14, 165);
+            this.cbBrandApple.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbBrandApple.Name = "cbBrandApple";
             this.cbBrandApple.Size = new System.Drawing.Size(69, 22);
             this.cbBrandApple.TabIndex = 10;
@@ -202,8 +351,8 @@
             this.cbBrandAsus.AutoSize = true;
             this.cbBrandAsus.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbBrandAsus.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbBrandAsus.Location = new System.Drawing.Point(94, 165);
-            this.cbBrandAsus.Margin = new System.Windows.Forms.Padding(2);
+            this.cbBrandAsus.Location = new System.Drawing.Point(102, 165);
+            this.cbBrandAsus.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbBrandAsus.Name = "cbBrandAsus";
             this.cbBrandAsus.Size = new System.Drawing.Size(64, 22);
             this.cbBrandAsus.TabIndex = 9;
@@ -214,7 +363,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(2, 132);
+            this.label2.Location = new System.Drawing.Point(13, 133);
             this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(57, 20);
@@ -226,8 +375,8 @@
             this.cbFilterPhone.AutoSize = true;
             this.cbFilterPhone.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbFilterPhone.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbFilterPhone.Location = new System.Drawing.Point(94, 87);
-            this.cbFilterPhone.Margin = new System.Windows.Forms.Padding(2);
+            this.cbFilterPhone.Location = new System.Drawing.Point(102, 87);
+            this.cbFilterPhone.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbFilterPhone.Name = "cbFilterPhone";
             this.cbFilterPhone.Size = new System.Drawing.Size(74, 22);
             this.cbFilterPhone.TabIndex = 7;
@@ -239,8 +388,8 @@
             this.cbFilterMouse.AutoSize = true;
             this.cbFilterMouse.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbFilterMouse.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbFilterMouse.Location = new System.Drawing.Point(6, 87);
-            this.cbFilterMouse.Margin = new System.Windows.Forms.Padding(2);
+            this.cbFilterMouse.Location = new System.Drawing.Point(14, 87);
+            this.cbFilterMouse.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbFilterMouse.Name = "cbFilterMouse";
             this.cbFilterMouse.Size = new System.Drawing.Size(75, 22);
             this.cbFilterMouse.TabIndex = 6;
@@ -252,8 +401,8 @@
             this.cbFilterKeyboard.AutoSize = true;
             this.cbFilterKeyboard.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbFilterKeyboard.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbFilterKeyboard.Location = new System.Drawing.Point(94, 37);
-            this.cbFilterKeyboard.Margin = new System.Windows.Forms.Padding(2);
+            this.cbFilterKeyboard.Location = new System.Drawing.Point(102, 37);
+            this.cbFilterKeyboard.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbFilterKeyboard.Name = "cbFilterKeyboard";
             this.cbFilterKeyboard.Size = new System.Drawing.Size(94, 22);
             this.cbFilterKeyboard.TabIndex = 5;
@@ -265,8 +414,8 @@
             this.cbFilterMonitor.AutoSize = true;
             this.cbFilterMonitor.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbFilterMonitor.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbFilterMonitor.Location = new System.Drawing.Point(94, 62);
-            this.cbFilterMonitor.Margin = new System.Windows.Forms.Padding(2);
+            this.cbFilterMonitor.Location = new System.Drawing.Point(102, 62);
+            this.cbFilterMonitor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbFilterMonitor.Name = "cbFilterMonitor";
             this.cbFilterMonitor.Size = new System.Drawing.Size(80, 22);
             this.cbFilterMonitor.TabIndex = 4;
@@ -278,8 +427,8 @@
             this.cbFilterDesktop.AutoSize = true;
             this.cbFilterDesktop.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbFilterDesktop.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbFilterDesktop.Location = new System.Drawing.Point(6, 37);
-            this.cbFilterDesktop.Margin = new System.Windows.Forms.Padding(2);
+            this.cbFilterDesktop.Location = new System.Drawing.Point(14, 37);
+            this.cbFilterDesktop.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbFilterDesktop.Name = "cbFilterDesktop";
             this.cbFilterDesktop.Size = new System.Drawing.Size(85, 22);
             this.cbFilterDesktop.TabIndex = 3;
@@ -291,8 +440,8 @@
             this.cbFilterLaptop.AutoSize = true;
             this.cbFilterLaptop.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.cbFilterLaptop.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbFilterLaptop.Location = new System.Drawing.Point(6, 62);
-            this.cbFilterLaptop.Margin = new System.Windows.Forms.Padding(2);
+            this.cbFilterLaptop.Location = new System.Drawing.Point(14, 62);
+            this.cbFilterLaptop.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbFilterLaptop.Name = "cbFilterLaptop";
             this.cbFilterLaptop.Size = new System.Drawing.Size(77, 22);
             this.cbFilterLaptop.TabIndex = 2;
@@ -303,7 +452,7 @@
             // 
             this.lblFilter.AutoSize = true;
             this.lblFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFilter.Location = new System.Drawing.Point(2, 2);
+            this.lblFilter.Location = new System.Drawing.Point(13, 2);
             this.lblFilter.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblFilter.Name = "lblFilter";
             this.lblFilter.Size = new System.Drawing.Size(100, 20);
@@ -314,11 +463,11 @@
             // 
             this.flpProducts.AutoScroll = true;
             this.flpProducts.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flpProducts.Location = new System.Drawing.Point(182, 39);
-            this.flpProducts.Margin = new System.Windows.Forms.Padding(2);
+            this.flpProducts.Location = new System.Drawing.Point(189, 39);
+            this.flpProducts.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.flpProducts.Name = "flpProducts";
             this.flpProducts.Padding = new System.Windows.Forms.Padding(9, 10, 9, 10);
-            this.flpProducts.Size = new System.Drawing.Size(796, 489);
+            this.flpProducts.Size = new System.Drawing.Size(835, 546);
             this.flpProducts.TabIndex = 2;
             // 
             // UserDashboardForm
@@ -326,19 +475,26 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(978, 528);
+            this.ClientSize = new System.Drawing.Size(1024, 585);
             this.Controls.Add(this.flpProducts);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
-            this.Margin = new System.Windows.Forms.Padding(2);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.MaximumSize = new System.Drawing.Size(1366, 720);
             this.Name = "UserDashboardForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "UserDashboardForm";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.panel7.ResumeLayout(false);
+            this.panel5.ResumeLayout(false);
+            this.panel6.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.panel3.ResumeLayout(false);
+            this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -350,7 +506,6 @@
         private System.Windows.Forms.Button btnSearch;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtSearchBar;
-        private System.Windows.Forms.Button btnCart;
         private System.Windows.Forms.Label lblFilter;
         private System.Windows.Forms.CheckBox cbFilterLaptop;
         private System.Windows.Forms.CheckBox cbFilterKeyboard;
@@ -366,5 +521,14 @@
         private System.Windows.Forms.CheckBox cbBrandXiaomi;
         private System.Windows.Forms.CheckBox cbBrandLenovo;
         private System.Windows.Forms.FlowLayoutPanel flpProducts;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Panel panel4;
+        private ReaLTaiizor.Controls.Button btnLogOut;
+        private ReaLTaiizor.Controls.Button btnClose;
+        private System.Windows.Forms.Panel panel7;
+        private ReaLTaiizor.Controls.Button btnUser;
+        private System.Windows.Forms.Panel panel6;
+        private ReaLTaiizor.Controls.Button btnCart;
     }
 }

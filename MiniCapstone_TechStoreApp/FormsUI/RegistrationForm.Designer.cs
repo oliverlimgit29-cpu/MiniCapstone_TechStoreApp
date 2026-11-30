@@ -76,6 +76,7 @@
             this.txtPassword.TabIndex = 1;
             this.txtPassword.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
             this.txtPassword.UseSystemPasswordChar = false;
+            this.txtPassword.Resize += new System.EventHandler(this.RegistrationForm_Resize);
             // 
             // txtEmail
             // 

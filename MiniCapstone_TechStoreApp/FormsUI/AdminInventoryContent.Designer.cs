@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminInventoryContent));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -36,28 +37,26 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tblpanelInventory = new System.Windows.Forms.TableLayoutPanel();
             this.pnlCategories = new System.Windows.Forms.Panel();
+            this.cmbCategories = new ReaLTaiizor.Controls.HopeComboBox();
             this.pnlAddProduct = new System.Windows.Forms.Panel();
-            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.btnAddProduct = new ReaLTaiizor.Controls.Button();
             this.pnlLowStock = new System.Windows.Forms.Panel();
-            this.pnlOutOfStock = new System.Windows.Forms.Panel();
-            this.pnlTotalProducts = new System.Windows.Forms.Panel();
-            this.pnlStockStatus = new System.Windows.Forms.Panel();
-            this.pnlSearch = new System.Windows.Forms.Panel();
-            this.pnlInventory = new System.Windows.Forms.Panel();
-            this.pnlStockHistory = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
+            this.pnlOutOfStock = new System.Windows.Forms.Panel();
             this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
+            this.pnlTotalProducts = new System.Windows.Forms.Panel();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.pnlBrands = new System.Windows.Forms.Panel();
+            this.cmbBrands = new ReaLTaiizor.Controls.HopeComboBox();
+            this.pnlSearch = new System.Windows.Forms.Panel();
+            this.txtBoxSearch = new ReaLTaiizor.Controls.HopeTextBox();
+            this.btnSearch = new ReaLTaiizor.Controls.Button();
+            this.pnlInventory = new System.Windows.Forms.Panel();
             this.dgvInventory = new ReaLTaiizor.Controls.PoisonDataGridView();
-            this.Image = new System.Windows.Forms.DataGridViewImageColumn();
+            this.ProductImage = new System.Windows.Forms.DataGridViewImageColumn();
             this.ProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.SKU = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Category = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -66,27 +65,41 @@
             this.Stock = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Status = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Actions = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.pnlStockHistory = new System.Windows.Forms.Panel();
             this.dgvStockHistory = new ReaLTaiizor.Controls.PoisonDataGridView();
             this.Date = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Product = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Type = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Quantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.label12 = new System.Windows.Forms.Label();
             this.pnlStockHistoryHeader = new System.Windows.Forms.Panel();
+            this.label12 = new System.Windows.Forms.Label();
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.pnlStockStatus = new System.Windows.Forms.Panel();
+            this.cmbStockStatus = new ReaLTaiizor.Controls.HopeComboBox();
+            this.roundedHeader = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.roundedTotalProducts = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.roundedLowStock = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.roundedOutOfStock = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.roundedCategories = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.roundedBrands = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.roundedStockStatus = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.roundedSearch = new ReaLTaiizor.Controls.ParrotControlEllipse();
             this.tblpanelInventory.SuspendLayout();
             this.pnlCategories.SuspendLayout();
             this.pnlAddProduct.SuspendLayout();
-            this.pnlHeader.SuspendLayout();
             this.pnlLowStock.SuspendLayout();
             this.pnlOutOfStock.SuspendLayout();
             this.pnlTotalProducts.SuspendLayout();
-            this.pnlStockStatus.SuspendLayout();
+            this.pnlBrands.SuspendLayout();
             this.pnlSearch.SuspendLayout();
             this.pnlInventory.SuspendLayout();
-            this.pnlStockHistory.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvInventory)).BeginInit();
+            this.pnlStockHistory.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStockHistory)).BeginInit();
             this.pnlStockHistoryHeader.SuspendLayout();
+            this.pnlHeader.SuspendLayout();
+            this.pnlStockStatus.SuspendLayout();
             this.SuspendLayout();
             // 
             // tblpanelInventory
@@ -105,16 +118,17 @@
             this.tblpanelInventory.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
             this.tblpanelInventory.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
             this.tblpanelInventory.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
-            this.tblpanelInventory.Controls.Add(this.pnlCategories, 4, 4);
+            this.tblpanelInventory.Controls.Add(this.pnlCategories, 3, 4);
             this.tblpanelInventory.Controls.Add(this.pnlAddProduct, 0, 4);
             this.tblpanelInventory.Controls.Add(this.pnlLowStock, 4, 2);
             this.tblpanelInventory.Controls.Add(this.pnlOutOfStock, 8, 2);
             this.tblpanelInventory.Controls.Add(this.pnlTotalProducts, 0, 2);
-            this.tblpanelInventory.Controls.Add(this.pnlStockStatus, 6, 4);
+            this.tblpanelInventory.Controls.Add(this.pnlBrands, 4, 4);
             this.tblpanelInventory.Controls.Add(this.pnlSearch, 9, 4);
             this.tblpanelInventory.Controls.Add(this.pnlInventory, 0, 6);
-            this.tblpanelInventory.Controls.Add(this.pnlStockHistory, 0, 15);
+            this.tblpanelInventory.Controls.Add(this.pnlStockHistory, 0, 13);
             this.tblpanelInventory.Controls.Add(this.pnlHeader, 0, 0);
+            this.tblpanelInventory.Controls.Add(this.pnlStockStatus, 7, 4);
             this.tblpanelInventory.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tblpanelInventory.Location = new System.Drawing.Point(0, 0);
             this.tblpanelInventory.Name = "tblpanelInventory";
@@ -144,40 +158,74 @@
             // 
             // pnlCategories
             // 
-            this.pnlCategories.BackColor = System.Drawing.Color.White;
+            this.pnlCategories.BackColor = System.Drawing.Color.Transparent;
             this.tblpanelInventory.SetColumnSpan(this.pnlCategories, 2);
-            this.pnlCategories.Controls.Add(this.label9);
+            this.pnlCategories.Controls.Add(this.cmbCategories);
             this.pnlCategories.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlCategories.Location = new System.Drawing.Point(267, 115);
+            this.pnlCategories.Location = new System.Drawing.Point(201, 115);
             this.pnlCategories.Name = "pnlCategories";
             this.tblpanelInventory.SetRowSpan(this.pnlCategories, 2);
             this.pnlCategories.Size = new System.Drawing.Size(126, 38);
             this.pnlCategories.TabIndex = 3;
             // 
+            // cmbCategories
+            // 
+            this.cmbCategories.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cmbCategories.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cmbCategories.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbCategories.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbCategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbCategories.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.cmbCategories.FormattingEnabled = true;
+            this.cmbCategories.ItemHeight = 30;
+            this.cmbCategories.Items.AddRange(new object[] {
+            "All Categories",
+            "Desktop",
+            "Laptop",
+            "Mouse",
+            "Keyboard",
+            "Monitor",
+            "Phone"});
+            this.cmbCategories.Location = new System.Drawing.Point(0, 0);
+            this.cmbCategories.Name = "cmbCategories";
+            this.cmbCategories.Size = new System.Drawing.Size(126, 36);
+            this.cmbCategories.TabIndex = 1;
+            this.cmbCategories.SelectedIndexChanged += new System.EventHandler(this.filterOrSearchChange);
+            // 
             // pnlAddProduct
             // 
-            this.pnlAddProduct.BackColor = System.Drawing.Color.White;
+            this.pnlAddProduct.BackColor = System.Drawing.Color.Transparent;
             this.tblpanelInventory.SetColumnSpan(this.pnlAddProduct, 3);
-            this.pnlAddProduct.Controls.Add(this.label8);
+            this.pnlAddProduct.Controls.Add(this.btnAddProduct);
             this.pnlAddProduct.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlAddProduct.ForeColor = System.Drawing.Color.Transparent;
             this.pnlAddProduct.Location = new System.Drawing.Point(3, 115);
             this.pnlAddProduct.Name = "pnlAddProduct";
             this.tblpanelInventory.SetRowSpan(this.pnlAddProduct, 2);
             this.pnlAddProduct.Size = new System.Drawing.Size(192, 38);
             this.pnlAddProduct.TabIndex = 2;
             // 
-            // pnlHeader
+            // btnAddProduct
             // 
-            this.pnlHeader.BackColor = System.Drawing.Color.White;
-            this.tblpanelInventory.SetColumnSpan(this.pnlHeader, 12);
-            this.pnlHeader.Controls.Add(this.label1);
-            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlHeader.ForeColor = System.Drawing.Color.Black;
-            this.pnlHeader.Location = new System.Drawing.Point(3, 3);
-            this.pnlHeader.Name = "pnlHeader";
-            this.tblpanelInventory.SetRowSpan(this.pnlHeader, 2);
-            this.pnlHeader.Size = new System.Drawing.Size(794, 46);
-            this.pnlHeader.TabIndex = 0;
+            this.btnAddProduct.BackColor = System.Drawing.Color.Transparent;
+            this.btnAddProduct.BorderColor = System.Drawing.Color.Transparent;
+            this.btnAddProduct.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddProduct.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnAddProduct.EnteredBorderColor = System.Drawing.Color.Transparent;
+            this.btnAddProduct.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.btnAddProduct.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddProduct.Image = null;
+            this.btnAddProduct.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAddProduct.InactiveColor = System.Drawing.Color.DodgerBlue;
+            this.btnAddProduct.Location = new System.Drawing.Point(0, 0);
+            this.btnAddProduct.Name = "btnAddProduct";
+            this.btnAddProduct.Padding = new System.Windows.Forms.Padding(12);
+            this.btnAddProduct.PressedBorderColor = System.Drawing.Color.Transparent;
+            this.btnAddProduct.PressedColor = System.Drawing.Color.Blue;
+            this.btnAddProduct.Size = new System.Drawing.Size(192, 38);
+            this.btnAddProduct.TabIndex = 4;
+            this.btnAddProduct.Text = "➕   Add Product";
+            this.btnAddProduct.TextAlignment = System.Drawing.StringAlignment.Center;
             // 
             // pnlLowStock
             // 
@@ -192,6 +240,32 @@
             this.pnlLowStock.Size = new System.Drawing.Size(258, 46);
             this.pnlLowStock.TabIndex = 2;
             // 
+            // label4
+            // 
+            this.label4.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.label4.AutoSize = true;
+            this.label4.BackColor = System.Drawing.Color.Transparent;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label4.Location = new System.Drawing.Point(41, 27);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(18, 20);
+            this.label4.TabIndex = 4;
+            this.label4.Text = "0";
+            // 
+            // label5
+            // 
+            this.label5.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.label5.AutoSize = true;
+            this.label5.BackColor = System.Drawing.Color.Transparent;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label5.Location = new System.Drawing.Point(41, 2);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(83, 20);
+            this.label5.TabIndex = 3;
+            this.label5.Text = "Low Stock";
+            // 
             // pnlOutOfStock
             // 
             this.pnlOutOfStock.BackColor = System.Drawing.Color.White;
@@ -204,6 +278,32 @@
             this.tblpanelInventory.SetRowSpan(this.pnlOutOfStock, 2);
             this.pnlOutOfStock.Size = new System.Drawing.Size(266, 46);
             this.pnlOutOfStock.TabIndex = 3;
+            // 
+            // label6
+            // 
+            this.label6.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.label6.AutoSize = true;
+            this.label6.BackColor = System.Drawing.Color.Transparent;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label6.Location = new System.Drawing.Point(40, 27);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(18, 20);
+            this.label6.TabIndex = 6;
+            this.label6.Text = "0";
+            // 
+            // label7
+            // 
+            this.label7.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.label7.AutoSize = true;
+            this.label7.BackColor = System.Drawing.Color.Transparent;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label7.Location = new System.Drawing.Point(40, 2);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(98, 20);
+            this.label7.TabIndex = 5;
+            this.label7.Text = "Out of Stock";
             // 
             // pnlTotalProducts
             // 
@@ -219,29 +319,125 @@
             this.pnlTotalProducts.Size = new System.Drawing.Size(258, 46);
             this.pnlTotalProducts.TabIndex = 1;
             // 
-            // pnlStockStatus
+            // label3
             // 
-            this.pnlStockStatus.BackColor = System.Drawing.Color.White;
-            this.tblpanelInventory.SetColumnSpan(this.pnlStockStatus, 2);
-            this.pnlStockStatus.Controls.Add(this.label10);
-            this.pnlStockStatus.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlStockStatus.Location = new System.Drawing.Point(399, 115);
-            this.pnlStockStatus.Name = "pnlStockStatus";
-            this.tblpanelInventory.SetRowSpan(this.pnlStockStatus, 2);
-            this.pnlStockStatus.Size = new System.Drawing.Size(126, 38);
-            this.pnlStockStatus.TabIndex = 4;
+            this.label3.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.label3.AutoSize = true;
+            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label3.Location = new System.Drawing.Point(40, 27);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(18, 20);
+            this.label3.TabIndex = 2;
+            this.label3.Text = "0";
+            // 
+            // label2
+            // 
+            this.label2.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label2.Location = new System.Drawing.Point(40, 2);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(111, 20);
+            this.label2.TabIndex = 1;
+            this.label2.Text = "Total Products";
+            // 
+            // pnlBrands
+            // 
+            this.pnlBrands.BackColor = System.Drawing.Color.Transparent;
+            this.tblpanelInventory.SetColumnSpan(this.pnlBrands, 2);
+            this.pnlBrands.Controls.Add(this.cmbBrands);
+            this.pnlBrands.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlBrands.Location = new System.Drawing.Point(333, 115);
+            this.pnlBrands.Name = "pnlBrands";
+            this.tblpanelInventory.SetRowSpan(this.pnlBrands, 2);
+            this.pnlBrands.Size = new System.Drawing.Size(126, 38);
+            this.pnlBrands.TabIndex = 4;
+            // 
+            // cmbBrands
+            // 
+            this.cmbBrands.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cmbBrands.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cmbBrands.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbBrands.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbBrands.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbBrands.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.cmbBrands.FormattingEnabled = true;
+            this.cmbBrands.ItemHeight = 30;
+            this.cmbBrands.Items.AddRange(new object[] {
+            "All Brands",
+            "Apple",
+            "Huawei",
+            "Samsung",
+            "Asus",
+            "Lenovo",
+            "Xiaomi"});
+            this.cmbBrands.Location = new System.Drawing.Point(0, 0);
+            this.cmbBrands.Name = "cmbBrands";
+            this.cmbBrands.Size = new System.Drawing.Size(126, 36);
+            this.cmbBrands.TabIndex = 1;
+            this.cmbBrands.SelectedIndexChanged += new System.EventHandler(this.filterOrSearchChange);
             // 
             // pnlSearch
             // 
-            this.pnlSearch.BackColor = System.Drawing.Color.White;
+            this.pnlSearch.BackColor = System.Drawing.Color.Transparent;
             this.tblpanelInventory.SetColumnSpan(this.pnlSearch, 3);
-            this.pnlSearch.Controls.Add(this.label11);
+            this.pnlSearch.Controls.Add(this.txtBoxSearch);
+            this.pnlSearch.Controls.Add(this.btnSearch);
             this.pnlSearch.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlSearch.Location = new System.Drawing.Point(597, 115);
             this.pnlSearch.Name = "pnlSearch";
             this.tblpanelInventory.SetRowSpan(this.pnlSearch, 2);
             this.pnlSearch.Size = new System.Drawing.Size(200, 38);
             this.pnlSearch.TabIndex = 4;
+            // 
+            // txtBoxSearch
+            // 
+            this.txtBoxSearch.BackColor = System.Drawing.Color.White;
+            this.txtBoxSearch.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(55)))), ((int)(((byte)(66)))));
+            this.txtBoxSearch.BorderColorA = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(158)))), ((int)(((byte)(255)))));
+            this.txtBoxSearch.BorderColorB = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(223)))), ((int)(((byte)(230)))));
+            this.txtBoxSearch.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtBoxSearch.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.txtBoxSearch.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(49)))), ((int)(((byte)(51)))));
+            this.txtBoxSearch.Hint = "Search (Name/SKU)";
+            this.txtBoxSearch.Location = new System.Drawing.Point(0, 0);
+            this.txtBoxSearch.MaxLength = 32767;
+            this.txtBoxSearch.Multiline = false;
+            this.txtBoxSearch.Name = "txtBoxSearch";
+            this.txtBoxSearch.PasswordChar = '\0';
+            this.txtBoxSearch.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            this.txtBoxSearch.SelectedText = "";
+            this.txtBoxSearch.SelectionLength = 0;
+            this.txtBoxSearch.SelectionStart = 0;
+            this.txtBoxSearch.Size = new System.Drawing.Size(160, 38);
+            this.txtBoxSearch.TabIndex = 7;
+            this.txtBoxSearch.TabStop = false;
+            this.txtBoxSearch.UseSystemPasswordChar = false;
+            // 
+            // btnSearch
+            // 
+            this.btnSearch.BackColor = System.Drawing.Color.Transparent;
+            this.btnSearch.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnSearch.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSearch.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnSearch.EnteredBorderColor = System.Drawing.Color.Black;
+            this.btnSearch.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.btnSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnSearch.Image = ((System.Drawing.Image)(resources.GetObject("btnSearch.Image")));
+            this.btnSearch.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnSearch.InactiveColor = System.Drawing.Color.White;
+            this.btnSearch.Location = new System.Drawing.Point(160, 0);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.PressedBorderColor = System.Drawing.Color.Black;
+            this.btnSearch.PressedColor = System.Drawing.Color.Silver;
+            this.btnSearch.Size = new System.Drawing.Size(40, 38);
+            this.btnSearch.TabIndex = 7;
+            this.btnSearch.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.btnSearch.Click += new System.EventHandler(this.filterOrSearchChange);
             // 
             // pnlInventory
             // 
@@ -251,152 +447,9 @@
             this.pnlInventory.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlInventory.Location = new System.Drawing.Point(3, 159);
             this.pnlInventory.Name = "pnlInventory";
-            this.tblpanelInventory.SetRowSpan(this.pnlInventory, 9);
-            this.pnlInventory.Size = new System.Drawing.Size(794, 228);
+            this.tblpanelInventory.SetRowSpan(this.pnlInventory, 7);
+            this.pnlInventory.Size = new System.Drawing.Size(794, 176);
             this.pnlInventory.TabIndex = 5;
-            // 
-            // pnlStockHistory
-            // 
-            this.pnlStockHistory.BackColor = System.Drawing.Color.White;
-            this.tblpanelInventory.SetColumnSpan(this.pnlStockHistory, 20);
-            this.pnlStockHistory.Controls.Add(this.dgvStockHistory);
-            this.pnlStockHistory.Controls.Add(this.pnlStockHistoryHeader);
-            this.pnlStockHistory.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlStockHistory.Location = new System.Drawing.Point(3, 393);
-            this.pnlStockHistory.Name = "pnlStockHistory";
-            this.tblpanelInventory.SetRowSpan(this.pnlStockHistory, 5);
-            this.pnlStockHistory.Size = new System.Drawing.Size(794, 127);
-            this.pnlStockHistory.TabIndex = 6;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Location = new System.Drawing.Point(18, 13);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(116, 13);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Inventory Management";
-            // 
-            // label2
-            // 
-            this.label2.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label2.Location = new System.Drawing.Point(28, 6);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(76, 13);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Total Products";
-            // 
-            // label3
-            // 
-            this.label3.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label3.Location = new System.Drawing.Point(28, 30);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(13, 13);
-            this.label3.TabIndex = 2;
-            this.label3.Text = "0";
-            // 
-            // label4
-            // 
-            this.label4.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label4.AutoSize = true;
-            this.label4.BackColor = System.Drawing.Color.Transparent;
-            this.label4.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label4.Location = new System.Drawing.Point(41, 30);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(13, 13);
-            this.label4.TabIndex = 4;
-            this.label4.Text = "0";
-            // 
-            // label5
-            // 
-            this.label5.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label5.AutoSize = true;
-            this.label5.BackColor = System.Drawing.Color.Transparent;
-            this.label5.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label5.Location = new System.Drawing.Point(41, 6);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(58, 13);
-            this.label5.TabIndex = 3;
-            this.label5.Text = "Low Stock";
-            // 
-            // label6
-            // 
-            this.label6.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label6.AutoSize = true;
-            this.label6.BackColor = System.Drawing.Color.Transparent;
-            this.label6.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label6.Location = new System.Drawing.Point(40, 30);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(13, 13);
-            this.label6.TabIndex = 6;
-            this.label6.Text = "0";
-            // 
-            // label7
-            // 
-            this.label7.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label7.AutoSize = true;
-            this.label7.BackColor = System.Drawing.Color.Transparent;
-            this.label7.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label7.Location = new System.Drawing.Point(40, 6);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(67, 13);
-            this.label7.TabIndex = 5;
-            this.label7.Text = "Out of Stock";
-            // 
-            // label8
-            // 
-            this.label8.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label8.AutoSize = true;
-            this.label8.BackColor = System.Drawing.Color.Transparent;
-            this.label8.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label8.Location = new System.Drawing.Point(59, 14);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(75, 13);
-            this.label8.TabIndex = 3;
-            this.label8.Text = "+ Add Product";
-            // 
-            // label9
-            // 
-            this.label9.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label9.AutoSize = true;
-            this.label9.BackColor = System.Drawing.Color.Transparent;
-            this.label9.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label9.Location = new System.Drawing.Point(23, 14);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(80, 13);
-            this.label9.TabIndex = 4;
-            this.label9.Text = "All Categories v";
-            // 
-            // label10
-            // 
-            this.label10.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label10.AutoSize = true;
-            this.label10.BackColor = System.Drawing.Color.Transparent;
-            this.label10.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label10.Location = new System.Drawing.Point(18, 14);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(91, 13);
-            this.label10.TabIndex = 5;
-            this.label10.Text = "All Stock Status v";
-            // 
-            // label11
-            // 
-            this.label11.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label11.AutoSize = true;
-            this.label11.BackColor = System.Drawing.Color.Transparent;
-            this.label11.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label11.Location = new System.Drawing.Point(45, 14);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(111, 13);
-            this.label11.TabIndex = 6;
-            this.label11.Text = "Search (Name / SKU)";
             // 
             // dgvInventory
             // 
@@ -412,13 +465,13 @@
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvInventory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvInventory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvInventory.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Image,
+            this.ProductImage,
             this.ProductName,
             this.SKU,
             this.Category,
@@ -431,8 +484,8 @@
             dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.DodgerBlue;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgvInventory.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvInventory.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -453,16 +506,21 @@
             this.dgvInventory.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvInventory.RowHeadersVisible = false;
             this.dgvInventory.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            this.dgvInventory.RowTemplate.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.White;
             this.dgvInventory.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.dgvInventory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvInventory.Size = new System.Drawing.Size(794, 228);
+            this.dgvInventory.Size = new System.Drawing.Size(794, 176);
             this.dgvInventory.TabIndex = 0;
+            this.dgvInventory.UseCustomBackColor = true;
+            this.dgvInventory.UseCustomForeColor = true;
             // 
-            // Image
+            // ProductImage
             // 
-            this.Image.HeaderText = "Image";
-            this.Image.Name = "Image";
-            this.Image.ReadOnly = true;
+            this.ProductImage.HeaderText = "Image";
+            this.ProductImage.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.ProductImage.Name = "ProductImage";
+            this.ProductImage.ReadOnly = true;
+            this.ProductImage.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             // 
             // ProductName
             // 
@@ -512,6 +570,19 @@
             this.Actions.Name = "Actions";
             this.Actions.ReadOnly = true;
             // 
+            // pnlStockHistory
+            // 
+            this.pnlStockHistory.BackColor = System.Drawing.Color.White;
+            this.tblpanelInventory.SetColumnSpan(this.pnlStockHistory, 20);
+            this.pnlStockHistory.Controls.Add(this.dgvStockHistory);
+            this.pnlStockHistory.Controls.Add(this.pnlStockHistoryHeader);
+            this.pnlStockHistory.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlStockHistory.Location = new System.Drawing.Point(3, 341);
+            this.pnlStockHistory.Name = "pnlStockHistory";
+            this.tblpanelInventory.SetRowSpan(this.pnlStockHistory, 7);
+            this.pnlStockHistory.Size = new System.Drawing.Size(794, 179);
+            this.pnlStockHistory.TabIndex = 6;
+            // 
             // dgvStockHistory
             // 
             this.dgvStockHistory.AllowUserToAddRows = false;
@@ -548,7 +619,7 @@
             this.dgvStockHistory.EnableHeadersVisualStyles = false;
             this.dgvStockHistory.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.dgvStockHistory.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.dgvStockHistory.Location = new System.Drawing.Point(0, 17);
+            this.dgvStockHistory.Location = new System.Drawing.Point(0, 28);
             this.dgvStockHistory.Name = "dgvStockHistory";
             this.dgvStockHistory.ReadOnly = true;
             this.dgvStockHistory.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
@@ -564,7 +635,7 @@
             this.dgvStockHistory.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.dgvStockHistory.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.dgvStockHistory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvStockHistory.Size = new System.Drawing.Size(794, 110);
+            this.dgvStockHistory.Size = new System.Drawing.Size(794, 151);
             this.dgvStockHistory.TabIndex = 0;
             // 
             // Date
@@ -591,18 +662,6 @@
             this.Quantity.Name = "Quantity";
             this.Quantity.ReadOnly = true;
             // 
-            // label12
-            // 
-            this.label12.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label12.AutoSize = true;
-            this.label12.BackColor = System.Drawing.Color.Transparent;
-            this.label12.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label12.Location = new System.Drawing.Point(3, 0);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(70, 13);
-            this.label12.TabIndex = 3;
-            this.label12.Text = "Stock History";
-            // 
             // pnlStockHistoryHeader
             // 
             this.pnlStockHistoryHeader.BackColor = System.Drawing.Color.White;
@@ -610,8 +669,118 @@
             this.pnlStockHistoryHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlStockHistoryHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlStockHistoryHeader.Name = "pnlStockHistoryHeader";
-            this.pnlStockHistoryHeader.Size = new System.Drawing.Size(794, 17);
+            this.pnlStockHistoryHeader.Size = new System.Drawing.Size(794, 28);
             this.pnlStockHistoryHeader.TabIndex = 4;
+            // 
+            // label12
+            // 
+            this.label12.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.label12.AutoSize = true;
+            this.label12.BackColor = System.Drawing.Color.Transparent;
+            this.label12.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label12.Location = new System.Drawing.Point(3, 6);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(70, 13);
+            this.label12.TabIndex = 3;
+            this.label12.Text = "Stock History";
+            // 
+            // pnlHeader
+            // 
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(41)))), ((int)(((byte)(50)))));
+            this.tblpanelInventory.SetColumnSpan(this.pnlHeader, 12);
+            this.pnlHeader.Controls.Add(this.label1);
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.ForeColor = System.Drawing.Color.Black;
+            this.pnlHeader.Location = new System.Drawing.Point(3, 3);
+            this.pnlHeader.Name = "pnlHeader";
+            this.tblpanelInventory.SetRowSpan(this.pnlHeader, 2);
+            this.pnlHeader.Size = new System.Drawing.Size(794, 46);
+            this.pnlHeader.TabIndex = 0;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(50, 16);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(172, 20);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "Inventory Management";
+            // 
+            // pnlStockStatus
+            // 
+            this.pnlStockStatus.BackColor = System.Drawing.Color.Transparent;
+            this.tblpanelInventory.SetColumnSpan(this.pnlStockStatus, 2);
+            this.pnlStockStatus.Controls.Add(this.cmbStockStatus);
+            this.pnlStockStatus.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlStockStatus.Location = new System.Drawing.Point(465, 115);
+            this.pnlStockStatus.Name = "pnlStockStatus";
+            this.tblpanelInventory.SetRowSpan(this.pnlStockStatus, 2);
+            this.pnlStockStatus.Size = new System.Drawing.Size(126, 38);
+            this.pnlStockStatus.TabIndex = 5;
+            // 
+            // cmbStockStatus
+            // 
+            this.cmbStockStatus.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cmbStockStatus.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cmbStockStatus.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbStockStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbStockStatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbStockStatus.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.cmbStockStatus.FormattingEnabled = true;
+            this.cmbStockStatus.ItemHeight = 30;
+            this.cmbStockStatus.Items.AddRange(new object[] {
+            "All Stock Status",
+            "In Stock",
+            "Low Stock",
+            "Out of Stock"});
+            this.cmbStockStatus.Location = new System.Drawing.Point(0, 0);
+            this.cmbStockStatus.Name = "cmbStockStatus";
+            this.cmbStockStatus.Size = new System.Drawing.Size(126, 36);
+            this.cmbStockStatus.TabIndex = 2;
+            this.cmbStockStatus.SelectedIndexChanged += new System.EventHandler(this.filterOrSearchChange);
+            // 
+            // roundedHeader
+            // 
+            this.roundedHeader.CornerRadius = 10;
+            this.roundedHeader.EffectedControl = this.pnlHeader;
+            // 
+            // roundedTotalProducts
+            // 
+            this.roundedTotalProducts.CornerRadius = 10;
+            this.roundedTotalProducts.EffectedControl = this.pnlTotalProducts;
+            // 
+            // roundedLowStock
+            // 
+            this.roundedLowStock.CornerRadius = 10;
+            this.roundedLowStock.EffectedControl = this.pnlLowStock;
+            // 
+            // roundedOutOfStock
+            // 
+            this.roundedOutOfStock.CornerRadius = 10;
+            this.roundedOutOfStock.EffectedControl = this.pnlOutOfStock;
+            // 
+            // roundedCategories
+            // 
+            this.roundedCategories.CornerRadius = 10;
+            this.roundedCategories.EffectedControl = this.cmbCategories;
+            // 
+            // roundedBrands
+            // 
+            this.roundedBrands.CornerRadius = 10;
+            this.roundedBrands.EffectedControl = this.cmbBrands;
+            // 
+            // roundedStockStatus
+            // 
+            this.roundedStockStatus.CornerRadius = 10;
+            this.roundedStockStatus.EffectedControl = this.cmbStockStatus;
+            // 
+            // roundedSearch
+            // 
+            this.roundedSearch.CornerRadius = 10;
+            this.roundedSearch.EffectedControl = this.txtBoxSearch;
             // 
             // AdminInventoryContent
             // 
@@ -623,29 +792,27 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "AdminInventoryContent";
             this.Text = "AdminProductContent";
+            this.Load += new System.EventHandler(this.AdminInventoryContent_Load);
             this.tblpanelInventory.ResumeLayout(false);
             this.pnlCategories.ResumeLayout(false);
-            this.pnlCategories.PerformLayout();
             this.pnlAddProduct.ResumeLayout(false);
-            this.pnlAddProduct.PerformLayout();
-            this.pnlHeader.ResumeLayout(false);
-            this.pnlHeader.PerformLayout();
             this.pnlLowStock.ResumeLayout(false);
             this.pnlLowStock.PerformLayout();
             this.pnlOutOfStock.ResumeLayout(false);
             this.pnlOutOfStock.PerformLayout();
             this.pnlTotalProducts.ResumeLayout(false);
             this.pnlTotalProducts.PerformLayout();
-            this.pnlStockStatus.ResumeLayout(false);
-            this.pnlStockStatus.PerformLayout();
+            this.pnlBrands.ResumeLayout(false);
             this.pnlSearch.ResumeLayout(false);
-            this.pnlSearch.PerformLayout();
             this.pnlInventory.ResumeLayout(false);
-            this.pnlStockHistory.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvInventory)).EndInit();
+            this.pnlStockHistory.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvStockHistory)).EndInit();
             this.pnlStockHistoryHeader.ResumeLayout(false);
             this.pnlStockHistoryHeader.PerformLayout();
+            this.pnlHeader.ResumeLayout(false);
+            this.pnlHeader.PerformLayout();
+            this.pnlStockStatus.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -659,7 +826,7 @@
         private System.Windows.Forms.Panel pnlOutOfStock;
         private System.Windows.Forms.Panel pnlTotalProducts;
         private System.Windows.Forms.Panel pnlCategories;
-        private System.Windows.Forms.Panel pnlStockStatus;
+        private System.Windows.Forms.Panel pnlBrands;
         private System.Windows.Forms.Panel pnlSearch;
         private System.Windows.Forms.Panel pnlInventory;
         private System.Windows.Forms.Panel pnlStockHistory;
@@ -670,12 +837,21 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Label label11;
         private ReaLTaiizor.Controls.PoisonDataGridView dgvInventory;
-        private System.Windows.Forms.DataGridViewImageColumn Image;
+        private ReaLTaiizor.Controls.PoisonDataGridView dgvStockHistory;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Date;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Product;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Type;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Quantity;
+        private System.Windows.Forms.Panel pnlStockHistoryHeader;
+        private System.Windows.Forms.Label label12;
+        private ReaLTaiizor.Controls.Button btnAddProduct;
+        private ReaLTaiizor.Controls.HopeComboBox cmbCategories;
+        private ReaLTaiizor.Controls.HopeComboBox cmbBrands;
+        private System.Windows.Forms.Panel pnlStockStatus;
+        private ReaLTaiizor.Controls.HopeComboBox cmbStockStatus;
+        private ReaLTaiizor.Controls.Button btnSearch;
+        private System.Windows.Forms.DataGridViewImageColumn ProductImage;
         private System.Windows.Forms.DataGridViewTextBoxColumn ProductName;
         private System.Windows.Forms.DataGridViewTextBoxColumn SKU;
         private System.Windows.Forms.DataGridViewTextBoxColumn Category;
@@ -684,12 +860,14 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Stock;
         private System.Windows.Forms.DataGridViewTextBoxColumn Status;
         private System.Windows.Forms.DataGridViewButtonColumn Actions;
-        private ReaLTaiizor.Controls.PoisonDataGridView dgvStockHistory;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Date;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Product;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Type;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Quantity;
-        private System.Windows.Forms.Panel pnlStockHistoryHeader;
-        private System.Windows.Forms.Label label12;
+        private ReaLTaiizor.Controls.HopeTextBox txtBoxSearch;
+        private ReaLTaiizor.Controls.ParrotControlEllipse roundedHeader;
+        private ReaLTaiizor.Controls.ParrotControlEllipse roundedTotalProducts;
+        private ReaLTaiizor.Controls.ParrotControlEllipse roundedLowStock;
+        private ReaLTaiizor.Controls.ParrotControlEllipse roundedOutOfStock;
+        private ReaLTaiizor.Controls.ParrotControlEllipse roundedCategories;
+        private ReaLTaiizor.Controls.ParrotControlEllipse roundedBrands;
+        private ReaLTaiizor.Controls.ParrotControlEllipse roundedStockStatus;
+        private ReaLTaiizor.Controls.ParrotControlEllipse roundedSearch;
     }
 }
