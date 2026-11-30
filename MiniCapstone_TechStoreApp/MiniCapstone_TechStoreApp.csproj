@@ -240,12 +240,6 @@
     <Compile Include="FormsUI\AdminInventoryContent.Designer.cs">
       <DependentUpon>AdminInventoryContent.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormsUI\AdminInventoryEditProduct.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormsUI\AdminInventoryEditProduct.Designer.cs">
-      <DependentUpon>AdminInventoryEditProduct.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormsUI\AdminInventoryManageStock.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -319,6 +313,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\AdminInventoryService.cs" />
+    <Compile Include="Services\AdminProductService.cs" />
     <Compile Include="Services\AuthenticatorService.cs" />
     <Compile Include="Services\EmailService.cs" />
     <Compile Include="Services\EmailVerificationService.cs" />
@@ -343,6 +338,8 @@
     <EmbeddedResource Include="FormsUI\AdminDashboardForm.resx">
       <DependentUpon>AdminDashboardForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormsUI\AdminInventoryAddProduct.resx">
+      <DependentUpon>AdminInventoryAddProduct.cs</DependentUpon>
     <EmbeddedResource Include="FormsUI\AdminFeedbackContent.resx">
       <DependentUpon>AdminFeedbackContent.cs</DependentUpon>
     <EmbeddedResource Include="FormsUI\AdminDiscountContent.resx">

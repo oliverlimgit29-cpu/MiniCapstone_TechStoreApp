@@ -153,7 +153,7 @@
             this.lblProductSpecification.Location = new System.Drawing.Point(17, 322);
             this.lblProductSpecification.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblProductSpecification.Name = "lblProductSpecification";
-            this.lblProductSpecification.Size = new System.Drawing.Size(192, 22);
+            this.lblProductSpecification.Size = new System.Drawing.Size(158, 18);
             this.lblProductSpecification.TabIndex = 7;
             this.lblProductSpecification.Text = "lblProductSpecification";
             // 
@@ -184,7 +184,7 @@
             this.lblProductPrice.Location = new System.Drawing.Point(13, 138);
             this.lblProductPrice.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblProductPrice.Name = "lblProductPrice";
-            this.lblProductPrice.Size = new System.Drawing.Size(157, 25);
+            this.lblProductPrice.Size = new System.Drawing.Size(129, 20);
             this.lblProductPrice.TabIndex = 3;
             this.lblProductPrice.Text = "lblProductPrice";
             // 

@@ -18,8 +18,6 @@ namespace MiniCapstone_TechStoreApp.Models
 
         public string DiscountName { get; set; }
 
-        public string Description { get; set; }
-
         public string DiscountType { get; set; }
         // Percentage / FixedAmount
 

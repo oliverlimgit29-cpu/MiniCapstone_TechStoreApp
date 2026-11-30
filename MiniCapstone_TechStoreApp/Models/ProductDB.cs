@@ -32,6 +32,7 @@ namespace MiniCapstone_TechStoreApp.Models
 
         public bool IsActive { get; set; }
         public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
 
         // Computed from Feedbacks collection (not stored directly on Products)
         [BsonIgnore]

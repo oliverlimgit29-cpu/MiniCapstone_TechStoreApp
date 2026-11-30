@@ -14,6 +14,7 @@ namespace MiniCapstone_TechStoreApp.Helper
         public EmailService EmailService { get; private set; }
         public EmailVerificationService EmailVerificationService { get; private set; }
         public AdminInventoryService AdminInventoryService { get; private set; }
+        public AdminProductService AdminProductService { get; private set; }
 
         public ServiceHelper(MongoDBConnector db)
         {
@@ -24,6 +25,8 @@ namespace MiniCapstone_TechStoreApp.Helper
             AuthService = new AuthenticatorService(db, EmailVerificationService);
 
             AdminInventoryService = new AdminInventoryService(db);
+
+            AdminProductService = new AdminProductService(db);
         }
     }
 }
