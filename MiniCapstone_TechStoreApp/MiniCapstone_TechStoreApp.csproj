@@ -294,6 +294,9 @@
     <EmbeddedResource Include="FormsUI\AdminDashboardForm.resx">
       <DependentUpon>AdminDashboardForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormsUI\AdminFeedbackContent.resx">
+      <DependentUpon>AdminFeedbackContent.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminInventoryContent.resx">
       <DependentUpon>AdminInventoryContent.cs</DependentUpon>
     </EmbeddedResource>
