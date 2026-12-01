@@ -370,6 +370,9 @@
     <EmbeddedResource Include="FormsUI\UserDashboardForm.resx">
       <DependentUpon>UserDashboardForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormsUI\UserProfile.resx">
+      <DependentUpon>UserProfile.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\VerifyEmailForm.resx">
       <DependentUpon>VerifyEmailForm.cs</DependentUpon>
     </EmbeddedResource>

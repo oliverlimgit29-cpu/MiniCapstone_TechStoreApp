@@ -239,7 +239,7 @@
             this.panel5.Controls.Add(this.btnReturn);
             this.panel5.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel5.Location = new System.Drawing.Point(0, 509);
-            this.panel5.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel5.Margin = new System.Windows.Forms.Padding(2);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(671, 76);
             this.panel5.TabIndex = 12;
@@ -308,7 +308,7 @@
             // btnSaveAddress
             // 
             this.btnSaveAddress.Location = new System.Drawing.Point(54, 110);
-            this.btnSaveAddress.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnSaveAddress.Margin = new System.Windows.Forms.Padding(2);
             this.btnSaveAddress.Name = "btnSaveAddress";
             this.btnSaveAddress.Size = new System.Drawing.Size(102, 26);
             this.btnSaveAddress.TabIndex = 15;
@@ -615,10 +615,11 @@
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximumSize = new System.Drawing.Size(1366, 720);
             this.Name = "UserCart";
             this.Text = "UserCart";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.panel3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvUserCart)).EndInit();
             this.panel5.ResumeLayout(false);

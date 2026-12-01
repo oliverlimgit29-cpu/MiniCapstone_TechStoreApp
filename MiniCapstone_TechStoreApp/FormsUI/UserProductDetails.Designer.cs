@@ -61,7 +61,7 @@
             // pbProductDetailsImage
             // 
             this.pbProductDetailsImage.Location = new System.Drawing.Point(28, 10);
-            this.pbProductDetailsImage.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pbProductDetailsImage.Margin = new System.Windows.Forms.Padding(2);
             this.pbProductDetailsImage.Name = "pbProductDetailsImage";
             this.pbProductDetailsImage.Size = new System.Drawing.Size(244, 234);
             this.pbProductDetailsImage.TabIndex = 0;
@@ -82,9 +82,9 @@
             this.panel1.Controls.Add(this.lblProductName);
             this.panel1.EdgeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(41)))), ((int)(((byte)(50)))));
             this.panel1.Location = new System.Drawing.Point(308, 6);
-            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
-            this.panel1.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.panel1.Padding = new System.Windows.Forms.Padding(5);
             this.panel1.Size = new System.Drawing.Size(715, 578);
             this.panel1.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.panel1.TabIndex = 1;
@@ -241,9 +241,9 @@
             this.panel2.Controls.Add(this.pbProductDetailsImage);
             this.panel2.EdgeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(41)))), ((int)(((byte)(50)))));
             this.panel2.Location = new System.Drawing.Point(5, 6);
-            this.panel2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel2.Margin = new System.Windows.Forms.Padding(2);
             this.panel2.Name = "panel2";
-            this.panel2.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel2.Padding = new System.Windows.Forms.Padding(4);
             this.panel2.Size = new System.Drawing.Size(301, 254);
             this.panel2.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.panel2.TabIndex = 2;
@@ -266,7 +266,7 @@
             this.cbRating.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cbRating.FormattingEnabled = true;
             this.cbRating.Location = new System.Drawing.Point(119, 4);
-            this.cbRating.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbRating.Margin = new System.Windows.Forms.Padding(2);
             this.cbRating.Name = "cbRating";
             this.cbRating.Size = new System.Drawing.Size(37, 21);
             this.cbRating.TabIndex = 11;
@@ -278,9 +278,9 @@
             this.panel3.Controls.Add(this.label1);
             this.panel3.EdgeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(41)))), ((int)(((byte)(50)))));
             this.panel3.Location = new System.Drawing.Point(4, 3);
-            this.panel3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel3.Margin = new System.Windows.Forms.Padding(2);
             this.panel3.Name = "panel3";
-            this.panel3.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel3.Padding = new System.Windows.Forms.Padding(4);
             this.panel3.Size = new System.Drawing.Size(160, 26);
             this.panel3.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.panel3.TabIndex = 3;
@@ -294,9 +294,9 @@
             this.panel4.Controls.Add(this.panel3);
             this.panel4.EdgeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(41)))), ((int)(((byte)(50)))));
             this.panel4.Location = new System.Drawing.Point(5, 263);
-            this.panel4.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel4.Margin = new System.Windows.Forms.Padding(2);
             this.panel4.Name = "panel4";
-            this.panel4.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.panel4.Padding = new System.Windows.Forms.Padding(5);
             this.panel4.Size = new System.Drawing.Size(301, 324);
             this.panel4.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.panel4.TabIndex = 3;
@@ -310,9 +310,9 @@
             this.panel5.Controls.Add(this.label2);
             this.panel5.EdgeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(41)))), ((int)(((byte)(50)))));
             this.panel5.Location = new System.Drawing.Point(6, 33);
-            this.panel5.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel5.Margin = new System.Windows.Forms.Padding(2);
             this.panel5.Name = "panel5";
-            this.panel5.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.panel5.Padding = new System.Windows.Forms.Padding(5);
             this.panel5.Size = new System.Drawing.Size(290, 225);
             this.panel5.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.panel5.TabIndex = 12;
@@ -349,7 +349,7 @@
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximumSize = new System.Drawing.Size(1366, 720);
             this.Name = "UserProductDetails";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
