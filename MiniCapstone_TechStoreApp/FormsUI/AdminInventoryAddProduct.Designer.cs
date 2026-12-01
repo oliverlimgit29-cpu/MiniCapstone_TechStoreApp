@@ -55,9 +55,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.lblProductName = new System.Windows.Forms.Label();
@@ -191,7 +191,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblDescription.AutoSize = true;
             this.lblDescription.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
-            this.lblDescription.Location = new System.Drawing.Point(35, 360);
+            this.lblDescription.Location = new System.Drawing.Point(553, 364);
             this.lblDescription.Name = "lblDescription";
             this.lblDescription.Size = new System.Drawing.Size(79, 17);
             this.lblDescription.TabIndex = 15;
@@ -202,7 +202,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblImage.AutoSize = true;
             this.lblImage.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblImage.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
-            this.lblImage.Location = new System.Drawing.Point(570, 9);
+            this.lblImage.Location = new System.Drawing.Point(35, 364);
             this.lblImage.Name = "lblImage";
             this.lblImage.Size = new System.Drawing.Size(98, 17);
             this.lblImage.TabIndex = 17;
@@ -211,11 +211,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             // lblImageHint
             // 
             this.lblImageHint.ForeColor = System.Drawing.Color.Gray;
-            this.lblImageHint.Location = new System.Drawing.Point(569, 316);
+            this.lblImageHint.Location = new System.Drawing.Point(34, 655);
             this.lblImageHint.Name = "lblImageHint";
             this.lblImageHint.Size = new System.Drawing.Size(460, 45);
             this.lblImageHint.TabIndex = 20;
-            this.lblImageHint.Text = "Drag and drop an image here, or browse your files.\r\nPNG or JPG recommended.";
+            this.lblImageHint.Text = "Drag and drop an image here, or browse your files. \r\nPNG or JPG recommended.";
             this.lblImageHint.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblSpecifications
@@ -223,7 +223,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblSpecifications.AutoSize = true;
             this.lblSpecifications.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblSpecifications.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
-            this.lblSpecifications.Location = new System.Drawing.Point(34, 470);
+            this.lblSpecifications.Location = new System.Drawing.Point(556, 82);
             this.lblSpecifications.Name = "lblSpecifications";
             this.lblSpecifications.Size = new System.Drawing.Size(145, 17);
             this.lblSpecifications.TabIndex = 21;
@@ -270,11 +270,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.txtDescription.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtDescription.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtDescription.ForeColor = System.Drawing.Color.Black;
-            this.txtDescription.Location = new System.Drawing.Point(35, 385);
+            this.txtDescription.Location = new System.Drawing.Point(556, 390);
             this.txtDescription.Multiline = true;
             this.txtDescription.Name = "txtDescription";
             this.txtDescription.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtDescription.Size = new System.Drawing.Size(995, 57);
+            this.txtDescription.Size = new System.Drawing.Size(474, 212);
             this.txtDescription.TabIndex = 16;
             // 
             // cbCategory
@@ -381,7 +381,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.picProduct.AllowDrop = true;
             this.picProduct.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(253)))));
             this.picProduct.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.picProduct.Location = new System.Drawing.Point(570, 35);
+            this.picProduct.Location = new System.Drawing.Point(35, 390);
             this.picProduct.Name = "picProduct";
             this.picProduct.Size = new System.Drawing.Size(460, 212);
             this.picProduct.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -398,7 +398,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.btnBrowseImage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBrowseImage.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnBrowseImage.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(65)))));
-            this.btnBrowseImage.Location = new System.Drawing.Point(569, 268);
+            this.btnBrowseImage.Location = new System.Drawing.Point(34, 612);
             this.btnBrowseImage.Name = "btnBrowseImage";
             this.btnBrowseImage.Size = new System.Drawing.Size(460, 40);
             this.btnBrowseImage.TabIndex = 19;
@@ -430,7 +430,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.btnAddSpecification.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddSpecification.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnAddSpecification.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(65)))));
-            this.btnAddSpecification.Location = new System.Drawing.Point(779, 460);
+            this.btnAddSpecification.Location = new System.Drawing.Point(762, 74);
             this.btnAddSpecification.Name = "btnAddSpecification";
             this.btnAddSpecification.Size = new System.Drawing.Size(130, 35);
             this.btnAddSpecification.TabIndex = 22;
@@ -446,7 +446,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.btnRemoveSpecification.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRemoveSpecification.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.btnRemoveSpecification.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(65)))));
-            this.btnRemoveSpecification.Location = new System.Drawing.Point(919, 460);
+            this.btnRemoveSpecification.Location = new System.Drawing.Point(920, 74);
             this.btnRemoveSpecification.Name = "btnRemoveSpecification";
             this.btnRemoveSpecification.Size = new System.Drawing.Size(110, 35);
             this.btnRemoveSpecification.TabIndex = 23;
@@ -462,7 +462,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.btnSaveProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSaveProduct.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnSaveProduct.ForeColor = System.Drawing.Color.White;
-            this.btnSaveProduct.Location = new System.Drawing.Point(917, 659);
+            this.btnSaveProduct.Location = new System.Drawing.Point(918, 650);
             this.btnSaveProduct.Name = "btnSaveProduct";
             this.btnSaveProduct.Size = new System.Drawing.Size(112, 44);
             this.btnSaveProduct.TabIndex = 26;
@@ -478,7 +478,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(65)))));
-            this.btnCancel.Location = new System.Drawing.Point(780, 659);
+            this.btnCancel.Location = new System.Drawing.Point(780, 650);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(112, 44);
             this.btnCancel.TabIndex = 25;
@@ -494,48 +494,50 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.dgvSpecifications.AllowUserToResizeRows = false;
             this.dgvSpecifications.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSpecifications.BackgroundColor = System.Drawing.Color.White;
-            this.dgvSpecifications.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvSpecifications.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.Sunken;
+            this.dgvSpecifications.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.dgvSpecifications.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.Raised;
             this.dgvSpecifications.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSpecifications.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSpecifications.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvSpecifications.ColumnHeadersHeight = 30;
             this.dgvSpecifications.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colSpecName,
             this.colSpecValue});
-            this.dgvSpecifications.Cursor = System.Windows.Forms.Cursors.IBeam;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvSpecifications.DefaultCellStyle = dataGridViewCellStyle5;
+            this.dgvSpecifications.Cursor = System.Windows.Forms.Cursors.Default;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvSpecifications.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvSpecifications.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
             this.dgvSpecifications.EnableHeadersVisualStyles = false;
             this.dgvSpecifications.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.dgvSpecifications.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.dgvSpecifications.Location = new System.Drawing.Point(38, 501);
+            this.dgvSpecifications.GridColor = System.Drawing.Color.Black;
+            this.dgvSpecifications.Location = new System.Drawing.Point(559, 115);
             this.dgvSpecifications.MultiSelect = false;
             this.dgvSpecifications.Name = "dgvSpecifications";
             this.dgvSpecifications.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSpecifications.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSpecifications.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvSpecifications.RowHeadersVisible = false;
             this.dgvSpecifications.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.dgvSpecifications.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
-            this.dgvSpecifications.Size = new System.Drawing.Size(995, 125);
+            this.dgvSpecifications.Size = new System.Drawing.Size(471, 226);
             this.dgvSpecifications.TabIndex = 24;
             // 
             // colSpecName
@@ -594,7 +596,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             // AdminInventoryAddProduct
             // 
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1082, 743);
+            this.ClientSize = new System.Drawing.Size(1082, 720);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblSubtitle);

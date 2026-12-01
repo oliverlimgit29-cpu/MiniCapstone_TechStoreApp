@@ -224,7 +224,7 @@
             this.btnAddProduct.InactiveColor = System.Drawing.Color.DodgerBlue;
             this.btnAddProduct.Location = new System.Drawing.Point(0, 0);
             this.btnAddProduct.Name = "btnAddProduct";
-            this.btnAddProduct.Padding = new System.Windows.Forms.Padding(12, 12, 12, 12);
+            this.btnAddProduct.Padding = new System.Windows.Forms.Padding(12);
             this.btnAddProduct.PressedBorderColor = System.Drawing.Color.Transparent;
             this.btnAddProduct.PressedColor = System.Drawing.Color.Blue;
             this.btnAddProduct.Size = new System.Drawing.Size(192, 38);
@@ -241,7 +241,7 @@
             this.pnlLowStock.Controls.Add(this.label4);
             this.pnlLowStock.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlLowStock.Location = new System.Drawing.Point(266, 65);
-            this.pnlLowStock.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pnlLowStock.Margin = new System.Windows.Forms.Padding(2);
             this.pnlLowStock.Name = "pnlLowStock";
             this.tblpanelInventory.SetRowSpan(this.pnlLowStock, 2);
             this.pnlLowStock.Size = new System.Drawing.Size(260, 37);
@@ -283,7 +283,7 @@
             this.pnlOutOfStock.Controls.Add(this.label7);
             this.pnlOutOfStock.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlOutOfStock.Location = new System.Drawing.Point(530, 65);
-            this.pnlOutOfStock.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pnlOutOfStock.Margin = new System.Windows.Forms.Padding(2);
             this.pnlOutOfStock.Name = "pnlOutOfStock";
             this.tblpanelInventory.SetRowSpan(this.pnlOutOfStock, 2);
             this.pnlOutOfStock.Size = new System.Drawing.Size(268, 37);
@@ -326,7 +326,7 @@
             this.pnlTotalProducts.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlTotalProducts.ForeColor = System.Drawing.SystemColors.InfoText;
             this.pnlTotalProducts.Location = new System.Drawing.Point(2, 65);
-            this.pnlTotalProducts.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pnlTotalProducts.Margin = new System.Windows.Forms.Padding(2);
             this.pnlTotalProducts.Name = "pnlTotalProducts";
             this.tblpanelInventory.SetRowSpan(this.pnlTotalProducts, 2);
             this.pnlTotalProducts.Size = new System.Drawing.Size(260, 37);
@@ -339,7 +339,7 @@
             this.label3.BackColor = System.Drawing.Color.Transparent;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label3.Location = new System.Drawing.Point(134, 10);
+            this.label3.Location = new System.Drawing.Point(195, 10);
             this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(18, 20);
@@ -356,9 +356,9 @@
             this.label2.Location = new System.Drawing.Point(24, 10);
             this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(111, 20);
+            this.label2.Size = new System.Drawing.Size(158, 20);
             this.label2.TabIndex = 1;
-            this.label2.Text = "Total Products";
+            this.label2.Text = "Total Active Products";
             // 
             // pnlBrands
             // 

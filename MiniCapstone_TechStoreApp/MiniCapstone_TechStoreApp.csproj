@@ -301,7 +301,7 @@
     <Compile Include="Helper\ImageHelper.cs" />
     <Compile Include="Helper\ServiceHelper.cs" />
     <Compile Include="Helper\UserSession.cs" />
-    <Compile Include="Models\Address.cs" />
+    <Compile Include="Helper\ProductSpecificationsHelper.cs" />
     <Compile Include="Models\AdminInventoryRow.cs" />
     <Compile Include="Models\CartDB.cs" />
     <Compile Include="Models\DiscountDB.cs" />
