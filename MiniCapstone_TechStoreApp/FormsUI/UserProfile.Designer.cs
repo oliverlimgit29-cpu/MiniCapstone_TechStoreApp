@@ -1,481 +1,569 @@
-﻿namespace MiniCapstone_TechStoreApp.FormsUI
+﻿
+namespace MiniCapstone_TechStoreApp.FormsUI
 {
     partial class UserProfile
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        private System.Windows.Forms.Panel pnlTop;
+        private System.Windows.Forms.Panel pnlAccount;
+        private System.Windows.Forms.Panel pnlAddress;
+        private System.Windows.Forms.Panel pnlSecurity;
+        private System.Windows.Forms.Panel pnlOrders;
+
+        private System.Windows.Forms.Label lblPageTitle;
+        private System.Windows.Forms.Label lblAccountTitle;
+        private System.Windows.Forms.Label lblAddressTitle;
+        private System.Windows.Forms.Label lblSecurityTitle;
+        private System.Windows.Forms.Label lblOrderTitle;
+
+        private System.Windows.Forms.Label lblUserNameTitle;
+        private System.Windows.Forms.Label lblEmailTitle;
+        private System.Windows.Forms.Label lblUserName;
+        private System.Windows.Forms.Label lblEmail;
+
+        private System.Windows.Forms.Label lblAddress;
+        private System.Windows.Forms.TextBox txtAddress;
+        private System.Windows.Forms.Button btnSaveAddress;
+
+        private System.Windows.Forms.Label lblOldPassword;
+        private System.Windows.Forms.Label lblNewPassword;
+        private System.Windows.Forms.Label lblConfirmPassword;
+        private System.Windows.Forms.TextBox txtOldPassword;
+        private System.Windows.Forms.TextBox txtNewPassword;
+        private System.Windows.Forms.TextBox txtConfirmPassword;
+        private System.Windows.Forms.Button btnChangePassword;
+
+        private System.Windows.Forms.TextBox txtSearchOrder;
+        private System.Windows.Forms.ComboBox cbOrderStatus;
+        private System.Windows.Forms.DataGridView dgvOrderHistory;
+
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderNumber;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderItems;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderTotal;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderStatus;
+        private System.Windows.Forms.DataGridViewButtonColumn colViewDetails;
+
+        private System.Windows.Forms.Button btnReturn;
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
+
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserProfile));
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.btnReturn = new ReaLTaiizor.Controls.Button();
-            this.btnContinue = new System.Windows.Forms.Button();
-            this.btnSaveAddress = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.txtSetAddress = new System.Windows.Forms.TextBox();
-            this.lblSetAddress = new System.Windows.Forms.Label();
-            this.lblEmail = new System.Windows.Forms.Label();
+            this.pnlTop = new System.Windows.Forms.Panel();
+            this.pnlAccount = new System.Windows.Forms.Panel();
+            this.pnlAddress = new System.Windows.Forms.Panel();
+            this.pnlSecurity = new System.Windows.Forms.Panel();
+            this.pnlOrders = new System.Windows.Forms.Panel();
+
+            this.lblPageTitle = new System.Windows.Forms.Label();
+            this.lblAccountTitle = new System.Windows.Forms.Label();
+            this.lblAddressTitle = new System.Windows.Forms.Label();
+            this.lblSecurityTitle = new System.Windows.Forms.Label();
+            this.lblOrderTitle = new System.Windows.Forms.Label();
+
+            this.lblUserNameTitle = new System.Windows.Forms.Label();
+            this.lblEmailTitle = new System.Windows.Forms.Label();
             this.lblUserName = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.panel5 = new System.Windows.Forms.Panel();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.OrderSelect = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.OrderItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OrderQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemOrderPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OrderSubtotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblEmail = new System.Windows.Forms.Label();
+
+            this.lblAddress = new System.Windows.Forms.Label();
+            this.txtAddress = new System.Windows.Forms.TextBox();
+            this.btnSaveAddress = new System.Windows.Forms.Button();
+
+            this.lblOldPassword = new System.Windows.Forms.Label();
+            this.lblNewPassword = new System.Windows.Forms.Label();
+            this.lblConfirmPassword = new System.Windows.Forms.Label();
+            this.txtOldPassword = new System.Windows.Forms.TextBox();
+            this.txtNewPassword = new System.Windows.Forms.TextBox();
+            this.txtConfirmPassword = new System.Windows.Forms.TextBox();
+            this.btnChangePassword = new System.Windows.Forms.Button();
+
+            this.txtSearchOrder = new System.Windows.Forms.TextBox();
+            this.cbOrderStatus = new System.Windows.Forms.ComboBox();
             this.dgvOrderHistory = new System.Windows.Forms.DataGridView();
-            this.ItemSelect = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.ItemsBought = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemsQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemSubtotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.lblOrderHistory = new System.Windows.Forms.Label();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.btnCancelOrder = new ReaLTaiizor.Controls.Button();
-            this.btnRemove = new ReaLTaiizor.Controls.Button();
-            this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
-            this.panel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+
+            this.colOrderNumber = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOrderDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOrderItems = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOrderTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colViewDetails = new System.Windows.Forms.DataGridViewButtonColumn();
+
+            this.btnReturn = new System.Windows.Forms.Button();
+
             ((System.ComponentModel.ISupportInitialize)(this.dgvOrderHistory)).BeginInit();
-            this.panel4.SuspendLayout();
-            this.panel3.SuspendLayout();
+            this.pnlTop.SuspendLayout();
+            this.pnlAccount.SuspendLayout();
+            this.pnlAddress.SuspendLayout();
+            this.pnlSecurity.SuspendLayout();
+            this.pnlOrders.SuspendLayout();
             this.SuspendLayout();
+
             // 
-            // panel1
+            // UserProfileForm
             // 
-            this.panel1.Controls.Add(this.btnReturn);
-            this.panel1.Controls.Add(this.btnContinue);
-            this.panel1.Controls.Add(this.btnSaveAddress);
-            this.panel1.Controls.Add(this.label3);
-            this.panel1.Controls.Add(this.textBox1);
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.txtSetAddress);
-            this.panel1.Controls.Add(this.lblSetAddress);
-            this.panel1.Controls.Add(this.lblEmail);
-            this.panel1.Controls.Add(this.lblUserName);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1348, 172);
-            this.panel1.TabIndex = 0;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(245, 247, 250);
+            this.ClientSize = new System.Drawing.Size(1100, 700);
+            this.Controls.Add(this.pnlOrders);
+            this.Controls.Add(this.pnlTop);
+            this.Controls.Add(this.lblPageTitle);
+            this.Controls.Add(this.btnReturn);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Name = "UserProfileForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "User Profile";
+
+            // 
+            // lblPageTitle
+            // 
+            this.lblPageTitle.AutoSize = true;
+            this.lblPageTitle.Font = new System.Drawing.Font("Segoe UI", 19F, System.Drawing.FontStyle.Bold);
+            this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(35, 45, 60);
+            this.lblPageTitle.Location = new System.Drawing.Point(22, 15);
+            this.lblPageTitle.Name = "lblPageTitle";
+            this.lblPageTitle.Size = new System.Drawing.Size(131, 36);
+            this.lblPageTitle.TabIndex = 0;
+            this.lblPageTitle.Text = "My Profile";
+
             // 
             // btnReturn
             // 
-            this.btnReturn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnReturn.BackColor = System.Drawing.Color.Transparent;
-            this.btnReturn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btnReturn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnReturn.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnReturn.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btnReturn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btnReturn.Image = ((System.Drawing.Image)(resources.GetObject("btnReturn.Image")));
-            this.btnReturn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnReturn.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
-            this.btnReturn.Location = new System.Drawing.Point(6, 128);
-            this.btnReturn.Margin = new System.Windows.Forms.Padding(4);
+            this.btnReturn.Anchor = ((System.Windows.Forms.AnchorStyles)
+                (System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
+            this.btnReturn.BackColor = System.Drawing.Color.FromArgb(80, 125, 175);
+            this.btnReturn.FlatAppearance.BorderSize = 0;
+            this.btnReturn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReturn.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnReturn.ForeColor = System.Drawing.Color.White;
+            this.btnReturn.Location = new System.Drawing.Point(980, 18);
             this.btnReturn.Name = "btnReturn";
-            this.btnReturn.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnReturn.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnReturn.Size = new System.Drawing.Size(187, 37);
-            this.btnReturn.TabIndex = 10;
-            this.btnReturn.Text = "   Return";
-            this.btnReturn.TextAlignment = System.Drawing.StringAlignment.Center;
-            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
+            this.btnReturn.Size = new System.Drawing.Size(95, 32);
+            this.btnReturn.TabIndex = 1;
+            this.btnReturn.Text = "Return";
+            this.btnReturn.UseVisualStyleBackColor = false;
+
             // 
-            // btnContinue
+            // pnlTop
             // 
-            this.btnContinue.Location = new System.Drawing.Point(1045, 91);
-            this.btnContinue.Name = "btnContinue";
-            this.btnContinue.Size = new System.Drawing.Size(171, 29);
-            this.btnContinue.TabIndex = 8;
-            this.btnContinue.Text = "Continue";
-            this.btnContinue.UseVisualStyleBackColor = true;
-            this.btnContinue.Click += new System.EventHandler(this.btnContinue_Click);
+            this.pnlTop.BackColor = System.Drawing.Color.Transparent;
+            this.pnlTop.Controls.Add(this.pnlAccount);
+            this.pnlTop.Controls.Add(this.pnlAddress);
+            this.pnlTop.Controls.Add(this.pnlSecurity);
+            this.pnlTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlTop.Location = new System.Drawing.Point(0, 58);
+            this.pnlTop.Name = "pnlTop";
+            this.pnlTop.Padding = new System.Windows.Forms.Padding(18, 5, 18, 10);
+            this.pnlTop.Size = new System.Drawing.Size(1100, 245);
+            this.pnlTop.TabIndex = 2;
+
             // 
-            // btnSaveAddress
+            // pnlAccount
             // 
-            this.btnSaveAddress.Location = new System.Drawing.Point(414, 116);
-            this.btnSaveAddress.Name = "btnSaveAddress";
-            this.btnSaveAddress.Size = new System.Drawing.Size(171, 29);
-            this.btnSaveAddress.TabIndex = 7;
-            this.btnSaveAddress.Text = "Save Address";
-            this.btnSaveAddress.UseVisualStyleBackColor = true;
+            this.pnlAccount.BackColor = System.Drawing.Color.White;
+            this.pnlAccount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlAccount.Controls.Add(this.lblAccountTitle);
+            this.pnlAccount.Controls.Add(this.lblUserNameTitle);
+            this.pnlAccount.Controls.Add(this.lblEmailTitle);
+            this.pnlAccount.Controls.Add(this.lblUserName);
+            this.pnlAccount.Controls.Add(this.lblEmail);
+            this.pnlAccount.Location = new System.Drawing.Point(20, 8);
+            this.pnlAccount.Name = "pnlAccount";
+            this.pnlAccount.Size = new System.Drawing.Size(330, 220);
+            this.pnlAccount.TabIndex = 0;
+
             // 
-            // label3
+            // lblAccountTitle
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(750, 56);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(183, 20);
-            this.label3.TabIndex = 6;
-            this.label3.Text = "Confirm Old Password:";
+            this.lblAccountTitle.AutoSize = true;
+            this.lblAccountTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblAccountTitle.ForeColor = System.Drawing.Color.FromArgb(45, 85, 130);
+            this.lblAccountTitle.Location = new System.Drawing.Point(17, 15);
+            this.lblAccountTitle.Name = "lblAccountTitle";
+            this.lblAccountTitle.Size = new System.Drawing.Size(151, 21);
+            this.lblAccountTitle.TabIndex = 0;
+            this.lblAccountTitle.Text = "Account Information";
+
             // 
-            // textBox1
+            // lblUserNameTitle
             // 
-            this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox1.Location = new System.Drawing.Point(942, 53);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(277, 27);
-            this.textBox1.TabIndex = 5;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(760, 16);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(173, 25);
-            this.label2.TabIndex = 4;
-            this.label2.Text = "Change Password";
-            // 
-            // txtSetAddress
-            // 
-            this.txtSetAddress.Location = new System.Drawing.Point(291, 56);
-            this.txtSetAddress.Multiline = true;
-            this.txtSetAddress.Name = "txtSetAddress";
-            this.txtSetAddress.Size = new System.Drawing.Size(294, 57);
-            this.txtSetAddress.TabIndex = 3;
-            // 
-            // lblSetAddress
-            // 
-            this.lblSetAddress.AutoSize = true;
-            this.lblSetAddress.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSetAddress.Location = new System.Drawing.Point(286, 16);
-            this.lblSetAddress.Name = "lblSetAddress";
-            this.lblSetAddress.Size = new System.Drawing.Size(120, 25);
-            this.lblSetAddress.TabIndex = 2;
-            this.lblSetAddress.Text = "Set Address";
-            // 
-            // lblEmail
-            // 
-            this.lblEmail.AutoSize = true;
-            this.lblEmail.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblEmail.Location = new System.Drawing.Point(12, 56);
-            this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(79, 25);
-            this.lblEmail.TabIndex = 1;
-            this.lblEmail.Text = "lblEmail";
+            this.lblUserNameTitle.AutoSize = true;
+            this.lblUserNameTitle.ForeColor = System.Drawing.Color.Gray;
+            this.lblUserNameTitle.Location = new System.Drawing.Point(20, 65);
+            this.lblUserNameTitle.Name = "lblUserNameTitle";
+            this.lblUserNameTitle.Size = new System.Drawing.Size(63, 15);
+            this.lblUserNameTitle.TabIndex = 1;
+            this.lblUserNameTitle.Text = "Username";
+
             // 
             // lblUserName
             // 
             this.lblUserName.AutoSize = true;
-            this.lblUserName.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUserName.Location = new System.Drawing.Point(12, 9);
+            this.lblUserName.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblUserName.ForeColor = System.Drawing.Color.FromArgb(35, 45, 60);
+            this.lblUserName.Location = new System.Drawing.Point(20, 85);
             this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(178, 32);
-            this.lblUserName.TabIndex = 0;
-            this.lblUserName.Text = "lblUserName";
+            this.lblUserName.Size = new System.Drawing.Size(85, 20);
+            this.lblUserName.TabIndex = 2;
+            this.lblUserName.Text = "Username";
+
             // 
-            // panel2
+            // lblEmailTitle
             // 
-            this.panel2.Controls.Add(this.panel5);
-            this.panel2.Controls.Add(this.panel4);
-            this.panel2.Controls.Add(this.panel3);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(0, 172);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1348, 548);
-            this.panel2.TabIndex = 1;
+            this.lblEmailTitle.AutoSize = true;
+            this.lblEmailTitle.ForeColor = System.Drawing.Color.Gray;
+            this.lblEmailTitle.Location = new System.Drawing.Point(20, 130);
+            this.lblEmailTitle.Name = "lblEmailTitle";
+            this.lblEmailTitle.Size = new System.Drawing.Size(36, 15);
+            this.lblEmailTitle.TabIndex = 3;
+            this.lblEmailTitle.Text = "Email";
+
             // 
-            // panel5
+            // lblEmail
             // 
-            this.panel5.Controls.Add(this.dataGridView1);
-            this.panel5.Controls.Add(this.dgvOrderHistory);
-            this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel5.Location = new System.Drawing.Point(0, 34);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(1348, 458);
-            this.panel5.TabIndex = 13;
+            this.lblEmail.AutoSize = true;
+            this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(35, 45, 60);
+            this.lblEmail.Location = new System.Drawing.Point(20, 151);
+            this.lblEmail.Name = "lblEmail";
+            this.lblEmail.Size = new System.Drawing.Size(108, 19);
+            this.lblEmail.TabIndex = 4;
+            this.lblEmail.Text = "user@email.com";
+
             // 
-            // dataGridView1
+            // pnlAddress
             // 
-            this.dataGridView1.AllowUserToAddRows = false;
-            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.OrderSelect,
-            this.OrderItem,
-            this.OrderQuantity,
-            this.ItemOrderPrice,
-            this.OrderSubtotal,
-            this.OrderStatus});
-            this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.dataGridView1.Location = new System.Drawing.Point(657, 0);
-            this.dataGridView1.MaximumSize = new System.Drawing.Size(691, 411);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(691, 411);
-            this.dataGridView1.TabIndex = 4;
+            this.pnlAddress.BackColor = System.Drawing.Color.White;
+            this.pnlAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlAddress.Controls.Add(this.lblAddressTitle);
+            this.pnlAddress.Controls.Add(this.lblAddress);
+            this.pnlAddress.Controls.Add(this.txtAddress);
+            this.pnlAddress.Controls.Add(this.btnSaveAddress);
+            this.pnlAddress.Location = new System.Drawing.Point(370, 8);
+            this.pnlAddress.Name = "pnlAddress";
+            this.pnlAddress.Size = new System.Drawing.Size(330, 220);
+            this.pnlAddress.TabIndex = 1;
+
             // 
-            // OrderSelect
+            // lblAddressTitle
             // 
-            this.OrderSelect.HeaderText = "Order Select";
-            this.OrderSelect.MinimumWidth = 6;
-            this.OrderSelect.Name = "OrderSelect";
+            this.lblAddressTitle.AutoSize = true;
+            this.lblAddressTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblAddressTitle.ForeColor = System.Drawing.Color.FromArgb(45, 85, 130);
+            this.lblAddressTitle.Location = new System.Drawing.Point(17, 15);
+            this.lblAddressTitle.Name = "lblAddressTitle";
+            this.lblAddressTitle.Size = new System.Drawing.Size(130, 21);
+            this.lblAddressTitle.TabIndex = 0;
+            this.lblAddressTitle.Text = "Delivery Address";
+
             // 
-            // OrderItem
+            // lblAddress
             // 
-            this.OrderItem.HeaderText = "Order item";
-            this.OrderItem.MinimumWidth = 6;
-            this.OrderItem.Name = "OrderItem";
+            this.lblAddress.AutoSize = true;
+            this.lblAddress.ForeColor = System.Drawing.Color.Gray;
+            this.lblAddress.Location = new System.Drawing.Point(20, 53);
+            this.lblAddress.Name = "lblAddress";
+            this.lblAddress.Size = new System.Drawing.Size(94, 15);
+            this.lblAddress.TabIndex = 1;
+            this.lblAddress.Text = "Default address";
+
             // 
-            // OrderQuantity
+            // txtAddress
             // 
-            this.OrderQuantity.HeaderText = "Order Quantity";
-            this.OrderQuantity.MinimumWidth = 6;
-            this.OrderQuantity.Name = "OrderQuantity";
+            this.txtAddress.BackColor = System.Drawing.Color.FromArgb(249, 250, 252);
+            this.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtAddress.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtAddress.Location = new System.Drawing.Point(20, 75);
+            this.txtAddress.Multiline = true;
+            this.txtAddress.Name = "txtAddress";
+            this.txtAddress.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtAddress.Size = new System.Drawing.Size(285, 75);
+            this.txtAddress.TabIndex = 2;
+
             // 
-            // ItemOrderPrice
+            // btnSaveAddress
             // 
-            this.ItemOrderPrice.HeaderText = "Item Price";
-            this.ItemOrderPrice.MinimumWidth = 6;
-            this.ItemOrderPrice.Name = "ItemOrderPrice";
+            this.btnSaveAddress.BackColor = System.Drawing.Color.FromArgb(65, 115, 170);
+            this.btnSaveAddress.FlatAppearance.BorderSize = 0;
+            this.btnSaveAddress.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSaveAddress.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnSaveAddress.ForeColor = System.Drawing.Color.White;
+            this.btnSaveAddress.Location = new System.Drawing.Point(180, 165);
+            this.btnSaveAddress.Name = "btnSaveAddress";
+            this.btnSaveAddress.Size = new System.Drawing.Size(125, 32);
+            this.btnSaveAddress.TabIndex = 3;
+            this.btnSaveAddress.Text = "Save Address";
+            this.btnSaveAddress.UseVisualStyleBackColor = false;
+
             // 
-            // OrderSubtotal
+            // pnlSecurity
             // 
-            this.OrderSubtotal.HeaderText = "Order Item Subtotal";
-            this.OrderSubtotal.MinimumWidth = 6;
-            this.OrderSubtotal.Name = "OrderSubtotal";
+            this.pnlSecurity.BackColor = System.Drawing.Color.White;
+            this.pnlSecurity.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlSecurity.Controls.Add(this.lblSecurityTitle);
+            this.pnlSecurity.Controls.Add(this.lblOldPassword);
+            this.pnlSecurity.Controls.Add(this.lblNewPassword);
+            this.pnlSecurity.Controls.Add(this.lblConfirmPassword);
+            this.pnlSecurity.Controls.Add(this.txtOldPassword);
+            this.pnlSecurity.Controls.Add(this.txtNewPassword);
+            this.pnlSecurity.Controls.Add(this.txtConfirmPassword);
+            this.pnlSecurity.Controls.Add(this.btnChangePassword);
+            this.pnlSecurity.Location = new System.Drawing.Point(720, 8);
+            this.pnlSecurity.Name = "pnlSecurity";
+            this.pnlSecurity.Size = new System.Drawing.Size(360, 220);
+            this.pnlSecurity.TabIndex = 2;
+
             // 
-            // OrderStatus
+            // lblSecurityTitle
             // 
-            this.OrderStatus.HeaderText = "Order Status";
-            this.OrderStatus.MinimumWidth = 6;
-            this.OrderStatus.Name = "OrderStatus";
+            this.lblSecurityTitle.AutoSize = true;
+            this.lblSecurityTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblSecurityTitle.ForeColor = System.Drawing.Color.FromArgb(45, 85, 130);
+            this.lblSecurityTitle.Location = new System.Drawing.Point(17, 15);
+            this.lblSecurityTitle.Name = "lblSecurityTitle";
+            this.lblSecurityTitle.Size = new System.Drawing.Size(67, 21);
+            this.lblSecurityTitle.TabIndex = 0;
+            this.lblSecurityTitle.Text = "Security";
+
+            // 
+            // lblOldPassword
+            // 
+            this.lblOldPassword.AutoSize = true;
+            this.lblOldPassword.Location = new System.Drawing.Point(20, 52);
+            this.lblOldPassword.Name = "lblOldPassword";
+            this.lblOldPassword.Size = new System.Drawing.Size(82, 15);
+            this.lblOldPassword.TabIndex = 1;
+            this.lblOldPassword.Text = "Old Password";
+
+            // 
+            // txtOldPassword
+            // 
+            this.txtOldPassword.Location = new System.Drawing.Point(145, 49);
+            this.txtOldPassword.Name = "txtOldPassword";
+            this.txtOldPassword.PasswordChar = '*';
+            this.txtOldPassword.Size = new System.Drawing.Size(190, 23);
+            this.txtOldPassword.TabIndex = 2;
+
+            // 
+            // lblNewPassword
+            // 
+            this.lblNewPassword.AutoSize = true;
+            this.lblNewPassword.Location = new System.Drawing.Point(20, 91);
+            this.lblNewPassword.Name = "lblNewPassword";
+            this.lblNewPassword.Size = new System.Drawing.Size(85, 15);
+            this.lblNewPassword.TabIndex = 3;
+            this.lblNewPassword.Text = "New Password";
+
+            // 
+            // txtNewPassword
+            // 
+            this.txtNewPassword.Location = new System.Drawing.Point(145, 88);
+            this.txtNewPassword.Name = "txtNewPassword";
+            this.txtNewPassword.PasswordChar = '*';
+            this.txtNewPassword.Size = new System.Drawing.Size(190, 23);
+            this.txtNewPassword.TabIndex = 4;
+
+            // 
+            // lblConfirmPassword
+            // 
+            this.lblConfirmPassword.AutoSize = true;
+            this.lblConfirmPassword.Location = new System.Drawing.Point(20, 130);
+            this.lblConfirmPassword.Name = "lblConfirmPassword";
+            this.lblConfirmPassword.Size = new System.Drawing.Size(105, 15);
+            this.lblConfirmPassword.TabIndex = 5;
+            this.lblConfirmPassword.Text = "Confirm Password";
+
+            // 
+            // txtConfirmPassword
+            // 
+            this.txtConfirmPassword.Location = new System.Drawing.Point(145, 127);
+            this.txtConfirmPassword.Name = "txtConfirmPassword";
+            this.txtConfirmPassword.PasswordChar = '*';
+            this.txtConfirmPassword.Size = new System.Drawing.Size(190, 23);
+            this.txtConfirmPassword.TabIndex = 6;
+
+            // 
+            // btnChangePassword
+            // 
+            this.btnChangePassword.BackColor = System.Drawing.Color.FromArgb(65, 115, 170);
+            this.btnChangePassword.FlatAppearance.BorderSize = 0;
+            this.btnChangePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnChangePassword.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnChangePassword.ForeColor = System.Drawing.Color.White;
+            this.btnChangePassword.Location = new System.Drawing.Point(210, 169);
+            this.btnChangePassword.Name = "btnChangePassword";
+            this.btnChangePassword.Size = new System.Drawing.Size(125, 30);
+            this.btnChangePassword.TabIndex = 7;
+            this.btnChangePassword.Text = "Change Password";
+            this.btnChangePassword.UseVisualStyleBackColor = false;
+
+            // 
+            // pnlOrders
+            // 
+            this.pnlOrders.BackColor = System.Drawing.Color.White;
+            this.pnlOrders.Controls.Add(this.lblOrderTitle);
+            this.pnlOrders.Controls.Add(this.txtSearchOrder);
+            this.pnlOrders.Controls.Add(this.cbOrderStatus);
+            this.pnlOrders.Controls.Add(this.dgvOrderHistory);
+            this.pnlOrders.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlOrders.Location = new System.Drawing.Point(0, 303);
+            this.pnlOrders.Name = "pnlOrders";
+            this.pnlOrders.Padding = new System.Windows.Forms.Padding(20, 10, 20, 15);
+            this.pnlOrders.Size = new System.Drawing.Size(1100, 397);
+            this.pnlOrders.TabIndex = 3;
+
+            // 
+            // lblOrderTitle
+            // 
+            this.lblOrderTitle.AutoSize = true;
+            this.lblOrderTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
+            this.lblOrderTitle.ForeColor = System.Drawing.Color.FromArgb(35, 45, 60);
+            this.lblOrderTitle.Location = new System.Drawing.Point(20, 12);
+            this.lblOrderTitle.Name = "lblOrderTitle";
+            this.lblOrderTitle.Size = new System.Drawing.Size(127, 28);
+            this.lblOrderTitle.TabIndex = 0;
+            this.lblOrderTitle.Text = "Order History";
+
+            // 
+            // txtSearchOrder
+            // 
+            this.txtSearchOrder.Anchor = ((System.Windows.Forms.AnchorStyles)
+                (System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
+            this.txtSearchOrder.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtSearchOrder.Location = new System.Drawing.Point(650, 15);
+            this.txtSearchOrder.Name = "txtSearchOrder";
+            this.txtSearchOrder.Size = new System.Drawing.Size(230, 23);
+            this.txtSearchOrder.TabIndex = 1;
+
+            // 
+            // cbOrderStatus
+            // 
+            this.cbOrderStatus.Anchor = ((System.Windows.Forms.AnchorStyles)
+                (System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
+            this.cbOrderStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbOrderStatus.FormattingEnabled = true;
+            this.cbOrderStatus.Items.AddRange(new object[] {
+                "All Orders",
+                "Pending",
+                "Processing",
+                "Shipped",
+                "Delivered",
+                "Cancelled"
+            });
+            this.cbOrderStatus.Location = new System.Drawing.Point(890, 15);
+            this.cbOrderStatus.Name = "cbOrderStatus";
+            this.cbOrderStatus.Size = new System.Drawing.Size(185, 23);
+            this.cbOrderStatus.TabIndex = 2;
+
             // 
             // dgvOrderHistory
             // 
             this.dgvOrderHistory.AllowUserToAddRows = false;
-            this.dgvOrderHistory.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvOrderHistory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvOrderHistory.AllowUserToDeleteRows = false;
+            this.dgvOrderHistory.AllowUserToResizeRows = false;
+            this.dgvOrderHistory.Anchor = ((System.Windows.Forms.AnchorStyles)
+                (((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                | System.Windows.Forms.AnchorStyles.Left)
+                | System.Windows.Forms.AnchorStyles.Right));
+            this.dgvOrderHistory.AutoGenerateColumns = false;
+            this.dgvOrderHistory.BackgroundColor = System.Drawing.Color.White;
+            this.dgvOrderHistory.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvOrderHistory.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dgvOrderHistory.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dgvOrderHistory.ColumnHeadersHeight = 42;
+            this.dgvOrderHistory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvOrderHistory.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.ItemSelect,
-            this.ItemsBought,
-            this.ItemsQuantity,
-            this.ItemPrice,
-            this.ItemSubtotal,
-            this.ItemStatus});
-            this.dgvOrderHistory.Dock = System.Windows.Forms.DockStyle.Left;
-            this.dgvOrderHistory.Location = new System.Drawing.Point(0, 0);
-            this.dgvOrderHistory.MaximumSize = new System.Drawing.Size(657, 411);
+                this.colOrderNumber,
+                this.colOrderDate,
+                this.colOrderItems,
+                this.colOrderTotal,
+                this.colOrderStatus,
+                this.colViewDetails
+            });
+            this.dgvOrderHistory.EnableHeadersVisualStyles = false;
+            this.dgvOrderHistory.GridColor = System.Drawing.Color.FromArgb(230, 233, 238);
+            this.dgvOrderHistory.Location = new System.Drawing.Point(20, 55);
+            this.dgvOrderHistory.MultiSelect = false;
             this.dgvOrderHistory.Name = "dgvOrderHistory";
-            this.dgvOrderHistory.RowHeadersWidth = 51;
-            this.dgvOrderHistory.RowTemplate.Height = 24;
-            this.dgvOrderHistory.Size = new System.Drawing.Size(657, 411);
+            this.dgvOrderHistory.ReadOnly = true;
+            this.dgvOrderHistory.RowHeadersVisible = false;
+            this.dgvOrderHistory.RowTemplate.Height = 42;
+            this.dgvOrderHistory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvOrderHistory.Size = new System.Drawing.Size(1055, 325);
             this.dgvOrderHistory.TabIndex = 3;
+
             // 
-            // ItemSelect
+            // colOrderNumber
             // 
-            this.ItemSelect.HeaderText = "Item Select";
-            this.ItemSelect.MinimumWidth = 6;
-            this.ItemSelect.Name = "ItemSelect";
+            this.colOrderNumber.HeaderText = "Order Number";
+            this.colOrderNumber.Name = "colOrderNumber";
+            this.colOrderNumber.ReadOnly = true;
+            this.colOrderNumber.Width = 180;
+
             // 
-            // ItemsBought
+            // colOrderDate
             // 
-            this.ItemsBought.HeaderText = "Items Bought";
-            this.ItemsBought.MinimumWidth = 6;
-            this.ItemsBought.Name = "ItemsBought";
+            this.colOrderDate.HeaderText = "Date";
+            this.colOrderDate.Name = "colOrderDate";
+            this.colOrderDate.ReadOnly = true;
+            this.colOrderDate.Width = 150;
+
             // 
-            // ItemsQuantity
+            // colOrderItems
             // 
-            this.ItemsQuantity.HeaderText = "Items Quantity";
-            this.ItemsQuantity.MinimumWidth = 6;
-            this.ItemsQuantity.Name = "ItemsQuantity";
+            this.colOrderItems.HeaderText = "Items";
+            this.colOrderItems.Name = "colOrderItems";
+            this.colOrderItems.ReadOnly = true;
+            this.colOrderItems.Width = 250;
+
             // 
-            // ItemPrice
+            // colOrderTotal
             // 
-            this.ItemPrice.HeaderText = "Item Price";
-            this.ItemPrice.MinimumWidth = 6;
-            this.ItemPrice.Name = "ItemPrice";
+            this.colOrderTotal.HeaderText = "Total";
+            this.colOrderTotal.Name = "colOrderTotal";
+            this.colOrderTotal.ReadOnly = true;
+            this.colOrderTotal.Width = 150;
+
             // 
-            // ItemSubtotal
+            // colOrderStatus
             // 
-            this.ItemSubtotal.HeaderText = "Item Subtotal";
-            this.ItemSubtotal.MinimumWidth = 6;
-            this.ItemSubtotal.Name = "ItemSubtotal";
+            this.colOrderStatus.HeaderText = "Status";
+            this.colOrderStatus.Name = "colOrderStatus";
+            this.colOrderStatus.ReadOnly = true;
+            this.colOrderStatus.Width = 150;
+
             // 
-            // ItemStatus
+            // colViewDetails
             // 
-            this.ItemStatus.HeaderText = "Item Status";
-            this.ItemStatus.MinimumWidth = 6;
-            this.ItemStatus.Name = "ItemStatus";
-            // 
-            // panel4
-            // 
-            this.panel4.Controls.Add(this.label1);
-            this.panel4.Controls.Add(this.lblOrderHistory);
-            this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel4.Location = new System.Drawing.Point(0, 0);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(1348, 34);
-            this.panel4.TabIndex = 2;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(1152, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(196, 32);
-            this.label1.TabIndex = 3;
-            this.label1.Text = "Manage Order";
-            // 
-            // lblOrderHistory
-            // 
-            this.lblOrderHistory.AutoSize = true;
-            this.lblOrderHistory.Dock = System.Windows.Forms.DockStyle.Left;
-            this.lblOrderHistory.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblOrderHistory.Location = new System.Drawing.Point(0, 0);
-            this.lblOrderHistory.Name = "lblOrderHistory";
-            this.lblOrderHistory.Size = new System.Drawing.Size(181, 32);
-            this.lblOrderHistory.TabIndex = 2;
-            this.lblOrderHistory.Text = "Order History";
-            // 
-            // panel3
-            // 
-            this.panel3.Controls.Add(this.btnCancelOrder);
-            this.panel3.Controls.Add(this.btnRemove);
-            this.panel3.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel3.Location = new System.Drawing.Point(0, 492);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1348, 56);
-            this.panel3.TabIndex = 12;
-            // 
-            // btnCancelOrder
-            // 
-            this.btnCancelOrder.BackColor = System.Drawing.Color.Transparent;
-            this.btnCancelOrder.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btnCancelOrder.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCancelOrder.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btnCancelOrder.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnCancelOrder.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btnCancelOrder.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btnCancelOrder.Image = ((System.Drawing.Image)(resources.GetObject("btnCancelOrder.Image")));
-            this.btnCancelOrder.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnCancelOrder.InactiveColor = System.Drawing.SystemColors.AppWorkspace;
-            this.btnCancelOrder.Location = new System.Drawing.Point(1123, 0);
-            this.btnCancelOrder.Margin = new System.Windows.Forms.Padding(4);
-            this.btnCancelOrder.Name = "btnCancelOrder";
-            this.btnCancelOrder.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnCancelOrder.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnCancelOrder.Size = new System.Drawing.Size(225, 56);
-            this.btnCancelOrder.TabIndex = 12;
-            this.btnCancelOrder.Text = "  Cancel Order";
-            this.btnCancelOrder.TextAlignment = System.Drawing.StringAlignment.Center;
-            // 
-            // btnRemove
-            // 
-            this.btnRemove.BackColor = System.Drawing.Color.Transparent;
-            this.btnRemove.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btnRemove.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnRemove.Dock = System.Windows.Forms.DockStyle.Left;
-            this.btnRemove.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnRemove.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btnRemove.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btnRemove.Image = ((System.Drawing.Image)(resources.GetObject("btnRemove.Image")));
-            this.btnRemove.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnRemove.InactiveColor = System.Drawing.SystemColors.AppWorkspace;
-            this.btnRemove.Location = new System.Drawing.Point(0, 0);
-            this.btnRemove.Margin = new System.Windows.Forms.Padding(4);
-            this.btnRemove.Name = "btnRemove";
-            this.btnRemove.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnRemove.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnRemove.Size = new System.Drawing.Size(225, 56);
-            this.btnRemove.TabIndex = 11;
-            this.btnRemove.Text = "  Remove Selected";
-            this.btnRemove.TextAlignment = System.Drawing.StringAlignment.Center;
-            // 
-            // UserProfile
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1348, 720);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.MaximumSize = new System.Drawing.Size(1366, 720);
-            this.Name = "UserProfile";
-            this.Text = "UserProfile";
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel5.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.colViewDetails.HeaderText = "Action";
+            this.colViewDetails.Name = "colViewDetails";
+            this.colViewDetails.ReadOnly = true;
+            this.colViewDetails.Text = "View Details";
+            this.colViewDetails.UseColumnTextForButtonValue = true;
+            this.colViewDetails.Width = 120;
+
             ((System.ComponentModel.ISupportInitialize)(this.dgvOrderHistory)).EndInit();
-            this.panel4.ResumeLayout(false);
-            this.panel4.PerformLayout();
-            this.panel3.ResumeLayout(false);
+            this.pnlTop.ResumeLayout(false);
+            this.pnlAccount.ResumeLayout(false);
+            this.pnlAccount.PerformLayout();
+            this.pnlAddress.ResumeLayout(false);
+            this.pnlAddress.PerformLayout();
+            this.pnlSecurity.ResumeLayout(false);
+            this.pnlSecurity.PerformLayout();
+            this.pnlOrders.ResumeLayout(false);
+            this.pnlOrders.PerformLayout();
             this.ResumeLayout(false);
-
+            this.PerformLayout();
         }
-
-        #endregion
-
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label lblEmail;
-        private System.Windows.Forms.Label lblUserName;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Label lblOrderHistory;
-        private System.Windows.Forms.DataGridView dgvOrderHistory;
-        private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Panel panel3;
-        private ReaLTaiizor.Controls.Button btnRemove;
-        private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.Label label1;
-        private ReaLTaiizor.Controls.Button btnCancelOrder;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox txtSetAddress;
-        private System.Windows.Forms.Label lblSetAddress;
-        private System.Windows.Forms.Button btnContinue;
-        private System.Windows.Forms.Button btnSaveAddress;
-        private ReaLTaiizor.Controls.Button btnReturn;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn OrderSelect;
-        private System.Windows.Forms.DataGridViewTextBoxColumn OrderItem;
-        private System.Windows.Forms.DataGridViewTextBoxColumn OrderQuantity;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ItemOrderPrice;
-        private System.Windows.Forms.DataGridViewTextBoxColumn OrderSubtotal;
-        private System.Windows.Forms.DataGridViewTextBoxColumn OrderStatus;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn ItemSelect;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ItemsBought;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ItemsQuantity;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ItemPrice;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ItemSubtotal;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ItemStatus;
     }
 }

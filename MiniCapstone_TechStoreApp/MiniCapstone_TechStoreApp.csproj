@@ -271,6 +271,12 @@
     <Compile Include="FormsUI\ProductCard.Designer.cs">
       <DependentUpon>ProductCard.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormsUI\UserProfile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsUI\UserProfile.Designer.cs">
+      <DependentUpon>UserProfile.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormsUI\RegistrationForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -282,12 +288,6 @@
     </Compile>
     <Compile Include="FormsUI\UserDashboardForm.Designer.cs">
       <DependentUpon>UserDashboardForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormsUI\UserProfile.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormsUI\UserProfile.Designer.cs">
-      <DependentUpon>UserProfile.cs</DependentUpon>
     </Compile>
     <Compile Include="FormsUI\VerifyEmailForm.cs">
       <SubType>Form</SubType>
@@ -301,6 +301,7 @@
     <Compile Include="Helper\ImageHelper.cs" />
     <Compile Include="Helper\ServiceHelper.cs" />
     <Compile Include="Helper\UserSession.cs" />
+    <Compile Include="Models\Address.cs" />
     <Compile Include="Models\AdminInventoryRow.cs" />
     <Compile Include="Models\CartDB.cs" />
     <Compile Include="Models\DiscountDB.cs" />
@@ -368,9 +369,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\UserDashboardForm.resx">
       <DependentUpon>UserDashboardForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormsUI\UserProfile.resx">
-      <DependentUpon>UserProfile.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\VerifyEmailForm.resx">
       <DependentUpon>VerifyEmailForm.cs</DependentUpon>
