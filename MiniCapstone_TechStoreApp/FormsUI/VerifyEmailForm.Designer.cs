@@ -34,6 +34,7 @@
             this.dungeonLabel2 = new ReaLTaiizor.Controls.DungeonLabel();
             this.AirFormEmailVerify = new ReaLTaiizor.Forms.AirForm();
             this.pnlVerifyEmail = new ReaLTaiizor.Controls.Panel();
+            this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
             this.AirFormEmailVerify.SuspendLayout();
             this.pnlVerifyEmail.SuspendLayout();
             this.SuspendLayout();
@@ -103,7 +104,7 @@
             // 
             // AirFormEmailVerify
             // 
-            this.AirFormEmailVerify.BackColor = System.Drawing.Color.White;
+            this.AirFormEmailVerify.BackColor = System.Drawing.Color.Gainsboro;
             this.AirFormEmailVerify.BorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.AirFormEmailVerify.Controls.Add(this.pnlVerifyEmail);
             this.AirFormEmailVerify.Customization = "AAAA/1paWv9ycnL/";
@@ -141,11 +142,16 @@
             this.pnlVerifyEmail.TabIndex = 10;
             this.pnlVerifyEmail.Text = "panel1";
             // 
+            // parrotControlEllipse1
+            // 
+            this.parrotControlEllipse1.CornerRadius = 15;
+            this.parrotControlEllipse1.EffectedControl = this.pnlVerifyEmail;
+            // 
             // VerifyEmailForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.Gainsboro;
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.AirFormEmailVerify);
             this.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
@@ -175,5 +181,6 @@
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel2;
         private ReaLTaiizor.Forms.AirForm AirFormEmailVerify;
         private ReaLTaiizor.Controls.Panel pnlVerifyEmail;
+        private ReaLTaiizor.Controls.ParrotControlEllipse parrotControlEllipse1;
     }
 }

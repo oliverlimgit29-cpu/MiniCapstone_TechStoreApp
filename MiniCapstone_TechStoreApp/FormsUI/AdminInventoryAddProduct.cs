@@ -3,6 +3,7 @@ using MiniCapstone_TechStoreApp.Models;
 using MiniCapstone_TechStoreApp.Services;
 using MongoDB.Bson;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -481,12 +482,43 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         }
         private async void cbCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
-            await GenerateSKUForSelectionAsync();
+            if (cbCategory.SelectedIndex > 0)
+            {
+                GenerateDefaultSpecifications();
+                await GenerateSKUForSelectionAsync();
+            }
         }
 
         private async void cbBrand_SelectedIndexChanged(object sender, EventArgs e)
         {
             await GenerateSKUForSelectionAsync();
+        }
+
+        private void GenerateDefaultSpecifications()
+        {
+            try
+            {
+                dgvSpecifications.Rows.Clear();
+
+                string category = cbCategory.SelectedItem.ToString();
+
+                List<string> specifications =
+                    ProductSpecificationHelper.GetSpecifications(category);
+
+                foreach (string specification in specifications)
+                {
+                    dgvSpecifications.Rows.Add(specification, "");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.ToString(),
+                    "Detailed Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
         }
     }
 }

@@ -37,6 +37,7 @@
             this.dungeonLabel5 = new ReaLTaiizor.Controls.DungeonLabel();
             this.linkLblRegister = new ReaLTaiizor.Controls.DungeonLinkLabel();
             this.airForm1 = new ReaLTaiizor.Forms.AirForm();
+            this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
             this.pnlLogin.SuspendLayout();
             this.airForm1.SuspendLayout();
             this.SuspendLayout();
@@ -54,7 +55,7 @@
             this.pnlLogin.EdgeColor = System.Drawing.Color.White;
             this.pnlLogin.Location = new System.Drawing.Point(210, 26);
             this.pnlLogin.Name = "pnlLogin";
-            this.pnlLogin.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.pnlLogin.Padding = new System.Windows.Forms.Padding(5);
             this.pnlLogin.Size = new System.Drawing.Size(396, 327);
             this.pnlLogin.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlLogin.TabIndex = 10;
@@ -171,10 +172,10 @@
             // 
             // airForm1
             // 
-            this.airForm1.BackColor = System.Drawing.Color.White;
+            this.airForm1.BackColor = System.Drawing.Color.Gainsboro;
             this.airForm1.BorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.airForm1.Controls.Add(this.pnlLogin);
-            this.airForm1.Customization = "AAAA/1paWv9ycnL/";
+            this.airForm1.Customization = "AAAA/wAAAP9ycnL/";
             this.airForm1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.airForm1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.airForm1.Image = null;
@@ -192,6 +193,11 @@
             this.airForm1.Text = "Login";
             this.airForm1.TransparencyKey = System.Drawing.Color.Fuchsia;
             this.airForm1.Transparent = false;
+            // 
+            // parrotControlEllipse1
+            // 
+            this.parrotControlEllipse1.CornerRadius = 15;
+            this.parrotControlEllipse1.EffectedControl = this.pnlLogin;
             // 
             // LoginForm
             // 
@@ -226,6 +232,7 @@
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel5;
         private ReaLTaiizor.Controls.DungeonLinkLabel linkLblRegister;
         private ReaLTaiizor.Forms.AirForm airForm1;
+        private ReaLTaiizor.Controls.ParrotControlEllipse parrotControlEllipse1;
     }
 }
 

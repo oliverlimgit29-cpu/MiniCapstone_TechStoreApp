@@ -39,6 +39,7 @@
             this.Register = new ReaLTaiizor.Forms.AirForm();
             this.pnlRegister = new ReaLTaiizor.Controls.Panel();
             this.dungeonLabel5 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
             this.Register.SuspendLayout();
             this.pnlRegister.SuspendLayout();
             this.SuspendLayout();
@@ -172,7 +173,7 @@
             // 
             // Register
             // 
-            this.Register.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.Register.BackColor = System.Drawing.Color.Gainsboro;
             this.Register.BorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Register.Controls.Add(this.pnlRegister);
             this.Register.Customization = "AAAA/1paWv9ycnL/";
@@ -227,6 +228,11 @@
             this.dungeonLabel5.TabIndex = 7;
             this.dungeonLabel5.Text = "Already have an account?";
             // 
+            // parrotControlEllipse1
+            // 
+            this.parrotControlEllipse1.CornerRadius = 15;
+            this.parrotControlEllipse1.EffectedControl = this.pnlRegister;
+            // 
             // RegistrationForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -262,5 +268,6 @@
         private ReaLTaiizor.Forms.AirForm Register;
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel5;
         private ReaLTaiizor.Controls.Panel pnlRegister;
+        private ReaLTaiizor.Controls.ParrotControlEllipse parrotControlEllipse1;
     }
 }

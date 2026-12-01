@@ -29,19 +29,31 @@
         private void InitializeComponent()
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserCart));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserCart));
             this.panel3 = new System.Windows.Forms.Panel();
-            this.panel5 = new System.Windows.Forms.Panel();
-            this.btnReturn = new ReaLTaiizor.Controls.Button();
             this.dgvUserCart = new System.Windows.Forms.DataGridView();
+            this.CheckItem = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.Image = new System.Windows.Forms.DataGridViewImageColumn();
+            this.ItemName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ItemPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MinusButton = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.ItemQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.AddButton = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.ItemSubtotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ItemID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.btnRemove = new ReaLTaiizor.Controls.Button();
+            this.btnReturn = new ReaLTaiizor.Controls.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.btnSaveAddress = new System.Windows.Forms.Button();
             this.pnlCardPayment = new System.Windows.Forms.Panel();
+            this.txtCVV = new System.Windows.Forms.TextBox();
+            this.label11 = new System.Windows.Forms.Label();
             this.cbExpiryYear = new System.Windows.Forms.ComboBox();
             this.cbExpiryMonth = new System.Windows.Forms.ComboBox();
             this.label10 = new System.Windows.Forms.Label();
@@ -51,6 +63,7 @@
             this.label8 = new System.Windows.Forms.Label();
             this.btnOrder = new System.Windows.Forms.Button();
             this.pnlPaymentDetails = new System.Windows.Forms.Panel();
+            this.lblMerchendiseCost = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.lblTotalCost = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -65,22 +78,9 @@
             this.cbPaymentMethod = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.btnRemove = new ReaLTaiizor.Controls.Button();
-            this.CheckItem = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.Image = new System.Windows.Forms.DataGridViewImageColumn();
-            this.ItemName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MinusButton = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.ItemQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.AddButton = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.ItemSubtotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.lblMerchendiseCost = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.txtCVV = new System.Windows.Forms.TextBox();
             this.panel3.SuspendLayout();
-            this.panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUserCart)).BeginInit();
+            this.panel5.SuspendLayout();
             this.panel2.SuspendLayout();
             this.pnlCardPayment.SuspendLayout();
             this.pnlPaymentDetails.SuspendLayout();
@@ -91,45 +91,11 @@
             // 
             this.panel3.BackColor = System.Drawing.Color.Transparent;
             this.panel3.Controls.Add(this.dgvUserCart);
-            this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel3.Location = new System.Drawing.Point(0, 0);
-            this.panel3.Margin = new System.Windows.Forms.Padding(4);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(895, 619);
+            this.panel3.Size = new System.Drawing.Size(671, 585);
             this.panel3.TabIndex = 1;
-            // 
-            // panel5
-            // 
-            this.panel5.Controls.Add(this.btnRemove);
-            this.panel5.Controls.Add(this.btnReturn);
-            this.panel5.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel5.Location = new System.Drawing.Point(0, 626);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(895, 94);
-            this.panel5.TabIndex = 12;
-            // 
-            // btnReturn
-            // 
-            this.btnReturn.BackColor = System.Drawing.Color.Transparent;
-            this.btnReturn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btnReturn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnReturn.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btnReturn.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnReturn.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btnReturn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btnReturn.Image = ((System.Drawing.Image)(resources.GetObject("btnReturn.Image")));
-            this.btnReturn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnReturn.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
-            this.btnReturn.Location = new System.Drawing.Point(621, 0);
-            this.btnReturn.Margin = new System.Windows.Forms.Padding(4);
-            this.btnReturn.Name = "btnReturn";
-            this.btnReturn.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnReturn.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnReturn.Size = new System.Drawing.Size(274, 94);
-            this.btnReturn.TabIndex = 11;
-            this.btnReturn.Text = "   Return";
-            this.btnReturn.TextAlignment = System.Drawing.StringAlignment.Center;
-            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
             // 
             // dgvUserCart
             // 
@@ -157,351 +123,15 @@
             dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgvUserCart.DefaultCellStyle = dataGridViewCellStyle6;
-            this.dgvUserCart.Dock = System.Windows.Forms.DockStyle.Left;
+            this.dgvUserCart.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvUserCart.Location = new System.Drawing.Point(0, 0);
-            this.dgvUserCart.Margin = new System.Windows.Forms.Padding(4);
             this.dgvUserCart.Name = "dgvUserCart";
             this.dgvUserCart.RowHeadersVisible = false;
             this.dgvUserCart.RowHeadersWidth = 51;
             this.dgvUserCart.RowTemplate.Height = 64;
             this.dgvUserCart.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.dgvUserCart.Size = new System.Drawing.Size(895, 619);
+            this.dgvUserCart.Size = new System.Drawing.Size(671, 585);
             this.dgvUserCart.TabIndex = 0;
-            // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.SystemColors.Highlight;
-            this.panel2.Controls.Add(this.btnSaveAddress);
-            this.panel2.Controls.Add(this.pnlCardPayment);
-            this.panel2.Controls.Add(this.btnOrder);
-            this.panel2.Controls.Add(this.pnlPaymentDetails);
-            this.panel2.Controls.Add(this.txtUserAddress);
-            this.panel2.Controls.Add(this.label7);
-            this.panel2.Controls.Add(this.label6);
-            this.panel2.Controls.Add(this.cbPaymentMethod);
-            this.panel2.Controls.Add(this.label1);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(0, 0);
-            this.panel2.Margin = new System.Windows.Forms.Padding(4);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(471, 720);
-            this.panel2.TabIndex = 1;
-            // 
-            // btnSaveAddress
-            // 
-            this.btnSaveAddress.Location = new System.Drawing.Point(72, 135);
-            this.btnSaveAddress.Name = "btnSaveAddress";
-            this.btnSaveAddress.Size = new System.Drawing.Size(136, 32);
-            this.btnSaveAddress.TabIndex = 15;
-            this.btnSaveAddress.Text = "Use save address";
-            this.btnSaveAddress.UseVisualStyleBackColor = true;
-            // 
-            // pnlCardPayment
-            // 
-            this.pnlCardPayment.BackColor = System.Drawing.SystemColors.Highlight;
-            this.pnlCardPayment.Controls.Add(this.txtCVV);
-            this.pnlCardPayment.Controls.Add(this.label11);
-            this.pnlCardPayment.Controls.Add(this.cbExpiryYear);
-            this.pnlCardPayment.Controls.Add(this.cbExpiryMonth);
-            this.pnlCardPayment.Controls.Add(this.label10);
-            this.pnlCardPayment.Controls.Add(this.txtCardNumber);
-            this.pnlCardPayment.Controls.Add(this.label9);
-            this.pnlCardPayment.Controls.Add(this.txtCardholderName);
-            this.pnlCardPayment.Controls.Add(this.label8);
-            this.pnlCardPayment.Location = new System.Drawing.Point(72, 243);
-            this.pnlCardPayment.Margin = new System.Windows.Forms.Padding(4);
-            this.pnlCardPayment.Name = "pnlCardPayment";
-            this.pnlCardPayment.Size = new System.Drawing.Size(359, 241);
-            this.pnlCardPayment.TabIndex = 11;
-            this.pnlCardPayment.Visible = false;
-            // 
-            // cbExpiryYear
-            // 
-            this.cbExpiryYear.FormattingEnabled = true;
-            this.cbExpiryYear.Location = new System.Drawing.Point(91, 193);
-            this.cbExpiryYear.Margin = new System.Windows.Forms.Padding(4);
-            this.cbExpiryYear.Name = "cbExpiryYear";
-            this.cbExpiryYear.Size = new System.Drawing.Size(64, 24);
-            this.cbExpiryYear.TabIndex = 20;
-            // 
-            // cbExpiryMonth
-            // 
-            this.cbExpiryMonth.FormattingEnabled = true;
-            this.cbExpiryMonth.Location = new System.Drawing.Point(17, 193);
-            this.cbExpiryMonth.Margin = new System.Windows.Forms.Padding(4);
-            this.cbExpiryMonth.Name = "cbExpiryMonth";
-            this.cbExpiryMonth.Size = new System.Drawing.Size(64, 24);
-            this.cbExpiryMonth.TabIndex = 19;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label10.Location = new System.Drawing.Point(11, 159);
-            this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(151, 25);
-            this.label10.TabIndex = 18;
-            this.label10.Text = "Expiry (MM/YY)";
-            // 
-            // txtCardNumber
-            // 
-            this.txtCardNumber.Location = new System.Drawing.Point(17, 128);
-            this.txtCardNumber.Margin = new System.Windows.Forms.Padding(4);
-            this.txtCardNumber.Name = "txtCardNumber";
-            this.txtCardNumber.Size = new System.Drawing.Size(321, 22);
-            this.txtCardNumber.TabIndex = 17;
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label9.Location = new System.Drawing.Point(11, 89);
-            this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(164, 29);
-            this.label9.TabIndex = 16;
-            this.label9.Text = "Card Number ";
-            // 
-            // txtCardholderName
-            // 
-            this.txtCardholderName.Location = new System.Drawing.Point(17, 46);
-            this.txtCardholderName.Margin = new System.Windows.Forms.Padding(4);
-            this.txtCardholderName.Name = "txtCardholderName";
-            this.txtCardholderName.Size = new System.Drawing.Size(321, 22);
-            this.txtCardholderName.TabIndex = 15;
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label8.Location = new System.Drawing.Point(11, 6);
-            this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(211, 29);
-            this.label8.TabIndex = 2;
-            this.label8.Text = "Cardholder Name ";
-            // 
-            // btnOrder
-            // 
-            this.btnOrder.BackColor = System.Drawing.Color.NavajoWhite;
-            this.btnOrder.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.btnOrder.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnOrder.Location = new System.Drawing.Point(0, 654);
-            this.btnOrder.Margin = new System.Windows.Forms.Padding(4);
-            this.btnOrder.Name = "btnOrder";
-            this.btnOrder.Size = new System.Drawing.Size(471, 66);
-            this.btnOrder.TabIndex = 14;
-            this.btnOrder.Text = "Order";
-            this.btnOrder.UseVisualStyleBackColor = false;
-            // 
-            // pnlPaymentDetails
-            // 
-            this.pnlPaymentDetails.BackColor = System.Drawing.SystemColors.Highlight;
-            this.pnlPaymentDetails.Controls.Add(this.lblMerchendiseCost);
-            this.pnlPaymentDetails.Controls.Add(this.label2);
-            this.pnlPaymentDetails.Controls.Add(this.lblTotalCost);
-            this.pnlPaymentDetails.Controls.Add(this.label3);
-            this.pnlPaymentDetails.Controls.Add(this.label4);
-            this.pnlPaymentDetails.Controls.Add(this.lblItemDiscount);
-            this.pnlPaymentDetails.Controls.Add(this.label5);
-            this.pnlPaymentDetails.Controls.Add(this.lblShippingCost);
-            this.pnlPaymentDetails.Controls.Add(this.lblTotalPayment);
-            this.pnlPaymentDetails.Location = new System.Drawing.Point(72, 481);
-            this.pnlPaymentDetails.Margin = new System.Windows.Forms.Padding(4);
-            this.pnlPaymentDetails.Name = "pnlPaymentDetails";
-            this.pnlPaymentDetails.Size = new System.Drawing.Size(359, 165);
-            this.pnlPaymentDetails.TabIndex = 1;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label2.Location = new System.Drawing.Point(11, 25);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(186, 29);
-            this.label2.TabIndex = 2;
-            this.label2.Text = "Payment Details";
-            // 
-            // lblTotalCost
-            // 
-            this.lblTotalCost.AutoSize = true;
-            this.lblTotalCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalCost.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.lblTotalCost.Location = new System.Drawing.Point(47, 54);
-            this.lblTotalCost.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTotalCost.Name = "lblTotalCost";
-            this.lblTotalCost.Size = new System.Drawing.Size(150, 20);
-            this.lblTotalCost.TabIndex = 3;
-            this.lblTotalCost.Text = "Merchendise Cost:";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label3.Location = new System.Drawing.Point(48, 79);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(118, 20);
-            this.label3.TabIndex = 4;
-            this.label3.Text = "Item Discount:";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label4.Location = new System.Drawing.Point(48, 103);
-            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(118, 20);
-            this.label4.TabIndex = 5;
-            this.label4.Text = "Shipping Cost:";
-            // 
-            // lblItemDiscount
-            // 
-            this.lblItemDiscount.AutoSize = true;
-            this.lblItemDiscount.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblItemDiscount.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.lblItemDiscount.Location = new System.Drawing.Point(234, 79);
-            this.lblItemDiscount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblItemDiscount.Name = "lblItemDiscount";
-            this.lblItemDiscount.Size = new System.Drawing.Size(49, 20);
-            this.lblItemDiscount.TabIndex = 9;
-            this.lblItemDiscount.Text = "00.00";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label5.Location = new System.Drawing.Point(48, 134);
-            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(131, 22);
-            this.label5.TabIndex = 6;
-            this.label5.Text = "Total Payment:";
-            // 
-            // lblShippingCost
-            // 
-            this.lblShippingCost.AutoSize = true;
-            this.lblShippingCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblShippingCost.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.lblShippingCost.Location = new System.Drawing.Point(234, 103);
-            this.lblShippingCost.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblShippingCost.Name = "lblShippingCost";
-            this.lblShippingCost.Size = new System.Drawing.Size(49, 20);
-            this.lblShippingCost.TabIndex = 8;
-            this.lblShippingCost.Text = "30.00";
-            // 
-            // lblTotalPayment
-            // 
-            this.lblTotalPayment.AutoSize = true;
-            this.lblTotalPayment.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalPayment.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.lblTotalPayment.Location = new System.Drawing.Point(234, 134);
-            this.lblTotalPayment.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTotalPayment.Name = "lblTotalPayment";
-            this.lblTotalPayment.Size = new System.Drawing.Size(55, 22);
-            this.lblTotalPayment.TabIndex = 7;
-            this.lblTotalPayment.Text = "00.00";
-            // 
-            // txtUserAddress
-            // 
-            this.txtUserAddress.Location = new System.Drawing.Point(72, 66);
-            this.txtUserAddress.Margin = new System.Windows.Forms.Padding(4);
-            this.txtUserAddress.Multiline = true;
-            this.txtUserAddress.Name = "txtUserAddress";
-            this.txtUserAddress.Size = new System.Drawing.Size(303, 62);
-            this.txtUserAddress.TabIndex = 13;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label7.Location = new System.Drawing.Point(72, 39);
-            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(160, 25);
-            this.label7.TabIndex = 12;
-            this.label7.Text = "Delivery Address";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label6.Location = new System.Drawing.Point(37, 3);
-            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(194, 29);
-            this.label6.TabIndex = 11;
-            this.label6.Text = "Checkout Details";
-            // 
-            // cbPaymentMethod
-            // 
-            this.cbPaymentMethod.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbPaymentMethod.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbPaymentMethod.FormattingEnabled = true;
-            this.cbPaymentMethod.Items.AddRange(new object[] {
-            "Cash"});
-            this.cbPaymentMethod.Location = new System.Drawing.Point(72, 208);
-            this.cbPaymentMethod.Margin = new System.Windows.Forms.Padding(4);
-            this.cbPaymentMethod.Name = "cbPaymentMethod";
-            this.cbPaymentMethod.Size = new System.Drawing.Size(249, 28);
-            this.cbPaymentMethod.TabIndex = 1;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label1.Location = new System.Drawing.Point(72, 171);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(193, 29);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Payment Method";
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.SystemColors.Highlight;
-            this.panel1.Controls.Add(this.panel2);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel1.Location = new System.Drawing.Point(895, 0);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(471, 720);
-            this.panel1.TabIndex = 0;
-            // 
-            // btnRemove
-            // 
-            this.btnRemove.BackColor = System.Drawing.Color.Transparent;
-            this.btnRemove.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btnRemove.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnRemove.Dock = System.Windows.Forms.DockStyle.Left;
-            this.btnRemove.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnRemove.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btnRemove.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btnRemove.Image = ((System.Drawing.Image)(resources.GetObject("btnRemove.Image")));
-            this.btnRemove.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnRemove.InactiveColor = System.Drawing.SystemColors.AppWorkspace;
-            this.btnRemove.Location = new System.Drawing.Point(0, 0);
-            this.btnRemove.Margin = new System.Windows.Forms.Padding(4);
-            this.btnRemove.Name = "btnRemove";
-            this.btnRemove.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnRemove.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
-            this.btnRemove.Size = new System.Drawing.Size(274, 94);
-            this.btnRemove.TabIndex = 12;
-            this.btnRemove.Text = "     Remove Selected";
-            this.btnRemove.TextAlignment = System.Drawing.StringAlignment.Center;
             // 
             // CheckItem
             // 
@@ -603,55 +233,396 @@
             this.ItemID.Name = "ItemID";
             this.ItemID.Visible = false;
             // 
-            // lblMerchendiseCost
+            // panel5
             // 
-            this.lblMerchendiseCost.AutoSize = true;
-            this.lblMerchendiseCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMerchendiseCost.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.lblMerchendiseCost.Location = new System.Drawing.Point(234, 54);
-            this.lblMerchendiseCost.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblMerchendiseCost.Name = "lblMerchendiseCost";
-            this.lblMerchendiseCost.Size = new System.Drawing.Size(49, 20);
-            this.lblMerchendiseCost.TabIndex = 10;
-            this.lblMerchendiseCost.Text = "00.00";
+            this.panel5.Controls.Add(this.btnRemove);
+            this.panel5.Controls.Add(this.btnReturn);
+            this.panel5.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel5.Location = new System.Drawing.Point(0, 509);
+            this.panel5.Margin = new System.Windows.Forms.Padding(2);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(671, 76);
+            this.panel5.TabIndex = 12;
+            // 
+            // btnRemove
+            // 
+            this.btnRemove.BackColor = System.Drawing.Color.Transparent;
+            this.btnRemove.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnRemove.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRemove.Dock = System.Windows.Forms.DockStyle.Left;
+            this.btnRemove.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnRemove.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnRemove.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnRemove.Image = ((System.Drawing.Image)(resources.GetObject("btnRemove.Image")));
+            this.btnRemove.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnRemove.InactiveColor = System.Drawing.SystemColors.AppWorkspace;
+            this.btnRemove.Location = new System.Drawing.Point(0, 0);
+            this.btnRemove.Name = "btnRemove";
+            this.btnRemove.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnRemove.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnRemove.Size = new System.Drawing.Size(206, 76);
+            this.btnRemove.TabIndex = 12;
+            this.btnRemove.Text = "     Remove Selected";
+            this.btnRemove.TextAlignment = System.Drawing.StringAlignment.Center;
+            // 
+            // btnReturn
+            // 
+            this.btnReturn.BackColor = System.Drawing.Color.Transparent;
+            this.btnReturn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnReturn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnReturn.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnReturn.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnReturn.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnReturn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnReturn.Image = ((System.Drawing.Image)(resources.GetObject("btnReturn.Image")));
+            this.btnReturn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnReturn.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
+            this.btnReturn.Location = new System.Drawing.Point(465, 0);
+            this.btnReturn.Name = "btnReturn";
+            this.btnReturn.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnReturn.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnReturn.Size = new System.Drawing.Size(206, 76);
+            this.btnReturn.TabIndex = 11;
+            this.btnReturn.Text = "   Return";
+            this.btnReturn.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel2.Controls.Add(this.btnSaveAddress);
+            this.panel2.Controls.Add(this.pnlCardPayment);
+            this.panel2.Controls.Add(this.btnOrder);
+            this.panel2.Controls.Add(this.pnlPaymentDetails);
+            this.panel2.Controls.Add(this.txtUserAddress);
+            this.panel2.Controls.Add(this.label7);
+            this.panel2.Controls.Add(this.label6);
+            this.panel2.Controls.Add(this.cbPaymentMethod);
+            this.panel2.Controls.Add(this.label1);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel2.Location = new System.Drawing.Point(0, 0);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(353, 585);
+            this.panel2.TabIndex = 1;
+            // 
+            // btnSaveAddress
+            // 
+            this.btnSaveAddress.Location = new System.Drawing.Point(54, 110);
+            this.btnSaveAddress.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSaveAddress.Name = "btnSaveAddress";
+            this.btnSaveAddress.Size = new System.Drawing.Size(102, 26);
+            this.btnSaveAddress.TabIndex = 15;
+            this.btnSaveAddress.Text = "Use save address";
+            this.btnSaveAddress.UseVisualStyleBackColor = true;
+            // 
+            // pnlCardPayment
+            // 
+            this.pnlCardPayment.BackColor = System.Drawing.SystemColors.Highlight;
+            this.pnlCardPayment.Controls.Add(this.txtCVV);
+            this.pnlCardPayment.Controls.Add(this.label11);
+            this.pnlCardPayment.Controls.Add(this.cbExpiryYear);
+            this.pnlCardPayment.Controls.Add(this.cbExpiryMonth);
+            this.pnlCardPayment.Controls.Add(this.label10);
+            this.pnlCardPayment.Controls.Add(this.txtCardNumber);
+            this.pnlCardPayment.Controls.Add(this.label9);
+            this.pnlCardPayment.Controls.Add(this.txtCardholderName);
+            this.pnlCardPayment.Controls.Add(this.label8);
+            this.pnlCardPayment.Location = new System.Drawing.Point(54, 197);
+            this.pnlCardPayment.Name = "pnlCardPayment";
+            this.pnlCardPayment.Size = new System.Drawing.Size(269, 196);
+            this.pnlCardPayment.TabIndex = 11;
+            this.pnlCardPayment.Visible = false;
+            // 
+            // txtCVV
+            // 
+            this.txtCVV.Location = new System.Drawing.Point(144, 157);
+            this.txtCVV.MaxLength = 4;
+            this.txtCVV.Name = "txtCVV";
+            this.txtCVV.Size = new System.Drawing.Size(60, 20);
+            this.txtCVV.TabIndex = 22;
             // 
             // label11
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label11.Location = new System.Drawing.Point(187, 159);
-            this.label11.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label11.Location = new System.Drawing.Point(140, 129);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(105, 25);
+            this.label11.Size = new System.Drawing.Size(79, 20);
             this.label11.TabIndex = 21;
             this.label11.Text = "CVV/CVC";
             // 
-            // txtCVV
+            // cbExpiryYear
             // 
-            this.txtCVV.Location = new System.Drawing.Point(192, 193);
-            this.txtCVV.Margin = new System.Windows.Forms.Padding(4);
-            this.txtCVV.MaxLength = 4;
-            this.txtCVV.Name = "txtCVV";
-            this.txtCVV.Size = new System.Drawing.Size(79, 22);
-            this.txtCVV.TabIndex = 22;
+            this.cbExpiryYear.FormattingEnabled = true;
+            this.cbExpiryYear.Location = new System.Drawing.Point(68, 157);
+            this.cbExpiryYear.Name = "cbExpiryYear";
+            this.cbExpiryYear.Size = new System.Drawing.Size(49, 21);
+            this.cbExpiryYear.TabIndex = 20;
+            // 
+            // cbExpiryMonth
+            // 
+            this.cbExpiryMonth.FormattingEnabled = true;
+            this.cbExpiryMonth.Location = new System.Drawing.Point(13, 157);
+            this.cbExpiryMonth.Name = "cbExpiryMonth";
+            this.cbExpiryMonth.Size = new System.Drawing.Size(49, 21);
+            this.cbExpiryMonth.TabIndex = 19;
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.label10.Location = new System.Drawing.Point(8, 129);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(117, 20);
+            this.label10.TabIndex = 18;
+            this.label10.Text = "Expiry (MM/YY)";
+            // 
+            // txtCardNumber
+            // 
+            this.txtCardNumber.Location = new System.Drawing.Point(13, 104);
+            this.txtCardNumber.Name = "txtCardNumber";
+            this.txtCardNumber.Size = new System.Drawing.Size(242, 20);
+            this.txtCardNumber.TabIndex = 17;
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.label9.Location = new System.Drawing.Point(8, 72);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(129, 24);
+            this.label9.TabIndex = 16;
+            this.label9.Text = "Card Number ";
+            // 
+            // txtCardholderName
+            // 
+            this.txtCardholderName.Location = new System.Drawing.Point(13, 37);
+            this.txtCardholderName.Name = "txtCardholderName";
+            this.txtCardholderName.Size = new System.Drawing.Size(242, 20);
+            this.txtCardholderName.TabIndex = 15;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.label8.Location = new System.Drawing.Point(8, 5);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(165, 24);
+            this.label8.TabIndex = 2;
+            this.label8.Text = "Cardholder Name ";
+            // 
+            // btnOrder
+            // 
+            this.btnOrder.BackColor = System.Drawing.Color.NavajoWhite;
+            this.btnOrder.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.btnOrder.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnOrder.Location = new System.Drawing.Point(0, 531);
+            this.btnOrder.Name = "btnOrder";
+            this.btnOrder.Size = new System.Drawing.Size(353, 54);
+            this.btnOrder.TabIndex = 14;
+            this.btnOrder.Text = "Order";
+            this.btnOrder.UseVisualStyleBackColor = false;
+            // 
+            // pnlPaymentDetails
+            // 
+            this.pnlPaymentDetails.BackColor = System.Drawing.SystemColors.Highlight;
+            this.pnlPaymentDetails.Controls.Add(this.lblMerchendiseCost);
+            this.pnlPaymentDetails.Controls.Add(this.label2);
+            this.pnlPaymentDetails.Controls.Add(this.lblTotalCost);
+            this.pnlPaymentDetails.Controls.Add(this.label3);
+            this.pnlPaymentDetails.Controls.Add(this.label4);
+            this.pnlPaymentDetails.Controls.Add(this.lblItemDiscount);
+            this.pnlPaymentDetails.Controls.Add(this.label5);
+            this.pnlPaymentDetails.Controls.Add(this.lblShippingCost);
+            this.pnlPaymentDetails.Controls.Add(this.lblTotalPayment);
+            this.pnlPaymentDetails.Location = new System.Drawing.Point(54, 391);
+            this.pnlPaymentDetails.Name = "pnlPaymentDetails";
+            this.pnlPaymentDetails.Size = new System.Drawing.Size(269, 134);
+            this.pnlPaymentDetails.TabIndex = 1;
+            // 
+            // lblMerchendiseCost
+            // 
+            this.lblMerchendiseCost.AutoSize = true;
+            this.lblMerchendiseCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMerchendiseCost.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.lblMerchendiseCost.Location = new System.Drawing.Point(176, 44);
+            this.lblMerchendiseCost.Name = "lblMerchendiseCost";
+            this.lblMerchendiseCost.Size = new System.Drawing.Size(44, 17);
+            this.lblMerchendiseCost.TabIndex = 10;
+            this.lblMerchendiseCost.Text = "00.00";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.label2.Location = new System.Drawing.Point(8, 20);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(143, 24);
+            this.label2.TabIndex = 2;
+            this.label2.Text = "Payment Details";
+            // 
+            // lblTotalCost
+            // 
+            this.lblTotalCost.AutoSize = true;
+            this.lblTotalCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalCost.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.lblTotalCost.Location = new System.Drawing.Point(35, 44);
+            this.lblTotalCost.Name = "lblTotalCost";
+            this.lblTotalCost.Size = new System.Drawing.Size(125, 17);
+            this.lblTotalCost.TabIndex = 3;
+            this.lblTotalCost.Text = "Merchendise Cost:";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.label3.Location = new System.Drawing.Point(36, 64);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(97, 17);
+            this.label3.TabIndex = 4;
+            this.label3.Text = "Item Discount:";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.label4.Location = new System.Drawing.Point(36, 84);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(99, 17);
+            this.label4.TabIndex = 5;
+            this.label4.Text = "Shipping Cost:";
+            // 
+            // lblItemDiscount
+            // 
+            this.lblItemDiscount.AutoSize = true;
+            this.lblItemDiscount.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblItemDiscount.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.lblItemDiscount.Location = new System.Drawing.Point(176, 64);
+            this.lblItemDiscount.Name = "lblItemDiscount";
+            this.lblItemDiscount.Size = new System.Drawing.Size(44, 17);
+            this.lblItemDiscount.TabIndex = 9;
+            this.lblItemDiscount.Text = "00.00";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.label5.Location = new System.Drawing.Point(36, 109);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(107, 18);
+            this.label5.TabIndex = 6;
+            this.label5.Text = "Total Payment:";
+            // 
+            // lblShippingCost
+            // 
+            this.lblShippingCost.AutoSize = true;
+            this.lblShippingCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblShippingCost.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.lblShippingCost.Location = new System.Drawing.Point(176, 84);
+            this.lblShippingCost.Name = "lblShippingCost";
+            this.lblShippingCost.Size = new System.Drawing.Size(44, 17);
+            this.lblShippingCost.TabIndex = 8;
+            this.lblShippingCost.Text = "30.00";
+            // 
+            // lblTotalPayment
+            // 
+            this.lblTotalPayment.AutoSize = true;
+            this.lblTotalPayment.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalPayment.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.lblTotalPayment.Location = new System.Drawing.Point(176, 109);
+            this.lblTotalPayment.Name = "lblTotalPayment";
+            this.lblTotalPayment.Size = new System.Drawing.Size(44, 18);
+            this.lblTotalPayment.TabIndex = 7;
+            this.lblTotalPayment.Text = "00.00";
+            // 
+            // txtUserAddress
+            // 
+            this.txtUserAddress.Location = new System.Drawing.Point(54, 54);
+            this.txtUserAddress.Multiline = true;
+            this.txtUserAddress.Name = "txtUserAddress";
+            this.txtUserAddress.Size = new System.Drawing.Size(228, 51);
+            this.txtUserAddress.TabIndex = 13;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.label7.Location = new System.Drawing.Point(54, 32);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(127, 20);
+            this.label7.TabIndex = 12;
+            this.label7.Text = "Delivery Address";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.label6.Location = new System.Drawing.Point(28, 2);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(150, 24);
+            this.label6.TabIndex = 11;
+            this.label6.Text = "Checkout Details";
+            // 
+            // cbPaymentMethod
+            // 
+            this.cbPaymentMethod.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbPaymentMethod.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbPaymentMethod.FormattingEnabled = true;
+            this.cbPaymentMethod.Items.AddRange(new object[] {
+            "Cash"});
+            this.cbPaymentMethod.Location = new System.Drawing.Point(54, 169);
+            this.cbPaymentMethod.Name = "cbPaymentMethod";
+            this.cbPaymentMethod.Size = new System.Drawing.Size(188, 25);
+            this.cbPaymentMethod.TabIndex = 1;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.label1.Location = new System.Drawing.Point(54, 139);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(152, 24);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "Payment Method";
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel1.Controls.Add(this.panel2);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel1.Location = new System.Drawing.Point(671, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(353, 585);
+            this.panel1.TabIndex = 0;
             // 
             // UserCart
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1366, 720);
+            this.ClientSize = new System.Drawing.Size(1024, 585);
             this.Controls.Add(this.panel5);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximumSize = new System.Drawing.Size(1366, 720);
             this.Name = "UserCart";
             this.Text = "UserCart";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.panel3.ResumeLayout(false);
-            this.panel5.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvUserCart)).EndInit();
+            this.panel5.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.pnlCardPayment.ResumeLayout(false);

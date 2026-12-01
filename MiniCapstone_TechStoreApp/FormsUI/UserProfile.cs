@@ -16,15 +16,5 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         {
             InitializeComponent();
         }
-
-        private void btnContinue_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnReturn_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
     }
 }
