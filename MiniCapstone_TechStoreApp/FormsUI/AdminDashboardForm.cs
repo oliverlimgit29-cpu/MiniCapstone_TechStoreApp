@@ -14,18 +14,31 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 {
     public partial class AdminDashboardForm : Form
     {
+        private Form activeForm = null;
         private ServiceHelper services;
         private FormNavigator navigator;
+        private AdminSidebarNavigationHelper sidebarNavigator = new AdminSidebarNavigationHelper();
         public AdminDashboardForm(ServiceHelper services, FormNavigator navigator)
         {
             InitializeComponent();
             this.services = services;
             this.navigator = navigator;
 
-            OpenChildForm(new AdminInventoryContent(services));
+            SetFormEnabled(false);
+            sidebarNavigator.SetActiveButton(btnDashboard);
+
+            OpenChildForm(new AdminDashboardContent());
+
+            SetFormEnabled(true);
         }
 
-        private Form activeForm = null;
+        private void SetFormEnabled(bool enabled)
+        {
+            foreach (Control control in this.Controls)
+            {
+                control.Enabled = enabled;
+            }
+        }
 
         private void OpenChildForm(Form childForm)
         {
@@ -53,32 +66,63 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
+            SetFormEnabled(false);
+            sidebarNavigator.SetActiveButton(btnDashboard);
+
             OpenChildForm(new AdminDashboardContent());
+
+            
+            SetFormEnabled(true);
         }
 
         private void btnInventory_Click(object sender, EventArgs e)
         {
+            SetFormEnabled(false);
+            sidebarNavigator.SetActiveButton(btnInventory);
+
             OpenChildForm(new AdminInventoryContent(services));
+
+            SetFormEnabled(true);
         }
 
         private void btnOrder_Click(object sender, EventArgs e)
         {
+            SetFormEnabled(false);
+            sidebarNavigator.SetActiveButton(btnOrder);
+
             OpenChildForm(new AdminOrderContent());
+
+            SetFormEnabled(true);
         }
 
         private void btnDiscount_Click(object sender, EventArgs e)
         {
+            SetFormEnabled(false);
+            sidebarNavigator.SetActiveButton(btnDiscount);
+
             OpenChildForm(new AdminDiscountContent());
+
+            SetFormEnabled(true);
         }
 
         private void btnCustomer_Click(object sender, EventArgs e)
         {
+            SetFormEnabled(false);
+            sidebarNavigator.SetActiveButton(btnCustomer);
+
             OpenChildForm(new AdminCustomerContent());
+
+            SetFormEnabled(true);
         }
 
         private void btnFeedback_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new tableLayoutPanel1());
+            SetFormEnabled(false);
+            sidebarNavigator.SetActiveButton(btnFeedback);
+
+            OpenChildForm(new AdminFeedbackContent());
+
+            SetFormEnabled(true);
         }
 
         private void btnLogOut_Click(object sender, EventArgs e)
@@ -104,5 +148,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             UserSession.Logout();
             Close();
         }
+
+
     }
 }

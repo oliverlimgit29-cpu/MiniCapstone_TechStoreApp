@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace MiniCapstone_TechStoreApp.FormsUI
 {
-    public partial class tableLayoutPanel1 : Form
+    public partial class AdminFeedbackContent : Form
     {
-        public tableLayoutPanel1()
+        public AdminFeedbackContent()
         {
             InitializeComponent();
         }

@@ -35,6 +35,14 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         }
 
+        private void SetFormEnabled(bool enabled)
+        {
+            foreach (Control control in this.Controls)
+            {
+                control.Enabled = enabled;
+            }
+        }
+
         private void InitializeFilters()
         {
             cmbCategories.SelectedIndex = 0;
@@ -46,6 +54,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         {
             try
             {
+                SetFormEnabled(false);
                 allProducts = await adminInventoryService.GetAllProductsAsync();
 
                 allProducts = allProducts
@@ -54,6 +63,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                             .ToList();
 
                 DisplayProducts(allProducts);
+                SetFormEnabled(true);
             }
             catch (Exception ex)
             {
