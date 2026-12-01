@@ -1,5 +1,7 @@
-﻿using MiniCapstone_TechStoreApp.Helper;
+﻿using MiniCapstone_TechStoreApp.DatabaseMongoDB;
+using MiniCapstone_TechStoreApp.Helper;
 using MiniCapstone_TechStoreApp.Models;
+using MiniCapstone_TechStoreApp.Services;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
@@ -9,10 +11,9 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using MiniCapstone_TechStoreApp.DatabaseMongoDB;
-using MiniCapstone_TechStoreApp.Services;
 
 namespace MiniCapstone_TechStoreApp.FormsUI
 {
@@ -22,6 +23,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private readonly AdminProductService adminProductService;
         private List<ProductDB> allProducts = new List<ProductDB>();
         private ServiceHelper services;
+
+        private CancellationTokenSource loadCts;
+        private bool isLoading;
+        private bool isClosing;
 
         public AdminInventoryContent(ServiceHelper services)
         {
@@ -52,10 +57,24 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async Task LoadProductsAsync()
         {
+            if (isLoading || isClosing)
+                return;
+
+            isLoading = true;
+
+            loadCts = new CancellationTokenSource();
+            CancellationToken token = loadCts.Token;
+
             try
             {
                 SetFormEnabled(false);
                 allProducts = await adminInventoryService.GetAllProductsAsync();
+
+                if (token.IsCancellationRequested ||
+                    IsDisposed ||
+                    Disposing ||
+                    !IsHandleCreated)
+                    return;
 
                 allProducts = allProducts
                             .OrderByDescending(p => p.IsActive)
@@ -65,52 +84,113 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 DisplayProducts(allProducts);
                 SetFormEnabled(true);
             }
+            catch (OperationCanceledException)
+            {
+                // Expected when the form closes
+            }
+            catch (ObjectDisposedException)
+            {
+                // The form or its controls were disposed
+            }
             catch (Exception ex)
             {
-                MessageBox.Show("Failed to load products: " + ex.Message);
+                if (!isClosing && !IsDisposed)
+                {
+                    MessageBox.Show(
+                        "Failed to load products: " + ex.Message
+                    );
+                }
+            }
+            finally
+            {
+                isLoading = false;
+
+                if (loadCts != null)
+                {
+                    loadCts.Dispose();
+                    loadCts = null;
+                }
             }
         }
 
         private void DisplayProducts(List<ProductDB> products)
         {
-            dgvInventory.Rows.Clear();
+            loadCts = new CancellationTokenSource();
+            CancellationToken token = loadCts.Token;
 
-            foreach (ProductDB p in products)
+            try
             {
-                Image productImage = ImageHelper.ConvertBytesToImage(p.ImageData);
+                dgvInventory.Rows.Clear();
 
-                string stockStatus = p.StockQuantity <= 0
-                    ? "Out of Stock"
-                    : p.StockQuantity <= 5
-                        ? "Low Stock"
-                        : "In Stock";
-
-                int rowIndex = dgvInventory.Rows.Add();
-
-                DataGridViewRow row = dgvInventory.Rows[rowIndex];
-
-                row.Cells["IsActive"].Value = p.IsActive;
-
-                if (!p.IsActive)
+                foreach (ProductDB p in products)
                 {
-                    row.DefaultCellStyle.BackColor = Color.LightGray;
-                    row.DefaultCellStyle.ForeColor = Color.DarkGray;
-                    row.DefaultCellStyle.SelectionBackColor = Color.Gray;
-                    row.DefaultCellStyle.SelectionForeColor = Color.White;
-                }
+                    if (token.IsCancellationRequested ||
+                   IsDisposed ||
+                   Disposing)
+                        return;
 
-                row.Cells["ProductImage"].Value = productImage;
-                row.Cells["ProductName"].Value = p.ProductName;
-                row.Cells["SKU"].Value = p.SKU;
-                row.Cells["Category"].Value = p.Category;
-                row.Cells["Brand"].Value = p.Brand;
-                row.Cells["Price"].Value = p.Price;
-                row.Cells["Stock"].Value = p.StockQuantity;
-                row.Cells["Status"].Value = stockStatus;
-                row.Cells["Actions"].Value = "Edit";
-                row.Cells["ManageStock"].Value = "Manage Stock";
-                row.Cells["ArchiveRestoreProduct"].Value = p.IsActive ? "🗑️" : "↩";
-                row.Tag = p.Id;
+                    Image productImage = ImageHelper.ConvertBytesToImage(p.ImageData);
+
+                    string stockStatus = p.StockQuantity <= 0
+                        ? "Out of Stock"
+                        : p.StockQuantity <= 5
+                            ? "Low Stock"
+                            : "In Stock";
+
+                    int rowIndex = dgvInventory.Rows.Add();
+
+                    DataGridViewRow row = dgvInventory.Rows[rowIndex];
+
+                    row.Cells["IsActive"].Value = p.IsActive;
+
+                    if (!p.IsActive)
+                    {
+                        row.DefaultCellStyle.BackColor = Color.LightGray;
+                        row.DefaultCellStyle.ForeColor = Color.DarkGray;
+                        row.DefaultCellStyle.SelectionBackColor = Color.Gray;
+                        row.DefaultCellStyle.SelectionForeColor = Color.White;
+                    }
+
+                    row.Cells["ProductImage"].Value = productImage;
+                    row.Cells["ProductName"].Value = p.ProductName;
+                    row.Cells["SKU"].Value = p.SKU;
+                    row.Cells["Category"].Value = p.Category;
+                    row.Cells["Brand"].Value = p.Brand;
+                    row.Cells["Price"].Value = p.Price;
+                    row.Cells["Stock"].Value = p.StockQuantity;
+                    row.Cells["Status"].Value = stockStatus;
+                    row.Cells["Actions"].Value = "Edit";
+                    row.Cells["ManageStock"].Value = "Manage Stock";
+                    row.Cells["ArchiveRestoreProduct"].Value = p.IsActive ? "🗑️" : "↩";
+                    row.Tag = p.Id;
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Expected when the form closes
+            }
+            catch (ObjectDisposedException)
+            {
+                // The form or its controls were disposed
+            }
+            catch (Exception ex)
+            {
+                if (!isClosing && !IsDisposed)
+                {
+                    MessageBox.Show(
+                        "Failed to load products: " + ex.Message
+                    );
+                }
+            }
+            finally
+            {
+                isLoading = false;
+
+                if (loadCts != null)
+                {
+                    loadCts.Dispose();
+                    loadCts = null;
+                }
             }
         }
 
