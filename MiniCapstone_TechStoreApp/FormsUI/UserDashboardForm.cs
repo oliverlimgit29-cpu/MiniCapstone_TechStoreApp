@@ -16,15 +16,115 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private bool _productsLoaded;
         private List<ProductDB> _allProducts = new List<ProductDB>();
         private FormNavigator navigator;
-
+        private UserProductDetails _embeddedDetailsForm; // ---> ADDED: Tracks the detail form hosted inside pnlProductDetails
 
         public UserDashboardForm(FormNavigator navigator)
         {
             InitializeComponent();
+            InitializeDetailsPanel(); // ---> ADDED: Keeps pnlProductDetails hidden initially
             DisplayLoggedInUser();
             WireUpFilterCheckboxes();
             WireUpSearchControls();
+            this.VisibleChanged += UserDashboardForm_VisibleChanged;
             this.navigator = navigator;
+        }
+
+        // ==========================================
+        // SIDE PRODUCT DETAILS PANEL
+        // ==========================================
+
+        private void InitializeDetailsPanel() // ---> ADDED
+        {
+            if (pnlProductDetails != null)
+            {
+                pnlProductDetails.Dock = DockStyle.Right;
+                pnlProductDetails.Visible = false;
+            }
+
+            if (flpProducts != null)
+            {
+                flpProducts.Dock = DockStyle.Fill;
+            }
+        }
+
+        private void ShowProductDetailsInPanel(ProductDB product) // ---> ADDED
+        {
+            if (product == null || pnlProductDetails == null)
+            {
+                return;
+            }
+
+            CloseEmbeddedDetailsForm(hidePanel: false);
+
+            // Give the drawer a comfortable width (e.g., 480px or 38% of available width)
+            int targetWidth = Math.Max(460, (int)(this.ClientSize.Width * 0.38));
+            pnlProductDetails.Width = Math.Min(targetWidth, Math.Max(460, this.ClientSize.Width - 260));
+
+            UserProductDetails detailsForm = new UserProductDetails(product)
+            {
+                TopLevel = false,
+                FormBorderStyle = FormBorderStyle.None,
+                Dock = DockStyle.Fill
+            };
+
+            detailsForm.FormClosing += EmbeddedDetailsForm_FormClosing;
+            _embeddedDetailsForm = detailsForm;
+
+            pnlProductDetails.Controls.Clear();
+            pnlProductDetails.Controls.Add(detailsForm);
+            pnlProductDetails.Dock = DockStyle.Right;
+            pnlProductDetails.Visible = true;
+            pnlProductDetails.SendToBack(); // ---> CHANGED: Claims Right dock space before Fill
+
+            if (flpProducts != null)
+            {
+                flpProducts.Dock = DockStyle.Fill;
+            }
+
+            if (panel1 != null)
+            {
+                panel1.Dock = DockStyle.Top;
+                panel1.SendToBack(); // Docks Top first so pnlProductDetails stays below the header
+            }
+
+            detailsForm.Show();
+        }
+
+        private void EmbeddedDetailsForm_FormClosing(object sender, FormClosingEventArgs e) // ---> ADDED
+        {
+            // Keep the embedded instance alive long enough to dispose cleanly after hiding the panel
+            if (e.CloseReason == CloseReason.UserClosing)
+            {
+                BeginInvoke(new Action(() => CloseEmbeddedDetailsForm(hidePanel: true)));
+            }
+        }
+
+        private void CloseEmbeddedDetailsForm(bool hidePanel) // ---> ADDED
+        {
+            if (_embeddedDetailsForm != null)
+            {
+                _embeddedDetailsForm.FormClosing -= EmbeddedDetailsForm_FormClosing;
+                if (!_embeddedDetailsForm.IsDisposed)
+                {
+                    _embeddedDetailsForm.Close();
+                    _embeddedDetailsForm.Dispose();
+                }
+                _embeddedDetailsForm = null;
+            }
+
+            if (pnlProductDetails != null)
+            {
+                pnlProductDetails.Controls.Clear();
+                if (hidePanel)
+                {
+                    pnlProductDetails.Visible = false;
+                }
+            }
+
+            if (flpProducts != null)
+            {
+                flpProducts.Dock = DockStyle.Fill;
+            }
         }
 
         // ==========================================
@@ -38,6 +138,18 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             if (!string.IsNullOrWhiteSpace(username))
             {
                 btnUser.Text = "       " + username;
+            }
+            else
+            {
+                btnUser.Text = "       Account";
+            }
+        }
+
+        private void UserDashboardForm_VisibleChanged(object sender, EventArgs e)
+        {
+            if (this.Visible)
+            {
+                DisplayLoggedInUser();
             }
         }
 
@@ -98,7 +210,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void ApplyFilters()
         {
-            // ---> ADDED: Exception handling
             try
             {
                 if (_allProducts == null)
@@ -157,7 +268,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 RenderProducts(filtered.ToList());
             }
-            // ---> ADDED: Catches errors during searching and filtering
             catch (Exception ex)
             {
                 MessageBox.Show(
@@ -171,6 +281,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         // ==========================================
         // PRODUCT LOADING AND DISPLAY
         // ==========================================
+
 
         protected override async void OnShown(EventArgs e)
         {
@@ -193,8 +304,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     .Find(p => p.IsActive)
                     .ToListAsync();
 
-                MessageBox.Show("Products loaded: " + _allProducts.Count);
-
                 ApplyFilters();
             }
             catch (Exception ex)
@@ -209,20 +318,19 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void RenderProducts(IEnumerable<ProductDB> products)
         {
-            // ---> ADDED: Exception handling
             flpProducts.SuspendLayout();
 
             try
             {
                 flpProducts.Visible = true;
-                flpProducts.BringToFront();
+                flpProducts.Dock = DockStyle.Fill;
 
                 flpProducts.Controls.Clear();
 
                 foreach (ProductDB product in products)
                 {
                     ProductCard card = new ProductCard();
-                    card.Margin = new Padding(8);
+                    card.Margin = new Padding(13);
                     card.BindProduct(product);
                     card.AddToCartClicked += OnProductAddToCartClicked;
                     card.ViewProductClicked += OnProductViewClicked;
@@ -230,7 +338,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     flpProducts.Controls.Add(card);
                 }
             }
-            // ---> ADDED: Catches errors during product card creation
             catch (Exception ex)
             {
                 MessageBox.Show(
@@ -241,7 +348,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             finally
             {
-                // ---> ADDED: Ensures layout updates resume even if an error occurs
                 flpProducts.ResumeLayout();
             }
         }
@@ -250,7 +356,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         // PRODUCT CARD EVENTS
         // ==========================================
 
-        private async void OnProductAddToCartClicked(object sender, ProductDB product) // ---> CHANGED: added async for await calls
+        private async void OnProductAddToCartClicked(object sender, ProductDB product)
         {
             try
             {
@@ -311,9 +417,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 }
                 else
                 {
-                    if (cart.Items == null) // ---> CHANGED: C# 7.3 compatible null check instead of ??=
+                    if (cart.Items == null)
                     {
-                        cart.Items = new List<CartItemDB>(); // ---> ADDED
+                        cart.Items = new List<CartItemDB>();
                     }
 
                     CartItemDB existingItem = cart.Items.FirstOrDefault(i => i.ProductId == product.Id);
@@ -366,7 +472,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
         }
 
-        private void OnProductViewClicked(object sender, ProductDB product)
+        private void OnProductViewClicked(object sender, ProductDB product) // ---> CHANGED: Opens inside pnlProductDetails on the right instead of a separate window
         {
             try
             {
@@ -375,24 +481,41 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     return;
                 }
 
-                UserProductDetails detailsForm = new UserProductDetails(product); // ---> CHANGED: passes clicked product
-
-                detailsForm.FormClosed += (s, args) =>
-                {
-                    this.Show();
-                };
-
-                this.Hide();
-                detailsForm.Show();
+                ShowProductDetailsInPanel(product);
             }
             catch (Exception ex)
             {
-                this.Show();
+                CloseEmbeddedDetailsForm(hidePanel: true);
                 MessageBox.Show(
                     "Error opening product details: " + ex.Message,
                     "Product Details Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+        }
+
+        // =========================================
+        // Control
+        // ==========================================
+
+        private void UncheckAllCheckBoxes(Control parent)
+        {
+            if (parent == null)
+            {
+                return;
+            }
+
+            foreach (Control ctrl in parent.Controls)
+            {
+                if (ctrl is CheckBox cb)
+                {
+                    cb.Checked = false;
+                }
+
+                if (ctrl.HasChildren)
+                {
+                    UncheckAllCheckBoxes(ctrl);
+                }
             }
         }
 
@@ -402,7 +525,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void btnCart_Click(object sender, EventArgs e)
         {
-            // ---> ADDED: Exception handling
             try
             {
                 UserCart cartForm = new UserCart();
@@ -417,7 +539,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             catch (Exception ex)
             {
-                this.Show(); // ---> ADDED: Restores dashboard if navigation fails
+                this.Show();
 
                 MessageBox.Show(
                     "Error opening cart: " + ex.Message,
@@ -425,11 +547,16 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+            finally
+            {
+                txtSearchBar.Text = string.Empty;
+                UncheckAllCheckBoxes(this);
+                CloseEmbeddedDetailsForm(hidePanel: true); // ---> ADDED: Closes the product details panel when navigating away
+            }
         }
 
         private void btnUser_Click(object sender, EventArgs e)
         {
-            // ---> ADDED: Exception handling
             try
             {
                 UserProfile profileForm = new UserProfile();
@@ -445,13 +572,19 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             catch (Exception ex)
             {
-                this.Show(); // ---> ADDED: Restores dashboard if navigation fails
+                this.Show();
 
                 MessageBox.Show(
                     "Error opening user profile: " + ex.Message,
                     "Navigation Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+            finally
+            {
+                txtSearchBar.Text = string.Empty;
+                UncheckAllCheckBoxes(this);
+                CloseEmbeddedDetailsForm(hidePanel: true);
             }
         }
 
@@ -470,15 +603,15 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             if (result == DialogResult.Yes)
             {
-                // Clear logged-in user
+                CloseEmbeddedDetailsForm(hidePanel: true); // ---> ADDED
                 UserSession.Logout();
-
                 navigator.ShowLogin();
             }
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
+            CloseEmbeddedDetailsForm(hidePanel: true); // ---> ADDED
             UserSession.Logout();
             Close();
         }

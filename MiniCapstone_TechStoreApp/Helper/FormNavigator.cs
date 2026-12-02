@@ -16,6 +16,7 @@ namespace MiniCapstone_TechStoreApp.Helper
         public LoginForm LoginForm { get; private set; }
         public AdminDashboardForm AdminDashboard { get; private set; }
         public UserDashboardForm UserDashboard { get; private set; }
+        public ForgotPassword ForgotPasswordForm { get; private set; }
 
         private Form[] allForms;
         private bool exitRequested = false;
@@ -27,6 +28,7 @@ namespace MiniCapstone_TechStoreApp.Helper
             LoginForm = new LoginForm(services, this);
             AdminDashboard = new AdminDashboardForm(services, this);
             UserDashboard = new UserDashboardForm(this);
+            ForgotPasswordForm = new ForgotPassword(services, this);
 
             allForms = new Form[]
             {
@@ -34,7 +36,8 @@ namespace MiniCapstone_TechStoreApp.Helper
             VerifyEmailForm,
             LoginForm,
             AdminDashboard,
-            UserDashboard
+            UserDashboard,
+            ForgotPasswordForm
             };
 
             foreach (Form form in allForms)
@@ -81,6 +84,11 @@ namespace MiniCapstone_TechStoreApp.Helper
                 ShowOnly(AdminDashboard);
             else
                 ShowOnly(UserDashboard);
+        }
+
+        public void ForgotPassword()
+        {
+            ShowOnly(ForgotPasswordForm);
         }
 
         private void Form_FormClosing(object sender, FormClosingEventArgs e)

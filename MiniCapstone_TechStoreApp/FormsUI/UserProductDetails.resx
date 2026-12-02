@@ -117,41 +117,4 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="btnAddCart.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAATFJREFUSEvt
-        lbFKA0EQhvMOYisIYpEyXTrBwkpBYvpUgp3iAygoWNqlsfANLBSEYJEurS8g2NuIhWD3yYb/js2/d9kz
-        phI/GG6Zf2Z2d/b2rtX6pwnAISnnHrcwwA4wXrK1fZ4S4Ma3swCnXrcEOFbQrms5gJ5yt10rAToKunQt
-        B3Cr3BXXZgC+gCf35wCegRf3J+igPtyfA/gE7tyfAFxpqxuu1QF0lZN/xYE9BR+4VgdwpJx91xKAVQVf
-        uFYHcK2cddcqCYcFPIQtN7THRgccADa1mp+S739ArxvuXwpRL0fa+pnMx7XmNWfQHfgtfa+bEF37YsIT
-        01+jgoFurGdR0ljj6Wc40rakh2cxnt8aR/2cTlJVAHiTP/A+9x9QhVZWtGkIrJneBybAPTCItb/DNxjN
-        vjeLItDzAAAAAElFTkSuQmCC
-</value>
-  </data>
-  <data name="btnReturn.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAaJJREFUSEvF
-        1c+LjXEUx/ExJEKWSinJhoWUP4AsWJHFlLK3UsqPhf9AytRka6VmachOfsQkWVvQIAtZkBQbjMRL5+lc
-        vvfM6N64N++6dZ/v53PO+T7fc57nmZj4n2AVbuBm1UYCZiRV+2cw1Us+8gLYgU9jKYD1eJF5z4yjwFzm
-        vJrXPe7jOqbz+NbV2IHgbCZbiDvJtXtNkZavMV04WPMsC/biBz5HD4q2BluwG0cwW3p0MUa6jekDm/Eu
-        zUervhxYi5P4knGPsLH6OjCfppmqDQJb8TDj48gmqydMD/ANx6s2DDl5L7PIdNXDsAnv0zBV9WHALixm
-        jm1VD8M+fM/m9TV5WHApC5yvWkczps+xIdeiP7GzN3iSx3kF53C4bSz2ZPxrrOhL3gPX0jSX14OIu46i
-        J7AaT3P9QM3dETvHszSdbhLFEcZvP47hFC7jQ+OJnd/K/7M19y+wMx+4ePA6qqcHVuIQ7v6u07FQvX38
-        zesaF5qQV1VfQjMVwxaYxOMMeVv1JTSfzNtV+xPNK/5j1UYCtmeBxaqNjBzbO3V9LPwErry5i3kV7ngA
-        AAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="btnFeedback.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAXRJREFUSEvt
-        0z1rVAEQheFEIVYWLkSL1H78CCViIcFKO0ExhZ2IhbYGQwSrFDaCKSwWBP9AmhQBRRDt0opFbJQUkiIx
-        Fon6hIFZuQ43uHct9YVb7Jkz51xmd8fG/jMs6GEJ60YndiOjV/OjoJ+md3iI+Y5P7MRu0K/5UfAZr6ve
-        lcjAp6rH4CcWqt4E9/Co6k0iI7KqHoNgvuoDcCY9wek6H5DnUvUDC3AEp/ACu/iG56lNtPiHL8CdPN2A
-        J7jV+Byz22WnU8EFfMVH3MR46tdSi9l02Rm+IPXz2MZyQ1vBFs7+7h6hIMAHvMRjLOIV3ldf0LkAx3LW
-        xtEWf+eCE/iONziZP9e3qR1v8R9YsIOnVe9KZERW1WOwhi+YwaE6/xM4jEuZsVbnYbiCvcZ9f+Bq8VzH
-        ZsPTRmRcbu79AlOYxYM0z6Ue38Nyas/yzvWJndidqrmtZNh93Mi33sDF6huZvOXgHPHHmqyevwLnsIq7
-        dfZvsQ8xfOBgLR8riQAAAABJRU5ErkJggg==
-</value>
-  </data>
 </root>

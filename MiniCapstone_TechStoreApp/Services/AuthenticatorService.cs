@@ -147,5 +147,22 @@ namespace MiniCapstone_TechStoreApp.Services
 
             return user;
         }
+
+
+        public async Task SendForgotPasswordCodeAsync(string email)
+        {
+            email = NormalizeEmail(email);
+
+            // Check if the email belongs to an existing account.
+            if (!await EmailExistsAsync(email))
+            {
+                throw new Exception("No account is registered with this email address.");
+            }
+
+            // Generate and send the verification code.
+            await verificationService.SendCodeAsync(email);
+        }
+
+
     }
 }

@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.pnlLogin = new ReaLTaiizor.Controls.Panel();
+            this.linkLblForgotPassword = new ReaLTaiizor.Controls.DungeonLinkLabel();
             this.dungeonLabel1 = new ReaLTaiizor.Controls.DungeonLabel();
             this.txtUsername = new ReaLTaiizor.Controls.DungeonTextBox();
             this.txtPassword = new ReaLTaiizor.Controls.DungeonTextBox();
@@ -45,6 +46,7 @@
             // pnlLogin
             // 
             this.pnlLogin.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.pnlLogin.Controls.Add(this.linkLblForgotPassword);
             this.pnlLogin.Controls.Add(this.dungeonLabel1);
             this.pnlLogin.Controls.Add(this.txtUsername);
             this.pnlLogin.Controls.Add(this.txtPassword);
@@ -61,6 +63,24 @@
             this.pnlLogin.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlLogin.TabIndex = 10;
             this.pnlLogin.Text = "panel1";
+            // 
+            // linkLblForgotPassword
+            // 
+            this.linkLblForgotPassword.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.linkLblForgotPassword.AutoSize = true;
+            this.linkLblForgotPassword.BackColor = System.Drawing.Color.Transparent;
+            this.linkLblForgotPassword.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.linkLblForgotPassword.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
+            this.linkLblForgotPassword.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.linkLblForgotPassword.Location = new System.Drawing.Point(167, 364);
+            this.linkLblForgotPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.linkLblForgotPassword.Name = "linkLblForgotPassword";
+            this.linkLblForgotPassword.Size = new System.Drawing.Size(160, 25);
+            this.linkLblForgotPassword.TabIndex = 9;
+            this.linkLblForgotPassword.TabStop = true;
+            this.linkLblForgotPassword.Text = "Forgot Password?";
+            this.linkLblForgotPassword.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(119)))), ((int)(((byte)(70)))));
+            this.linkLblForgotPassword.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLblForgotPassword_LinkClicked);
             // 
             // dungeonLabel1
             // 
@@ -243,6 +263,7 @@
         private ReaLTaiizor.Controls.DungeonLinkLabel linkLblRegister;
         private ReaLTaiizor.Forms.AirForm airForm1;
         private ReaLTaiizor.Controls.ParrotControlEllipse parrotControlEllipse1;
+        private ReaLTaiizor.Controls.DungeonLinkLabel linkLblForgotPassword;
     }
 }
 
