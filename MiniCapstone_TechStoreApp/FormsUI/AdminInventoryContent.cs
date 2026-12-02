@@ -537,7 +537,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     continue;
 
                 int stock = Convert.ToInt32(
-                    row.Cells["StockQuantity"].Value);
+                    row.Cells["Stock"].Value);
 
                 activeProducts++;
 

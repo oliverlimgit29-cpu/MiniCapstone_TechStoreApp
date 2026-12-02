@@ -19,6 +19,10 @@ namespace MiniCapstone_TechStoreApp.Models
         [BsonRepresentation(BsonType.ObjectId)]
         public string BuyerId { get; set; }
 
+        public string ShippingAddress { get; set; }
+
+        public decimal ShippingFee { get; set; }
+
         public List<OrderItemDB> Items { get; set; }
 
         [BsonRepresentation(BsonType.Decimal128)]
@@ -32,10 +36,9 @@ namespace MiniCapstone_TechStoreApp.Models
 
         public DiscountSnapshotDB DiscountSnapshot { get; set; }
 
-        public string OrderStatus { get; set; }
-
+        public string PaymentMethod { get; set; }
         public string PaymentStatus { get; set; }
-
+        public string OrderStatus { get; set; }
         public DateTime CreatedAt { get; set; }
 
         public DateTime UpdatedAt { get; set; }
@@ -51,6 +54,7 @@ namespace MiniCapstone_TechStoreApp.Models
         public string SKU { get; set; }
 
         public string Category { get; set; }
+        public string Brand { get; set; }
 
         public BsonDocument Specifications { get; set; }
 

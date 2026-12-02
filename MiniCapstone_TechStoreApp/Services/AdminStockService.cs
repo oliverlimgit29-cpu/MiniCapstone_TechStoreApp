@@ -219,12 +219,10 @@ namespace MiniCapstone_TechStoreApp.Services
                     sku = "N/A";
                 }
 
-                if (string.IsNullOrWhiteSpace(item.OrderReferenceId))
-                {
-                    orderReferenceID = "N/A";
-                }
-                else if (!orderNumberByID.TryGetValue(
-                    item.OrderReferenceId, out orderReferenceID))
+                if (string.IsNullOrWhiteSpace(item.OrderReferenceId) ||
+                    !orderNumberByID.TryGetValue(
+                    item.OrderReferenceId, out orderReferenceID)
+                    )
                 {
                     orderReferenceID = "N/A";
                 }

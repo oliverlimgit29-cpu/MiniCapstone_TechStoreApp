@@ -27,7 +27,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             SetFormEnabled(false);
             sidebarNavigator.SetActiveButton(btnDashboard);
 
-            OpenChildForm(new AdminDashboardContent());
+            OpenChildForm(new AdminDashboardContent(services));
 
             SetFormEnabled(true);
         }
@@ -69,7 +69,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             SetFormEnabled(false);
             sidebarNavigator.SetActiveButton(btnDashboard);
 
-            OpenChildForm(new AdminDashboardContent());
+            OpenChildForm(new AdminDashboardContent(services));
 
             
             SetFormEnabled(true);
