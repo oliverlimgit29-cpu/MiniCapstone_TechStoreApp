@@ -443,6 +443,21 @@
   <ItemGroup>
     <None Include="Resources\ordericon-removebg-preview.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Screenshot 2026-12-02 161225.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logo%28techyshopy%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Logo%28TechyShop2%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Logo circle%28TechyShopy%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Logo circle%28TechyShopy%29 %281%29.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

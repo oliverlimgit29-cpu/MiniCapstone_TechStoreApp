@@ -73,6 +73,46 @@ namespace MiniCapstone_TechStoreApp.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Logo_circle_TechyShopy_ {
+            get {
+                object obj = ResourceManager.GetObject("Logo circle(TechyShopy)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Logo_circle_TechyShopy___1_ {
+            get {
+                object obj = ResourceManager.GetObject("Logo circle(TechyShopy) (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Logo_TechyShop2_ {
+            get {
+                object obj = ResourceManager.GetObject("Logo(TechyShop2)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap logo_techyshopy_ {
+            get {
+                object obj = ResourceManager.GetObject("logo(techyshopy)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Mentahan_foto_removebg_preview {
             get {
                 object obj = ResourceManager.GetObject("Mentahan_foto-removebg-preview", resourceCulture);
@@ -96,6 +136,16 @@ namespace MiniCapstone_TechStoreApp.Properties {
         internal static System.Drawing.Bitmap pngtree_positive_feedback_line_icon_vector_png_image_1885964 {
             get {
                 object obj = ResourceManager.GetObject("pngtree-positive-feedback-line-icon-vector-png-image_1885964", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_12_02_161225 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot 2026-12-02 161225", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
