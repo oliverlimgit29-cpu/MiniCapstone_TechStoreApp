@@ -21,6 +21,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     {
         private readonly AdminInventoryService adminInventoryService;
         private readonly AdminProductService adminProductService;
+        private readonly AdminStockService adminStockService;
         private List<ProductDB> allProducts = new List<ProductDB>();
         private ServiceHelper services;
 
@@ -37,6 +38,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.services = services;
             adminInventoryService = services.AdminInventoryService;
             adminProductService = services.AdminProductService;
+            adminStockService = services.AdminStockService;
 
         }
 
@@ -143,6 +145,19 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                     row.Cells["IsActive"].Value = p.IsActive;
 
+                    if (stockStatus == "Out of Stock")
+                    {
+                        row.Cells["Status"].Style.ForeColor = Color.Red;
+                    } 
+                    else if (stockStatus == "Low Stock")
+                    {
+                        row.Cells["Status"].Style.ForeColor = Color.Yellow;
+                    }
+                    else if (stockStatus == "In Stock")
+                    {
+                        row.Cells["Status"].Style.ForeColor = Color.Green;
+                    }
+
                     if (!p.IsActive)
                     {
                         row.DefaultCellStyle.BackColor = Color.LightGray;
@@ -159,9 +174,17 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     row.Cells["Price"].Value = p.Price;
                     row.Cells["Stock"].Value = p.StockQuantity;
                     row.Cells["Status"].Value = stockStatus;
-                    row.Cells["Actions"].Value = "Edit";
-                    row.Cells["ManageStock"].Value = "Manage Stock";
+                    row.Cells["Actions"].Value = "🖉";
+                    row.Cells["ManageStock"].Value = "📦";
                     row.Cells["ArchiveRestoreProduct"].Value = p.IsActive ? "🗑️" : "↩";
+
+                    row.Cells["Actions"].ToolTipText = "Edit Product";
+                    row.Cells["ManageStock"].ToolTipText = "Manage Stock";
+                    row.Cells["ArchiveRestoreProduct"].ToolTipText = p.IsActive
+                        ? "Archive Product"
+                        : "Restore Product";
+
+
                     row.Tag = p.Id;
                 }
             }
@@ -178,7 +201,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 if (!isClosing && !IsDisposed)
                 {
                     MessageBox.Show(
-                        "Failed to load products: " + ex.Message
+                        "Failed to load products: " + ex.Message,
+                        "Inventory Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
                     );
                 }
             }
@@ -213,10 +239,90 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             DisplayProducts(filteredProducts);
         }
 
+        private async Task LoadStockHistoryAsync()
+        {
+            if (isLoading || isClosing)
+                return;
+
+            isLoading = true;
+
+            loadCts = new CancellationTokenSource();
+            CancellationToken token = loadCts.Token;
+
+            try
+            {
+                List<AdminStockHistoryRow> history = await adminStockService.GetStockHistoryAsync();
+
+                if (token.IsCancellationRequested ||
+                    IsDisposed ||
+                    Disposing ||
+                    !IsHandleCreated)
+                    return;
+
+                dgvStockHistory.Rows.Clear();
+
+                foreach (AdminStockHistoryRow item in history)
+                {
+                    if (token.IsCancellationRequested ||
+                   IsDisposed ||
+                   Disposing)
+                        return;
+
+                    int rowIndex = dgvStockHistory.Rows.Add();
+                    DataGridViewRow row = dgvStockHistory.Rows[rowIndex];
+
+                    
+
+                    row.Cells["Date"].Value = item.Date.ToString("MMM dd, yyyy hh:mm tt");
+
+                    // The designer's existing Product column is relabeled SKU.
+                    row.Cells["SKUStock"].Value = item.SKU;
+                    row.Cells["Type"].Value = item.Type;
+                    row.Cells["OrderReferenceID"].Value = item.OrderReferenceID;
+                    row.Cells["Quantity"].Value = item.QuantityChanged > 0
+                        ? "+" + item.QuantityChanged
+                        : item.QuantityChanged.ToString();
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Expected when the form closes
+            }
+            catch (ObjectDisposedException)
+            {
+                // The form or its controls were disposed
+            }
+            catch (Exception ex)
+            {
+                if (!isClosing && !IsDisposed)
+                {
+                    MessageBox.Show(
+                        "Failed to load stock history: " + ex.Message,
+                        "Stock History Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            finally
+            {
+                isLoading = false;
+
+                if (loadCts != null)
+                {
+                    loadCts.Dispose();
+                    loadCts = null;
+                }
+            }
+        }
+
         private async void AdminInventoryContent_Load(object sender, EventArgs e)
         {
-            await LoadProductsAsync();
             InitializeFilters();
+            
+            await LoadProductsAsync();
+            await LoadStockHistoryAsync();
+
+            CountProductStock();
         }
 
         private void filterOrSearchChange(object sender, EventArgs e)
@@ -233,6 +339,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 if (result == DialogResult.OK)
                 {
                     await LoadProductsAsync();
+                    CountProductStock();
                 }
             }
         }
@@ -274,6 +381,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                             MessageBox.Show("Product restored successfully.");
 
                             await LoadProductsAsync();
+                            CountProductStock();
                         }
                     }
                     catch (Exception ex)
@@ -306,12 +414,82 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                         MessageBox.Show("Product archived successfully.");
 
                         await LoadProductsAsync();
+                        CountProductStock();
                     }
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show("Failed to archive product: " + ex.Message);
                 }
+            }
+
+            if (columnName == "ManageStock")
+            {
+                try
+                {
+                    dgvInventory.Enabled = false;
+
+                    ProductDB product =
+                        await adminProductService.GetProductByIdAsync(productId);
+
+                    if (product == null)
+                    {
+                        MessageBox.Show(
+                            "Product not found.",
+                            "Manage Stock",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    if (!product.IsActive)
+                    {
+                        MessageBox.Show(
+                            "This product has been archived and cannot be adjusted.",
+                            "Manage Stock",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    using (AdminInvetoryManageStock form =
+                        new AdminInvetoryManageStock(
+                            adminStockService,
+                            product.Id,
+                            product.SKU,
+                            product.ProductName,
+                            product.Category,
+                            product.Brand,
+                            product.StockQuantity))
+                    {
+                        DialogResult result = form.ShowDialog(this);
+
+                        if (result == DialogResult.OK)
+                        {
+                            // Refresh product quantities and stock status.
+                            await LoadProductsAsync();
+
+                            // Refresh the stock history table.
+                            await LoadStockHistoryAsync();
+                            CountProductStock();
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        "Failed to open Manage Stock: " + ex.Message,
+                        "Manage Stock Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+                finally
+                {
+                    if (!IsDisposed)
+                        dgvInventory.Enabled = true;
+                }
+
+                return;
             }
 
             if (columnName == "Actions")
@@ -333,33 +511,46 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     if (result == DialogResult.OK)
                     {
                         await LoadProductsAsync();
+                        CountProductStock();
                     }
                 }
                 dgvInventory.Enabled = true;
             }
 
         }
-        //private void btnConvertImage_Click(object sender, EventArgs e)
-        //{
-        //    if (picProduct.Image == null)
-        //    {
-        //        MessageBox.Show("Please select an image first.");
-        //        return;
-        //    }
 
-        //    using (MemoryStream ms = new MemoryStream())
-        //    {
-        //        picProduct.Image.Save(
-        //            ms,
-        //            System.Drawing.Imaging.ImageFormat.Png
-        //        );
+        private void CountProductStock()
+        {
+            int activeProducts = 0;
+            int lowStock = 0;
+            int outOfStock = 0;
 
-        //        string base64 = Convert.ToBase64String(ms.ToArray());
+            foreach (DataGridViewRow row in dgvInventory.Rows)
+            {
+                if (row.IsNewRow)
+                    continue;
 
-        //        Clipboard.SetText(base64);
+                bool isActive = Convert.ToBoolean(
+                    row.Cells["IsActive"].Value);
 
-        //        MessageBox.Show("Base64 image copied to clipboard!");
-        //    }
-        //}
+                if (!isActive)
+                    continue;
+
+                int stock = Convert.ToInt32(
+                    row.Cells["Stock"].Value);
+
+                activeProducts++;
+
+                if (stock <= 0)
+                    outOfStock++;
+                else if (stock <= 5)
+                    lowStock++;
+            }
+
+            lblActiveProducts.Text = activeProducts.ToString();
+            lblLowStock.Text = lowStock.ToString();
+            lblOutOfStock.Text = outOfStock.ToString();
+        }
+
     }
 }
