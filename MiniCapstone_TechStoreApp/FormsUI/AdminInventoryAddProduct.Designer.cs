@@ -462,7 +462,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.btnSaveProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSaveProduct.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnSaveProduct.ForeColor = System.Drawing.Color.White;
-            this.btnSaveProduct.Location = new System.Drawing.Point(918, 650);
+            this.btnSaveProduct.Location = new System.Drawing.Point(780, 650);
             this.btnSaveProduct.Name = "btnSaveProduct";
             this.btnSaveProduct.Size = new System.Drawing.Size(112, 44);
             this.btnSaveProduct.TabIndex = 26;
@@ -478,7 +478,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(45)))), ((int)(((byte)(65)))));
-            this.btnCancel.Location = new System.Drawing.Point(780, 650);
+            this.btnCancel.Location = new System.Drawing.Point(920, 650);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(112, 44);
             this.btnCancel.TabIndex = 25;
