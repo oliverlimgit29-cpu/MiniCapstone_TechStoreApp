@@ -34,7 +34,9 @@
             this.lblPrice = new System.Windows.Forms.Label();
             this.lblRating = new System.Windows.Forms.Label();
             this.btnViewProduct = new System.Windows.Forms.Button();
+            this.panel1 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.pbProduct)).BeginInit();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // pbProduct
@@ -50,7 +52,7 @@
             // lblProductName
             // 
             this.lblProductName.AutoSize = true;
-            this.lblProductName.Location = new System.Drawing.Point(20, 123);
+            this.lblProductName.Location = new System.Drawing.Point(3, 4);
             this.lblProductName.Name = "lblProductName";
             this.lblProductName.Size = new System.Drawing.Size(44, 16);
             this.lblProductName.TabIndex = 1;
@@ -68,7 +70,7 @@
             // lblPrice
             // 
             this.lblPrice.AutoSize = true;
-            this.lblPrice.Location = new System.Drawing.Point(20, 156);
+            this.lblPrice.Location = new System.Drawing.Point(3, 42);
             this.lblPrice.Name = "lblPrice";
             this.lblPrice.Size = new System.Drawing.Size(38, 16);
             this.lblPrice.TabIndex = 5;
@@ -77,7 +79,7 @@
             // lblRating
             // 
             this.lblRating.AutoSize = true;
-            this.lblRating.Location = new System.Drawing.Point(20, 189);
+            this.lblRating.Location = new System.Drawing.Point(3, 80);
             this.lblRating.Name = "lblRating";
             this.lblRating.Size = new System.Drawing.Size(46, 16);
             this.lblRating.TabIndex = 6;
@@ -93,24 +95,33 @@
             this.btnViewProduct.UseVisualStyleBackColor = true;
             this.btnViewProduct.Click += new System.EventHandler(this.btnViewProduct_Click);
             // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.lblProductName);
+            this.panel1.Controls.Add(this.lblPrice);
+            this.panel1.Controls.Add(this.lblRating);
+            this.panel1.Location = new System.Drawing.Point(14, 107);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(133, 100);
+            this.panel1.TabIndex = 8;
+            // 
             // ProductCard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Controls.Add(this.panel1);
             this.Controls.Add(this.btnViewProduct);
-            this.Controls.Add(this.lblRating);
-            this.Controls.Add(this.lblPrice);
             this.Controls.Add(this.btnAddToCart);
-            this.Controls.Add(this.lblProductName);
             this.Controls.Add(this.pbProduct);
             this.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.Name = "ProductCard";
             this.Padding = new System.Windows.Forms.Padding(8);
             this.Size = new System.Drawing.Size(178, 243);
             ((System.ComponentModel.ISupportInitialize)(this.pbProduct)).EndInit();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -122,5 +133,6 @@
         private System.Windows.Forms.Label lblPrice;
         private System.Windows.Forms.Label lblRating;
         private System.Windows.Forms.Button btnViewProduct;
+        private System.Windows.Forms.Panel panel1;
     }
 }

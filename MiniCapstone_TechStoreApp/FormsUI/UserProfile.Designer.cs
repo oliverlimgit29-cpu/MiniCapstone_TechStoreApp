@@ -45,8 +45,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private System.Windows.Forms.DataGridViewTextBoxColumn colOrderStatus;
         private System.Windows.Forms.DataGridViewButtonColumn colViewDetails;
 
-        private System.Windows.Forms.Button btnReturn;
-
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -65,6 +63,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblUserName = new System.Windows.Forms.Label();
             this.lblEmail = new System.Windows.Forms.Label();
             this.pnlAddress = new System.Windows.Forms.Panel();
+            this.btnSelectAddress = new System.Windows.Forms.Button();
             this.lblAddressTitle = new System.Windows.Forms.Label();
             this.lblAddress = new System.Windows.Forms.Label();
             this.txtAddress = new System.Windows.Forms.TextBox();
@@ -79,6 +78,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.txtConfirmPassword = new System.Windows.Forms.TextBox();
             this.btnChangePassword = new System.Windows.Forms.Button();
             this.pnlOrders = new System.Windows.Forms.Panel();
+            this.btnReturn = new System.Windows.Forms.Button();
             this.lblOrderTitle = new System.Windows.Forms.Label();
             this.txtSearchOrder = new System.Windows.Forms.TextBox();
             this.cbOrderStatus = new System.Windows.Forms.ComboBox();
@@ -90,7 +90,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.colOrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colViewDetails = new System.Windows.Forms.DataGridViewButtonColumn();
             this.lblPageTitle = new System.Windows.Forms.Label();
-            this.btnReturn = new System.Windows.Forms.Button();
             this.pnlTop.SuspendLayout();
             this.pnlAccount.SuspendLayout();
             this.pnlAddress.SuspendLayout();
@@ -128,61 +127,80 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             // 
             // lblAccountTitle
             // 
+            this.lblAccountTitle.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblAccountTitle.AutoSize = true;
             this.lblAccountTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblAccountTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(85)))), ((int)(((byte)(130)))));
             this.lblAccountTitle.Location = new System.Drawing.Point(17, 15);
             this.lblAccountTitle.Name = "lblAccountTitle";
-            this.lblAccountTitle.Size = new System.Drawing.Size(169, 21);
+            this.lblAccountTitle.Size = new System.Drawing.Size(209, 28);
             this.lblAccountTitle.TabIndex = 0;
             this.lblAccountTitle.Text = "Account Information";
             // 
             // lblUserNameTitle
             // 
+            this.lblUserNameTitle.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblUserNameTitle.AutoSize = true;
             this.lblUserNameTitle.ForeColor = System.Drawing.Color.Gray;
             this.lblUserNameTitle.Location = new System.Drawing.Point(20, 65);
             this.lblUserNameTitle.Name = "lblUserNameTitle";
-            this.lblUserNameTitle.Size = new System.Drawing.Size(60, 15);
+            this.lblUserNameTitle.Size = new System.Drawing.Size(75, 20);
             this.lblUserNameTitle.TabIndex = 1;
             this.lblUserNameTitle.Text = "Username";
             // 
             // lblEmailTitle
             // 
+            this.lblEmailTitle.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblEmailTitle.AutoSize = true;
             this.lblEmailTitle.ForeColor = System.Drawing.Color.Gray;
             this.lblEmailTitle.Location = new System.Drawing.Point(20, 130);
             this.lblEmailTitle.Name = "lblEmailTitle";
-            this.lblEmailTitle.Size = new System.Drawing.Size(36, 15);
+            this.lblEmailTitle.Size = new System.Drawing.Size(46, 20);
             this.lblEmailTitle.TabIndex = 3;
             this.lblEmailTitle.Text = "Email";
             // 
             // lblUserName
             // 
+            this.lblUserName.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblUserName.AutoSize = true;
             this.lblUserName.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblUserName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
             this.lblUserName.Location = new System.Drawing.Point(20, 85);
             this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(80, 20);
+            this.lblUserName.Size = new System.Drawing.Size(101, 25);
             this.lblUserName.TabIndex = 2;
             this.lblUserName.Text = "Username";
             // 
             // lblEmail
             // 
+            this.lblEmail.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblEmail.AutoSize = true;
             this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
             this.lblEmail.Location = new System.Drawing.Point(20, 151);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(109, 19);
+            this.lblEmail.Size = new System.Drawing.Size(136, 23);
             this.lblEmail.TabIndex = 4;
             this.lblEmail.Text = "user@email.com";
             // 
             // pnlAddress
             // 
+            this.pnlAddress.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlAddress.BackColor = System.Drawing.Color.White;
             this.pnlAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlAddress.Controls.Add(this.btnSelectAddress);
             this.pnlAddress.Controls.Add(this.lblAddressTitle);
             this.pnlAddress.Controls.Add(this.lblAddress);
             this.pnlAddress.Controls.Add(this.txtAddress);
@@ -192,29 +210,55 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.pnlAddress.Size = new System.Drawing.Size(330, 220);
             this.pnlAddress.TabIndex = 1;
             // 
+            // btnSelectAddress
+            // 
+            this.btnSelectAddress.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnSelectAddress.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(115)))), ((int)(((byte)(170)))));
+            this.btnSelectAddress.FlatAppearance.BorderSize = 0;
+            this.btnSelectAddress.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSelectAddress.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnSelectAddress.ForeColor = System.Drawing.Color.White;
+            this.btnSelectAddress.Location = new System.Drawing.Point(20, 165);
+            this.btnSelectAddress.Name = "btnSelectAddress";
+            this.btnSelectAddress.Size = new System.Drawing.Size(125, 32);
+            this.btnSelectAddress.TabIndex = 4;
+            this.btnSelectAddress.Text = "Select Address";
+            this.btnSelectAddress.UseVisualStyleBackColor = false;
+            this.btnSelectAddress.Click += new System.EventHandler(this.btnSelectAddress_Click);
+            // 
             // lblAddressTitle
             // 
+            this.lblAddressTitle.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblAddressTitle.AutoSize = true;
             this.lblAddressTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblAddressTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(85)))), ((int)(((byte)(130)))));
             this.lblAddressTitle.Location = new System.Drawing.Point(17, 15);
             this.lblAddressTitle.Name = "lblAddressTitle";
-            this.lblAddressTitle.Size = new System.Drawing.Size(139, 21);
+            this.lblAddressTitle.Size = new System.Drawing.Size(173, 28);
             this.lblAddressTitle.TabIndex = 0;
             this.lblAddressTitle.Text = "Delivery Address";
             // 
             // lblAddress
             // 
+            this.lblAddress.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblAddress.AutoSize = true;
             this.lblAddress.ForeColor = System.Drawing.Color.Gray;
             this.lblAddress.Location = new System.Drawing.Point(20, 53);
             this.lblAddress.Name = "lblAddress";
-            this.lblAddress.Size = new System.Drawing.Size(88, 15);
+            this.lblAddress.Size = new System.Drawing.Size(113, 20);
             this.lblAddress.TabIndex = 1;
             this.lblAddress.Text = "Default address";
             // 
             // txtAddress
             // 
+            this.txtAddress.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtAddress.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
             this.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtAddress.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -227,6 +271,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             // 
             // btnSaveAddress
             // 
+            this.btnSaveAddress.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.btnSaveAddress.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(115)))), ((int)(((byte)(170)))));
             this.btnSaveAddress.FlatAppearance.BorderSize = 0;
             this.btnSaveAddress.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -238,9 +284,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.btnSaveAddress.TabIndex = 3;
             this.btnSaveAddress.Text = "Save Address";
             this.btnSaveAddress.UseVisualStyleBackColor = false;
+            this.btnSaveAddress.Click += new System.EventHandler(this.btnSaveAddress_Click);
             // 
             // pnlSecurity
             // 
+            this.pnlSecurity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlSecurity.BackColor = System.Drawing.Color.White;
             this.pnlSecurity.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlSecurity.Controls.Add(this.lblSecurityTitle);
@@ -258,68 +306,92 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             // 
             // lblSecurityTitle
             // 
+            this.lblSecurityTitle.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSecurityTitle.AutoSize = true;
             this.lblSecurityTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblSecurityTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(85)))), ((int)(((byte)(130)))));
             this.lblSecurityTitle.Location = new System.Drawing.Point(17, 15);
             this.lblSecurityTitle.Name = "lblSecurityTitle";
-            this.lblSecurityTitle.Size = new System.Drawing.Size(72, 21);
+            this.lblSecurityTitle.Size = new System.Drawing.Size(89, 28);
             this.lblSecurityTitle.TabIndex = 0;
             this.lblSecurityTitle.Text = "Security";
             // 
             // lblOldPassword
             // 
+            this.lblOldPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblOldPassword.AutoSize = true;
             this.lblOldPassword.Location = new System.Drawing.Point(20, 52);
             this.lblOldPassword.Name = "lblOldPassword";
-            this.lblOldPassword.Size = new System.Drawing.Size(79, 15);
+            this.lblOldPassword.Size = new System.Drawing.Size(98, 20);
             this.lblOldPassword.TabIndex = 1;
             this.lblOldPassword.Text = "Old Password";
             // 
             // lblNewPassword
             // 
+            this.lblNewPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblNewPassword.AutoSize = true;
             this.lblNewPassword.Location = new System.Drawing.Point(20, 91);
             this.lblNewPassword.Name = "lblNewPassword";
-            this.lblNewPassword.Size = new System.Drawing.Size(84, 15);
+            this.lblNewPassword.Size = new System.Drawing.Size(104, 20);
             this.lblNewPassword.TabIndex = 3;
             this.lblNewPassword.Text = "New Password";
             // 
             // lblConfirmPassword
             // 
+            this.lblConfirmPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblConfirmPassword.AutoSize = true;
             this.lblConfirmPassword.Location = new System.Drawing.Point(20, 130);
             this.lblConfirmPassword.Name = "lblConfirmPassword";
-            this.lblConfirmPassword.Size = new System.Drawing.Size(104, 15);
+            this.lblConfirmPassword.Size = new System.Drawing.Size(127, 20);
             this.lblConfirmPassword.TabIndex = 5;
             this.lblConfirmPassword.Text = "Confirm Password";
             // 
             // txtOldPassword
             // 
+            this.txtOldPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtOldPassword.Location = new System.Drawing.Point(145, 49);
             this.txtOldPassword.Name = "txtOldPassword";
             this.txtOldPassword.PasswordChar = '*';
-            this.txtOldPassword.Size = new System.Drawing.Size(190, 23);
+            this.txtOldPassword.Size = new System.Drawing.Size(190, 27);
             this.txtOldPassword.TabIndex = 2;
             // 
             // txtNewPassword
             // 
+            this.txtNewPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtNewPassword.Location = new System.Drawing.Point(145, 88);
             this.txtNewPassword.Name = "txtNewPassword";
             this.txtNewPassword.PasswordChar = '*';
-            this.txtNewPassword.Size = new System.Drawing.Size(190, 23);
+            this.txtNewPassword.Size = new System.Drawing.Size(190, 27);
             this.txtNewPassword.TabIndex = 4;
             // 
             // txtConfirmPassword
             // 
+            this.txtConfirmPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtConfirmPassword.Location = new System.Drawing.Point(145, 127);
             this.txtConfirmPassword.Name = "txtConfirmPassword";
             this.txtConfirmPassword.PasswordChar = '*';
-            this.txtConfirmPassword.Size = new System.Drawing.Size(190, 23);
+            this.txtConfirmPassword.Size = new System.Drawing.Size(190, 27);
             this.txtConfirmPassword.TabIndex = 6;
             // 
             // btnChangePassword
             // 
+            this.btnChangePassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.btnChangePassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(115)))), ((int)(((byte)(170)))));
             this.btnChangePassword.FlatAppearance.BorderSize = 0;
             this.btnChangePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -335,6 +407,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             // pnlOrders
             // 
             this.pnlOrders.BackColor = System.Drawing.Color.White;
+            this.pnlOrders.Controls.Add(this.btnReturn);
             this.pnlOrders.Controls.Add(this.lblOrderTitle);
             this.pnlOrders.Controls.Add(this.txtSearchOrder);
             this.pnlOrders.Controls.Add(this.cbOrderStatus);
@@ -346,6 +419,22 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.pnlOrders.Size = new System.Drawing.Size(1100, 455);
             this.pnlOrders.TabIndex = 3;
             // 
+            // btnReturn
+            // 
+            this.btnReturn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnReturn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(115)))), ((int)(((byte)(170)))));
+            this.btnReturn.FlatAppearance.BorderSize = 0;
+            this.btnReturn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReturn.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnReturn.ForeColor = System.Drawing.Color.White;
+            this.btnReturn.Location = new System.Drawing.Point(950, 413);
+            this.btnReturn.Name = "btnReturn";
+            this.btnReturn.Size = new System.Drawing.Size(125, 32);
+            this.btnReturn.TabIndex = 4;
+            this.btnReturn.Text = "Return";
+            this.btnReturn.UseVisualStyleBackColor = false;
+            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click_1);
+            // 
             // lblOrderTitle
             // 
             this.lblOrderTitle.AutoSize = true;
@@ -353,7 +442,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblOrderTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
             this.lblOrderTitle.Location = new System.Drawing.Point(20, 12);
             this.lblOrderTitle.Name = "lblOrderTitle";
-            this.lblOrderTitle.Size = new System.Drawing.Size(142, 28);
+            this.lblOrderTitle.Size = new System.Drawing.Size(176, 35);
             this.lblOrderTitle.TabIndex = 0;
             this.lblOrderTitle.Text = "Order History";
             // 
@@ -363,7 +452,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.txtSearchOrder.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtSearchOrder.Location = new System.Drawing.Point(650, 15);
             this.txtSearchOrder.Name = "txtSearchOrder";
-            this.txtSearchOrder.Size = new System.Drawing.Size(230, 23);
+            this.txtSearchOrder.Size = new System.Drawing.Size(230, 27);
             this.txtSearchOrder.TabIndex = 1;
             // 
             // cbOrderStatus
@@ -380,7 +469,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             "Cancelled"});
             this.cbOrderStatus.Location = new System.Drawing.Point(890, 15);
             this.cbOrderStatus.Name = "cbOrderStatus";
-            this.cbOrderStatus.Size = new System.Drawing.Size(185, 23);
+            this.cbOrderStatus.Size = new System.Drawing.Size(185, 28);
             this.cbOrderStatus.TabIndex = 2;
             // 
             // dgvOrderHistory
@@ -391,6 +480,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.dgvOrderHistory.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvOrderHistory.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvOrderHistory.BackgroundColor = System.Drawing.Color.White;
             this.dgvOrderHistory.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvOrderHistory.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
@@ -411,54 +501,55 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.dgvOrderHistory.Name = "dgvOrderHistory";
             this.dgvOrderHistory.ReadOnly = true;
             this.dgvOrderHistory.RowHeadersVisible = false;
+            this.dgvOrderHistory.RowHeadersWidth = 51;
             this.dgvOrderHistory.RowTemplate.Height = 42;
             this.dgvOrderHistory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvOrderHistory.Size = new System.Drawing.Size(1055, 383);
+            this.dgvOrderHistory.Size = new System.Drawing.Size(1055, 352);
             this.dgvOrderHistory.TabIndex = 3;
             // 
             // colOrderNumber
             // 
             this.colOrderNumber.HeaderText = "Order Number";
+            this.colOrderNumber.MinimumWidth = 6;
             this.colOrderNumber.Name = "colOrderNumber";
             this.colOrderNumber.ReadOnly = true;
-            this.colOrderNumber.Width = 180;
             // 
             // colOrderDate
             // 
             this.colOrderDate.HeaderText = "Date";
+            this.colOrderDate.MinimumWidth = 6;
             this.colOrderDate.Name = "colOrderDate";
             this.colOrderDate.ReadOnly = true;
-            this.colOrderDate.Width = 150;
             // 
             // colOrderItems
             // 
             this.colOrderItems.HeaderText = "Items";
+            this.colOrderItems.MinimumWidth = 6;
             this.colOrderItems.Name = "colOrderItems";
             this.colOrderItems.ReadOnly = true;
-            this.colOrderItems.Width = 250;
             // 
             // colOrderTotal
             // 
             this.colOrderTotal.HeaderText = "Total";
+            this.colOrderTotal.MinimumWidth = 6;
             this.colOrderTotal.Name = "colOrderTotal";
             this.colOrderTotal.ReadOnly = true;
-            this.colOrderTotal.Width = 150;
             // 
             // colOrderStatus
             // 
             this.colOrderStatus.HeaderText = "Status";
+            this.colOrderStatus.MinimumWidth = 6;
             this.colOrderStatus.Name = "colOrderStatus";
             this.colOrderStatus.ReadOnly = true;
-            this.colOrderStatus.Width = 150;
             // 
             // colViewDetails
             // 
             this.colViewDetails.HeaderText = "Action";
+            this.colViewDetails.MinimumWidth = 6;
             this.colViewDetails.Name = "colViewDetails";
             this.colViewDetails.ReadOnly = true;
             this.colViewDetails.Text = "View Details";
             this.colViewDetails.UseColumnTextForButtonValue = true;
-            this.colViewDetails.Width = 120;
             // 
             // lblPageTitle
             // 
@@ -467,35 +558,19 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
             this.lblPageTitle.Location = new System.Drawing.Point(22, 15);
             this.lblPageTitle.Name = "lblPageTitle";
-            this.lblPageTitle.Size = new System.Drawing.Size(141, 36);
+            this.lblPageTitle.Size = new System.Drawing.Size(177, 45);
             this.lblPageTitle.TabIndex = 0;
             this.lblPageTitle.Text = "My Profile";
             // 
-            // btnReturn
-            // 
-            this.btnReturn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnReturn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(125)))), ((int)(((byte)(175)))));
-            this.btnReturn.FlatAppearance.BorderSize = 0;
-            this.btnReturn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReturn.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btnReturn.ForeColor = System.Drawing.Color.White;
-            this.btnReturn.Location = new System.Drawing.Point(980, 18);
-            this.btnReturn.Name = "btnReturn";
-            this.btnReturn.Size = new System.Drawing.Size(95, 32);
-            this.btnReturn.TabIndex = 1;
-            this.btnReturn.Text = "Return";
-            this.btnReturn.UseVisualStyleBackColor = false;
-            // 
             // UserProfile
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.ClientSize = new System.Drawing.Size(1100, 700);
             this.Controls.Add(this.pnlOrders);
             this.Controls.Add(this.pnlTop);
             this.Controls.Add(this.lblPageTitle);
-            this.Controls.Add(this.btnReturn);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MaximumSize = new System.Drawing.Size(1366, 720);
@@ -517,5 +592,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.PerformLayout();
 
         }
+
+        private System.Windows.Forms.Button btnReturn;
+        private System.Windows.Forms.Button btnSelectAddress;
     }
 }

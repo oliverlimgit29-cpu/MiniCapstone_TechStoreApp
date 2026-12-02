@@ -1,4 +1,5 @@
 ﻿using MiniCapstone_TechStoreApp.DatabaseMongoDB;
+using MiniCapstone_TechStoreApp.FormsUI;
 using MiniCapstone_TechStoreApp.Helper;
 using MiniCapstone_TechStoreApp.Models;
 using MongoDB.Driver;
@@ -84,6 +85,7 @@ namespace MiniCapstone_TechStoreApp
             dgvUserCart.CellValueChanged += dgvUserCart_CellValueChanged;
             cbPaymentMethod.SelectedIndexChanged += cbPaymentMethod_SelectedIndexChanged;
             btnRemove.Click += btnRemoveSelected_Click; // ---> Rename if your Remove Selected button has another name
+            txtSearchCart.TextChanged += txtSearchCart_TextChanged;
         }
 
         // ==========================================
@@ -180,6 +182,7 @@ namespace MiniCapstone_TechStoreApp
                 .ToList();
         }
 
+
         // ==========================================
         // CART GRID DISPLAY
         // ==========================================
@@ -218,6 +221,121 @@ namespace MiniCapstone_TechStoreApp
                 _isUpdatingGrid = false; // ---> ADDED
             }
         }
+        private void txtSearchCart_TextChanged(object sender, EventArgs e)
+        {
+            FilterCartGrid(txtSearchCart.Text);
+        }
+
+        //private void FilterCartGrid(string keyword)
+        //{
+        //    if (dgvUserCart == null)
+        //    {
+        //        return;
+        //    }
+
+        //    string search = keyword?.Trim() ?? string.Empty;
+
+        //    CurrencyManager currencyManager = BindingContext[dgvUserCart.DataSource] as CurrencyManager;
+        //    if (currencyManager != null)
+        //    {
+        //        currencyManager.SuspendBinding();
+        //    }
+
+        //    try
+        //    {
+        //        foreach (DataGridViewRow row in dgvUserCart.Rows)
+        //        {
+        //            if (row.IsNewRow)
+        //            {
+        //                continue;
+        //            }
+
+        //            if (string.IsNullOrEmpty(search))
+        //            {
+        //                row.Visible = true;
+        //                continue;
+        //            }
+
+        //            bool matches = row.Cells
+        //                .Cast<DataGridViewCell>()
+        //                .Any(cell => cell.Value != null &&
+        //                             cell.Value.ToString().IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0);
+
+        //            row.Visible = matches;
+        //        }
+        //    }
+        //    finally
+        //    {
+        //        if (currencyManager != null)
+        //        {
+        //            currencyManager.ResumeBinding();
+        //        }
+        //    }
+        //}
+
+        private void FilterCartGrid(string keyword)
+        {
+            if (dgvUserCart == null)
+            {
+                return;
+            }
+
+            string search = keyword?.Trim() ?? string.Empty;
+
+            dgvUserCart.SuspendLayout();
+            try
+            {
+                dgvUserCart.CurrentCell = null;
+
+                foreach (DataGridViewRow row in dgvUserCart.Rows)
+                {
+                    if (row.IsNewRow)
+                    {
+                        continue;
+                    }
+
+                    if (string.IsNullOrEmpty(search))
+                    {
+                        row.Visible = true;
+                        continue;
+                    }
+
+                    object nameValue = GetItemNameCellValue(row);
+                    bool matches = nameValue != null &&
+                                   nameValue.ToString().IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
+
+                    row.Visible = matches;
+                }
+            }
+            finally
+            {
+                dgvUserCart.ResumeLayout();
+            }
+        }
+
+        private object GetItemNameCellValue(DataGridViewRow row)
+        {
+            if (dgvUserCart.Columns.Contains("colItemName"))
+            {
+                return row.Cells["colItemName"].Value;
+            }
+
+            if (dgvUserCart.Columns.Contains("ItemName"))
+            {
+                return row.Cells["ItemName"].Value;
+            }
+
+            foreach (DataGridViewColumn col in dgvUserCart.Columns)
+            {
+                if (string.Equals(col.HeaderText?.Trim(), "Item Name", StringComparison.OrdinalIgnoreCase))
+                {
+                    return row.Cells[col.Index].Value;
+                }
+            }
+
+            return row.Cells.Count > 1 ? row.Cells[1].Value : null;
+        }
+
 
         // ==========================================
         // QUANTITY & CHECKBOX UPDATES
@@ -381,6 +499,58 @@ namespace MiniCapstone_TechStoreApp
             lblItemDiscount.Text = $"₱{itemDiscountTotal:N2}";
             lblShippingCost.Text = $"₱{shippingCost:N2}";
             lblTotalPayment.Text = $"₱{totalPayment:N2}";
+        }
+
+        // =========================================
+        // Credit Card Validation Helper
+        // =========================================
+
+        private bool IsCreditCardSelected()
+        {
+            string selected = cbPaymentMethod.SelectedItem?.ToString()?.Trim() ?? string.Empty;
+            return selected.IndexOf("Credit", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private bool TryValidateSimulatedCard(out string cardLast4)
+        {
+            cardLast4 = null;
+
+            if (!IsCreditCardSelected())
+            {
+                return true;
+            }
+
+            // Rename these control names if your Designer names differ
+            string cardholder = txtCardholderName.Text?.Trim() ?? string.Empty;
+            string digitsOnly = new string((txtCardNumber.Text ?? string.Empty).Where(char.IsDigit).ToArray());
+            string cvv = txtCVV.Text?.Trim() ?? string.Empty;
+
+            if (string.IsNullOrWhiteSpace(cardholder))
+            {
+                MessageBox.Show("Please enter a cardholder name.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            if (digitsOnly.Length < 13 || digitsOnly.Length > 19)
+            {
+                MessageBox.Show("Enter 13 to 19 digits for the simulated card number.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            if (cbExpiryMonth.SelectedItem == null || cbExpiryYear.SelectedItem == null)
+            {
+                MessageBox.Show("Please select an expiry month and year.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            if (cvv.Length < 3 || cvv.Length > 4 || !cvv.All(char.IsDigit))
+            {
+                MessageBox.Show("Enter a 3- or 4-digit CVV/CVC.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            cardLast4 = digitsOnly.Substring(digitsOnly.Length - 4);
+            return true;
         }
 
         // ==========================================
@@ -586,6 +756,74 @@ namespace MiniCapstone_TechStoreApp
         private void btnReturn_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnSelectAddress_Click(object sender, EventArgs e)
+        {
+            using (UserAddress popup = new UserAddress())
+            {
+                if (popup.ShowDialog(this) == DialogResult.OK)
+                {
+                    // You can also access popup.SelectedRegion, popup.SelectedProvince,
+                    // popup.SelectedCity, and popup.Barangay individually if needed
+                    txtUserAddress.Text = popup.FormattedAddress;
+                }
+            }
+        }
+
+        private async void btnSaveAddress_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string userId = UserSession.CurrentUser?.Id;
+                if (string.IsNullOrWhiteSpace(userId))
+                {
+                    MessageBox.Show(
+                        "Please log in again to load your saved address.",
+                        "Session Required",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
+                UserDB userDoc = await _db.Users
+                    .Find(u => u.Id == userId)
+                    .FirstOrDefaultAsync();
+
+                string savedAddress = userDoc?.Address?.Trim() ?? string.Empty;
+
+                if (string.IsNullOrWhiteSpace(savedAddress))
+                {
+                    MessageBox.Show(
+                        "No saved address found in your profile yet.",
+                        "No Saved Address",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    return;
+                }
+
+                if (UserSession.CurrentUser != null)
+                {
+                    UserSession.CurrentUser.Address = savedAddress;
+                }
+
+                // Replace txtDeliveryAddress with the textbox/label that displays the address in UserCart
+                txtUserAddress.Text = savedAddress;
+
+                MessageBox.Show(
+                    "Loaded your saved address.",
+                    "Address Loaded",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error loading saved address: " + ex.Message,
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
     }
 }

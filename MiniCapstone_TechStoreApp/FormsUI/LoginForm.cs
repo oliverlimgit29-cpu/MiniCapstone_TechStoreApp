@@ -79,5 +79,10 @@ namespace MiniCapstone_TechStoreApp
         {
             navigator.ShowRegistration();
         }
+
+        private void linkLblForgotPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            navigator.ForgotPassword();
+        }
     }
 }
