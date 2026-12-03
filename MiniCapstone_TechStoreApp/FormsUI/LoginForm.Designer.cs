@@ -39,13 +39,16 @@
             this.linkLblRegister = new ReaLTaiizor.Controls.DungeonLinkLabel();
             this.airForm1 = new ReaLTaiizor.Forms.AirForm();
             this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pnlLogin.SuspendLayout();
             this.airForm1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlLogin
             // 
             this.pnlLogin.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.pnlLogin.Controls.Add(this.pictureBox1);
             this.pnlLogin.Controls.Add(this.linkLblForgotPassword);
             this.pnlLogin.Controls.Add(this.dungeonLabel1);
             this.pnlLogin.Controls.Add(this.txtUsername);
@@ -55,11 +58,10 @@
             this.pnlLogin.Controls.Add(this.dungeonLabel5);
             this.pnlLogin.Controls.Add(this.linkLblRegister);
             this.pnlLogin.EdgeColor = System.Drawing.Color.White;
-            this.pnlLogin.Location = new System.Drawing.Point(315, 39);
-            this.pnlLogin.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlLogin.Location = new System.Drawing.Point(210, 12);
             this.pnlLogin.Name = "pnlLogin";
-            this.pnlLogin.Padding = new System.Windows.Forms.Padding(8, 8, 8, 8);
-            this.pnlLogin.Size = new System.Drawing.Size(594, 490);
+            this.pnlLogin.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.pnlLogin.Size = new System.Drawing.Size(396, 376);
             this.pnlLogin.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlLogin.TabIndex = 10;
             this.pnlLogin.Text = "panel1";
@@ -72,10 +74,9 @@
             this.linkLblForgotPassword.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.linkLblForgotPassword.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
             this.linkLblForgotPassword.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.linkLblForgotPassword.Location = new System.Drawing.Point(167, 364);
-            this.linkLblForgotPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.linkLblForgotPassword.Location = new System.Drawing.Point(136, 346);
             this.linkLblForgotPassword.Name = "linkLblForgotPassword";
-            this.linkLblForgotPassword.Size = new System.Drawing.Size(160, 25);
+            this.linkLblForgotPassword.Size = new System.Drawing.Size(125, 20);
             this.linkLblForgotPassword.TabIndex = 9;
             this.linkLblForgotPassword.TabStop = true;
             this.linkLblForgotPassword.Text = "Forgot Password?";
@@ -88,10 +89,9 @@
             this.dungeonLabel1.BackColor = System.Drawing.Color.Transparent;
             this.dungeonLabel1.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.dungeonLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
-            this.dungeonLabel1.Location = new System.Drawing.Point(62, 45);
-            this.dungeonLabel1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.dungeonLabel1.Location = new System.Drawing.Point(41, 103);
             this.dungeonLabel1.Name = "dungeonLabel1";
-            this.dungeonLabel1.Size = new System.Drawing.Size(111, 30);
+            this.dungeonLabel1.Size = new System.Drawing.Size(75, 20);
             this.dungeonLabel1.TabIndex = 3;
             this.dungeonLabel1.Text = "Username";
             // 
@@ -102,13 +102,12 @@
             this.txtUsername.EdgeColor = System.Drawing.Color.White;
             this.txtUsername.Font = new System.Drawing.Font("Tahoma", 11F);
             this.txtUsername.ForeColor = System.Drawing.Color.DimGray;
-            this.txtUsername.Location = new System.Drawing.Point(68, 80);
-            this.txtUsername.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtUsername.Location = new System.Drawing.Point(45, 126);
             this.txtUsername.MaxLength = 32767;
             this.txtUsername.Multiline = false;
             this.txtUsername.Name = "txtUsername";
             this.txtUsername.ReadOnly = false;
-            this.txtUsername.Size = new System.Drawing.Size(460, 37);
+            this.txtUsername.Size = new System.Drawing.Size(307, 28);
             this.txtUsername.TabIndex = 0;
             this.txtUsername.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
             this.txtUsername.UseSystemPasswordChar = false;
@@ -120,13 +119,12 @@
             this.txtPassword.EdgeColor = System.Drawing.Color.White;
             this.txtPassword.Font = new System.Drawing.Font("Tahoma", 11F);
             this.txtPassword.ForeColor = System.Drawing.Color.DimGray;
-            this.txtPassword.Location = new System.Drawing.Point(68, 198);
-            this.txtPassword.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtPassword.Location = new System.Drawing.Point(45, 205);
             this.txtPassword.MaxLength = 32767;
             this.txtPassword.Multiline = false;
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.ReadOnly = false;
-            this.txtPassword.Size = new System.Drawing.Size(460, 37);
+            this.txtPassword.Size = new System.Drawing.Size(307, 28);
             this.txtPassword.TabIndex = 1;
             this.txtPassword.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
             this.txtPassword.UseSystemPasswordChar = false;
@@ -137,10 +135,9 @@
             this.dungeonLabel2.BackColor = System.Drawing.Color.Transparent;
             this.dungeonLabel2.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.dungeonLabel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
-            this.dungeonLabel2.Location = new System.Drawing.Point(62, 164);
-            this.dungeonLabel2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.dungeonLabel2.Location = new System.Drawing.Point(41, 182);
             this.dungeonLabel2.Name = "dungeonLabel2";
-            this.dungeonLabel2.Size = new System.Drawing.Size(103, 30);
+            this.dungeonLabel2.Size = new System.Drawing.Size(70, 20);
             this.dungeonLabel2.TabIndex = 4;
             this.dungeonLabel2.Text = "Password";
             // 
@@ -154,14 +151,13 @@
             this.btnLogin.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnLogin.InactiveColorA = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(252)))), ((int)(((byte)(252)))));
             this.btnLogin.InactiveColorB = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(237)))), ((int)(((byte)(236)))));
-            this.btnLogin.Location = new System.Drawing.Point(68, 294);
-            this.btnLogin.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLogin.Location = new System.Drawing.Point(45, 250);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.PressedColorA = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
             this.btnLogin.PressedColorB = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
             this.btnLogin.PressedContourColorA = System.Drawing.Color.FromArgb(((int)(((byte)(167)))), ((int)(((byte)(167)))), ((int)(((byte)(167)))));
             this.btnLogin.PressedContourColorB = System.Drawing.Color.FromArgb(((int)(((byte)(167)))), ((int)(((byte)(167)))), ((int)(((byte)(167)))));
-            this.btnLogin.Size = new System.Drawing.Size(460, 70);
+            this.btnLogin.Size = new System.Drawing.Size(307, 47);
             this.btnLogin.TabIndex = 6;
             this.btnLogin.Text = "Login";
             this.btnLogin.TextAlignment = System.Drawing.StringAlignment.Center;
@@ -173,10 +169,9 @@
             this.dungeonLabel5.BackColor = System.Drawing.Color.Transparent;
             this.dungeonLabel5.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.dungeonLabel5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
-            this.dungeonLabel5.Location = new System.Drawing.Point(130, 422);
-            this.dungeonLabel5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.dungeonLabel5.Location = new System.Drawing.Point(87, 315);
             this.dungeonLabel5.Name = "dungeonLabel5";
-            this.dungeonLabel5.Size = new System.Drawing.Size(237, 30);
+            this.dungeonLabel5.Size = new System.Drawing.Size(163, 20);
             this.dungeonLabel5.TabIndex = 7;
             this.dungeonLabel5.Text = "Don\'t have an account?";
             // 
@@ -188,10 +183,9 @@
             this.linkLblRegister.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.linkLblRegister.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
             this.linkLblRegister.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.linkLblRegister.Location = new System.Drawing.Point(370, 422);
-            this.linkLblRegister.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.linkLblRegister.Location = new System.Drawing.Point(247, 315);
             this.linkLblRegister.Name = "linkLblRegister";
-            this.linkLblRegister.Size = new System.Drawing.Size(91, 30);
+            this.linkLblRegister.Size = new System.Drawing.Size(63, 20);
             this.linkLblRegister.TabIndex = 8;
             this.linkLblRegister.TabStop = true;
             this.linkLblRegister.Text = "Register";
@@ -208,14 +202,13 @@
             this.airForm1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.airForm1.Image = null;
             this.airForm1.Location = new System.Drawing.Point(0, 0);
-            this.airForm1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.airForm1.MaximumSize = new System.Drawing.Size(2049, 1080);
-            this.airForm1.MinimumSize = new System.Drawing.Size(168, 52);
+            this.airForm1.MaximumSize = new System.Drawing.Size(1366, 720);
+            this.airForm1.MinimumSize = new System.Drawing.Size(112, 35);
             this.airForm1.Movable = true;
             this.airForm1.Name = "airForm1";
             this.airForm1.NoRounding = false;
             this.airForm1.Sizable = false;
-            this.airForm1.Size = new System.Drawing.Size(1226, 573);
+            this.airForm1.Size = new System.Drawing.Size(817, 400);
             this.airForm1.SmartBounds = false;
             this.airForm1.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.airForm1.TabIndex = 0;
@@ -228,16 +221,25 @@
             this.parrotControlEllipse1.CornerRadius = 15;
             this.parrotControlEllipse1.EffectedControl = this.pnlLogin;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.Logo_TechyShop2_;
+            this.pictureBox1.Location = new System.Drawing.Point(133, 8);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(128, 83);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 10;
+            this.pictureBox1.TabStop = false;
+            // 
             // LoginForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1226, 573);
+            this.ClientSize = new System.Drawing.Size(817, 400);
             this.Controls.Add(this.airForm1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.MaximumSize = new System.Drawing.Size(2049, 1080);
-            this.MinimumSize = new System.Drawing.Size(168, 52);
+            this.MaximumSize = new System.Drawing.Size(1366, 720);
+            this.MinimumSize = new System.Drawing.Size(112, 35);
             this.Name = "LoginForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Login";
@@ -247,6 +249,7 @@
             this.pnlLogin.ResumeLayout(false);
             this.pnlLogin.PerformLayout();
             this.airForm1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -264,6 +267,7 @@
         private ReaLTaiizor.Forms.AirForm airForm1;
         private ReaLTaiizor.Controls.ParrotControlEllipse parrotControlEllipse1;
         private ReaLTaiizor.Controls.DungeonLinkLabel linkLblForgotPassword;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }
 
