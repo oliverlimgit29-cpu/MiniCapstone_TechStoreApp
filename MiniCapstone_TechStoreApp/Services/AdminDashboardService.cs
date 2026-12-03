@@ -139,14 +139,13 @@ namespace MiniCapstone_TechStoreApp.Services
                 .Limit(10)
                 .ToListAsync();
 
-            List<RecentOrderRow> result =
-                new List<RecentOrderRow>();
+            List<RecentOrderRow> result = new List<RecentOrderRow>();
 
             foreach (OrderDB order in recentOrders)
             {
                 UserDB customer = await users.Find(
                     x => x.Id == order.BuyerId
-                ).FirstOrDefaultAsync();
+                    ).FirstOrDefaultAsync();
 
                 result.Add(new RecentOrderRow
                 {

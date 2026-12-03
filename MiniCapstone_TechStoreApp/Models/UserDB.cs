@@ -36,6 +36,12 @@ namespace MiniCapstone_TechStoreApp.Models
         [BsonElement("Address")]
         public string Address { get; set; }
 
+        [BsonElement("DeactivatedAt")]
+        public DateTime DeactivatedAt { get; set; }
+
+        [BsonElement("DeactivationExpiresAt")]
+        public DateTime DeactivationExpiresAt { get; set; }
+
         public UserDB()
         {
             Id = ObjectId.GenerateNewId().ToString();
