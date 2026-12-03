@@ -229,6 +229,12 @@
     <Compile Include="FormsUI\AdminFeedbackContent.Designer.cs">
       <DependentUpon>AdminFeedbackContent.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormsUI\AdminFeedbackViewDetailsContent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsUI\AdminFeedbackViewDetailsContent.Designer.cs">
+      <DependentUpon>AdminFeedbackViewDetailsContent.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormsUI\AdminInventoryAddProduct.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -356,6 +362,9 @@
     <EmbeddedResource Include="FormsUI\AdminDashboardForm.resx">
       <DependentUpon>AdminDashboardForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormsUI\AdminFeedbackViewDetailsContent.resx">
+      <DependentUpon>AdminFeedbackViewDetailsContent.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminInventoryAddProduct.resx">
       <DependentUpon>AdminInventoryAddProduct.cs</DependentUpon>
     </EmbeddedResource>
@@ -418,6 +427,7 @@
       <DependentUpon>UserProductDetails.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
+    <None Include="Properties\DataSources\MiniCapstone_TechStoreApp.Models.FeedbackDB.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -482,6 +492,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Logo circle%28TechyShopy%29 %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
