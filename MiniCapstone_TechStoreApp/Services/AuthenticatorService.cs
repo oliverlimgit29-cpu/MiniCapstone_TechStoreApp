@@ -163,6 +163,25 @@ namespace MiniCapstone_TechStoreApp.Services
             await verificationService.SendCodeAsync(email);
         }
 
+        public async Task<bool> VerifyForgotPasswordCodeAsync(string email, string code)
+        {
+            email = NormalizeEmail(email);
+            code = (code ?? string.Empty).Trim();
+
+            if (string.IsNullOrWhiteSpace(code))
+            {
+                throw new Exception("Please enter the verification code.");
+            }
+
+            bool verified = await verificationService.VerifyCodeAsync(email, code);
+
+            if (!verified)
+            {
+                throw new Exception("Invalid, expired, or already used verification code.");
+            }
+
+            return true;
+        }
 
     }
 }

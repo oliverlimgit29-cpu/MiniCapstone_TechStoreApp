@@ -79,6 +79,12 @@ namespace MiniCapstone_TechStoreApp.Services
 
             EmailVerification verification = new EmailVerification();
 
+            // ADDED: Reuse existing _id so ReplaceOneAsync does not fail on immutable _id.
+            if (existing != null)
+            {
+                verification.Id = existing.Id;
+            }
+
             verification.Email = email;
             verification.CodeHash = HashCode(code);
             verification.ExpiresAt = now.AddMinutes(5);

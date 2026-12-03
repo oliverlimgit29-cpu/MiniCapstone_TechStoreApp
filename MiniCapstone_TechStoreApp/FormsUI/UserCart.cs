@@ -85,6 +85,7 @@ namespace MiniCapstone_TechStoreApp
             dgvUserCart.CellValueChanged += dgvUserCart_CellValueChanged;
             cbPaymentMethod.SelectedIndexChanged += cbPaymentMethod_SelectedIndexChanged;
             btnRemove.Click += btnRemoveSelected_Click; // ---> Rename if your Remove Selected button has another name
+            btnOrder.Click += btnOrder_Click; // ---> Rename if your Order button has another name
             txtSearchCart.TextChanged += txtSearchCart_TextChanged;
         }
 
@@ -182,7 +183,6 @@ namespace MiniCapstone_TechStoreApp
                 .ToList();
         }
 
-
         // ==========================================
         // CART GRID DISPLAY
         // ==========================================
@@ -199,7 +199,7 @@ namespace MiniCapstone_TechStoreApp
                 {
                     _productsById.TryGetValue(item.ProductId ?? string.Empty, out ProductDB product);
                     System.Drawing.Image thumbnail = CreateProductThumbnail(product);
-                    decimal ItemSubtotal = item.UnitPrice * item.Quantity;
+                    decimal itemSubtotal = item.UnitPrice * item.Quantity;
 
                     int rowIndex = dgvUserCart.Rows.Add(
                         true,                   // Check Item
@@ -209,7 +209,7 @@ namespace MiniCapstone_TechStoreApp
                         "-",                    // MinusButton
                         item.Quantity,          // ItemQuantity (QTY)
                         "+",                    // AddButton
-                        $"₱{ItemSubtotal:N2}",      // Subtotal
+                        $"₱{itemSubtotal:N2}",  // Subtotal
                         item.ProductId          // ItemID (hidden)
                     );
 
@@ -221,57 +221,11 @@ namespace MiniCapstone_TechStoreApp
                 _isUpdatingGrid = false; // ---> ADDED
             }
         }
+
         private void txtSearchCart_TextChanged(object sender, EventArgs e)
         {
             FilterCartGrid(txtSearchCart.Text);
         }
-
-        //private void FilterCartGrid(string keyword)
-        //{
-        //    if (dgvUserCart == null)
-        //    {
-        //        return;
-        //    }
-
-        //    string search = keyword?.Trim() ?? string.Empty;
-
-        //    CurrencyManager currencyManager = BindingContext[dgvUserCart.DataSource] as CurrencyManager;
-        //    if (currencyManager != null)
-        //    {
-        //        currencyManager.SuspendBinding();
-        //    }
-
-        //    try
-        //    {
-        //        foreach (DataGridViewRow row in dgvUserCart.Rows)
-        //        {
-        //            if (row.IsNewRow)
-        //            {
-        //                continue;
-        //            }
-
-        //            if (string.IsNullOrEmpty(search))
-        //            {
-        //                row.Visible = true;
-        //                continue;
-        //            }
-
-        //            bool matches = row.Cells
-        //                .Cast<DataGridViewCell>()
-        //                .Any(cell => cell.Value != null &&
-        //                             cell.Value.ToString().IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0);
-
-        //            row.Visible = matches;
-        //        }
-        //    }
-        //    finally
-        //    {
-        //        if (currencyManager != null)
-        //        {
-        //            currencyManager.ResumeBinding();
-        //        }
-        //    }
-        //}
 
         private void FilterCartGrid(string keyword)
         {
@@ -335,11 +289,6 @@ namespace MiniCapstone_TechStoreApp
 
             return row.Cells.Count > 1 ? row.Cells[1].Value : null;
         }
-
-
-        // ==========================================
-        // QUANTITY & CHECKBOX UPDATES
-        // ==========================================
 
         // ==========================================
         // 1. PLUS / MINUS QUANTITY & CHECKBOX UPDATES
@@ -429,14 +378,10 @@ namespace MiniCapstone_TechStoreApp
 
         private void UpdateRowQuantityAndSubtotal(DataGridViewRow row, CartItemDB item) // ---> ADDED
         {
-            decimal ItemSubtotal = item.UnitPrice * item.Quantity;
+            decimal itemSubtotal = item.UnitPrice * item.Quantity;
             row.Cells["ItemQuantity"].Value = item.Quantity;
-            row.Cells["ItemSubtotal"].Value = $"₱{ItemSubtotal:N2}";
+            row.Cells["ItemSubtotal"].Value = $"₱{itemSubtotal:N2}";
         }
-
-        // ==========================================
-        // PAYMENT DETAILS CALCULATION
-        // ==========================================
 
         // ==========================================
         // 2. AUTOMATIC PAYMENT DETAILS CALCULATION
@@ -528,24 +473,38 @@ namespace MiniCapstone_TechStoreApp
             if (string.IsNullOrWhiteSpace(cardholder))
             {
                 MessageBox.Show("Please enter a cardholder name.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCardholderName.Focus();
                 return false;
             }
 
             if (digitsOnly.Length < 13 || digitsOnly.Length > 19)
             {
                 MessageBox.Show("Enter 13 to 19 digits for the simulated card number.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCardNumber.Focus();
                 return false;
             }
 
-            if (cbExpiryMonth.SelectedItem == null || cbExpiryYear.SelectedItem == null)
+            if (cbExpiryMonth.SelectedItem == null || cbExpiryYear.SelectedItem == null ||
+                !int.TryParse(cbExpiryMonth.SelectedItem.ToString(), out int expMonth) ||
+                !int.TryParse(cbExpiryYear.SelectedItem.ToString(), out int expYear2Digit))
             {
-                MessageBox.Show("Please select an expiry month and year.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select a valid expiry month and year.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            int currentYear2Digit = DateTime.Now.Year % 100;
+            int currentMonth = DateTime.Now.Month;
+            if (expYear2Digit < currentYear2Digit || (expYear2Digit == currentYear2Digit && expMonth < currentMonth))
+            {
+                MessageBox.Show("The simulated card expiry date has passed.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cbExpiryMonth.Focus();
                 return false;
             }
 
             if (cvv.Length < 3 || cvv.Length > 4 || !cvv.All(char.IsDigit))
             {
                 MessageBox.Show("Enter a 3- or 4-digit CVV/CVC.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCVV.Focus();
                 return false;
             }
 
@@ -553,9 +512,259 @@ namespace MiniCapstone_TechStoreApp
             return true;
         }
 
+        private void ClearSimulatedCardFields()
+        {
+            if (txtCardholderName != null)
+            {
+                txtCardholderName.Text = string.Empty;
+            }
+
+            if (txtCardNumber != null)
+            {
+                txtCardNumber.Text = string.Empty;
+            }
+
+            if (txtCVV != null)
+            {
+                txtCVV.Text = string.Empty;
+            }
+
+            if (cbExpiryMonth != null && cbExpiryMonth.Items.Count > 0)
+            {
+                cbExpiryMonth.SelectedIndex = 0;
+            }
+
+            if (cbExpiryYear != null && cbExpiryYear.Items.Count > 0)
+            {
+                cbExpiryYear.SelectedIndex = 0;
+            }
+        }
+
         // ==========================================
-        // REMOVE SELECTED ITEMS & SAVE CART
+        // ORDER SIMULATION & MONGODB PERSISTENCE
         // ==========================================
+
+        private async void btnOrder_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string buyerId = UserSession.CurrentUser?.Id;
+                if (string.IsNullOrWhiteSpace(buyerId))
+                {
+                    MessageBox.Show(
+                        "Please log in again before placing an order.",
+                        "Session Required",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
+                string shippingAddress = txtUserAddress.Text?.Trim() ?? string.Empty;
+                if (string.IsNullOrWhiteSpace(shippingAddress))
+                {
+                    MessageBox.Show(
+                        "Please enter or select a delivery address before placing your order.",
+                        "Delivery Address Required",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    txtUserAddress.Focus();
+                    return;
+                }
+
+                List<DataGridViewRow> checkedRows = dgvUserCart.Rows
+                    .Cast<DataGridViewRow>()
+                    .Where(r => !r.IsNewRow && r.Cells["CheckItem"]?.Value is bool b && b)
+                    .ToList();
+
+                if (checkedRows.Count == 0)
+                {
+                    MessageBox.Show(
+                        "Please select at least one item in your cart to place an order.",
+                        "No Items Selected",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    return;
+                }
+
+                string paymentMethod = cbPaymentMethod.SelectedItem?.ToString()?.Trim() ?? "Cash on Delivery";
+                if (!TryValidateSimulatedCard(out string cardLast4))
+                {
+                    return;
+                }
+
+                List<OrderItemDB> orderItems = new List<OrderItemDB>();
+                decimal subtotal = 0m;
+                decimal discountAmount = 0m;
+                DiscountSnapshotDB appliedDiscountSnapshot = null;
+                DiscountDB appliedDiscountDoc = null;
+
+                foreach (DataGridViewRow row in checkedRows)
+                {
+                    CartItemDB cartItem = row.Tag as CartItemDB;
+                    if (cartItem == null)
+                    {
+                        continue;
+                    }
+
+                    _productsById.TryGetValue(cartItem.ProductId ?? string.Empty, out ProductDB product);
+                    int availableStock = product?.StockQuantity ?? 0;
+
+                    if (product == null || !product.IsActive || availableStock < cartItem.Quantity)
+                    {
+                        MessageBox.Show(
+                            $"Insufficient stock for \"{cartItem.ProductName}\" (Available: {availableStock}, Requested: {cartItem.Quantity}).",
+                            "Stock Unavailable",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    decimal unitPrice = product.Price > 0m ? product.Price : cartItem.UnitPrice;
+                    decimal lineTotal = unitPrice * cartItem.Quantity;
+                    subtotal += lineTotal;
+
+                    decimal itemDiscount = 0m;
+                    DiscountDB discount = _activeDiscounts.FirstOrDefault(d => d.TargetProductId == cartItem.ProductId);
+                    if (discount != null)
+                    {
+                        string type = (discount.DiscountType ?? string.Empty).Trim();
+                        if (string.Equals(type, "Percentage", StringComparison.OrdinalIgnoreCase))
+                        {
+                            itemDiscount = lineTotal * (discount.DiscountValue / 100m);
+                        }
+                        else if (string.Equals(type, "FixedAmount", StringComparison.OrdinalIgnoreCase) ||
+                                 string.Equals(type, "Flat", StringComparison.OrdinalIgnoreCase))
+                        {
+                            itemDiscount = Math.Min(lineTotal, discount.DiscountValue * cartItem.Quantity);
+                        }
+
+                        if (itemDiscount > 0m)
+                        {
+                            discountAmount += itemDiscount;
+                            if (appliedDiscountSnapshot == null)
+                            {
+                                appliedDiscountDoc = discount;
+                                appliedDiscountSnapshot = new DiscountSnapshotDB
+                                {
+                                    DiscountId = discount.Id,
+                                    DiscountName = discount.DiscountName,
+                                    DiscountType = discount.DiscountType,
+                                    DiscountValue = discount.DiscountValue,
+                                    AppliedAmount = itemDiscount
+                                };
+                            }
+                            else
+                            {
+                                appliedDiscountSnapshot.AppliedAmount += itemDiscount;
+                            }
+                        }
+                    }
+
+                    orderItems.Add(new OrderItemDB
+                    {
+                        ProductId = product.Id,
+                        ProductName = product.ProductName,
+                        SKU = product.SKU,
+                        Category = product.Category,
+                        Brand = product.Brand,
+                        Specifications = product.Specifications,
+                        Quantity = cartItem.Quantity,
+                        UnitPrice = unitPrice,
+                        LineTotal = lineTotal
+                    });
+                }
+
+                if (orderItems.Count == 0)
+                {
+                    return;
+                }
+
+                decimal shippingFee = ShippingCostFee;
+                decimal totalAmount = Math.Max(0m, subtotal - discountAmount + shippingFee);
+                DateTime now = DateTime.UtcNow;
+                bool isCard = IsCreditCardSelected();
+
+                string formattedPaymentMethod = isCard && !string.IsNullOrWhiteSpace(cardLast4)
+                    ? $"Credit Card (**** {cardLast4})"
+                    : paymentMethod;
+
+                OrderDB newOrder = new OrderDB
+                {
+                    OrderNumber = $"ORD-{DateTime.Now:yyyyMMdd}-{Guid.NewGuid().ToString("N").Substring(0, 6).ToUpperInvariant()}",
+                    BuyerId = buyerId,
+                    ShippingAddress = shippingAddress,
+                    ShippingFee = shippingFee,
+                    Items = orderItems,
+                    Subtotal = subtotal,
+                    DiscountAmount = discountAmount,
+                    TotalAmount = totalAmount,
+                    DiscountSnapshot = appliedDiscountSnapshot,
+                    PaymentMethod = formattedPaymentMethod,
+                    PaymentStatus = isCard ? "Paid (Simulated)" : "Pending",
+                    OrderStatus = "Pending",
+                    CreatedAt = now,
+                    UpdatedAt = now
+                };
+
+                btnOrder.Enabled = false;
+                this.Cursor = Cursors.WaitCursor;
+
+                try
+                {
+                    await _db.Orders.InsertOneAsync(newOrder);
+
+                    foreach (OrderItemDB orderedItem in orderItems)
+                    {
+                        var prodFilter = Builders<ProductDB>.Filter.Eq(p => p.Id, orderedItem.ProductId);
+                        var prodUpdate = Builders<ProductDB>.Update
+                            .Inc(p => p.StockQuantity, -orderedItem.Quantity)
+                            .Set(p => p.UpdatedAt, now);
+                        await _db.Products.UpdateOneAsync(prodFilter, prodUpdate);
+                    }
+
+                    if (appliedDiscountDoc != null && !string.IsNullOrWhiteSpace(appliedDiscountDoc.Id))
+                    {
+                        var discFilter = Builders<DiscountDB>.Filter.Eq(d => d.Id, appliedDiscountDoc.Id);
+                        var discUpdate = Builders<DiscountDB>.Update.Inc(d => d.UsageCount, 1);
+                        await _db.Discounts.UpdateOneAsync(discFilter, discUpdate);
+                    }
+
+                    if (_currentCart?.Items != null)
+                    {
+                        HashSet<string> orderedProductIds = orderItems
+                            .Select(i => i.ProductId)
+                            .Where(id => !string.IsNullOrWhiteSpace(id))
+                            .ToHashSet();
+
+                        _currentCart.Items.RemoveAll(i => !string.IsNullOrWhiteSpace(i.ProductId) && orderedProductIds.Contains(i.ProductId));
+                        await SaveCartToDatabaseAsync();
+                    }
+
+                    ClearSimulatedCardFields();
+
+                    OrderReceiptPdfHelper.OfferSaveAndOpenReceipt(
+                    this,
+                    newOrder,
+                    UserSession.CurrentUser?.Username,
+                    UserSession.CurrentUser?.Email);
+
+                    await LoadCartAsync();
+                }
+                finally
+                {
+                    btnOrder.Enabled = true;
+                    this.Cursor = Cursors.Default;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error placing order: " + ex.Message,
+                    "Checkout Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
 
         // ==========================================
         // 3. REMOVE SELECTED ITEMS (GRID + CARTDB)
@@ -666,10 +875,6 @@ namespace MiniCapstone_TechStoreApp
         }
 
         // ==========================================
-        // PAYMENT METHOD CONTROLS
-        // ==========================================
-
-        // ==========================================
         // 4. PAYMENT METHOD PANEL TOGGLE
         // ==========================================
 
@@ -686,10 +891,6 @@ namespace MiniCapstone_TechStoreApp
 
         // ==========================================
         // IMAGE HELPERS & NAVIGATION
-        // ==========================================
-
-        // ==========================================
-        // IMAGE HELPERS
         // ==========================================
 
         private System.Drawing.Image CreateProductThumbnail(ProductDB product)
@@ -807,7 +1008,6 @@ namespace MiniCapstone_TechStoreApp
                     UserSession.CurrentUser.Address = savedAddress;
                 }
 
-                // Replace txtDeliveryAddress with the textbox/label that displays the address in UserCart
                 txtUserAddress.Text = savedAddress;
 
                 MessageBox.Show(

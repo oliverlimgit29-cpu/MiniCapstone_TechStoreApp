@@ -466,7 +466,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             "Processing",
             "Shipped",
             "Delivered",
-            "Cancelled"});
+            "Cancelled",
+            "Returned"});
             this.cbOrderStatus.Location = new System.Drawing.Point(890, 15);
             this.cbOrderStatus.Name = "cbOrderStatus";
             this.cbOrderStatus.Size = new System.Drawing.Size(185, 28);
