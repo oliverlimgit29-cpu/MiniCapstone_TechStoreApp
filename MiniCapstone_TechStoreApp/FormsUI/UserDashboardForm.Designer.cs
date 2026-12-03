@@ -251,7 +251,7 @@
             this.btnLogOut.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnLogOut.InactiveColor = System.Drawing.Color.Transparent;
             this.btnLogOut.Location = new System.Drawing.Point(13, 4);
-            this.btnLogOut.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLogOut.Margin = new System.Windows.Forms.Padding(4);
             this.btnLogOut.Name = "btnLogOut";
             this.btnLogOut.PressedBorderColor = System.Drawing.Color.Blue;
             this.btnLogOut.PressedColor = System.Drawing.Color.Blue;
@@ -273,7 +273,7 @@
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClose.InactiveColor = System.Drawing.Color.Transparent;
             this.btnClose.Location = new System.Drawing.Point(13, 50);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4);
             this.btnClose.Name = "btnClose";
             this.btnClose.PressedBorderColor = System.Drawing.Color.Blue;
             this.btnClose.PressedColor = System.Drawing.Color.Blue;
@@ -466,7 +466,7 @@
             this.flpProducts.Location = new System.Drawing.Point(252, 48);
             this.flpProducts.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.flpProducts.Name = "flpProducts";
-            this.flpProducts.Padding = new System.Windows.Forms.Padding(12, 12, 12, 12);
+            this.flpProducts.Padding = new System.Windows.Forms.Padding(12);
             this.flpProducts.Size = new System.Drawing.Size(577, 672);
             this.flpProducts.TabIndex = 2;
             // 

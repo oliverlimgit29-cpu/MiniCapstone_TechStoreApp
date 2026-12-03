@@ -42,9 +42,9 @@
             // pbProduct
             // 
             this.pbProduct.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pbProduct.Location = new System.Drawing.Point(14, 3);
+            this.pbProduct.Location = new System.Drawing.Point(13, 3);
             this.pbProduct.Name = "pbProduct";
-            this.pbProduct.Size = new System.Drawing.Size(150, 98);
+            this.pbProduct.Size = new System.Drawing.Size(210, 126);
             this.pbProduct.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.pbProduct.TabIndex = 0;
             this.pbProduct.TabStop = false;
@@ -52,15 +52,16 @@
             // lblProductName
             // 
             this.lblProductName.AutoSize = true;
+            this.lblProductName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblProductName.Location = new System.Drawing.Point(3, 4);
             this.lblProductName.Name = "lblProductName";
-            this.lblProductName.Size = new System.Drawing.Size(44, 16);
+            this.lblProductName.Size = new System.Drawing.Size(57, 20);
             this.lblProductName.TabIndex = 1;
             this.lblProductName.Text = "Name";
             // 
             // btnAddToCart
             // 
-            this.btnAddToCart.Location = new System.Drawing.Point(12, 214);
+            this.btnAddToCart.Location = new System.Drawing.Point(25, 270);
             this.btnAddToCart.Name = "btnAddToCart";
             this.btnAddToCart.Size = new System.Drawing.Size(75, 23);
             this.btnAddToCart.TabIndex = 4;
@@ -70,7 +71,8 @@
             // lblPrice
             // 
             this.lblPrice.AutoSize = true;
-            this.lblPrice.Location = new System.Drawing.Point(3, 42);
+            this.lblPrice.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.lblPrice.Location = new System.Drawing.Point(3, 47);
             this.lblPrice.Name = "lblPrice";
             this.lblPrice.Size = new System.Drawing.Size(38, 16);
             this.lblPrice.TabIndex = 5;
@@ -79,7 +81,7 @@
             // lblRating
             // 
             this.lblRating.AutoSize = true;
-            this.lblRating.Location = new System.Drawing.Point(3, 80);
+            this.lblRating.Location = new System.Drawing.Point(3, 90);
             this.lblRating.Name = "lblRating";
             this.lblRating.Size = new System.Drawing.Size(46, 16);
             this.lblRating.TabIndex = 6;
@@ -87,7 +89,7 @@
             // 
             // btnViewProduct
             // 
-            this.btnViewProduct.Location = new System.Drawing.Point(92, 214);
+            this.btnViewProduct.Location = new System.Drawing.Point(137, 270);
             this.btnViewProduct.Name = "btnViewProduct";
             this.btnViewProduct.Size = new System.Drawing.Size(75, 23);
             this.btnViewProduct.TabIndex = 7;
@@ -100,9 +102,9 @@
             this.panel1.Controls.Add(this.lblProductName);
             this.panel1.Controls.Add(this.lblPrice);
             this.panel1.Controls.Add(this.lblRating);
-            this.panel1.Location = new System.Drawing.Point(14, 107);
+            this.panel1.Location = new System.Drawing.Point(13, 135);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(133, 100);
+            this.panel1.Size = new System.Drawing.Size(211, 115);
             this.panel1.TabIndex = 8;
             // 
             // ProductCard
@@ -117,7 +119,7 @@
             this.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.Name = "ProductCard";
             this.Padding = new System.Windows.Forms.Padding(8);
-            this.Size = new System.Drawing.Size(178, 243);
+            this.Size = new System.Drawing.Size(236, 306);
             ((System.ComponentModel.ISupportInitialize)(this.pbProduct)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

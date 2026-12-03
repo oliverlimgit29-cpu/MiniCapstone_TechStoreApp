@@ -4,6 +4,7 @@ using MiniCapstone_TechStoreApp.Models;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
@@ -18,6 +19,18 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private FormNavigator navigator;
         private UserProductDetails _embeddedDetailsForm; // ---> ADDED: Tracks the detail form hosted inside pnlProductDetails
 
+        // ---> ADDED: Batching and sliding-window fields so cards load in 2 batches of 10 (20 total)
+        // and far-above batches unload/reload cleanly as you scroll.
+        private List<ProductDB> _filteredProducts = new List<ProductDB>();
+        private int _renderedCount = 0;
+        private bool _isAppendingBatch = false;
+        private int _lastScrollValue = 0;
+
+        private const int RenderBatchSize = 5;
+        private const int BatchesPerLoad = 3;
+        private int _windowStartIndex = 0; // ---> ADDED: First index from _filteredProducts currently in flpProducts
+        private int _windowEndIndex = 0;   // ---> ADDED: Exclusive end index currently in flpProducts
+
         public UserDashboardForm(FormNavigator navigator)
         {
             InitializeComponent();
@@ -25,6 +38,14 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             DisplayLoggedInUser();
             WireUpFilterCheckboxes();
             WireUpSearchControls();
+
+            // ---> ADDED: Load/unload product batches when scrolling flpProducts.
+            if (flpProducts != null)
+            {
+                flpProducts.Scroll += FlpProducts_ScrollOrWheel;
+                flpProducts.MouseWheel += FlpProducts_ScrollOrWheel;
+            }
+
             this.VisibleChanged += UserDashboardForm_VisibleChanged;
             this.navigator = navigator;
         }
@@ -124,6 +145,15 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             if (flpProducts != null)
             {
                 flpProducts.Dock = DockStyle.Fill;
+
+                // ADDED: Revert product card margins back to 24px when closing ProductDetails.
+                if (hidePanel)
+                {
+                    foreach (ProductCard card in flpProducts.Controls.OfType<ProductCard>())
+                    {
+                        card.Margin = new Padding(24);
+                    }
+                }
             }
         }
 
@@ -282,7 +312,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         // PRODUCT LOADING AND DISPLAY
         // ==========================================
 
-
         protected override async void OnShown(EventArgs e)
         {
             base.OnShown(e);
@@ -318,25 +347,22 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void RenderProducts(IEnumerable<ProductDB> products)
         {
+            _filteredProducts = products?.ToList() ?? new List<ProductDB>();
+            _windowStartIndex = 0; // ---> ADDED
+            _windowEndIndex = 0;   // ---> ADDED
+            _renderedCount = 0;
+            _lastScrollValue = 0;
+
             flpProducts.SuspendLayout();
 
             try
             {
                 flpProducts.Visible = true;
                 flpProducts.Dock = DockStyle.Fill;
-
                 flpProducts.Controls.Clear();
 
-                foreach (ProductDB product in products)
-                {
-                    ProductCard card = new ProductCard();
-                    card.Margin = new Padding(13);
-                    card.BindProduct(product);
-                    card.AddToCartClicked += OnProductAddToCartClicked;
-                    card.ViewProductClicked += OnProductViewClicked;
-
-                    flpProducts.Controls.Add(card);
-                }
+                // ---> ADDED: Load 2 batches (20 items) initially.
+                AppendNextProductBatch(RenderBatchSize * BatchesPerLoad);
             }
             catch (Exception ex)
             {
@@ -348,7 +374,171 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             finally
             {
-                flpProducts.ResumeLayout();
+                flpProducts.ResumeLayout(true);
+            }
+        }
+
+        // ---> ADDED: Centralizes ProductCard creation and event wiring.
+        private ProductCard CreateProductCard(ProductDB product, int margin)
+        {
+            ProductCard card = new ProductCard();
+            card.Margin = new Padding(margin);
+            card.BindProduct(product);
+            card.AddToCartClicked += OnProductAddToCartClicked;
+            card.ViewProductClicked += OnProductViewClicked;
+            return card;
+        }
+
+        private void AppendNextProductBatch(int count)
+        {
+            if (_filteredProducts == null || _windowEndIndex >= _filteredProducts.Count)
+            {
+                return;
+            }
+
+            int endIndex = Math.Min(_windowEndIndex + count, _filteredProducts.Count);
+            int currentMargin = (_embeddedDetailsForm != null && pnlProductDetails != null && pnlProductDetails.Visible)
+                ? 14
+                : 24;
+
+            flpProducts.SuspendLayout();
+            try
+            {
+                for (int i = _windowEndIndex; i < endIndex; i++)
+                {
+                    flpProducts.Controls.Add(CreateProductCard(_filteredProducts[i], currentMargin));
+                }
+
+                _windowEndIndex = endIndex;
+                _renderedCount = _windowEndIndex;
+            }
+            finally
+            {
+                flpProducts.ResumeLayout(true);
+            }
+        }
+
+        // ---> CHANGED: Uses exact DisplayRectangle.Height delta when trimming top cards.
+        private void TrimTopBatchIfFarScrolled(int currentScroll)
+        {
+            int maxWindowCards = RenderBatchSize * BatchesPerLoad; // 5 * 3 = 15 cards
+            int keepThreshold = Math.Max(200, flpProducts.ClientSize.Height);
+
+            if (currentScroll > keepThreshold && flpProducts.Controls.Count > maxWindowCards)
+            {
+                flpProducts.SuspendLayout();
+                try
+                {
+                    int beforeHeight = flpProducts.DisplayRectangle.Height;
+
+                    for (int i = 0; i < RenderBatchSize && flpProducts.Controls.Count > maxWindowCards; i++)
+                    {
+                        Control ctrl = flpProducts.Controls[0];
+                        flpProducts.Controls.RemoveAt(0);
+                        ctrl.Dispose();
+                    }
+
+                    flpProducts.PerformLayout();
+                    int afterHeight = flpProducts.DisplayRectangle.Height;
+                    int removedHeight = Math.Max(0, beforeHeight - afterHeight);
+
+                    _windowStartIndex += RenderBatchSize;
+                    int newScroll = Math.Max(0, currentScroll - removedHeight);
+                    newScroll = Math.Min(newScroll, flpProducts.VerticalScroll.Maximum);
+
+                    flpProducts.AutoScrollPosition = new Point(0, newScroll);
+                    _lastScrollValue = -flpProducts.AutoScrollPosition.Y;
+                }
+                finally
+                {
+                    flpProducts.ResumeLayout(true);
+                }
+            }
+        }
+
+        // ---> CHANGED: Uses exact DisplayRectangle.Height delta when prepending earlier cards,
+        // with a tighter 100px top threshold to prevent bounce-back.
+        private void PrependPreviousBatchIfNeeded(int currentScroll)
+        {
+            if (_windowStartIndex <= 0 || currentScroll > 100)
+            {
+                return;
+            }
+
+            int startIndex = Math.Max(0, _windowStartIndex - RenderBatchSize);
+            int countToPrepend = _windowStartIndex - startIndex;
+            int currentMargin = (_embeddedDetailsForm != null && pnlProductDetails != null && pnlProductDetails.Visible)
+                ? 14
+                : 24;
+
+            flpProducts.SuspendLayout();
+            try
+            {
+                int beforeHeight = flpProducts.DisplayRectangle.Height;
+
+                for (int i = startIndex; i < startIndex + countToPrepend; i++)
+                {
+                    ProductCard card = CreateProductCard(_filteredProducts[i], currentMargin);
+                    flpProducts.Controls.Add(card);
+                    flpProducts.Controls.SetChildIndex(card, i - startIndex);
+                }
+
+                flpProducts.PerformLayout();
+                int afterHeight = flpProducts.DisplayRectangle.Height;
+                int addedHeight = Math.Max(0, afterHeight - beforeHeight);
+
+                _windowStartIndex = startIndex;
+                int restoredScroll = Math.Min(currentScroll + addedHeight, flpProducts.VerticalScroll.Maximum);
+                restoredScroll = Math.Max(0, restoredScroll);
+
+                flpProducts.AutoScrollPosition = new Point(0, restoredScroll);
+                _lastScrollValue = -flpProducts.AutoScrollPosition.Y;
+            }
+            finally
+            {
+                flpProducts.ResumeLayout(true);
+            }
+        }
+
+        // ---> CHANGED: Explicit _windowEndIndex < _filteredProducts.Count check and _isAppendingBatch lock
+        // so layout updates during trim/prepend don't re-enter immediately.
+        private void FlpProducts_ScrollOrWheel(object sender, EventArgs e)
+        {
+            if (_isAppendingBatch || flpProducts == null || _filteredProducts.Count == 0)
+            {
+                return;
+            }
+
+            int currentScroll = -flpProducts.AutoScrollPosition.Y;
+            bool scrollingDown = currentScroll >= _lastScrollValue;
+            _lastScrollValue = currentScroll;
+
+            if (!flpProducts.VerticalScroll.Visible)
+            {
+                return;
+            }
+
+            _isAppendingBatch = true;
+            try
+            {
+                if (scrollingDown)
+                {
+                    int remainingScroll = flpProducts.VerticalScroll.Maximum - currentScroll - flpProducts.ClientSize.Height;
+                    if (remainingScroll <= 120 && _windowEndIndex < _filteredProducts.Count)
+                    {
+                        AppendNextProductBatch(RenderBatchSize * BatchesPerLoad);
+                    }
+
+                    TrimTopBatchIfFarScrolled(currentScroll);
+                }
+                else
+                {
+                    PrependPreviousBatchIfNeeded(currentScroll);
+                }
+            }
+            finally
+            {
+                _isAppendingBatch = false;
             }
         }
 
@@ -481,10 +671,28 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     return;
                 }
 
+                // ADDED: Adjust flpProducts card margins when the side details drawer opens so cards sit cleanly in the narrower area.
+                if (flpProducts != null)
+                {
+                    foreach (ProductCard card in flpProducts.Controls.OfType<ProductCard>())
+                    {
+                        card.Margin = new Padding(14);
+                    }
+                }
+
                 ShowProductDetailsInPanel(product);
             }
             catch (Exception ex)
             {
+                // ADDED: Reset card margin back to 24px if opening details fails.
+                if (flpProducts != null)
+                {
+                    foreach (ProductCard card in flpProducts.Controls.OfType<ProductCard>())
+                    {
+                        card.Margin = new Padding(24);
+                    }
+                }
+
                 CloseEmbeddedDetailsForm(hidePanel: true);
                 MessageBox.Show(
                     "Error opening product details: " + ex.Message,
@@ -612,7 +820,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private void btnClose_Click(object sender, EventArgs e)
         {
             CloseEmbeddedDetailsForm(hidePanel: true); // ---> ADDED
-            UserSession.Logout();
             Close();
         }
     }
