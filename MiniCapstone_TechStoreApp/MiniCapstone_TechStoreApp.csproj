@@ -327,6 +327,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\AdminDashboardService.cs" />
+    <Compile Include="Services\AdminFeedbackService.cs" />
     <Compile Include="Services\AdminInventoryService.cs" />
     <Compile Include="Services\AdminProductService.cs" />
     <Compile Include="Services\AdminStockService.cs" />

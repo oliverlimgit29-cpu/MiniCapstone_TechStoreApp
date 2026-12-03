@@ -7,12 +7,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MiniCapstone_TechStoreApp.Helper;
 
 namespace MiniCapstone_TechStoreApp.FormsUI
 {
     public partial class AdminFeedbackContent : Form
     {
-        public AdminFeedbackContent()
+        private readonly ServiceHelper services;
+
+        public AdminFeedbackContent(ServiceHelper services)
         {
             InitializeComponent();
         }

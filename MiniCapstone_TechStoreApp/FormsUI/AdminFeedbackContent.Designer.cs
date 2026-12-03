@@ -32,23 +32,25 @@
             this.picUserIcon = new System.Windows.Forms.PictureBox();
             this.lblHeaderSubtitle = new System.Windows.Forms.Label();
             this.lblHeaderTitle = new System.Windows.Forms.Label();
-            this.dgvCustomers = new System.Windows.Forms.DataGridView();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvFeedback = new System.Windows.Forms.DataGridView();
             this.lblRegCustomer = new System.Windows.Forms.Label();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.pnlTotal = new System.Windows.Forms.Panel();
-            this.lblTotalRegCount = new System.Windows.Forms.Label();
+            this.lblTotalFeedback = new System.Windows.Forms.Label();
             this.lblTotalReg = new System.Windows.Forms.Label();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
+            this.feedbackOrderNumber = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackSKU = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackCustomer = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackMessage = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackRating = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackView = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.feedbackShow = new System.Windows.Forms.DataGridViewButtonColumn();
             this.pnlCustomerHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvFeedback)).BeginInit();
             this.pnlTotal.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.SuspendLayout();
@@ -103,71 +105,31 @@
             this.lblHeaderTitle.TabIndex = 0;
             this.lblHeaderTitle.Text = "Manage Customer Feedbacks";
             // 
-            // dgvCustomers
+            // dgvFeedback
             // 
-            this.dgvCustomers.AllowUserToAddRows = false;
-            this.dgvCustomers.AllowUserToDeleteRows = false;
-            this.dgvCustomers.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvCustomers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvCustomers.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Column1,
-            this.Column2,
-            this.Column3,
-            this.Column4,
-            this.Column5,
+            this.dgvFeedback.AllowUserToAddRows = false;
+            this.dgvFeedback.AllowUserToDeleteRows = false;
+            this.dgvFeedback.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvFeedback.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvFeedback.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.feedbackOrderNumber,
+            this.feedbackSKU,
+            this.feedbackCustomer,
+            this.feedbackEmail,
+            this.feedbackMessage,
+            this.feedbackRating,
             this.Column6,
-            this.Column7});
-            this.tableLayoutPanel2.SetColumnSpan(this.dgvCustomers, 2);
-            this.dgvCustomers.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvCustomers.Location = new System.Drawing.Point(13, 210);
-            this.dgvCustomers.Name = "dgvCustomers";
-            this.dgvCustomers.ReadOnly = true;
-            this.dgvCustomers.RowHeadersVisible = false;
-            this.dgvCustomers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCustomers.Size = new System.Drawing.Size(714, 406);
-            this.dgvCustomers.TabIndex = 4;
-            // 
-            // Column1
-            // 
-            this.Column1.HeaderText = "No.";
-            this.Column1.Name = "Column1";
-            this.Column1.ReadOnly = true;
-            // 
-            // Column2
-            // 
-            this.Column2.HeaderText = "Product SKU";
-            this.Column2.Name = "Column2";
-            this.Column2.ReadOnly = true;
-            // 
-            // Column3
-            // 
-            this.Column3.HeaderText = "Customer";
-            this.Column3.Name = "Column3";
-            this.Column3.ReadOnly = true;
-            // 
-            // Column4
-            // 
-            this.Column4.HeaderText = "Email Address";
-            this.Column4.Name = "Column4";
-            this.Column4.ReadOnly = true;
-            // 
-            // Column5
-            // 
-            this.Column5.HeaderText = "Feedback Message";
-            this.Column5.Name = "Column5";
-            this.Column5.ReadOnly = true;
-            // 
-            // Column6
-            // 
-            this.Column6.HeaderText = "Date Submitted";
-            this.Column6.Name = "Column6";
-            this.Column6.ReadOnly = true;
-            // 
-            // Column7
-            // 
-            this.Column7.HeaderText = "Action";
-            this.Column7.Name = "Column7";
-            this.Column7.ReadOnly = true;
+            this.feedbackView,
+            this.feedbackShow});
+            this.tableLayoutPanel2.SetColumnSpan(this.dgvFeedback, 2);
+            this.dgvFeedback.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvFeedback.Location = new System.Drawing.Point(13, 210);
+            this.dgvFeedback.Name = "dgvFeedback";
+            this.dgvFeedback.ReadOnly = true;
+            this.dgvFeedback.RowHeadersVisible = false;
+            this.dgvFeedback.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvFeedback.Size = new System.Drawing.Size(714, 406);
+            this.dgvFeedback.TabIndex = 4;
             // 
             // lblRegCustomer
             // 
@@ -196,7 +158,7 @@
             // 
             this.pnlTotal.BackColor = System.Drawing.Color.LightGray;
             this.tableLayoutPanel2.SetColumnSpan(this.pnlTotal, 2);
-            this.pnlTotal.Controls.Add(this.lblTotalRegCount);
+            this.pnlTotal.Controls.Add(this.lblTotalFeedback);
             this.pnlTotal.Controls.Add(this.lblTotalReg);
             this.pnlTotal.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlTotal.ForeColor = System.Drawing.SystemColors.ControlText;
@@ -205,16 +167,16 @@
             this.pnlTotal.Size = new System.Drawing.Size(714, 63);
             this.pnlTotal.TabIndex = 1;
             // 
-            // lblTotalRegCount
+            // lblTotalFeedback
             // 
-            this.lblTotalRegCount.AutoSize = true;
-            this.lblTotalRegCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalRegCount.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblTotalRegCount.Location = new System.Drawing.Point(18, 27);
-            this.lblTotalRegCount.Name = "lblTotalRegCount";
-            this.lblTotalRegCount.Size = new System.Drawing.Size(24, 25);
-            this.lblTotalRegCount.TabIndex = 1;
-            this.lblTotalRegCount.Text = "0";
+            this.lblTotalFeedback.AutoSize = true;
+            this.lblTotalFeedback.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalFeedback.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.lblTotalFeedback.Location = new System.Drawing.Point(18, 27);
+            this.lblTotalFeedback.Name = "lblTotalFeedback";
+            this.lblTotalFeedback.Size = new System.Drawing.Size(24, 25);
+            this.lblTotalFeedback.TabIndex = 1;
+            this.lblTotalFeedback.Text = "0";
             // 
             // lblTotalReg
             // 
@@ -234,7 +196,7 @@
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 10F));
-            this.tableLayoutPanel2.Controls.Add(this.dgvCustomers, 1, 4);
+            this.tableLayoutPanel2.Controls.Add(this.dgvFeedback, 1, 4);
             this.tableLayoutPanel2.Controls.Add(this.lblRegCustomer, 1, 3);
             this.tableLayoutPanel2.Controls.Add(this.pnlCustomerHeader, 0, 0);
             this.tableLayoutPanel2.Controls.Add(this.pnlTotal, 1, 1);
@@ -251,6 +213,65 @@
             this.tableLayoutPanel2.Size = new System.Drawing.Size(740, 619);
             this.tableLayoutPanel2.TabIndex = 7;
             // 
+            // feedbackOrderNumber
+            // 
+            this.feedbackOrderNumber.FillWeight = 50F;
+            this.feedbackOrderNumber.HeaderText = "No.";
+            this.feedbackOrderNumber.Name = "feedbackOrderNumber";
+            this.feedbackOrderNumber.ReadOnly = true;
+            // 
+            // feedbackSKU
+            // 
+            this.feedbackSKU.HeaderText = "Product SKU";
+            this.feedbackSKU.Name = "feedbackSKU";
+            this.feedbackSKU.ReadOnly = true;
+            // 
+            // feedbackCustomer
+            // 
+            this.feedbackCustomer.HeaderText = "Customer";
+            this.feedbackCustomer.Name = "feedbackCustomer";
+            this.feedbackCustomer.ReadOnly = true;
+            // 
+            // feedbackEmail
+            // 
+            this.feedbackEmail.HeaderText = "Email Address";
+            this.feedbackEmail.Name = "feedbackEmail";
+            this.feedbackEmail.ReadOnly = true;
+            // 
+            // feedbackMessage
+            // 
+            this.feedbackMessage.HeaderText = "Feedback Message";
+            this.feedbackMessage.Name = "feedbackMessage";
+            this.feedbackMessage.ReadOnly = true;
+            // 
+            // feedbackRating
+            // 
+            this.feedbackRating.HeaderText = "Rating";
+            this.feedbackRating.Name = "feedbackRating";
+            this.feedbackRating.ReadOnly = true;
+            // 
+            // Column6
+            // 
+            this.Column6.HeaderText = "Date Submitted";
+            this.Column6.Name = "Column6";
+            this.Column6.ReadOnly = true;
+            // 
+            // feedbackView
+            // 
+            this.feedbackView.HeaderText = "View Details";
+            this.feedbackView.Name = "feedbackView";
+            this.feedbackView.ReadOnly = true;
+            this.feedbackView.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.feedbackView.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            // 
+            // feedbackShow
+            // 
+            this.feedbackShow.HeaderText = "Show/Hide";
+            this.feedbackShow.Name = "feedbackShow";
+            this.feedbackShow.ReadOnly = true;
+            this.feedbackShow.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.feedbackShow.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            // 
             // AdminFeedbackContent
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -262,7 +283,7 @@
             this.pnlCustomerHeader.ResumeLayout(false);
             this.pnlCustomerHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvFeedback)).EndInit();
             this.pnlTotal.ResumeLayout(false);
             this.pnlTotal.PerformLayout();
             this.tableLayoutPanel2.ResumeLayout(false);
@@ -275,21 +296,23 @@
 
         private ReaLTaiizor.Controls.Panel pnlCustomerHeader;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
-        private System.Windows.Forms.DataGridView dgvCustomers;
+        private System.Windows.Forms.DataGridView dgvFeedback;
         private System.Windows.Forms.Label lblRegCustomer;
         private System.Windows.Forms.Panel pnlTotal;
-        private System.Windows.Forms.Label lblTotalRegCount;
+        private System.Windows.Forms.Label lblTotalFeedback;
         private System.Windows.Forms.Label lblTotalReg;
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.PictureBox picUserIcon;
         private System.Windows.Forms.Label lblHeaderSubtitle;
         private System.Windows.Forms.Label lblHeaderTitle;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
+        private System.Windows.Forms.DataGridViewTextBoxColumn feedbackOrderNumber;
+        private System.Windows.Forms.DataGridViewTextBoxColumn feedbackSKU;
+        private System.Windows.Forms.DataGridViewTextBoxColumn feedbackCustomer;
+        private System.Windows.Forms.DataGridViewTextBoxColumn feedbackEmail;
+        private System.Windows.Forms.DataGridViewTextBoxColumn feedbackMessage;
+        private System.Windows.Forms.DataGridViewTextBoxColumn feedbackRating;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column6;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column7;
+        private System.Windows.Forms.DataGridViewButtonColumn feedbackView;
+        private System.Windows.Forms.DataGridViewButtonColumn feedbackShow;
     }
 }

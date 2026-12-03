@@ -17,6 +17,7 @@ namespace MiniCapstone_TechStoreApp.Helper
         public AdminProductService AdminProductService { get; private set; }
         public AdminStockService AdminStockService { get; private set; }
         public AdminDashboardService AdminDashboardService { get; private set; }
+        public AdminFeedbackService AdminFeedbackService { get; private set; }
 
         public ServiceHelper(MongoDBConnector db)
         {
@@ -33,6 +34,8 @@ namespace MiniCapstone_TechStoreApp.Helper
             AdminStockService = new AdminStockService(db);
 
             AdminDashboardService = new AdminDashboardService(db);
+            
+            AdminFeedbackService = new AdminFeedbackService(db);
         }
     }
 }
