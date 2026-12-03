@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.pnlCustomerHeader = new ReaLTaiizor.Controls.Panel();
+            this.picUserIcon = new System.Windows.Forms.PictureBox();
+            this.lblHeaderSubtitle = new System.Windows.Forms.Label();
             this.lblHeaderTitle = new System.Windows.Forms.Label();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.dgvCustomers = new System.Windows.Forms.DataGridView();
@@ -40,14 +42,17 @@
             this.lblTotalRegCount = new System.Windows.Forms.Label();
             this.lblTotalReg = new System.Windows.Forms.Label();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.picUserIcon = new System.Windows.Forms.PictureBox();
-            this.lblHeaderSubtitle = new System.Windows.Forms.Label();
+            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlCustomerHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).BeginInit();
             this.pnlActive.SuspendLayout();
             this.pnlTotal.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlCustomerHeader
@@ -66,6 +71,28 @@
             this.pnlCustomerHeader.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlCustomerHeader.TabIndex = 0;
             this.pnlCustomerHeader.Text = "panel1";
+            // 
+            // picUserIcon
+            // 
+            this.picUserIcon.BackColor = System.Drawing.Color.Transparent;
+            this.picUserIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.White_Chat_Bubble_Icon;
+            this.picUserIcon.Location = new System.Drawing.Point(17, 17);
+            this.picUserIcon.Name = "picUserIcon";
+            this.picUserIcon.Size = new System.Drawing.Size(24, 24);
+            this.picUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picUserIcon.TabIndex = 2;
+            this.picUserIcon.TabStop = false;
+            // 
+            // lblHeaderSubtitle
+            // 
+            this.lblHeaderSubtitle.AutoSize = true;
+            this.lblHeaderSubtitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHeaderSubtitle.ForeColor = System.Drawing.Color.LightSkyBlue;
+            this.lblHeaderSubtitle.Location = new System.Drawing.Point(16, 46);
+            this.lblHeaderSubtitle.Name = "lblHeaderSubtitle";
+            this.lblHeaderSubtitle.Size = new System.Drawing.Size(172, 13);
+            this.lblHeaderSubtitle.TabIndex = 1;
+            this.lblHeaderSubtitle.Text = "View registered customer accounts";
             // 
             // lblHeaderTitle
             // 
@@ -94,6 +121,12 @@
             this.dgvCustomers.AllowUserToDeleteRows = false;
             this.dgvCustomers.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvCustomers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvCustomers.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Column1,
+            this.Column2,
+            this.Column3,
+            this.Column4,
+            this.Column5});
             this.tableLayoutPanel1.SetColumnSpan(this.dgvCustomers, 2);
             this.dgvCustomers.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvCustomers.Location = new System.Drawing.Point(13, 210);
@@ -211,27 +244,36 @@
             this.tableLayoutPanel1.Size = new System.Drawing.Size(740, 619);
             this.tableLayoutPanel1.TabIndex = 6;
             // 
-            // picUserIcon
+            // Column1
             // 
-            this.picUserIcon.BackColor = System.Drawing.Color.Transparent;
-            this.picUserIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.White_Chat_Bubble_Icon;
-            this.picUserIcon.Location = new System.Drawing.Point(17, 17);
-            this.picUserIcon.Name = "picUserIcon";
-            this.picUserIcon.Size = new System.Drawing.Size(24, 24);
-            this.picUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picUserIcon.TabIndex = 2;
-            this.picUserIcon.TabStop = false;
+            this.Column1.FillWeight = 20F;
+            this.Column1.HeaderText = "No.";
+            this.Column1.Name = "Column1";
+            this.Column1.ReadOnly = true;
             // 
-            // lblHeaderSubtitle
+            // Column2
             // 
-            this.lblHeaderSubtitle.AutoSize = true;
-            this.lblHeaderSubtitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHeaderSubtitle.ForeColor = System.Drawing.Color.LightSkyBlue;
-            this.lblHeaderSubtitle.Location = new System.Drawing.Point(16, 46);
-            this.lblHeaderSubtitle.Name = "lblHeaderSubtitle";
-            this.lblHeaderSubtitle.Size = new System.Drawing.Size(172, 13);
-            this.lblHeaderSubtitle.TabIndex = 1;
-            this.lblHeaderSubtitle.Text = "View registered customer accounts";
+            this.Column2.HeaderText = "Username";
+            this.Column2.Name = "Column2";
+            this.Column2.ReadOnly = true;
+            // 
+            // Column3
+            // 
+            this.Column3.HeaderText = "Email";
+            this.Column3.Name = "Column3";
+            this.Column3.ReadOnly = true;
+            // 
+            // Column4
+            // 
+            this.Column4.HeaderText = "Address";
+            this.Column4.Name = "Column4";
+            this.Column4.ReadOnly = true;
+            // 
+            // Column5
+            // 
+            this.Column5.HeaderText = "Action";
+            this.Column5.Name = "Column5";
+            this.Column5.ReadOnly = true;
             // 
             // AdminCustomerContent
             // 
@@ -243,6 +285,7 @@
             this.Text = "AdminCustomerContent";
             this.pnlCustomerHeader.ResumeLayout(false);
             this.pnlCustomerHeader.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).EndInit();
             this.pnlActive.ResumeLayout(false);
             this.pnlActive.PerformLayout();
@@ -250,7 +293,6 @@
             this.pnlTotal.PerformLayout();
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -271,5 +313,10 @@
         private System.Windows.Forms.Label lblTotalReg;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.Label lblHeaderSubtitle;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
     }
 }
