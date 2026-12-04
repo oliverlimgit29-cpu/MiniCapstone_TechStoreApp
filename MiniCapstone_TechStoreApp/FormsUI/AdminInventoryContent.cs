@@ -151,7 +151,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     } 
                     else if (stockStatus == "Low Stock")
                     {
-                        row.Cells["Status"].Style.ForeColor = Color.Yellow;
+                        row.Cells["Status"].Style.ForeColor = Color.Goldenrod;
                     }
                     else if (stockStatus == "In Stock")
                     {
