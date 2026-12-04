@@ -162,7 +162,28 @@ namespace MiniCapstone_TechStoreApp
             }
         }
 
-        private async Task LoadActiveDiscountsAsync(List<string> productIds) // ---> ADDED
+        //private async Task LoadActiveDiscountsAsync(List<string> productIds) // ---> ADDED
+        //{
+        //    if (productIds == null || productIds.Count == 0)
+        //    {
+        //        _activeDiscounts = new List<DiscountDB>();
+        //        return;
+        //    }
+
+        //    DateTime now = DateTime.UtcNow;
+        //    List<DiscountDB> candidates = await _db.Discounts
+        //        .Find(d => d.IsActive && productIds.Contains(d.DiscountedProducts))
+        //        .ToListAsync();
+
+        //    _activeDiscounts = candidates
+        //        .Where(d =>
+        //            (d.StartAt == default(DateTime) || d.StartAt <= now) &&
+        //            (d.EndAt == default(DateTime) || d.EndAt >= now) &&
+        //            (d.UsageLimit <= 0 || d.UsageCount < d.UsageLimit))
+        //        .ToList();
+        //}
+
+        private async Task LoadActiveDiscountsAsync(List<string> productIds)
         {
             if (productIds == null || productIds.Count == 0)
             {
@@ -171,8 +192,11 @@ namespace MiniCapstone_TechStoreApp
             }
 
             DateTime now = DateTime.UtcNow;
+
+            // Find discounts containing at least one of the requested products
             List<DiscountDB> candidates = await _db.Discounts
-                .Find(d => d.IsActive && productIds.Contains(d.TargetProductId))
+                .Find(d => d.IsActive &&
+                    d.DiscountedProducts.Any(p => productIds.Contains(p.ProductID)))
                 .ToListAsync();
 
             _activeDiscounts = candidates
@@ -202,7 +226,7 @@ namespace MiniCapstone_TechStoreApp
                     decimal itemSubtotal = item.UnitPrice * item.Quantity;
 
                     int rowIndex = dgvUserCart.Rows.Add(
-                        true,                   // Check Item
+                        false,                   // Check Item
                         thumbnail,              // Image
                         item.ProductName,       // Item Name
                         $"₱{item.UnitPrice:N2}", // Item Price
@@ -387,7 +411,7 @@ namespace MiniCapstone_TechStoreApp
         // 2. AUTOMATIC PAYMENT DETAILS CALCULATION
         // ==========================================
 
-        private void RecalculatePaymentDetails() // ---> ADDED
+        private void RecalculatePaymentDetails()
         {
             decimal merchandiseCost = 0m;
             decimal itemDiscountTotal = 0m;
@@ -395,51 +419,62 @@ namespace MiniCapstone_TechStoreApp
             foreach (DataGridViewRow row in dgvUserCart.Rows)
             {
                 bool isChecked = row.Cells["CheckItem"]?.Value is bool b && b;
+
                 if (!isChecked)
-                {
                     continue;
-                }
 
                 CartItemDB item = row.Tag as CartItemDB;
+
                 if (item == null)
-                {
                     continue;
-                }
 
                 decimal rowSubtotal = item.UnitPrice * item.Quantity;
                 merchandiseCost += rowSubtotal;
 
-                DiscountDB discount = _activeDiscounts.FirstOrDefault(d => d.TargetProductId == item.ProductId);
-                if (discount != null)
+                // Find an active discount that includes this product
+                DiscountDB discount = _activeDiscounts.FirstOrDefault(d =>
+                    d.DiscountedProducts != null &&
+                    d.DiscountedProducts.Any(p =>
+                        p.ProductID == item.ProductId));
+
+                if (discount == null)
+                    continue;
+
+                string type = (discount.DiscountType ?? string.Empty).Trim();
+                decimal rowDiscount = 0m;
+
+                if (string.Equals(type, "Percentage",
+                    StringComparison.OrdinalIgnoreCase))
                 {
-                    string type = (discount.DiscountType ?? string.Empty).Trim();
-                    decimal rowDiscount = 0m;
-
-                    if (string.Equals(type, "Percentage", StringComparison.OrdinalIgnoreCase))
-                    {
-                        rowDiscount = rowSubtotal * (discount.DiscountValue / 100m);
-                    }
-                    else if (string.Equals(type, "FixedAmount", StringComparison.OrdinalIgnoreCase) ||
-                             string.Equals(type, "Flat", StringComparison.OrdinalIgnoreCase))
-                    {
-                        // Flat discount per item unit, capped at the row subtotal
-                        rowDiscount = Math.Min(rowSubtotal, discount.DiscountValue * item.Quantity);
-                    }
-
-                    if (rowDiscount > 0m)
-                    {
-                        itemDiscountTotal += rowDiscount;
-                    }
+                    rowDiscount = rowSubtotal * (discount.DiscountValue / 100m);
                 }
+                else if (string.Equals(type, "FixedAmount",
+                    StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(type, "Flat",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    // Fixed discount per unit, capped at row subtotal
+                    rowDiscount = Math.Min(
+                        rowSubtotal,
+                        discount.DiscountValue * item.Quantity);
+                }
+
+                if (rowDiscount > 0m)
+                    itemDiscountTotal += rowDiscount;
             }
 
-            decimal shippingCost = dgvUserCart.Rows.Cast<DataGridViewRow>().Any(r => r.Cells["CheckItem"]?.Value is bool c && c)
-                ? ShippingCostFee
-                : 0m;
+            // Shipping is charged only when at least one item is selected
+            bool hasSelectedItems = dgvUserCart.Rows
+                .Cast<DataGridViewRow>()
+                .Any(r => r.Cells["CheckItem"]?.Value is bool c && c);
 
-            decimal totalPayment = Math.Max(0m, merchandiseCost - itemDiscountTotal + shippingCost);
+            decimal shippingCost = hasSelectedItems ? ShippingCostFee : 0m;
 
-            // ---> Rename these labels if your Designer names differ
+            decimal totalPayment = Math.Max(
+                0m,
+                merchandiseCost - itemDiscountTotal + shippingCost);
+
+            // Update payment summary
             lblMerchendiseCost.Text = $"₱{merchandiseCost:N2}";
             lblItemDiscount.Text = $"₱{itemDiscountTotal:N2}";
             lblShippingCost.Text = $"₱{shippingCost:N2}";
@@ -624,7 +659,10 @@ namespace MiniCapstone_TechStoreApp
                     subtotal += lineTotal;
 
                     decimal itemDiscount = 0m;
-                    DiscountDB discount = _activeDiscounts.FirstOrDefault(d => d.TargetProductId == cartItem.ProductId);
+                    DiscountDB discount = _activeDiscounts.FirstOrDefault(d =>
+    d                                   .DiscountedProducts != null &&
+    d                                   .DiscountedProducts.Any(p =>
+                                        p.ProductID == cartItem.ProductId));
                     if (discount != null)
                     {
                         string type = (discount.DiscountType ?? string.Empty).Trim();

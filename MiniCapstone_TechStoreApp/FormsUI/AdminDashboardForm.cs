@@ -1,14 +1,15 @@
-﻿using System;
+﻿using MiniCapstone_TechStoreApp.DatabaseMongoDB;
+using MiniCapstone_TechStoreApp.Helper;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using MiniCapstone_TechStoreApp.DatabaseMongoDB;
-using MiniCapstone_TechStoreApp.Helper;
 
 namespace MiniCapstone_TechStoreApp.FormsUI
 {
@@ -18,6 +19,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private ServiceHelper services;
         private FormNavigator navigator;
         private AdminSidebarNavigationHelper sidebarNavigator = new AdminSidebarNavigationHelper();
+        private CancellationTokenSource loadCts;
+        private bool isLoading;
+        private bool isClosing;
         public AdminDashboardForm(ServiceHelper services, FormNavigator navigator)
         {
             InitializeComponent();
@@ -27,7 +31,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             SetFormEnabled(false);
             sidebarNavigator.SetActiveButton(btnDashboard);
 
-            OpenChildForm(new AdminFeedbackContent(services));
+            OpenChildForm(new AdminDashboardContent(services));
 
             SetFormEnabled(true);
         }

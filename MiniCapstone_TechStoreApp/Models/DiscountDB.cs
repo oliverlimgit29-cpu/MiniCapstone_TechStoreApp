@@ -26,8 +26,7 @@ namespace MiniCapstone_TechStoreApp.Models
 
         //public string AppliesTo { get; set; }
 
-        [BsonRepresentation(BsonType.ObjectId)]
-        public string TargetProductId { get; set; }
+        public List<DiscountItemDB> DiscountedProducts { get; set; }
 
         //public List<string> TargetCategories { get; set; }
 
@@ -50,5 +49,15 @@ namespace MiniCapstone_TechStoreApp.Models
         public DateTime CreatedAt { get; set; }
 
         public DateTime UpdatedAt { get; set; }
+    }
+
+    public class DiscountItemDB
+    {
+        [BsonRepresentation(BsonType.ObjectId)]
+        public string ProductID { get; set; }
+
+        public string ProductName { get; set; }
+
+        public string SKU { get; set; }
     }
 }
