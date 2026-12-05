@@ -59,6 +59,15 @@
             this.lblFilter = new System.Windows.Forms.Label();
             this.flpProducts = new System.Windows.Forms.FlowLayoutPanel();
             this.pnlProductDetails = new System.Windows.Forms.Panel();
+            this.pnlControlButton = new System.Windows.Forms.Panel();
+            this.panel8 = new System.Windows.Forms.Panel();
+            this.lblTotalPageCount = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.lblUserPageCount = new System.Windows.Forms.Label();
+            this.btnNextOne = new ReaLTaiizor.Controls.Button();
+            this.btnBackOne = new ReaLTaiizor.Controls.Button();
+            this.btnStartArrow = new ReaLTaiizor.Controls.Button();
+            this.btnEndArrow = new ReaLTaiizor.Controls.Button();
             this.panel1.SuspendLayout();
             this.panel7.SuspendLayout();
             this.panel5.SuspendLayout();
@@ -66,6 +75,8 @@
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
+            this.pnlControlButton.SuspendLayout();
+            this.panel8.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -81,7 +92,7 @@
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1365, 48);
+            this.panel1.Size = new System.Drawing.Size(1430, 48);
             this.panel1.TabIndex = 0;
             // 
             // panel7
@@ -122,7 +133,7 @@
             this.panel5.BackColor = System.Drawing.SystemColors.Highlight;
             this.panel5.Controls.Add(this.panel6);
             this.panel5.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel5.Location = new System.Drawing.Point(1246, 0);
+            this.panel5.Location = new System.Drawing.Point(1311, 0);
             this.panel5.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(119, 48);
@@ -164,7 +175,7 @@
             // btnSearch
             // 
             this.btnSearch.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.btnSearch.Location = new System.Drawing.Point(924, 14);
+            this.btnSearch.Location = new System.Drawing.Point(957, 14);
             this.btnSearch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.Size = new System.Drawing.Size(75, 23);
@@ -184,7 +195,7 @@
             // 
             this.txtSearchBar.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.txtSearchBar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchBar.Location = new System.Drawing.Point(469, 11);
+            this.txtSearchBar.Location = new System.Drawing.Point(502, 11);
             this.txtSearchBar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtSearchBar.Name = "txtSearchBar";
             this.txtSearchBar.Size = new System.Drawing.Size(431, 27);
@@ -467,26 +478,171 @@
             this.flpProducts.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.flpProducts.Name = "flpProducts";
             this.flpProducts.Padding = new System.Windows.Forms.Padding(12);
-            this.flpProducts.Size = new System.Drawing.Size(577, 672);
+            this.flpProducts.Size = new System.Drawing.Size(648, 630);
             this.flpProducts.TabIndex = 2;
             // 
             // pnlProductDetails
             // 
             this.pnlProductDetails.Dock = System.Windows.Forms.DockStyle.Right;
-            this.pnlProductDetails.Location = new System.Drawing.Point(835, 48);
+            this.pnlProductDetails.Location = new System.Drawing.Point(900, 48);
             this.pnlProductDetails.Name = "pnlProductDetails";
             this.pnlProductDetails.Size = new System.Drawing.Size(530, 672);
             this.pnlProductDetails.TabIndex = 3;
             this.pnlProductDetails.Visible = false;
+            // 
+            // pnlControlButton
+            // 
+            this.pnlControlButton.Controls.Add(this.panel8);
+            this.pnlControlButton.Controls.Add(this.btnNextOne);
+            this.pnlControlButton.Controls.Add(this.btnBackOne);
+            this.pnlControlButton.Controls.Add(this.btnStartArrow);
+            this.pnlControlButton.Controls.Add(this.btnEndArrow);
+            this.pnlControlButton.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlControlButton.Location = new System.Drawing.Point(252, 678);
+            this.pnlControlButton.Name = "pnlControlButton";
+            this.pnlControlButton.Size = new System.Drawing.Size(648, 42);
+            this.pnlControlButton.TabIndex = 0;
+            // 
+            // panel8
+            // 
+            this.panel8.Controls.Add(this.lblTotalPageCount);
+            this.panel8.Controls.Add(this.label3);
+            this.panel8.Controls.Add(this.lblUserPageCount);
+            this.panel8.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel8.Location = new System.Drawing.Point(160, 0);
+            this.panel8.Name = "panel8";
+            this.panel8.Size = new System.Drawing.Size(328, 42);
+            this.panel8.TabIndex = 15;
+            // 
+            // lblTotalPageCount
+            // 
+            this.lblTotalPageCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)));
+            this.lblTotalPageCount.AutoSize = true;
+            this.lblTotalPageCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalPageCount.Location = new System.Drawing.Point(183, 9);
+            this.lblTotalPageCount.Name = "lblTotalPageCount";
+            this.lblTotalPageCount.Size = new System.Drawing.Size(24, 25);
+            this.lblTotalPageCount.TabIndex = 17;
+            this.lblTotalPageCount.Text = "?";
+            this.lblTotalPageCount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label3
+            // 
+            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)));
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(155, 8);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(19, 25);
+            this.label3.TabIndex = 16;
+            this.label3.Text = "/";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblUserPageCount
+            // 
+            this.lblUserPageCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)));
+            this.lblUserPageCount.AutoSize = true;
+            this.lblUserPageCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblUserPageCount.Location = new System.Drawing.Point(122, 8);
+            this.lblUserPageCount.Name = "lblUserPageCount";
+            this.lblUserPageCount.Size = new System.Drawing.Size(24, 25);
+            this.lblUserPageCount.TabIndex = 15;
+            this.lblUserPageCount.Text = "0";
+            this.lblUserPageCount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // btnNextOne
+            // 
+            this.btnNextOne.BackColor = System.Drawing.Color.Transparent;
+            this.btnNextOne.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnNextOne.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnNextOne.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnNextOne.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnNextOne.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnNextOne.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNextOne.Image = ((System.Drawing.Image)(resources.GetObject("btnNextOne.Image")));
+            this.btnNextOne.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnNextOne.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
+            this.btnNextOne.Location = new System.Drawing.Point(488, 0);
+            this.btnNextOne.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnNextOne.Name = "btnNextOne";
+            this.btnNextOne.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnNextOne.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnNextOne.Size = new System.Drawing.Size(80, 42);
+            this.btnNextOne.TabIndex = 2;
+            this.btnNextOne.TextAlignment = System.Drawing.StringAlignment.Center;
+            // 
+            // btnBackOne
+            // 
+            this.btnBackOne.BackColor = System.Drawing.Color.Transparent;
+            this.btnBackOne.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnBackOne.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnBackOne.Dock = System.Windows.Forms.DockStyle.Left;
+            this.btnBackOne.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnBackOne.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnBackOne.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnBackOne.Image = ((System.Drawing.Image)(resources.GetObject("btnBackOne.Image")));
+            this.btnBackOne.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnBackOne.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
+            this.btnBackOne.Location = new System.Drawing.Point(80, 0);
+            this.btnBackOne.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnBackOne.Name = "btnBackOne";
+            this.btnBackOne.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnBackOne.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnBackOne.Size = new System.Drawing.Size(80, 42);
+            this.btnBackOne.TabIndex = 1;
+            this.btnBackOne.TextAlignment = System.Drawing.StringAlignment.Center;
+            // 
+            // btnStartArrow
+            // 
+            this.btnStartArrow.BackColor = System.Drawing.Color.Transparent;
+            this.btnStartArrow.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnStartArrow.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnStartArrow.Dock = System.Windows.Forms.DockStyle.Left;
+            this.btnStartArrow.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnStartArrow.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnStartArrow.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnStartArrow.Image = ((System.Drawing.Image)(resources.GetObject("btnStartArrow.Image")));
+            this.btnStartArrow.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnStartArrow.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
+            this.btnStartArrow.Location = new System.Drawing.Point(0, 0);
+            this.btnStartArrow.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnStartArrow.Name = "btnStartArrow";
+            this.btnStartArrow.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnStartArrow.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnStartArrow.Size = new System.Drawing.Size(80, 42);
+            this.btnStartArrow.TabIndex = 3;
+            this.btnStartArrow.TextAlignment = System.Drawing.StringAlignment.Center;
+            // 
+            // btnEndArrow
+            // 
+            this.btnEndArrow.BackColor = System.Drawing.Color.Transparent;
+            this.btnEndArrow.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnEndArrow.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEndArrow.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnEndArrow.EnteredBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnEndArrow.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnEndArrow.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnEndArrow.Image = ((System.Drawing.Image)(resources.GetObject("btnEndArrow.Image")));
+            this.btnEndArrow.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnEndArrow.InactiveColor = System.Drawing.SystemColors.ActiveCaption;
+            this.btnEndArrow.Location = new System.Drawing.Point(568, 0);
+            this.btnEndArrow.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnEndArrow.Name = "btnEndArrow";
+            this.btnEndArrow.PressedBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnEndArrow.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(165)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.btnEndArrow.Size = new System.Drawing.Size(80, 42);
+            this.btnEndArrow.TabIndex = 4;
+            this.btnEndArrow.TextAlignment = System.Drawing.StringAlignment.Center;
             // 
             // UserDashboardForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1365, 720);
-            this.Controls.Add(this.pnlProductDetails);
+            this.ClientSize = new System.Drawing.Size(1365, 741);
             this.Controls.Add(this.flpProducts);
+            this.Controls.Add(this.pnlControlButton);
+            this.Controls.Add(this.pnlProductDetails);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -505,6 +661,9 @@
             this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
+            this.pnlControlButton.ResumeLayout(false);
+            this.panel8.ResumeLayout(false);
+            this.panel8.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -541,5 +700,14 @@
         private System.Windows.Forms.Panel panel6;
         private ReaLTaiizor.Controls.Button btnCart;
         private System.Windows.Forms.Panel pnlProductDetails;
+        private System.Windows.Forms.Panel pnlControlButton;
+        private ReaLTaiizor.Controls.Button btnBackOne;
+        private ReaLTaiizor.Controls.Button btnNextOne;
+        private ReaLTaiizor.Controls.Button btnEndArrow;
+        private ReaLTaiizor.Controls.Button btnStartArrow;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblUserPageCount;
+        private System.Windows.Forms.Panel panel8;
+        private System.Windows.Forms.Label lblTotalPageCount;
     }
 }

@@ -11,7 +11,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BCrypt.Net;
 
 namespace MiniCapstone_TechStoreApp.FormsUI
 {
@@ -19,17 +18,18 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     {
         private readonly MongoDBConnector _db = new MongoDBConnector();
         private List<OrderDB> _allOrders = new List<OrderDB>();
+        //private FormNavigator navigator;
 
         public UserProfile()
         {
             InitializeComponent();
+
+            //this.navigator = navigator;
+
             ConfigureOrderHistoryGrid();
             InitializeOrderFilterControls();
             PopulateAccountInformation(null);
             txtAddress.Text = UserSession.CurrentUser?.Address ?? string.Empty;
-
-            // Only keep this line if btnChangePassword.Click is NOT already wired in UserProfile.Designer.cs
-            btnChangePassword.Click += btnChangePassword_Click;
 
             WireUpOrderHistoryEvents();
             this.Shown += UserProfile_Shown;
@@ -604,135 +604,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
         }
 
-        private async void btnChangePassword_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                string userId = UserSession.CurrentUser?.Id;
-                if (string.IsNullOrWhiteSpace(userId))
-                {
-                    MessageBox.Show(
-                        "Please log in again to change your password.",
-                        "Session Required",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    return;
-                }
-
-                string oldPassword = txtOldPassword.Text ?? string.Empty;
-                string newPassword = txtNewPassword.Text ?? string.Empty;
-                string confirmPassword = txtConfirmPassword.Text ?? string.Empty;
-
-                if (string.IsNullOrWhiteSpace(oldPassword) ||
-                    string.IsNullOrWhiteSpace(newPassword) ||
-                    string.IsNullOrWhiteSpace(confirmPassword))
-                {
-                    MessageBox.Show(
-                        "Please fill in Old Password, New Password, and Confirm Password.",
-                        "Fields Required",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    return;
-                }
-
-                // ---> CHANGED: Enforced an 8-character minimum password length.
-                if (newPassword.Length < 8)
-                {
-                    MessageBox.Show(
-                        "New password must be at least 8 characters long.",
-                        "Weak Password",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    txtNewPassword.Focus();
-                    return;
-                }
-
-                if (newPassword != confirmPassword)
-                {
-                    MessageBox.Show(
-                        "New Password and Confirm Password do not match.",
-                        "Password Mismatch",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    txtConfirmPassword.Focus();
-                    return;
-                }
-
-                if (oldPassword == newPassword)
-                {
-                    MessageBox.Show(
-                        "New password must be different from your old password.",
-                        "Same Password",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    txtNewPassword.Focus();
-                    return;
-                }
-
-                UserDB userDoc = await _db.Users
-                    .Find(u => u.Id == userId)
-                    .FirstOrDefaultAsync();
-
-                if (userDoc == null || string.IsNullOrWhiteSpace(userDoc.PasswordHash))
-                {
-                    MessageBox.Show(
-                        "User account or password record could not be found.",
-                        "Account Error",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    return;
-                }
-
-                bool isOldPasswordValid = false;
-                try
-                {
-                    isOldPasswordValid = BCrypt.Net.BCrypt.Verify(oldPassword, userDoc.PasswordHash);
-                }
-                catch (SaltParseException)
-                {
-                    isOldPasswordValid = false;
-                }
-
-                if (!isOldPasswordValid)
-                {
-                    MessageBox.Show(
-                        "Old password is incorrect.",
-                        "Verification Failed",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    txtOldPassword.Focus();
-                    return;
-                }
-
-                string newPasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword);
-
-                FilterDefinition<UserDB> filter = Builders<UserDB>.Filter.Eq(u => u.Id, userId);
-                UpdateDefinition<UserDB> update = Builders<UserDB>.Update.Set(u => u.PasswordHash, newPasswordHash);
-
-                await _db.Users.UpdateOneAsync(filter, update);
-
-                UserSession.CurrentUser.PasswordHash = newPasswordHash;
-
-                txtOldPassword.Clear();
-                txtNewPassword.Clear();
-                txtConfirmPassword.Clear();
-
-                MessageBox.Show(
-                    "Password updated successfully!",
-                    "Password Changed",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Error changing password: " + ex.Message,
-                    "Database Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            }
-        }
-
         private void PopulateAccountInformation(UserDB user)
         {
             UserDB current = user ?? UserSession.CurrentUser;
@@ -743,6 +614,27 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             lblUserName.Text = string.IsNullOrWhiteSpace(current.Username) ? "N/A" : current.Username;
             lblEmail.Text = string.IsNullOrWhiteSpace(current.Email) ? "N/A" : current.Email;
+        }
+
+        private void btnUpdatePassword_Click(object sender, EventArgs e)
+        {
+            //string userId = UserSession.CurrentUser?.Id;
+            //string userEmail = UserSession.CurrentUser?.Email;
+
+            //if (string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(userEmail))
+            //{
+            //    MessageBox.Show(
+            //        "Please log in again to update your password.",
+            //        "Session Required",
+            //        MessageBoxButtons.OK,
+            //        MessageBoxIcon.Warning);
+            //    return;
+            //}
+
+            //navigator.ForgotPassword();
+            //// Open your email-verification form first via FormNavigation,
+            //// then proceed to ChangePasswordForm once the email code is verified.
+            //// Replace the method name below with the exact static method in your FormNavigation class.
         }
     }
 }
