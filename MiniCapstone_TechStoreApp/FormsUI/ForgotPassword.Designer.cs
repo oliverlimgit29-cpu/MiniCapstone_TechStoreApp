@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.pnlLogin = new ReaLTaiizor.Controls.Panel();
+            this.linkLblBackToLogin = new ReaLTaiizor.Controls.DungeonLinkLabel();
             this.lblSendCode = new System.Windows.Forms.LinkLabel();
             this.dungeonLabel1 = new ReaLTaiizor.Controls.DungeonLabel();
             this.txtEmail = new ReaLTaiizor.Controls.DungeonTextBox();
@@ -37,7 +38,6 @@
             this.btnVerify = new ReaLTaiizor.Controls.DungeonButtonLeft();
             this.airForm1 = new ReaLTaiizor.Forms.AirForm();
             this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
-            this.linkLblBackToLogin = new ReaLTaiizor.Controls.DungeonLinkLabel();
             this.pnlLogin.SuspendLayout();
             this.airForm1.SuspendLayout();
             this.SuspendLayout();
@@ -54,13 +54,31 @@
             this.pnlLogin.Controls.Add(this.btnVerify);
             this.pnlLogin.EdgeColor = System.Drawing.Color.White;
             this.pnlLogin.Location = new System.Drawing.Point(263, 15);
-            this.pnlLogin.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlLogin.Margin = new System.Windows.Forms.Padding(4);
             this.pnlLogin.Name = "pnlLogin";
-            this.pnlLogin.Padding = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.pnlLogin.Padding = new System.Windows.Forms.Padding(6);
             this.pnlLogin.Size = new System.Drawing.Size(495, 470);
             this.pnlLogin.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlLogin.TabIndex = 10;
             this.pnlLogin.Text = "panel1";
+            // 
+            // linkLblBackToLogin
+            // 
+            this.linkLblBackToLogin.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.linkLblBackToLogin.AutoSize = true;
+            this.linkLblBackToLogin.BackColor = System.Drawing.Color.Transparent;
+            this.linkLblBackToLogin.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.linkLblBackToLogin.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
+            this.linkLblBackToLogin.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.linkLblBackToLogin.Location = new System.Drawing.Point(186, 398);
+            this.linkLblBackToLogin.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.linkLblBackToLogin.Name = "linkLblBackToLogin";
+            this.linkLblBackToLogin.Size = new System.Drawing.Size(125, 25);
+            this.linkLblBackToLogin.TabIndex = 9;
+            this.linkLblBackToLogin.TabStop = true;
+            this.linkLblBackToLogin.Text = "Back to Login";
+            this.linkLblBackToLogin.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(119)))), ((int)(((byte)(70)))));
+            this.linkLblBackToLogin.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLblBackToLogin_LinkClicked);
             // 
             // lblSendCode
             // 
@@ -100,7 +118,7 @@
             this.txtEmail.Font = new System.Drawing.Font("Tahoma", 11F);
             this.txtEmail.ForeColor = System.Drawing.Color.DimGray;
             this.txtEmail.Location = new System.Drawing.Point(56, 120);
-            this.txtEmail.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtEmail.Margin = new System.Windows.Forms.Padding(4);
             this.txtEmail.MaxLength = 32767;
             this.txtEmail.Multiline = false;
             this.txtEmail.Name = "txtEmail";
@@ -118,7 +136,7 @@
             this.txtVerify.Font = new System.Drawing.Font("Tahoma", 11F);
             this.txtVerify.ForeColor = System.Drawing.Color.DimGray;
             this.txtVerify.Location = new System.Drawing.Point(56, 235);
-            this.txtVerify.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtVerify.Margin = new System.Windows.Forms.Padding(4);
             this.txtVerify.MaxLength = 32767;
             this.txtVerify.Multiline = false;
             this.txtVerify.Name = "txtVerify";
@@ -152,7 +170,7 @@
             this.btnVerify.InactiveColorA = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(252)))), ((int)(((byte)(252)))));
             this.btnVerify.InactiveColorB = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(237)))), ((int)(((byte)(236)))));
             this.btnVerify.Location = new System.Drawing.Point(56, 312);
-            this.btnVerify.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnVerify.Margin = new System.Windows.Forms.Padding(4);
             this.btnVerify.Name = "btnVerify";
             this.btnVerify.PressedColorA = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
             this.btnVerify.PressedColorB = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
@@ -174,7 +192,7 @@
             this.airForm1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.airForm1.Image = null;
             this.airForm1.Location = new System.Drawing.Point(0, 0);
-            this.airForm1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.airForm1.Margin = new System.Windows.Forms.Padding(4);
             this.airForm1.MaximumSize = new System.Drawing.Size(1708, 900);
             this.airForm1.MinimumSize = new System.Drawing.Size(140, 44);
             this.airForm1.Movable = true;
@@ -185,7 +203,7 @@
             this.airForm1.SmartBounds = false;
             this.airForm1.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.airForm1.TabIndex = 0;
-            this.airForm1.Text = "Forgot Password";
+            this.airForm1.Text = "Email verification";
             this.airForm1.TransparencyKey = System.Drawing.Color.Fuchsia;
             this.airForm1.Transparent = false;
             // 
@@ -194,24 +212,6 @@
             this.parrotControlEllipse1.CornerRadius = 15;
             this.parrotControlEllipse1.EffectedControl = this.pnlLogin;
             // 
-            // linkLblBackToLogin
-            // 
-            this.linkLblBackToLogin.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.linkLblBackToLogin.AutoSize = true;
-            this.linkLblBackToLogin.BackColor = System.Drawing.Color.Transparent;
-            this.linkLblBackToLogin.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.linkLblBackToLogin.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
-            this.linkLblBackToLogin.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.linkLblBackToLogin.Location = new System.Drawing.Point(186, 398);
-            this.linkLblBackToLogin.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.linkLblBackToLogin.Name = "linkLblBackToLogin";
-            this.linkLblBackToLogin.Size = new System.Drawing.Size(125, 25);
-            this.linkLblBackToLogin.TabIndex = 9;
-            this.linkLblBackToLogin.TabStop = true;
-            this.linkLblBackToLogin.Text = "Back to Login";
-            this.linkLblBackToLogin.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(119)))), ((int)(((byte)(70)))));
-            this.linkLblBackToLogin.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLblBackToLogin_LinkClicked);
-            // 
             // ForgotPassword
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
@@ -219,7 +219,7 @@
             this.ClientSize = new System.Drawing.Size(1021, 500);
             this.Controls.Add(this.airForm1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximumSize = new System.Drawing.Size(1708, 900);
             this.MinimumSize = new System.Drawing.Size(140, 44);
             this.Name = "ForgotPassword";
