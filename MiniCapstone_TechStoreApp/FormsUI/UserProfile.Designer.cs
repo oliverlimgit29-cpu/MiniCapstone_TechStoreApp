@@ -26,14 +26,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private System.Windows.Forms.TextBox txtAddress;
         private System.Windows.Forms.Button btnSaveAddress;
 
-        private System.Windows.Forms.Label lblOldPassword;
-        private System.Windows.Forms.Label lblNewPassword;
-        private System.Windows.Forms.Label lblConfirmPassword;
-        private System.Windows.Forms.TextBox txtOldPassword;
-        private System.Windows.Forms.TextBox txtNewPassword;
-        private System.Windows.Forms.TextBox txtConfirmPassword;
-        private System.Windows.Forms.Button btnChangePassword;
-
         private System.Windows.Forms.TextBox txtSearchOrder;
         private System.Windows.Forms.ComboBox cbOrderStatus;
         private System.Windows.Forms.DataGridView dgvOrderHistory;
@@ -70,13 +62,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.btnSaveAddress = new System.Windows.Forms.Button();
             this.pnlSecurity = new System.Windows.Forms.Panel();
             this.lblSecurityTitle = new System.Windows.Forms.Label();
-            this.lblOldPassword = new System.Windows.Forms.Label();
-            this.lblNewPassword = new System.Windows.Forms.Label();
-            this.lblConfirmPassword = new System.Windows.Forms.Label();
-            this.txtOldPassword = new System.Windows.Forms.TextBox();
-            this.txtNewPassword = new System.Windows.Forms.TextBox();
-            this.txtConfirmPassword = new System.Windows.Forms.TextBox();
-            this.btnChangePassword = new System.Windows.Forms.Button();
             this.pnlOrders = new System.Windows.Forms.Panel();
             this.btnReturn = new System.Windows.Forms.Button();
             this.lblOrderTitle = new System.Windows.Forms.Label();
@@ -90,6 +75,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.colOrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colViewDetails = new System.Windows.Forms.DataGridViewButtonColumn();
             this.lblPageTitle = new System.Windows.Forms.Label();
+            this.lblOldPassword = new System.Windows.Forms.Label();
+            this.btnUpdatePassword = new System.Windows.Forms.Button();
             this.pnlTop.SuspendLayout();
             this.pnlAccount.SuspendLayout();
             this.pnlAddress.SuspendLayout();
@@ -291,14 +278,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.pnlSecurity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlSecurity.BackColor = System.Drawing.Color.White;
             this.pnlSecurity.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlSecurity.Controls.Add(this.btnUpdatePassword);
             this.pnlSecurity.Controls.Add(this.lblSecurityTitle);
             this.pnlSecurity.Controls.Add(this.lblOldPassword);
-            this.pnlSecurity.Controls.Add(this.lblNewPassword);
-            this.pnlSecurity.Controls.Add(this.lblConfirmPassword);
-            this.pnlSecurity.Controls.Add(this.txtOldPassword);
-            this.pnlSecurity.Controls.Add(this.txtNewPassword);
-            this.pnlSecurity.Controls.Add(this.txtConfirmPassword);
-            this.pnlSecurity.Controls.Add(this.btnChangePassword);
             this.pnlSecurity.Location = new System.Drawing.Point(720, 8);
             this.pnlSecurity.Name = "pnlSecurity";
             this.pnlSecurity.Size = new System.Drawing.Size(360, 220);
@@ -317,92 +299,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblSecurityTitle.Size = new System.Drawing.Size(89, 28);
             this.lblSecurityTitle.TabIndex = 0;
             this.lblSecurityTitle.Text = "Security";
-            // 
-            // lblOldPassword
-            // 
-            this.lblOldPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblOldPassword.AutoSize = true;
-            this.lblOldPassword.Location = new System.Drawing.Point(20, 52);
-            this.lblOldPassword.Name = "lblOldPassword";
-            this.lblOldPassword.Size = new System.Drawing.Size(98, 20);
-            this.lblOldPassword.TabIndex = 1;
-            this.lblOldPassword.Text = "Old Password";
-            // 
-            // lblNewPassword
-            // 
-            this.lblNewPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblNewPassword.AutoSize = true;
-            this.lblNewPassword.Location = new System.Drawing.Point(20, 91);
-            this.lblNewPassword.Name = "lblNewPassword";
-            this.lblNewPassword.Size = new System.Drawing.Size(104, 20);
-            this.lblNewPassword.TabIndex = 3;
-            this.lblNewPassword.Text = "New Password";
-            // 
-            // lblConfirmPassword
-            // 
-            this.lblConfirmPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblConfirmPassword.AutoSize = true;
-            this.lblConfirmPassword.Location = new System.Drawing.Point(20, 130);
-            this.lblConfirmPassword.Name = "lblConfirmPassword";
-            this.lblConfirmPassword.Size = new System.Drawing.Size(127, 20);
-            this.lblConfirmPassword.TabIndex = 5;
-            this.lblConfirmPassword.Text = "Confirm Password";
-            // 
-            // txtOldPassword
-            // 
-            this.txtOldPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtOldPassword.Location = new System.Drawing.Point(145, 49);
-            this.txtOldPassword.Name = "txtOldPassword";
-            this.txtOldPassword.PasswordChar = '*';
-            this.txtOldPassword.Size = new System.Drawing.Size(190, 27);
-            this.txtOldPassword.TabIndex = 2;
-            // 
-            // txtNewPassword
-            // 
-            this.txtNewPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtNewPassword.Location = new System.Drawing.Point(145, 88);
-            this.txtNewPassword.Name = "txtNewPassword";
-            this.txtNewPassword.PasswordChar = '*';
-            this.txtNewPassword.Size = new System.Drawing.Size(190, 27);
-            this.txtNewPassword.TabIndex = 4;
-            // 
-            // txtConfirmPassword
-            // 
-            this.txtConfirmPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtConfirmPassword.Location = new System.Drawing.Point(145, 127);
-            this.txtConfirmPassword.Name = "txtConfirmPassword";
-            this.txtConfirmPassword.PasswordChar = '*';
-            this.txtConfirmPassword.Size = new System.Drawing.Size(190, 27);
-            this.txtConfirmPassword.TabIndex = 6;
-            // 
-            // btnChangePassword
-            // 
-            this.btnChangePassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnChangePassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(115)))), ((int)(((byte)(170)))));
-            this.btnChangePassword.FlatAppearance.BorderSize = 0;
-            this.btnChangePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnChangePassword.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btnChangePassword.ForeColor = System.Drawing.Color.White;
-            this.btnChangePassword.Location = new System.Drawing.Point(210, 169);
-            this.btnChangePassword.Name = "btnChangePassword";
-            this.btnChangePassword.Size = new System.Drawing.Size(125, 30);
-            this.btnChangePassword.TabIndex = 7;
-            this.btnChangePassword.Text = "Change Password";
-            this.btnChangePassword.UseVisualStyleBackColor = false;
             // 
             // pnlOrders
             // 
@@ -563,6 +459,35 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblPageTitle.TabIndex = 0;
             this.lblPageTitle.Text = "My Profile";
             // 
+            // lblOldPassword
+            // 
+            this.lblOldPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblOldPassword.AutoSize = true;
+            this.lblOldPassword.Location = new System.Drawing.Point(18, 53);
+            this.lblOldPassword.Name = "lblOldPassword";
+            this.lblOldPassword.Size = new System.Drawing.Size(178, 20);
+            this.lblOldPassword.TabIndex = 1;
+            this.lblOldPassword.Text = "Password and Verification";
+            // 
+            // btnUpdatePassword
+            // 
+            this.btnUpdatePassword.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnUpdatePassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(115)))), ((int)(((byte)(170)))));
+            this.btnUpdatePassword.FlatAppearance.BorderSize = 0;
+            this.btnUpdatePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUpdatePassword.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnUpdatePassword.ForeColor = System.Drawing.Color.White;
+            this.btnUpdatePassword.Location = new System.Drawing.Point(209, 165);
+            this.btnUpdatePassword.Name = "btnUpdatePassword";
+            this.btnUpdatePassword.Size = new System.Drawing.Size(145, 32);
+            this.btnUpdatePassword.TabIndex = 5;
+            this.btnUpdatePassword.Text = "Update Password";
+            this.btnUpdatePassword.UseVisualStyleBackColor = false;
+            this.btnUpdatePassword.Click += new System.EventHandler(this.btnUpdatePassword_Click);
+            // 
             // UserProfile
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -596,5 +521,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private System.Windows.Forms.Button btnReturn;
         private System.Windows.Forms.Button btnSelectAddress;
+        private System.Windows.Forms.Label lblOldPassword;
+        private System.Windows.Forms.Button btnUpdatePassword;
     }
 }

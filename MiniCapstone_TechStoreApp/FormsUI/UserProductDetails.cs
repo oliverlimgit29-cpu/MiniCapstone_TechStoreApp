@@ -22,6 +22,13 @@ namespace MiniCapstone_TechStoreApp
         private readonly ProductDB _product;
         private readonly MongoDBConnector _db = new MongoDBConnector();
 
+        private string _editingFeedbackId = null;
+        private string _editingOrderId = null;
+        private List<string> _availableOrderIdsForFeedback = new List<string>();
+
+        // ---> ADDED: Event raised after feedback is saved so parent forms (like UserDashboardForm) can refresh product cards with the updated average rating
+        public event EventHandler<ProductDB> FeedbackSubmitted;
+
         // ==========================================
         // FORM INITIALIZATION & EVENT SETUP
         // ==========================================
@@ -75,19 +82,110 @@ namespace MiniCapstone_TechStoreApp
             LoadProductImage(_product);
             btnAddCart.Enabled = _product.StockQuantity > 0;
 
+            ResetFeedbackEditorState();
             LayoutDetailsSections();
             _ = LoadAndRenderFeedbacksAsync();
         }
 
+        private void ResetFeedbackEditorState()
+        {
+            _editingFeedbackId = null;
+            _editingOrderId = null;
+            if (btnSubmitFeedback != null)
+            {
+                btnSubmitFeedback.Text = "Submit Feedback";
+            }
+        }
+
         // ==========================================
-        // FEEDBACK LOADING & SUBMISSION
+        // ORDER ELIGIBILITY & FEEDBACK LOADING
         // ==========================================
+
+        // Allows any order containing _product.Id (including "Pending") unless explicitly cancelled
+        private async Task<List<string>> GetBuyerOrderIdsForProductAsync(string buyerId, string productId)
+        {
+            List<string> matchingOrderIds = new List<string>();
+            if (string.IsNullOrWhiteSpace(buyerId) || string.IsNullOrWhiteSpace(productId))
+            {
+                return matchingOrderIds;
+            }
+
+            List<OrderDB> buyerOrders = await _db.Orders
+                .Find(o => o.BuyerId == buyerId)
+                .ToListAsync();
+
+            foreach (OrderDB order in buyerOrders)
+            {
+                if (order == null)
+                {
+                    continue;
+                }
+
+                if (!string.IsNullOrWhiteSpace(order.OrderStatus) &&
+                    (string.Equals(order.OrderStatus.Trim(), "Cancelled", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(order.OrderStatus.Trim(), "Canceled", StringComparison.OrdinalIgnoreCase)))
+                {
+                    continue;
+                }
+
+                bool hasProduct = order.Items != null && order.Items.Any(item =>
+                    item != null &&
+                    string.Equals(item.ProductId, productId, StringComparison.OrdinalIgnoreCase));
+
+                if (!hasProduct)
+                {
+                    continue;
+                }
+
+                if (!string.IsNullOrWhiteSpace(order.Id) && !matchingOrderIds.Contains(order.Id))
+                {
+                    matchingOrderIds.Add(order.Id);
+                }
+            }
+
+            return matchingOrderIds;
+        }
+
+        private async Task RefreshFeedbackEligibilityAsync()
+        {
+            string buyerId = UserSession.CurrentUser?.Id;
+            if (_product == null || string.IsNullOrWhiteSpace(_product.Id) || string.IsNullOrWhiteSpace(buyerId))
+            {
+                _availableOrderIdsForFeedback = new List<string>();
+                if (btnSubmitFeedback != null)
+                {
+                    btnSubmitFeedback.Enabled = false;
+                }
+                return;
+            }
+
+            List<string> orderIds = await GetBuyerOrderIdsForProductAsync(buyerId, _product.Id);
+            List<FeedbackDB> buyerProductFeedbacks = await _db.Feedbacks
+                .Find(f => f.ProductId == _product.Id && f.BuyerId == buyerId)
+                .ToListAsync();
+
+            HashSet<string> usedOrderIds = new HashSet<string>(
+                buyerProductFeedbacks
+                    .Where(f => !string.IsNullOrWhiteSpace(f.OrderId))
+                    .Select(f => f.OrderId));
+
+            _availableOrderIdsForFeedback = orderIds
+                .Where(id => !usedOrderIds.Contains(id))
+                .ToList();
+
+            if (btnSubmitFeedback != null)
+            {
+                bool isEditing = !string.IsNullOrWhiteSpace(_editingFeedbackId);
+                btnSubmitFeedback.Enabled = isEditing || _availableOrderIdsForFeedback.Count > 0;
+            }
+        }
 
         private async Task LoadAndRenderFeedbacksAsync()
         {
             if (_product == null || string.IsNullOrWhiteSpace(_product.Id))
             {
-                RenderFeedbackList(Array.Empty<string>());
+                RenderFeedbackList(Array.Empty<FeedbackDB>());
+                await RefreshFeedbackEligibilityAsync();
                 return;
             }
 
@@ -107,14 +205,30 @@ namespace MiniCapstone_TechStoreApp
                 lblRating.Text = "Rating: No ratings yet";
             }
 
-            List<string> displayLines = productFeedbacks.Select(f =>
-            {
-                string comment = string.IsNullOrWhiteSpace(f.Comment) ? "(No comment)" : f.Comment.Trim();
-                string dateText = (f.UpdatedAt ?? f.CreatedAt).ToLocalTime().ToString("MMM dd, yyyy");
-                return $"★ {f.Rating}/5  •  {dateText}\n{comment}";
-            }).ToList();
+            RenderFeedbackList(productFeedbacks);
+            await RefreshFeedbackEligibilityAsync();
+        }
 
-            RenderFeedbackList(displayLines);
+        private void BeginEditFeedback(FeedbackDB feedback)
+        {
+            if (feedback == null)
+            {
+                return;
+            }
+
+            _editingFeedbackId = feedback.Id;
+            _editingOrderId = feedback.OrderId;
+
+            int clampedRating = Math.Max(1, Math.Min(5, feedback.Rating));
+            cbRating.SelectedItem = clampedRating;
+            txtFeedback.Text = feedback.Comment ?? string.Empty;
+            txtFeedback.Focus();
+
+            if (btnSubmitFeedback != null)
+            {
+                btnSubmitFeedback.Text = "Update Feedback";
+                btnSubmitFeedback.Enabled = true;
+            }
         }
 
         private async void btnSubmitFeedback_Click(object sender, EventArgs e)
@@ -150,21 +264,28 @@ namespace MiniCapstone_TechStoreApp
 
                 int rating = cbRating.SelectedItem is int selectedRating ? selectedRating : 5;
                 DateTime now = DateTime.UtcNow;
+                bool isEditing = !string.IsNullOrWhiteSpace(_editingFeedbackId);
 
-                FeedbackDB existingFeedback = await _db.Feedbacks
-                .Find(f => f.ProductId == _product.Id && f.BuyerId == buyerId)
-                .ToListAsync()
-                .ContinueWith(t => t.Result
-                .OrderByDescending(f => f.UpdatedAt ?? f.CreatedAt)
-                .FirstOrDefault());
-
-                if (existingFeedback == null)
+                if (!isEditing)
                 {
+                    await RefreshFeedbackEligibilityAsync();
+                    string nextOrderId = _availableOrderIdsForFeedback.FirstOrDefault();
+
+                    if (string.IsNullOrWhiteSpace(nextOrderId))
+                    {
+                        MessageBox.Show(
+                            "You can submit feedback once you have an eligible order for this product without an existing review.",
+                            "Feedback Not Available",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+                        return;
+                    }
+
                     FeedbackDB newFeedback = new FeedbackDB
                     {
                         BuyerId = buyerId,
                         ProductId = _product.Id,
-                        OrderId = null,
+                        OrderId = nextOrderId,
                         Rating = rating,
                         Comment = comment,
                         IsVisible = true,
@@ -176,6 +297,25 @@ namespace MiniCapstone_TechStoreApp
                 }
                 else
                 {
+                    FeedbackDB existingFeedback = await _db.Feedbacks
+                        .Find(f => f.Id == _editingFeedbackId && f.BuyerId == buyerId)
+                        .FirstOrDefaultAsync();
+
+                    if (existingFeedback == null)
+                    {
+                        MessageBox.Show(
+                            "Could not find the feedback entry to update.",
+                            "Edit Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                        ResetFeedbackEditorState();
+                        await LoadAndRenderFeedbacksAsync();
+                        return;
+                    }
+
+                    existingFeedback.OrderId = string.IsNullOrWhiteSpace(existingFeedback.OrderId)
+                        ? _editingOrderId
+                        : existingFeedback.OrderId;
                     existingFeedback.Rating = rating;
                     existingFeedback.Comment = comment;
                     existingFeedback.IsVisible = true;
@@ -184,12 +324,26 @@ namespace MiniCapstone_TechStoreApp
                     await _db.Feedbacks.ReplaceOneAsync(f => f.Id == existingFeedback.Id, existingFeedback);
                 }
 
+                List<FeedbackDB> allVisibleFeedbacks = await _db.Feedbacks
+                    .Find(f => f.ProductId == _product.Id && f.IsVisible)
+                    .ToListAsync();
+
+                double newAverage = allVisibleFeedbacks.Count > 0
+                    ? allVisibleFeedbacks.Average(f => f.Rating)
+                    : 0;
+
+                _product.AverageRating = newAverage;
+                FeedbackSubmitted?.Invoke(this, _product);
+
                 txtFeedback.Clear();
+                ResetFeedbackEditorState();
                 await LoadAndRenderFeedbacksAsync();
 
                 MessageBox.Show(
-                    "Thank you! Your rating and feedback have been saved.",
-                    "Feedback Submitted",
+                    isEditing
+                        ? "Your feedback has been updated."
+                        : "Thank you! Your rating and feedback have been saved.",
+                    isEditing ? "Feedback Updated" : "Feedback Submitted",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
@@ -203,20 +357,22 @@ namespace MiniCapstone_TechStoreApp
             }
         }
 
-        private void RenderFeedbackList(IEnumerable<string> reviews)
+        private void RenderFeedbackList(IEnumerable<FeedbackDB> feedbacks)
         {
             if (flpFeedbacks == null)
             {
                 return;
             }
 
+            string currentBuyerId = UserSession.CurrentUser?.Id;
+
             flpFeedbacks.SuspendLayout();
             try
             {
                 flpFeedbacks.Controls.Clear();
 
-                List<string> items = reviews?.Where(r => !string.IsNullOrWhiteSpace(r)).ToList()
-                    ?? new List<string>();
+                List<FeedbackDB> items = feedbacks?.Where(f => f != null).ToList()
+                    ?? new List<FeedbackDB>();
 
                 if (items.Count == 0)
                 {
@@ -230,8 +386,13 @@ namespace MiniCapstone_TechStoreApp
                 }
                 else
                 {
-                    foreach (string reviewText in items)
+                    foreach (FeedbackDB fb in items)
                     {
+                        string comment = string.IsNullOrWhiteSpace(fb.Comment) ? "(No comment)" : fb.Comment.Trim();
+                        string editedTag = fb.UpdatedAt.HasValue ? " (edited)" : string.Empty;
+                        string dateText = (fb.UpdatedAt ?? fb.CreatedAt).ToLocalTime().ToString("MMM dd, yyyy");
+                        string reviewText = $"★ {fb.Rating}/5  •  {dateText}{editedTag}\n{comment}";
+
                         Panel itemPanel = new Panel
                         {
                             BackColor = System.Drawing.Color.White,
@@ -250,7 +411,32 @@ namespace MiniCapstone_TechStoreApp
                         };
 
                         itemPanel.Controls.Add(bodyLabel);
-                        itemPanel.Height = bodyLabel.Bottom + 10;
+                        int bottomY = bodyLabel.Bottom;
+
+                        bool isOwnFeedback = !string.IsNullOrWhiteSpace(currentBuyerId) &&
+                                           string.Equals(fb.BuyerId, currentBuyerId, StringComparison.Ordinal);
+
+                        if (isOwnFeedback)
+                        {
+                            Button btnEdit = new Button
+                            {
+                                Text = "Edit",
+                                Size = new Size(64, 24),
+                                Location = new Point(8, bodyLabel.Bottom + 6),
+                                Tag = fb
+                            };
+                            btnEdit.Click += (s, args) =>
+                            {
+                                if ((s as Control)?.Tag is FeedbackDB target)
+                                {
+                                    BeginEditFeedback(target);
+                                }
+                            };
+                            itemPanel.Controls.Add(btnEdit);
+                            bottomY = btnEdit.Bottom;
+                        }
+
+                        itemPanel.Height = bottomY + 10;
                         flpFeedbacks.Controls.Add(itemPanel);
                     }
                 }
