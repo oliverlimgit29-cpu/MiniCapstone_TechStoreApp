@@ -205,6 +205,12 @@
     <Compile Include="FormsUI\AdminCustomerContent.Designer.cs">
       <DependentUpon>AdminCustomerContent.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormsUI\AdminCustomerViewDetailsContent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsUI\AdminCustomerViewDetailsContent.Designer.cs">
+      <DependentUpon>AdminCustomerViewDetailsContent.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormsUI\AdminDashboardContent.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -333,9 +339,18 @@
     <Compile Include="Models\UserDB.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\AdminCustomerService.cs" />
+    <Compile Include="FormsUI\AdminCustomerStatusContent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsUI\AdminCustomerStatusContent.Designer.cs">
+      <DependentUpon>AdminCustomerStatusContent.cs</DependentUpon>
+    </Compile>
     <Compile Include="Services\AdminDashboardService.cs" />
+    <Compile Include="Services\AdminDiscountService.cs" />
     <Compile Include="Services\AdminFeedbackService.cs" />
     <Compile Include="Services\AdminInventoryService.cs" />
+    <Compile Include="Services\AdminOrderService.cs" />
     <Compile Include="Services\AdminProductService.cs" />
     <Compile Include="Services\AdminStockService.cs" />
     <Compile Include="Services\AuthenticatorService.cs" />
@@ -355,6 +370,9 @@
     </Compile>
     <EmbeddedResource Include="FormsUI\AdminCustomerContent.resx">
       <DependentUpon>AdminCustomerContent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsUI\AdminCustomerViewDetailsContent.resx">
+      <DependentUpon>AdminCustomerViewDetailsContent.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminDashboardContent.resx">
       <DependentUpon>AdminDashboardContent.cs</DependentUpon>
@@ -441,9 +459,7 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Images\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.8">
       <Visible>False</Visible>
@@ -495,6 +511,12 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Images\Icons\inventory.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Images\Icons\customer.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />

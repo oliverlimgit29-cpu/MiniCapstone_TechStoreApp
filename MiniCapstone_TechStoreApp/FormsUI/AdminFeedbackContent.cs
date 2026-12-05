@@ -18,6 +18,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private readonly AdminFeedbackService adminFeedbackService;
         private readonly ServiceHelper services;
         private bool isLoadingFeedbacks;
+        private string searchPlaceholder = "Search customer, email, SKU, or order ID...";
 
         public AdminFeedbackContent(ServiceHelper services)
         {
@@ -25,6 +26,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             this.services = services;
             this.adminFeedbackService = services.AdminFeedbackService;
+            SetupRatingFilter();
+            SetupVisibilityFilter();
         }
 
         private async Task LoadFeedbacksAsync()
@@ -49,7 +52,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     row.Cells["feedbackRating"].Value = feedback.Rating;
                     row.Cells["feedbackDate"].Value = feedback.DateSubmitted.ToLocalTime().ToString("MMM dd, yyyy");
                     row.Cells["feedbackView"].Value = Properties.Resources.infoIcon;
-                    row.Cells["feedbackShowHide"].Value = feedback.IsVisible 
+                    row.Cells["feedbackShowHide"].Value = feedback.IsVisible
                         ? Properties.Resources.eyeShowIcon
                         : Properties.Resources.eyeHideIcon;
                     row.Cells["feedbackShow"].Value = feedback.IsVisible;
@@ -62,7 +65,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 MessageBox.Show(
                     "Unable to load customer feedbacks: " + ex.Message
                 );
-            } 
+            }
             finally
             {
                 isLoadingFeedbacks = false;
@@ -72,15 +75,29 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private async void AdminFeedbackContent_Load(object sender, EventArgs e)
         {
             await LoadFeedbacksAsync();
+            await LoadFeedbackSummaryAsync();
         }
 
-        private void dgvFeedback_RowPostPaint(
-            object sender,
-            DataGridViewRowPostPaintEventArgs e)
+        private void dgvFeedback_RowPostPaint(object sender, DataGridViewRowPostPaintEventArgs e)
         {
             dgvFeedback.TopLeftHeaderCell.Value = "No.";
+
             dgvFeedback.TopLeftHeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            string rowNumber = (e.RowIndex + 1).ToString();
+
+            int visibleRowNumber = 0;
+
+            for (int i = 0; i <= e.RowIndex; i++)
+            {
+                if (dgvFeedback.Rows[i].Visible)
+                {
+                    visibleRowNumber++;
+                }
+            }
+
+            if (!dgvFeedback.Rows[e.RowIndex].Visible)
+                return;
+
+            string rowNumber = visibleRowNumber.ToString();
 
             using (SolidBrush brush = new SolidBrush(
                 dgvFeedback.RowHeadersDefaultCellStyle.ForeColor))
@@ -94,6 +111,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 );
             }
         }
+
+
 
         private async void dgvFeedback_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -121,7 +140,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 }
             }
 
-            
+
 
             bool currentValue = Convert.ToBoolean(row.Cells["feedbackShow"].Value ?? false); //if null false
 
@@ -156,6 +175,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     row.Cells["feedbackShowHide"].Value = newValue
                         ? Properties.Resources.eyeShowIcon
                         : Properties.Resources.eyeHideIcon;
+                    await LoadFeedbackSummaryAsync();
                 }
                 else
                 {
@@ -168,6 +188,137 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     "Failed to update feedback visibility: " + ex.Message
                 );
             }
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            FilterFeedback();
+            dgvFeedback.Invalidate();
+        }
+
+        private void txtSearch_Enter(object sender, EventArgs e)
+        {
+            if (txtSearch.Text == searchPlaceholder)
+            {
+                txtSearch.Text = "";
+                txtSearch.ForeColor = Color.Black;
+            }
+        }
+
+        private void txtSearch_Leave(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSearch.Text))
+            {
+                txtSearch.Text = searchPlaceholder;
+                txtSearch.ForeColor = Color.Gray;
+            }
+        }
+
+        private void SetupRatingFilter()
+        {
+            cbRating.Items.Clear();
+
+            cbRating.Items.Add("All Ratings");
+
+            for (int i = 5; i >= 1; i--)
+            {
+                cbRating.Items.Add(i + " Stars");
+            }
+
+            cbRating.SelectedIndex = 0;
+
+            cbRating.SelectedIndexChanged += cbRating_SelectedIndexChanged;
+        }
+
+        private void SetupVisibilityFilter()
+        {
+            cbVisibility.Items.Clear();
+
+            cbVisibility.Items.Add("Show All");
+            cbVisibility.Items.Add("Visible");
+            cbVisibility.Items.Add("Hidden");
+
+            cbVisibility.SelectedIndex = 0;
+
+            cbVisibility.SelectedIndexChanged += cbVisibility_SelectedIndexChanged;
+        }
+
+        private void cbRating_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            FilterFeedback();
+            dgvFeedback.Invalidate();
+        }
+
+        private void cbVisibility_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            FilterFeedback();
+            dgvFeedback.Invalidate();
+        }
+
+        private void FilterFeedback()
+        {
+            string keyword = txtSearch.Text.Trim().ToLower();
+
+            if (keyword == searchPlaceholder.ToLower())
+                keyword = "";
+
+            int selectedRating = 0;
+
+            if (cbRating.SelectedIndex > 0)
+            {
+                selectedRating = 6 - cbRating.SelectedIndex;
+            }
+
+            int selectedVisibility = 0;
+
+            if (cbVisibility.SelectedIndex > 0)
+            {
+                selectedVisibility = 3 - cbVisibility.SelectedIndex;
+            }
+
+            foreach (DataGridViewRow row in dgvFeedback.Rows)
+            {
+                if (row.IsNewRow)
+                    continue;
+
+                string email = Convert.ToString(
+                    row.Cells["feedbackEmail"].Value).ToLower();
+
+                string customer = Convert.ToString(
+                    row.Cells["feedbackCustomer"].Value).ToLower();
+
+                string sku = Convert.ToString(
+                    row.Cells["feedbackSKU"].Value).ToLower();
+
+                string orderId = Convert.ToString(
+                    row.Cells["feedbackOrder"].Value).ToLower();
+
+                int rating = Convert.ToInt32(
+                    row.Cells["feedbackRating"].Value ?? 0);
+
+                int isVisible = Convert.ToBoolean(
+                    row.Cells["feedbackShow"].Value) ? 2 : 1;//2 is visible, 1 is hidden
+
+                bool matchesSearch =
+                    string.IsNullOrEmpty(keyword) ||
+                    email.Contains(keyword) ||
+                    customer.Contains(keyword) ||
+                    sku.Contains(keyword) ||
+                    orderId.Contains(keyword);
+
+                bool matchesRating = selectedRating == 0 || rating == selectedRating;
+                bool matchesVisibility = selectedVisibility == 0 || isVisible == selectedVisibility;
+
+                row.Visible = matchesSearch && matchesRating && matchesVisibility;
+            }
+        }
+        private async Task LoadFeedbackSummaryAsync()
+        {
+            var summary = await adminFeedbackService.GetFeedbackSummaryAsync();
+
+            lblVisibleFeedback.Text = summary.Visible.ToString();
+            lblHiddenFeedback.Text = summary.Hidden.ToString();
+
         }
     }
 }

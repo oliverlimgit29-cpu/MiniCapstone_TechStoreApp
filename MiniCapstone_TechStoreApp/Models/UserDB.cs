@@ -37,10 +37,12 @@ namespace MiniCapstone_TechStoreApp.Models
         public string Address { get; set; }
 
         [BsonElement("DeactivatedAt")]
-        public DateTime DeactivatedAt { get; set; }
+        [BsonIgnoreIfNull]
+        public DateTime? DeactivatedAt { get; set; }
 
         [BsonElement("DeactivationExpiresAt")]
-        public DateTime DeactivationExpiresAt { get; set; }
+        [BsonIgnoreIfNull]
+        public DateTime? DeactivationExpiresAt { get; set; }
 
         public UserDB()
         {
@@ -52,6 +54,8 @@ namespace MiniCapstone_TechStoreApp.Models
             IsActive = true;
             CreatedAt = DateTime.UtcNow;
             Address = "";
+            DeactivatedAt = null;
+            DeactivationExpiresAt = null;
         }
     }
 }

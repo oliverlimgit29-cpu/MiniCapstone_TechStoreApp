@@ -148,19 +148,22 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     if (stockStatus == "Out of Stock")
                     {
                         row.Cells["Status"].Style.ForeColor = Color.Red;
+                        row.Cells["Status"].Style.SelectionForeColor = Color.Red;
                     } 
                     else if (stockStatus == "Low Stock")
                     {
                         row.Cells["Status"].Style.ForeColor = Color.Goldenrod;
+                        row.Cells["Status"].Style.SelectionForeColor = Color.Goldenrod;
                     }
                     else if (stockStatus == "In Stock")
                     {
                         row.Cells["Status"].Style.ForeColor = Color.Green;
+                        row.Cells["Status"].Style.SelectionForeColor = Color.Green;
                     }
 
                     if (!p.IsActive)
                     {
-                        row.DefaultCellStyle.BackColor = Color.LightGray;
+                        row.DefaultCellStyle.BackColor = Color.Gainsboro;
                         row.DefaultCellStyle.ForeColor = Color.DarkGray;
                         row.DefaultCellStyle.SelectionBackColor = Color.Gray;
                         row.DefaultCellStyle.SelectionForeColor = Color.White;
@@ -552,5 +555,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             lblOutOfStock.Text = outOfStock.ToString();
         }
 
+        private void txtBoxSearch_TextChanged(object sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
     }
 }
