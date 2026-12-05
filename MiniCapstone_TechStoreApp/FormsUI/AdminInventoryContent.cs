@@ -552,5 +552,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             lblOutOfStock.Text = outOfStock.ToString();
         }
 
+        private void txtBoxSearch_TextChanged(object sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
     }
 }

@@ -433,6 +433,7 @@
             this.txtBoxSearch.TabIndex = 7;
             this.txtBoxSearch.TabStop = false;
             this.txtBoxSearch.UseSystemPasswordChar = false;
+            this.txtBoxSearch.TextChanged += new System.EventHandler(this.txtBoxSearch_TextChanged);
             // 
             // btnSearch
             // 

@@ -18,6 +18,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private readonly AdminFeedbackService adminFeedbackService;
         private readonly ServiceHelper services;
         private bool isLoadingFeedbacks;
+        private string searchPlaceholder = "Search customer, email, SKU, or order ID...";
 
         public AdminFeedbackContent(ServiceHelper services)
         {
@@ -25,6 +26,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             this.services = services;
             this.adminFeedbackService = services.AdminFeedbackService;
+            SetupRatingFilter();
         }
 
         private async Task LoadFeedbacksAsync()
@@ -79,8 +81,23 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             DataGridViewRowPostPaintEventArgs e)
         {
             dgvFeedback.TopLeftHeaderCell.Value = "No.";
+
             dgvFeedback.TopLeftHeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            string rowNumber = (e.RowIndex + 1).ToString();
+
+            int visibleRowNumber = 0;
+
+            for (int i = 0; i <= e.RowIndex; i++)
+            {
+                if (dgvFeedback.Rows[i].Visible)
+                {
+                    visibleRowNumber++;
+                }
+            }
+
+            if (!dgvFeedback.Rows[e.RowIndex].Visible)
+                return;
+
+            string rowNumber = visibleRowNumber.ToString();
 
             using (SolidBrush brush = new SolidBrush(
                 dgvFeedback.RowHeadersDefaultCellStyle.ForeColor))
@@ -94,6 +111,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 );
             }
         }
+
+        
 
         private async void dgvFeedback_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -167,6 +186,100 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 MessageBox.Show(
                     "Failed to update feedback visibility: " + ex.Message
                 );
+            }
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            FilterFeedback();
+            dgvFeedback.Invalidate();
+        }
+
+        private void txtSearch_Enter(object sender, EventArgs e)
+        {
+            if (txtSearch.Text == searchPlaceholder)
+            {
+                txtSearch.Text = "";
+                txtSearch.ForeColor = Color.Black;
+            }
+        }
+
+        private void txtSearch_Leave(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSearch.Text))
+            {
+                txtSearch.Text = searchPlaceholder;
+                txtSearch.ForeColor = Color.Gray;
+            }
+        }
+
+        private void SetupRatingFilter()
+        {
+            cbRating.Items.Clear();
+
+            cbRating.Items.Add("All Ratings");
+
+            for (int i = 5; i >= 1; i--)
+            {
+                cbRating.Items.Add(i + " Stars");
+            }
+
+            cbRating.SelectedIndex = 0;
+
+            cbRating.SelectedIndexChanged += cbRating_SelectedIndexChanged;
+        }
+
+        private void cbRating_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            FilterFeedback();
+            dgvFeedback.Invalidate();
+        }
+
+        private void FilterFeedback()
+        {
+            string keyword = txtSearch.Text.Trim().ToLower();
+
+            if (keyword == searchPlaceholder.ToLower())
+                keyword = "";
+
+            int selectedRating = 0;
+
+            if (cbRating.SelectedIndex > 0)
+            {
+                selectedRating = 6 - cbRating.SelectedIndex;
+            }
+
+            foreach (DataGridViewRow row in dgvFeedback.Rows)
+            {
+                if (row.IsNewRow)
+                    continue;
+
+                string email = Convert.ToString(
+                    row.Cells["feedbackEmail"].Value).ToLower();
+
+                string customer = Convert.ToString(
+                    row.Cells["feedbackCustomer"].Value).ToLower();
+
+                string sku = Convert.ToString(
+                    row.Cells["feedbackSKU"].Value).ToLower();
+
+                string orderId = Convert.ToString(
+                    row.Cells["feedbackOrder"].Value).ToLower();
+
+                int rating = Convert.ToInt32(
+                    row.Cells["feedbackRating"].Value ?? 0);
+
+                bool matchesSearch =
+                    string.IsNullOrEmpty(keyword) ||
+                    email.Contains(keyword) ||
+                    customer.Contains(keyword) ||
+                    sku.Contains(keyword) ||
+                    orderId.Contains(keyword);
+
+                bool matchesRating =
+                    selectedRating == 0 || rating == selectedRating;
+
+                row.Visible = matchesSearch && matchesRating;
             }
         }
     }
