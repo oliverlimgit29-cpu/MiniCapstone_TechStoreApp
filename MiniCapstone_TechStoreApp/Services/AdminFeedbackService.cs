@@ -160,5 +160,17 @@ namespace MiniCapstone_TechStoreApp.Services
 
             return (visibleCount, hiddenCount);
         }
+
+
+        //get user feedback
+        public async Task<List<FeedbackDB>> GetCustomerFeedbackAsync(string buyerId)
+        {
+            var filter = Builders<FeedbackDB>.Filter.Eq(
+                x => x.BuyerId, buyerId);
+
+            return await feedbacks.Find(filter)
+                .SortByDescending(x => x.CreatedAt)
+                .ToListAsync();
+        }
     }
 }

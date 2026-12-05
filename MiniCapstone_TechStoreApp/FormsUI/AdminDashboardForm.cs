@@ -94,7 +94,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             SetFormEnabled(false);
             sidebarNavigator.SetActiveButton(btnOrder);
 
-            OpenChildForm(new AdminOrderContent());
+            OpenChildForm(new AdminOrderContent(services));
 
             SetFormEnabled(true);
         }
@@ -104,7 +104,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             SetFormEnabled(false);
             sidebarNavigator.SetActiveButton(btnDiscount);
 
-            OpenChildForm(new AdminDiscountContent());
+            OpenChildForm(new AdminDiscountContent(services));
 
             SetFormEnabled(true);
         }
@@ -114,7 +114,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             SetFormEnabled(false);
             sidebarNavigator.SetActiveButton(btnCustomer);
 
-            OpenChildForm(new AdminCustomerContent());
+            OpenChildForm(new AdminCustomerContent(services));
 
             SetFormEnabled(true);
         }

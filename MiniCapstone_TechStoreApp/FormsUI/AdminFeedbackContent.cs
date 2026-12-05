@@ -78,9 +78,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             await LoadFeedbackSummaryAsync();
         }
 
-        private void dgvFeedback_RowPostPaint(
-            object sender,
-            DataGridViewRowPostPaintEventArgs e)
+        private void dgvFeedback_RowPostPaint(object sender, DataGridViewRowPostPaintEventArgs e)
         {
             dgvFeedback.TopLeftHeaderCell.Value = "No.";
 
