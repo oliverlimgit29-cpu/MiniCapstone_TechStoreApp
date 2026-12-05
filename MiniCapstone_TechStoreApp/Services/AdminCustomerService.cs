@@ -90,5 +90,44 @@ namespace MiniCapstone_TechStoreApp.Services
 
             return await products.Find(filter).ToListAsync();
         }
+
+        public async Task<Dictionary<string, int>> GetCustomerStatisticsAsync()
+        {
+            var totalRegisteredFilter =
+                Builders<UserDB>.Filter.Eq(x => x.Role, "Buyer");
+
+            var activeFilter = Builders<UserDB>.Filter.And(
+                Builders<UserDB>.Filter.Eq(x => x.Role, "Buyer"),
+                Builders<UserDB>.Filter.Eq(x => x.IsActive, true)
+            );
+
+            var temporaryDeactivatedFilter = Builders<UserDB>.Filter.And(
+                Builders<UserDB>.Filter.Eq(x => x.Role, "Buyer"),
+                Builders<UserDB>.Filter.Eq(x => x.IsActive, false),
+                Builders<UserDB>.Filter.Ne(x => x.DeactivationExpiresAt, null)
+            );
+
+            var permanentDeactivatedFilter = Builders<UserDB>.Filter.And(
+                Builders<UserDB>.Filter.Eq(x => x.Role, "Buyer"),
+                Builders<UserDB>.Filter.Eq(x => x.IsActive, false),
+                Builders<UserDB>.Filter.Eq(x => x.DeactivationExpiresAt, null)
+            );
+
+            var statistics = new Dictionary<string, int>();
+
+            statistics["TotalRegistered"] =
+                (int)await users.CountDocumentsAsync(totalRegisteredFilter);
+
+            statistics["TotalActive"] =
+                (int)await users.CountDocumentsAsync(activeFilter);
+
+            statistics["TotalTemporaryDeactivated"] =
+                (int)await users.CountDocumentsAsync(temporaryDeactivatedFilter);
+
+            statistics["TotalPermanentDeactivated"] =
+                (int)await users.CountDocumentsAsync(permanentDeactivatedFilter);
+
+            return statistics;
+        }
     }
 }

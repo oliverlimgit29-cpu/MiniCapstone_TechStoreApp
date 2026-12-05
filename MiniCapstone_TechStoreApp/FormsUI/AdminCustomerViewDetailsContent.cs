@@ -56,8 +56,24 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 lblDateRegistered.Text =
                     customer.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy");
 
-                lblAccountStatus.Text =
-                    customer.IsActive ? "Active" : "Deactivated";
+                if (customer.IsActive && customer.DeactivationExpiresAt == null)
+                {
+                    lblAccountStatus.Text = "Active";
+                    lblAccountStatus.ForeColor = Color.Green;
+                }
+                else if (!customer.IsActive && customer.DeactivationExpiresAt != null)
+                {
+                    string deactivatedUntil = customer.DeactivationExpiresAt.Value.ToLocalTime().ToString("MM/dd/yyyy");
+                    lblAccountStatus.Text = "Deactivated (until " + deactivatedUntil + ")";
+                    lblAccountStatus.ForeColor = Color.Red;
+                }
+                else
+                {
+                    lblAccountStatus.Text = "Deactivated (Permanent)";
+                    lblAccountStatus.ForeColor = Color.Red;
+                }
+
+
 
                 List<FeedbackDB> feedbacks =
                     await services.AdminFeedbackService

@@ -17,12 +17,41 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     {
         private readonly AdminCustomerService adminCustomerService;
         private ServiceHelper services;
+        private string searchPlaceholder = "Search username or email...";
 
         public AdminCustomerContent(ServiceHelper services)
         {
             InitializeComponent();
             this.services = services;
             this.adminCustomerService = services.AdminCustomerService;
+
+            SetupAccountStatusFilter();
+        }
+
+        private async Task LoadCustomerStatisticsAsync()
+        {
+            try
+            {
+                Dictionary<string, int> stats =
+                    await adminCustomerService.GetCustomerStatisticsAsync();
+
+                lblTotalRegistered.Text =
+                    stats["TotalRegistered"].ToString();
+
+                lblTotalActive.Text =
+                    stats["TotalActive"].ToString();
+
+                lblTemporaryDeactivated.Text =
+                    stats["TotalTemporaryDeactivated"].ToString();
+
+                lblPermanentDeactivated.Text =
+                    stats["TotalPermanentDeactivated"].ToString();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Failed to load customer statistics: " + ex.Message);
+            }
         }
 
         private async Task LoadCustomersAsync()
@@ -91,6 +120,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private async void AdminCustomerContent_Load(object sender, EventArgs e)
         {
             await LoadCustomersAsync();
+            await LoadCustomerStatisticsAsync();
         }
 
         private async void dgvCustomers_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -102,35 +132,132 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             if (columnName == "customerViewDetails")
             {
-                string customerId = Convert.ToString(
-                    dgvCustomers.Rows[e.RowIndex].Tag);
+                string customerId = Convert.ToString(dgvCustomers.Rows[e.RowIndex].Tag);
 
-                using (AdminCustomerViewDetailsContent form =
-                    new AdminCustomerViewDetailsContent(
-                        customerId, services))
+                using (AdminCustomerViewDetailsContent form = new AdminCustomerViewDetailsContent(customerId, services))
                 {
                     form.ShowDialog(this);
                 }
             }
 
-            if (dgvCustomers.Columns[e.ColumnIndex].Name == "dgvChangeStatus")
+            if (columnName == "customerChangeStatus")
             {
                 string customerId = Convert.ToString(dgvCustomers.Rows[e.RowIndex].Tag);
                 string status = Convert.ToString( dgvCustomers.Rows[e.RowIndex].Cells["customerStatus"].Value);
 
                 bool isActive = status == "Active";
 
-                using (AdminCustomerManageStatus form =
-                    new AdminCustomerManageStatus(customerId, services, isActive))
+                using (AdminCustomerManageStatus form = new AdminCustomerManageStatus(customerId, services, isActive))
                 {
                     if (form.ShowDialog(this) == DialogResult.OK)
                     {
                         await LoadCustomersAsync();
+                        await LoadCustomerStatisticsAsync();
                     }
                 }
             }
         }
 
+        private void SetupAccountStatusFilter()
+        {
+            cbAccountStatus.Items.Clear();
+
+            cbAccountStatus.Items.Add("Show All");
+            cbAccountStatus.Items.Add("Active");
+            cbAccountStatus.Items.Add("Temporarily Deactivated");
+            cbAccountStatus.Items.Add("Permanently Deactivated");
+
+            cbAccountStatus.SelectedIndex = 0;
+
+            cbAccountStatus.SelectedIndexChanged += cbAccountStatus_SelectedIndexChanged;
+        }
+
+
+        private void FilterCustomers()
+        {
+            string keyword = txtSearch.Text.Trim().ToLower();
+
+            if (keyword == searchPlaceholder.ToLower())
+                keyword = "";
+
+            int selectedAccountStatus = 0;
+
+            if (cbAccountStatus.SelectedIndex > 0)
+            {
+                selectedAccountStatus = cbAccountStatus.SelectedIndex;
+            }
+
+            foreach (DataGridViewRow row in dgvCustomers.Rows)
+            {
+                if (row.IsNewRow)
+                    continue;
+
+                string username = Convert.ToString(
+                    row.Cells["customerName"].Value).ToLower();
+
+                string email = Convert.ToString(
+                    row.Cells["customerEmail"].Value).ToLower();
+
+                string status = Convert.ToString(
+                    row.Cells["customerStatus"].Value);
+
+                string deactivatedUntil = Convert.ToString(
+                    row.Cells["customerDeactivatedUntil"].Value);
+
+                int accountStatus = 0;
+                if (status == "Active") //active account
+                {
+                    accountStatus = 1;
+                }
+                else if (deactivatedUntil != "Permanent") //temporary deactivated account
+                {
+                    accountStatus = 2;
+                }
+                else //permanently deactivated account
+                {
+                    accountStatus = 3;
+                }
+
+                bool matchesSearch =
+                    string.IsNullOrEmpty(keyword) ||
+                    username.Contains(keyword) ||
+                    email.Contains(keyword);
+
+                bool matchesStatus = selectedAccountStatus == 0 || accountStatus == selectedAccountStatus;
+
+                row.Visible = matchesSearch && matchesStatus;
+            }
+        }
+
+        private void cbAccountStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            FilterCustomers();
+            dgvCustomers.Invalidate();
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            FilterCustomers();
+            dgvCustomers.Invalidate();
+        }
+
+        private void txtSearch_Enter(object sender, EventArgs e)
+        {
+            if (txtSearch.Text == searchPlaceholder)
+            {
+                txtSearch.Text = "";
+                txtSearch.ForeColor = Color.Black;
+            }
+        }
+
+        private void txtSearch_Leave(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSearch.Text))
+            {
+                txtSearch.Text = searchPlaceholder;
+                txtSearch.ForeColor = Color.Gray;
+            }
+        }
 
         private void dgvCustomers_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
@@ -144,10 +271,12 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 if (status == "Active")
                 {
                     e.CellStyle.ForeColor = Color.Green;
+                    e.CellStyle.SelectionForeColor = Color.Green;
                 }
                 else if (status == "Deactivated")
                 {
                     e.CellStyle.ForeColor = Color.Red;
+                    e.CellStyle.SelectionForeColor = Color.Red;
                 }
 
                 e.CellStyle.Font = new Font(
