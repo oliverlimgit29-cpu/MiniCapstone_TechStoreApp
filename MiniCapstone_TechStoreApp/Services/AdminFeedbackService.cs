@@ -150,5 +150,15 @@ namespace MiniCapstone_TechStoreApp.Services
 
             return result.MatchedCount > 0;
         }
+
+        public async Task<(int Visible, int Hidden)> GetFeedbackSummaryAsync()
+        {
+            var allFeedback = await feedbacks.Find(_ => true).ToListAsync();
+
+            int visibleCount = allFeedback.Count(x => x.IsVisible);
+            int hiddenCount = allFeedback.Count(x => !x.IsVisible);
+
+            return (visibleCount, hiddenCount);
+        }
     }
 }

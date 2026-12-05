@@ -27,6 +27,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.services = services;
             this.adminFeedbackService = services.AdminFeedbackService;
             SetupRatingFilter();
+            SetupVisibilityFilter();
         }
 
         private async Task LoadFeedbacksAsync()
@@ -51,7 +52,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     row.Cells["feedbackRating"].Value = feedback.Rating;
                     row.Cells["feedbackDate"].Value = feedback.DateSubmitted.ToLocalTime().ToString("MMM dd, yyyy");
                     row.Cells["feedbackView"].Value = Properties.Resources.infoIcon;
-                    row.Cells["feedbackShowHide"].Value = feedback.IsVisible 
+                    row.Cells["feedbackShowHide"].Value = feedback.IsVisible
                         ? Properties.Resources.eyeShowIcon
                         : Properties.Resources.eyeHideIcon;
                     row.Cells["feedbackShow"].Value = feedback.IsVisible;
@@ -64,7 +65,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 MessageBox.Show(
                     "Unable to load customer feedbacks: " + ex.Message
                 );
-            } 
+            }
             finally
             {
                 isLoadingFeedbacks = false;
@@ -74,6 +75,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private async void AdminFeedbackContent_Load(object sender, EventArgs e)
         {
             await LoadFeedbacksAsync();
+            await LoadFeedbackSummaryAsync();
         }
 
         private void dgvFeedback_RowPostPaint(
@@ -112,7 +114,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
         }
 
-        
+
 
         private async void dgvFeedback_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -140,7 +142,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 }
             }
 
-            
+
 
             bool currentValue = Convert.ToBoolean(row.Cells["feedbackShow"].Value ?? false); //if null false
 
@@ -175,6 +177,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     row.Cells["feedbackShowHide"].Value = newValue
                         ? Properties.Resources.eyeShowIcon
                         : Properties.Resources.eyeHideIcon;
+                    await LoadFeedbackSummaryAsync();
                 }
                 else
                 {
@@ -229,7 +232,26 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             cbRating.SelectedIndexChanged += cbRating_SelectedIndexChanged;
         }
 
+        private void SetupVisibilityFilter()
+        {
+            cbVisibility.Items.Clear();
+
+            cbVisibility.Items.Add("Show All");
+            cbVisibility.Items.Add("Visible");
+            cbVisibility.Items.Add("Hidden");
+
+            cbVisibility.SelectedIndex = 0;
+
+            cbVisibility.SelectedIndexChanged += cbVisibility_SelectedIndexChanged;
+        }
+
         private void cbRating_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            FilterFeedback();
+            dgvFeedback.Invalidate();
+        }
+
+        private void cbVisibility_SelectedIndexChanged(object sender, EventArgs e)
         {
             FilterFeedback();
             dgvFeedback.Invalidate();
@@ -247,6 +269,13 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             if (cbRating.SelectedIndex > 0)
             {
                 selectedRating = 6 - cbRating.SelectedIndex;
+            }
+
+            int selectedVisibility = 0;
+
+            if (cbVisibility.SelectedIndex > 0)
+            {
+                selectedVisibility = 3 - cbVisibility.SelectedIndex;
             }
 
             foreach (DataGridViewRow row in dgvFeedback.Rows)
@@ -269,6 +298,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 int rating = Convert.ToInt32(
                     row.Cells["feedbackRating"].Value ?? 0);
 
+                int isVisible = Convert.ToBoolean(
+                    row.Cells["feedbackShow"].Value) ? 2 : 1;//2 is visible, 1 is hidden
+
                 bool matchesSearch =
                     string.IsNullOrEmpty(keyword) ||
                     email.Contains(keyword) ||
@@ -276,11 +308,19 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     sku.Contains(keyword) ||
                     orderId.Contains(keyword);
 
-                bool matchesRating =
-                    selectedRating == 0 || rating == selectedRating;
+                bool matchesRating = selectedRating == 0 || rating == selectedRating;
+                bool matchesVisibility = selectedVisibility == 0 || isVisible == selectedVisibility;
 
-                row.Visible = matchesSearch && matchesRating;
+                row.Visible = matchesSearch && matchesRating && matchesVisibility;
             }
+        }
+        private async Task LoadFeedbackSummaryAsync()
+        {
+            var summary = await adminFeedbackService.GetFeedbackSummaryAsync();
+
+            lblVisibleFeedback.Text = summary.Visible.ToString();
+            lblHiddenFeedback.Text = summary.Hidden.ToString();
+
         }
     }
 }
