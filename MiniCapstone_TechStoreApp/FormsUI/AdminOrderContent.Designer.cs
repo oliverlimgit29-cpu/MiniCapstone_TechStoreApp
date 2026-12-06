@@ -119,7 +119,7 @@
             this.cbOrderCategory.FormattingEnabled = true;
             this.cbOrderCategory.Location = new System.Drawing.Point(27, 147);
             this.cbOrderCategory.Name = "cbOrderCategory";
-            this.cbOrderCategory.Size = new System.Drawing.Size(173, 33);
+            this.cbOrderCategory.Size = new System.Drawing.Size(172, 33);
             this.cbOrderCategory.TabIndex = 3;
             this.cbOrderCategory.Text = "All Categories";
             // 
@@ -129,7 +129,7 @@
             this.cbOrderBrand.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbOrderBrand.ForeColor = System.Drawing.SystemColors.ScrollBar;
             this.cbOrderBrand.FormattingEnabled = true;
-            this.cbOrderBrand.Location = new System.Drawing.Point(206, 147);
+            this.cbOrderBrand.Location = new System.Drawing.Point(205, 147);
             this.cbOrderBrand.Name = "cbOrderBrand";
             this.cbOrderBrand.Size = new System.Drawing.Size(172, 33);
             this.cbOrderBrand.TabIndex = 4;
@@ -140,7 +140,7 @@
             this.cbOrderStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbOrderStatus.ForeColor = System.Drawing.SystemColors.ScrollBar;
             this.cbOrderStatus.FormattingEnabled = true;
-            this.cbOrderStatus.Location = new System.Drawing.Point(384, 147);
+            this.cbOrderStatus.Location = new System.Drawing.Point(383, 147);
             this.cbOrderStatus.Name = "cbOrderStatus";
             this.cbOrderStatus.Size = new System.Drawing.Size(192, 33);
             this.cbOrderStatus.TabIndex = 5;
@@ -152,7 +152,7 @@
             this.dtpOrderDate.CalendarTitleBackColor = System.Drawing.SystemColors.ControlText;
             this.dtpOrderDate.CalendarTitleForeColor = System.Drawing.SystemColors.ScrollBar;
             this.dtpOrderDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpOrderDate.Location = new System.Drawing.Point(683, 147);
+            this.dtpOrderDate.Location = new System.Drawing.Point(682, 147);
             this.dtpOrderDate.Name = "dtpOrderDate";
             this.dtpOrderDate.Size = new System.Drawing.Size(339, 30);
             this.dtpOrderDate.TabIndex = 6;
@@ -162,7 +162,7 @@
             this.lblOrderDate.AutoSize = true;
             this.lblOrderDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOrderDate.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblOrderDate.Location = new System.Drawing.Point(585, 144);
+            this.lblOrderDate.Location = new System.Drawing.Point(584, 144);
             this.lblOrderDate.Name = "lblOrderDate";
             this.lblOrderDate.Size = new System.Drawing.Size(77, 25);
             this.lblOrderDate.TabIndex = 7;
@@ -180,11 +180,11 @@
             this.columnOrderStatus});
             this.tlpOrder.SetColumnSpan(this.dgvListOfOrders, 7);
             this.dgvListOfOrders.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvListOfOrders.Location = new System.Drawing.Point(27, 320);
+            this.dgvListOfOrders.Location = new System.Drawing.Point(27, 301);
             this.dgvListOfOrders.Name = "dgvListOfOrders";
             this.dgvListOfOrders.RowHeadersWidth = 62;
             this.dgvListOfOrders.RowTemplate.Height = 28;
-            this.dgvListOfOrders.Size = new System.Drawing.Size(1297, 341);
+            this.dgvListOfOrders.Size = new System.Drawing.Size(1296, 360);
             this.dgvListOfOrders.TabIndex = 8;
             // 
             // columnOrderID
@@ -230,7 +230,7 @@
             this.pnlTotalOrders.Controls.Add(this.lblTotalOrders);
             this.pnlTotalOrders.Location = new System.Drawing.Point(27, 193);
             this.pnlTotalOrders.Name = "pnlTotalOrders";
-            this.pnlTotalOrders.Size = new System.Drawing.Size(272, 55);
+            this.pnlTotalOrders.Size = new System.Drawing.Size(271, 69);
             this.pnlTotalOrders.TabIndex = 9;
             // 
             // lblTotalOrdersNumber
@@ -262,9 +262,9 @@
             this.pnlStatus.Controls.Add(this.lblStatus);
             this.pnlStatus.Controls.Add(this.lblTotalStatusNumber);
             this.pnlStatus.Controls.Add(this.lblTotalStatus);
-            this.pnlStatus.Location = new System.Drawing.Point(305, 193);
+            this.pnlStatus.Location = new System.Drawing.Point(304, 193);
             this.pnlStatus.Name = "pnlStatus";
-            this.pnlStatus.Size = new System.Drawing.Size(272, 55);
+            this.pnlStatus.Size = new System.Drawing.Size(272, 69);
             this.pnlStatus.TabIndex = 10;
             // 
             // lblStatus
@@ -303,11 +303,13 @@
             // lblListOfOrders
             // 
             this.lblListOfOrders.AutoSize = true;
+            this.tlpOrder.SetColumnSpan(this.lblListOfOrders, 2);
+            this.lblListOfOrders.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblListOfOrders.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblListOfOrders.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblListOfOrders.Location = new System.Drawing.Point(27, 265);
             this.lblListOfOrders.Name = "lblListOfOrders";
-            this.lblListOfOrders.Size = new System.Drawing.Size(173, 29);
+            this.lblListOfOrders.Size = new System.Drawing.Size(271, 33);
             this.lblListOfOrders.TabIndex = 11;
             this.lblListOfOrders.Text = "List of orders:";
             // 
@@ -315,7 +317,7 @@
             // 
             this.txtSearchOrderID.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSearchOrderID.ForeColor = System.Drawing.SystemColors.ScrollBar;
-            this.txtSearchOrderID.Location = new System.Drawing.Point(1028, 147);
+            this.txtSearchOrderID.Location = new System.Drawing.Point(1027, 147);
             this.txtSearchOrderID.Name = "txtSearchOrderID";
             this.txtSearchOrderID.Size = new System.Drawing.Size(284, 32);
             this.txtSearchOrderID.TabIndex = 12;
@@ -324,10 +326,11 @@
             // btnOrderGo
             // 
             this.btnOrderGo.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.btnOrderGo.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnOrderGo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOrderGo.Location = new System.Drawing.Point(585, 193);
+            this.btnOrderGo.Location = new System.Drawing.Point(584, 193);
             this.btnOrderGo.Name = "btnOrderGo";
-            this.btnOrderGo.Size = new System.Drawing.Size(78, 37);
+            this.btnOrderGo.Size = new System.Drawing.Size(92, 37);
             this.btnOrderGo.TabIndex = 14;
             this.btnOrderGo.Text = "GO";
             this.btnOrderGo.UseVisualStyleBackColor = false;
@@ -365,8 +368,8 @@
             this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 6.325301F));
             this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 7.078313F));
             this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.44578F));
-            this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 7.981928F));
-            this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 52.10843F));
+            this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.120482F));
+            this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 54.96988F));
             this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tlpOrder.Size = new System.Drawing.Size(1344, 664);
             this.tlpOrder.TabIndex = 15;
