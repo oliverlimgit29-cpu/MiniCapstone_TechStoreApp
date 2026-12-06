@@ -84,5 +84,95 @@ namespace MiniCapstone_TechStoreApp
         {
             navigator.ForgotPassword();
         }
+
+
+        bool isPasswordShown = false;
+        private void picBoxShowPassword_Click(object sender, EventArgs e)
+        {
+            isPasswordShown = !isPasswordShown;
+            txtPassword.UseSystemPasswordChar = !isPasswordShown;
+
+            if (isPasswordShown)
+            {
+                picBoxShowPassword.Image = Properties.Resources.eyeShowIcon;
+            }
+            else
+            {
+                picBoxShowPassword.Image = Properties.Resources.eyeHideIcon;
+            }
+        }
+
+        private void LoginForm_VisibleChanged(object sender, EventArgs e)
+        {
+            if (this.Visible)
+            {
+                txtPassword.Text = string.Empty;
+                txtUsername.Text = string.Empty;
+            }
+        }
+
+        private void txtPassword_TextChanged(object sender, EventArgs e)
+        {
+            if (txtPassword.Text.Length == 20)
+            {
+                lblWarningPassword.Text = "Maximum limit of 20 characters reached";
+                lblWarningPassword.Visible = true;
+            }
+
+            else
+            {
+                lblWarningPassword.Visible = false;
+            }
+        }
+
+        private void txtPassword_Enter(object sender, EventArgs e)
+        {
+            if (lblWarningPassword.Text.Trim().Length == 20)
+            {
+                lblWarningPassword.Text = "Maximum limit of 20 characters reached";
+                lblWarningPassword.Visible = true;
+            }
+        }
+
+        private void txtPassword_Leave(object sender, EventArgs e)
+        {
+            if (lblWarningPassword.Text.Trim() == "Maximum limit of 20 characters reached")
+            {
+                lblWarningPassword.Visible = false;
+            }
+        }
+
+        private void txtUsername_TextChanged(object sender, EventArgs e)
+        {
+            if (txtUsername.Text.Length == 20)
+            {
+                lblWarningUsername.Text = "Maximum limit of 20 characters reached";
+                lblWarningUsername.Visible = true;
+            }
+
+            else
+            {
+                lblWarningUsername.Visible = false;
+            }
+        }
+
+        private void txtUsername_Enter(object sender, EventArgs e)
+        {
+            if (txtUsername.Text.Trim().Length == 20)
+            {
+                lblWarningUsername.Text = "Maximum limit of 20 characters reached";
+                lblWarningUsername.Visible = true;
+            }
+        }
+
+        private void txtUsername_Leave(object sender, EventArgs e)
+        {
+            if (lblWarningUsername.Text.Trim() == "Maximum limit of 20 characters reached")
+            {
+                lblWarningUsername.Visible = false;
+            }
+        }
+
+       
     }
 }

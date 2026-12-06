@@ -25,6 +25,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         public ChangePasswordForm()
         {
             InitializeComponent();
+            CenterChangePasswordPanel();
         }
 
         // ADDED: Sets context and verified email when navigated from ForgotPassword via FormNavigator.
@@ -186,5 +187,54 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 txtConfirmPassword.Text = string.Empty;
             }
         }
+
+
+
+        //added methods
+        private void CenterChangePasswordPanel()
+        {
+            int panelWidth = pnlLogin.Width;
+            int panelHeight = pnlLogin.Height;
+            FormLayoutHelper.CenterPanel(this, pnlLogin, panelWidth, panelHeight);
+        }
+
+        private void ChangePasswordForm_Resize(object sender, EventArgs e)
+        {
+            CenterChangePasswordPanel();
+        }
+
+        bool isNewPasswordShown = false;
+        bool isConfirmPasswordShown = false;
+        private void picBoxNewPassword_Click(object sender, EventArgs e)
+        {
+            isNewPasswordShown = !isNewPasswordShown;
+            txtNewPassword.UseSystemPasswordChar = !isNewPasswordShown;
+
+            if (isNewPasswordShown)
+            {
+                picBoxNewPassword.Image = Properties.Resources.eyeShowIcon;
+            }
+            else
+            {
+                picBoxNewPassword.Image = Properties.Resources.eyeHideIcon;
+            }
+        }
+
+        private void picBoxConfirmPassword_Click(object sender, EventArgs e)
+        {
+            isConfirmPasswordShown = !isConfirmPasswordShown;
+            txtConfirmPassword.UseSystemPasswordChar = !isConfirmPasswordShown;
+
+            if (isConfirmPasswordShown)
+            {
+                picBoxNewPassword.Image = Properties.Resources.eyeShowIcon;
+            }
+            else
+            {
+                picBoxNewPassword.Image = Properties.Resources.eyeHideIcon;
+            }
+        }
+
+
     }
 }

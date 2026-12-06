@@ -28,62 +28,54 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tblPanelAdminDashboard = new System.Windows.Forms.TableLayoutPanel();
             this.pnlDiscounts = new System.Windows.Forms.Panel();
             this.lblActiveDiscounts = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.pnlTotalCustomers = new System.Windows.Forms.Panel();
-            this.lblNewCustomers = new System.Windows.Forms.Label();
-            this.lbl = new System.Windows.Forms.Label();
+            this.label = new System.Windows.Forms.Label();
+            this.lblTotalOrders = new System.Windows.Forms.Label();
             this.pnlTotalSales = new System.Windows.Forms.Panel();
             this.lblTotalSales = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.pnlTotalOrders = new System.Windows.Forms.Panel();
-            this.lblTotalOrders = new System.Windows.Forms.Label();
-            this.label = new System.Windows.Forms.Label();
+            this.lblNewCustomers = new System.Windows.Forms.Label();
+            this.lbl = new System.Windows.Forms.Label();
             this.pnlSalesOverview = new System.Windows.Forms.Panel();
+            this.chartSalesOverview = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.pnlRecentOrders = new System.Windows.Forms.Panel();
             this.dgvRecentOrders = new ReaLTaiizor.Controls.PoisonDataGridView();
-            this.pnlRecentOrdersHeader = new System.Windows.Forms.Panel();
-            this.label11 = new System.Windows.Forms.Label();
-            this.pnlHeader = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.roundHeader = new ReaLTaiizor.Controls.ParrotControlEllipse();
-            this.roundTotalSales = new ReaLTaiizor.Controls.ParrotControlEllipse();
-            this.roundTotalOrders = new ReaLTaiizor.Controls.ParrotControlEllipse();
-            this.roundTotalCustomers = new ReaLTaiizor.Controls.ParrotControlEllipse();
-            this.roundSalesOverview = new ReaLTaiizor.Controls.ParrotControlEllipse();
-            this.roundRecentOrders = new ReaLTaiizor.Controls.ParrotControlEllipse();
-            this.roundDiscounts = new ReaLTaiizor.Controls.ParrotControlEllipse();
-            this.chartSalesOverview = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.OrderID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Customer = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Total = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Status = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Date = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.pnlRecentOrdersHeader = new System.Windows.Forms.Panel();
+            this.label11 = new System.Windows.Forms.Label();
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
             this.pnlFilter = new System.Windows.Forms.Panel();
-            this.label3 = new System.Windows.Forms.Label();
-            this.rbtn3Months = new System.Windows.Forms.RadioButton();
-            this.rbtn6Months = new System.Windows.Forms.RadioButton();
             this.rbtn12Months = new System.Windows.Forms.RadioButton();
-            this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.label3 = new System.Windows.Forms.Label();
+            this.rbtn6Months = new System.Windows.Forms.RadioButton();
+            this.rbtn3Months = new System.Windows.Forms.RadioButton();
             this.tblPanelAdminDashboard.SuspendLayout();
             this.pnlDiscounts.SuspendLayout();
             this.pnlTotalCustomers.SuspendLayout();
             this.pnlTotalSales.SuspendLayout();
             this.pnlTotalOrders.SuspendLayout();
             this.pnlSalesOverview.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartSalesOverview)).BeginInit();
             this.pnlRecentOrders.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRecentOrders)).BeginInit();
             this.pnlRecentOrdersHeader.SuspendLayout();
             this.pnlHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.chartSalesOverview)).BeginInit();
             this.pnlFilter.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -168,27 +160,27 @@
             this.pnlTotalCustomers.Size = new System.Drawing.Size(216, 57);
             this.pnlTotalCustomers.TabIndex = 3;
             // 
-            // lblNewCustomers
+            // label
             // 
-            this.lblNewCustomers.AutoSize = true;
-            this.lblNewCustomers.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNewCustomers.ForeColor = System.Drawing.Color.Black;
-            this.lblNewCustomers.Location = new System.Drawing.Point(24, 38);
-            this.lblNewCustomers.Name = "lblNewCustomers";
-            this.lblNewCustomers.Size = new System.Drawing.Size(16, 18);
-            this.lblNewCustomers.TabIndex = 4;
-            this.lblNewCustomers.Text = "0";
+            this.label.AutoSize = true;
+            this.label.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label.ForeColor = System.Drawing.Color.Black;
+            this.label.Location = new System.Drawing.Point(21, 14);
+            this.label.Name = "label";
+            this.label.Size = new System.Drawing.Size(111, 18);
+            this.label.TabIndex = 3;
+            this.label.Text = "Pending Orders";
             // 
-            // lbl
+            // lblTotalOrders
             // 
-            this.lbl.AutoSize = true;
-            this.lbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl.ForeColor = System.Drawing.Color.Black;
-            this.lbl.Location = new System.Drawing.Point(24, 14);
-            this.lbl.Name = "lbl";
-            this.lbl.Size = new System.Drawing.Size(116, 18);
-            this.lbl.TabIndex = 5;
-            this.lbl.Text = "New Customers";
+            this.lblTotalOrders.AutoSize = true;
+            this.lblTotalOrders.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalOrders.ForeColor = System.Drawing.Color.Black;
+            this.lblTotalOrders.Location = new System.Drawing.Point(21, 38);
+            this.lblTotalOrders.Name = "lblTotalOrders";
+            this.lblTotalOrders.Size = new System.Drawing.Size(16, 18);
+            this.lblTotalOrders.TabIndex = 3;
+            this.lblTotalOrders.Text = "0";
             // 
             // pnlTotalSales
             // 
@@ -238,27 +230,27 @@
             this.pnlTotalOrders.Size = new System.Drawing.Size(216, 57);
             this.pnlTotalOrders.TabIndex = 2;
             // 
-            // lblTotalOrders
+            // lblNewCustomers
             // 
-            this.lblTotalOrders.AutoSize = true;
-            this.lblTotalOrders.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalOrders.ForeColor = System.Drawing.Color.Black;
-            this.lblTotalOrders.Location = new System.Drawing.Point(21, 38);
-            this.lblTotalOrders.Name = "lblTotalOrders";
-            this.lblTotalOrders.Size = new System.Drawing.Size(16, 18);
-            this.lblTotalOrders.TabIndex = 3;
-            this.lblTotalOrders.Text = "0";
+            this.lblNewCustomers.AutoSize = true;
+            this.lblNewCustomers.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNewCustomers.ForeColor = System.Drawing.Color.Black;
+            this.lblNewCustomers.Location = new System.Drawing.Point(24, 38);
+            this.lblNewCustomers.Name = "lblNewCustomers";
+            this.lblNewCustomers.Size = new System.Drawing.Size(16, 18);
+            this.lblNewCustomers.TabIndex = 4;
+            this.lblNewCustomers.Text = "0";
             // 
-            // label
+            // lbl
             // 
-            this.label.AutoSize = true;
-            this.label.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label.ForeColor = System.Drawing.Color.Black;
-            this.label.Location = new System.Drawing.Point(21, 14);
-            this.label.Name = "label";
-            this.label.Size = new System.Drawing.Size(111, 18);
-            this.label.TabIndex = 3;
-            this.label.Text = "Pending Orders";
+            this.lbl.AutoSize = true;
+            this.lbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl.ForeColor = System.Drawing.Color.Black;
+            this.lbl.Location = new System.Drawing.Point(24, 14);
+            this.lbl.Name = "lbl";
+            this.lbl.Size = new System.Drawing.Size(116, 18);
+            this.lbl.TabIndex = 5;
+            this.lbl.Text = "New Customers";
             // 
             // pnlSalesOverview
             // 
@@ -271,6 +263,23 @@
             this.tblPanelAdminDashboard.SetRowSpan(this.pnlSalesOverview, 2);
             this.pnlSalesOverview.Size = new System.Drawing.Size(437, 255);
             this.pnlSalesOverview.TabIndex = 4;
+            // 
+            // chartSalesOverview
+            // 
+            chartArea1.Name = "ChartArea1";
+            this.chartSalesOverview.ChartAreas.Add(chartArea1);
+            this.chartSalesOverview.Dock = System.Windows.Forms.DockStyle.Fill;
+            legend1.Name = "Legend1";
+            this.chartSalesOverview.Legends.Add(legend1);
+            this.chartSalesOverview.Location = new System.Drawing.Point(0, 0);
+            this.chartSalesOverview.Name = "chartSalesOverview";
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            this.chartSalesOverview.Series.Add(series1);
+            this.chartSalesOverview.Size = new System.Drawing.Size(437, 255);
+            this.chartSalesOverview.TabIndex = 5;
+            this.chartSalesOverview.Text = "chart1";
             // 
             // pnlRecentOrders
             // 
@@ -292,15 +301,17 @@
             this.dgvRecentOrders.AllowUserToResizeRows = false;
             this.dgvRecentOrders.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvRecentOrders.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.dgvRecentOrders.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvRecentOrders.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dgvRecentOrders.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvRecentOrders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvRecentOrders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvRecentOrders.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvRecentOrders.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.OrderID,
@@ -308,14 +319,14 @@
             this.Total,
             this.Status,
             this.Date});
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.DodgerBlue;
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvRecentOrders.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.DodgerBlue;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvRecentOrders.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvRecentOrders.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvRecentOrders.EnableHeadersVisualStyles = false;
             this.dgvRecentOrders.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -324,14 +335,14 @@
             this.dgvRecentOrders.Name = "dgvRecentOrders";
             this.dgvRecentOrders.ReadOnly = true;
             this.dgvRecentOrders.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvRecentOrders.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvRecentOrders.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvRecentOrders.RowHeadersVisible = false;
             this.dgvRecentOrders.RowHeadersWidth = 20;
             this.dgvRecentOrders.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
@@ -341,6 +352,36 @@
             this.dgvRecentOrders.ShowRowErrors = false;
             this.dgvRecentOrders.Size = new System.Drawing.Size(439, 226);
             this.dgvRecentOrders.TabIndex = 5;
+            // 
+            // OrderID
+            // 
+            this.OrderID.HeaderText = "OrderID";
+            this.OrderID.Name = "OrderID";
+            this.OrderID.ReadOnly = true;
+            // 
+            // Customer
+            // 
+            this.Customer.HeaderText = "Customer";
+            this.Customer.Name = "Customer";
+            this.Customer.ReadOnly = true;
+            // 
+            // Total
+            // 
+            this.Total.HeaderText = "Total";
+            this.Total.Name = "Total";
+            this.Total.ReadOnly = true;
+            // 
+            // Status
+            // 
+            this.Status.HeaderText = "Status";
+            this.Status.Name = "Status";
+            this.Status.ReadOnly = true;
+            // 
+            // Date
+            // 
+            this.Date.HeaderText = "Date";
+            this.Date.Name = "Date";
+            this.Date.ReadOnly = true;
             // 
             // pnlRecentOrdersHeader
             // 
@@ -385,88 +426,6 @@
             this.label1.TabIndex = 4;
             this.label1.Text = "Dashboard";
             // 
-            // roundHeader
-            // 
-            this.roundHeader.CornerRadius = 10;
-            this.roundHeader.EffectedControl = this.pnlHeader;
-            // 
-            // roundTotalSales
-            // 
-            this.roundTotalSales.CornerRadius = 10;
-            this.roundTotalSales.EffectedControl = this.pnlTotalSales;
-            // 
-            // roundTotalOrders
-            // 
-            this.roundTotalOrders.CornerRadius = 10;
-            this.roundTotalOrders.EffectedControl = this.pnlTotalOrders;
-            // 
-            // roundTotalCustomers
-            // 
-            this.roundTotalCustomers.CornerRadius = 10;
-            this.roundTotalCustomers.EffectedControl = this.pnlTotalCustomers;
-            // 
-            // roundSalesOverview
-            // 
-            this.roundSalesOverview.CornerRadius = 10;
-            this.roundSalesOverview.EffectedControl = this.pnlSalesOverview;
-            // 
-            // roundRecentOrders
-            // 
-            this.roundRecentOrders.CornerRadius = 10;
-            this.roundRecentOrders.EffectedControl = this.pnlRecentOrders;
-            // 
-            // roundDiscounts
-            // 
-            this.roundDiscounts.CornerRadius = 10;
-            this.roundDiscounts.EffectedControl = this.pnlDiscounts;
-            // 
-            // chartSalesOverview
-            // 
-            chartArea4.Name = "ChartArea1";
-            this.chartSalesOverview.ChartAreas.Add(chartArea4);
-            this.chartSalesOverview.Dock = System.Windows.Forms.DockStyle.Fill;
-            legend4.Name = "Legend1";
-            this.chartSalesOverview.Legends.Add(legend4);
-            this.chartSalesOverview.Location = new System.Drawing.Point(0, 0);
-            this.chartSalesOverview.Name = "chartSalesOverview";
-            series4.ChartArea = "ChartArea1";
-            series4.Legend = "Legend1";
-            series4.Name = "Series1";
-            this.chartSalesOverview.Series.Add(series4);
-            this.chartSalesOverview.Size = new System.Drawing.Size(437, 255);
-            this.chartSalesOverview.TabIndex = 5;
-            this.chartSalesOverview.Text = "chart1";
-            // 
-            // OrderID
-            // 
-            this.OrderID.HeaderText = "OrderID";
-            this.OrderID.Name = "OrderID";
-            this.OrderID.ReadOnly = true;
-            // 
-            // Customer
-            // 
-            this.Customer.HeaderText = "Customer";
-            this.Customer.Name = "Customer";
-            this.Customer.ReadOnly = true;
-            // 
-            // Total
-            // 
-            this.Total.HeaderText = "Total";
-            this.Total.Name = "Total";
-            this.Total.ReadOnly = true;
-            // 
-            // Status
-            // 
-            this.Status.HeaderText = "Status";
-            this.Status.Name = "Status";
-            this.Status.ReadOnly = true;
-            // 
-            // Date
-            // 
-            this.Date.HeaderText = "Date";
-            this.Date.Name = "Date";
-            this.Date.ReadOnly = true;
-            // 
             // pnlFilter
             // 
             this.pnlFilter.BackColor = System.Drawing.Color.White;
@@ -480,50 +439,6 @@
             this.pnlFilter.Name = "pnlFilter";
             this.pnlFilter.Size = new System.Drawing.Size(437, 44);
             this.pnlFilter.TabIndex = 8;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(8, 11);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(66, 22);
-            this.label3.TabIndex = 9;
-            this.label3.Text = "Filter By:";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.label3.UseCompatibleTextRendering = true;
-            // 
-            // rbtn3Months
-            // 
-            this.rbtn3Months.AutoSize = true;
-            this.rbtn3Months.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rbtn3Months.ForeColor = System.Drawing.Color.Black;
-            this.rbtn3Months.Location = new System.Drawing.Point(111, 12);
-            this.rbtn3Months.Name = "rbtn3Months";
-            this.rbtn3Months.Size = new System.Drawing.Size(78, 21);
-            this.rbtn3Months.TabIndex = 10;
-            this.rbtn3Months.TabStop = true;
-            this.rbtn3Months.Text = "3 Months";
-            this.rbtn3Months.UseCompatibleTextRendering = true;
-            this.rbtn3Months.UseVisualStyleBackColor = true;
-            this.rbtn3Months.CheckedChanged += new System.EventHandler(this.rbtn3Months_CheckedChanged);
-            // 
-            // rbtn6Months
-            // 
-            this.rbtn6Months.AutoSize = true;
-            this.rbtn6Months.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rbtn6Months.ForeColor = System.Drawing.Color.Black;
-            this.rbtn6Months.Location = new System.Drawing.Point(221, 11);
-            this.rbtn6Months.Name = "rbtn6Months";
-            this.rbtn6Months.Size = new System.Drawing.Size(78, 21);
-            this.rbtn6Months.TabIndex = 11;
-            this.rbtn6Months.TabStop = true;
-            this.rbtn6Months.Text = "6 Months";
-            this.rbtn6Months.UseCompatibleTextRendering = true;
-            this.rbtn6Months.UseVisualStyleBackColor = true;
-            this.rbtn6Months.CheckedChanged += new System.EventHandler(this.rbtn6Months_CheckedChanged);
             // 
             // rbtn12Months
             // 
@@ -540,10 +455,49 @@
             this.rbtn12Months.UseVisualStyleBackColor = true;
             this.rbtn12Months.CheckedChanged += new System.EventHandler(this.rbtn12Months_CheckedChanged);
             // 
-            // parrotControlEllipse1
+            // label3
             // 
-            this.parrotControlEllipse1.CornerRadius = 10;
-            this.parrotControlEllipse1.EffectedControl = this.pnlFilter;
+            this.label3.AutoSize = true;
+            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.Black;
+            this.label3.Location = new System.Drawing.Point(8, 11);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(66, 22);
+            this.label3.TabIndex = 9;
+            this.label3.Text = "Filter By:";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label3.UseCompatibleTextRendering = true;
+            // 
+            // rbtn6Months
+            // 
+            this.rbtn6Months.AutoSize = true;
+            this.rbtn6Months.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbtn6Months.ForeColor = System.Drawing.Color.Black;
+            this.rbtn6Months.Location = new System.Drawing.Point(221, 11);
+            this.rbtn6Months.Name = "rbtn6Months";
+            this.rbtn6Months.Size = new System.Drawing.Size(78, 21);
+            this.rbtn6Months.TabIndex = 11;
+            this.rbtn6Months.TabStop = true;
+            this.rbtn6Months.Text = "6 Months";
+            this.rbtn6Months.UseCompatibleTextRendering = true;
+            this.rbtn6Months.UseVisualStyleBackColor = true;
+            this.rbtn6Months.CheckedChanged += new System.EventHandler(this.rbtn6Months_CheckedChanged);
+            // 
+            // rbtn3Months
+            // 
+            this.rbtn3Months.AutoSize = true;
+            this.rbtn3Months.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbtn3Months.ForeColor = System.Drawing.Color.Black;
+            this.rbtn3Months.Location = new System.Drawing.Point(111, 12);
+            this.rbtn3Months.Name = "rbtn3Months";
+            this.rbtn3Months.Size = new System.Drawing.Size(78, 21);
+            this.rbtn3Months.TabIndex = 10;
+            this.rbtn3Months.TabStop = true;
+            this.rbtn3Months.Text = "3 Months";
+            this.rbtn3Months.UseCompatibleTextRendering = true;
+            this.rbtn3Months.UseVisualStyleBackColor = true;
+            this.rbtn3Months.CheckedChanged += new System.EventHandler(this.rbtn3Months_CheckedChanged);
             // 
             // AdminDashboardContent
             // 
@@ -567,13 +521,13 @@
             this.pnlTotalOrders.ResumeLayout(false);
             this.pnlTotalOrders.PerformLayout();
             this.pnlSalesOverview.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.chartSalesOverview)).EndInit();
             this.pnlRecentOrders.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvRecentOrders)).EndInit();
             this.pnlRecentOrdersHeader.ResumeLayout(false);
             this.pnlRecentOrdersHeader.PerformLayout();
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.chartSalesOverview)).EndInit();
             this.pnlFilter.ResumeLayout(false);
             this.pnlFilter.PerformLayout();
             this.ResumeLayout(false);
@@ -589,12 +543,6 @@
         private System.Windows.Forms.Panel pnlTotalCustomers;
         private System.Windows.Forms.Panel pnlTotalOrders;
         private System.Windows.Forms.Panel pnlSalesOverview;
-        private ReaLTaiizor.Controls.ParrotControlEllipse roundHeader;
-        private ReaLTaiizor.Controls.ParrotControlEllipse roundTotalSales;
-        private ReaLTaiizor.Controls.ParrotControlEllipse roundTotalOrders;
-        private ReaLTaiizor.Controls.ParrotControlEllipse roundTotalCustomers;
-        private ReaLTaiizor.Controls.ParrotControlEllipse roundSalesOverview;
-        private ReaLTaiizor.Controls.ParrotControlEllipse roundRecentOrders;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblTotalSales;
         private System.Windows.Forms.Label lblTotalOrders;
@@ -608,7 +556,6 @@
         private ReaLTaiizor.Controls.PoisonDataGridView dgvRecentOrders;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label1;
-        private ReaLTaiizor.Controls.ParrotControlEllipse roundDiscounts;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartSalesOverview;
         private System.Windows.Forms.DataGridViewTextBoxColumn OrderID;
         private System.Windows.Forms.DataGridViewTextBoxColumn Customer;
@@ -620,6 +567,5 @@
         private System.Windows.Forms.RadioButton rbtn3Months;
         private System.Windows.Forms.RadioButton rbtn12Months;
         private System.Windows.Forms.RadioButton rbtn6Months;
-        private ReaLTaiizor.Controls.ParrotControlEllipse parrotControlEllipse1;
     }
 }
