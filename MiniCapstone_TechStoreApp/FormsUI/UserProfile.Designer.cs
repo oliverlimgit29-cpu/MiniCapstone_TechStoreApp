@@ -61,7 +61,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.txtAddress = new System.Windows.Forms.TextBox();
             this.btnSaveAddress = new System.Windows.Forms.Button();
             this.pnlSecurity = new System.Windows.Forms.Panel();
+            this.txtVerify = new System.Windows.Forms.TextBox();
+            this.btnUpdatePassword = new System.Windows.Forms.Button();
             this.lblSecurityTitle = new System.Windows.Forms.Label();
+            this.lblOldPassword = new System.Windows.Forms.Label();
             this.pnlOrders = new System.Windows.Forms.Panel();
             this.btnReturn = new System.Windows.Forms.Button();
             this.lblOrderTitle = new System.Windows.Forms.Label();
@@ -75,8 +78,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.colOrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colViewDetails = new System.Windows.Forms.DataGridViewButtonColumn();
             this.lblPageTitle = new System.Windows.Forms.Label();
-            this.lblOldPassword = new System.Windows.Forms.Label();
-            this.btnUpdatePassword = new System.Windows.Forms.Button();
+            this.lblSendCode = new System.Windows.Forms.LinkLabel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.cbSearchFilter = new System.Windows.Forms.ComboBox();
             this.pnlTop.SuspendLayout();
             this.pnlAccount.SuspendLayout();
             this.pnlAddress.SuspendLayout();
@@ -246,12 +250,13 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.txtAddress.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtAddress.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            this.txtAddress.BackColor = System.Drawing.Color.White;
             this.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtAddress.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtAddress.Location = new System.Drawing.Point(20, 75);
             this.txtAddress.Multiline = true;
             this.txtAddress.Name = "txtAddress";
+            this.txtAddress.ReadOnly = true;
             this.txtAddress.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txtAddress.Size = new System.Drawing.Size(285, 75);
             this.txtAddress.TabIndex = 2;
@@ -278,6 +283,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.pnlSecurity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlSecurity.BackColor = System.Drawing.Color.White;
             this.pnlSecurity.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlSecurity.Controls.Add(this.label1);
+            this.pnlSecurity.Controls.Add(this.lblSendCode);
+            this.pnlSecurity.Controls.Add(this.txtVerify);
             this.pnlSecurity.Controls.Add(this.btnUpdatePassword);
             this.pnlSecurity.Controls.Add(this.lblSecurityTitle);
             this.pnlSecurity.Controls.Add(this.lblOldPassword);
@@ -285,6 +293,33 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.pnlSecurity.Name = "pnlSecurity";
             this.pnlSecurity.Size = new System.Drawing.Size(360, 220);
             this.pnlSecurity.TabIndex = 2;
+            // 
+            // txtVerify
+            // 
+            this.txtVerify.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtVerify.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtVerify.Location = new System.Drawing.Point(27, 110);
+            this.txtVerify.MaxLength = 100;
+            this.txtVerify.Name = "txtVerify";
+            this.txtVerify.Size = new System.Drawing.Size(305, 27);
+            this.txtVerify.TabIndex = 5;
+            // 
+            // btnUpdatePassword
+            // 
+            this.btnUpdatePassword.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnUpdatePassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(115)))), ((int)(((byte)(170)))));
+            this.btnUpdatePassword.FlatAppearance.BorderSize = 0;
+            this.btnUpdatePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUpdatePassword.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnUpdatePassword.ForeColor = System.Drawing.Color.White;
+            this.btnUpdatePassword.Location = new System.Drawing.Point(22, 165);
+            this.btnUpdatePassword.Name = "btnUpdatePassword";
+            this.btnUpdatePassword.Size = new System.Drawing.Size(156, 32);
+            this.btnUpdatePassword.TabIndex = 5;
+            this.btnUpdatePassword.Text = "Update Password";
+            this.btnUpdatePassword.UseVisualStyleBackColor = false;
+            this.btnUpdatePassword.Click += new System.EventHandler(this.btnUpdatePassword_Click);
             // 
             // lblSecurityTitle
             // 
@@ -300,9 +335,22 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblSecurityTitle.TabIndex = 0;
             this.lblSecurityTitle.Text = "Security";
             // 
+            // lblOldPassword
+            // 
+            this.lblOldPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblOldPassword.AutoSize = true;
+            this.lblOldPassword.Location = new System.Drawing.Point(27, 82);
+            this.lblOldPassword.Name = "lblOldPassword";
+            this.lblOldPassword.Size = new System.Drawing.Size(85, 20);
+            this.lblOldPassword.TabIndex = 1;
+            this.lblOldPassword.Text = "Verify Code";
+            // 
             // pnlOrders
             // 
             this.pnlOrders.BackColor = System.Drawing.Color.White;
+            this.pnlOrders.Controls.Add(this.cbSearchFilter);
             this.pnlOrders.Controls.Add(this.btnReturn);
             this.pnlOrders.Controls.Add(this.lblOrderTitle);
             this.pnlOrders.Controls.Add(this.txtSearchOrder);
@@ -346,9 +394,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             // 
             this.txtSearchOrder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.txtSearchOrder.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtSearchOrder.Location = new System.Drawing.Point(650, 15);
+            this.txtSearchOrder.Location = new System.Drawing.Point(575, 15);
+            this.txtSearchOrder.MaxLength = 100;
             this.txtSearchOrder.Name = "txtSearchOrder";
-            this.txtSearchOrder.Size = new System.Drawing.Size(230, 27);
+            this.txtSearchOrder.Size = new System.Drawing.Size(305, 27);
             this.txtSearchOrder.TabIndex = 1;
             // 
             // cbOrderStatus
@@ -459,34 +508,49 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblPageTitle.TabIndex = 0;
             this.lblPageTitle.Text = "My Profile";
             // 
-            // lblOldPassword
+            // lblSendCode
             // 
-            this.lblOldPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.lblSendCode.AutoSize = true;
+            this.lblSendCode.BackColor = System.Drawing.Color.Transparent;
+            this.lblSendCode.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblSendCode.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
+            this.lblSendCode.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.lblSendCode.Location = new System.Drawing.Point(239, 140);
+            this.lblSendCode.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSendCode.Name = "lblSendCode";
+            this.lblSendCode.Size = new System.Drawing.Size(93, 23);
+            this.lblSendCode.TabIndex = 8;
+            this.lblSendCode.TabStop = true;
+            this.lblSendCode.Text = "Send Code";
+            this.lblSendCode.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(119)))), ((int)(((byte)(70)))));
+            // 
+            // label1
+            // 
+            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblOldPassword.AutoSize = true;
-            this.lblOldPassword.Location = new System.Drawing.Point(18, 53);
-            this.lblOldPassword.Name = "lblOldPassword";
-            this.lblOldPassword.Size = new System.Drawing.Size(178, 20);
-            this.lblOldPassword.TabIndex = 1;
-            this.lblOldPassword.Text = "Password and Verification";
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.Color.Gray;
+            this.label1.Location = new System.Drawing.Point(17, 43);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(178, 20);
+            this.label1.TabIndex = 5;
+            this.label1.Text = "Password and Verification";
             // 
-            // btnUpdatePassword
+            // cbSearchFilter
             // 
-            this.btnUpdatePassword.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnUpdatePassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(115)))), ((int)(((byte)(170)))));
-            this.btnUpdatePassword.FlatAppearance.BorderSize = 0;
-            this.btnUpdatePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUpdatePassword.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btnUpdatePassword.ForeColor = System.Drawing.Color.White;
-            this.btnUpdatePassword.Location = new System.Drawing.Point(209, 165);
-            this.btnUpdatePassword.Name = "btnUpdatePassword";
-            this.btnUpdatePassword.Size = new System.Drawing.Size(145, 32);
-            this.btnUpdatePassword.TabIndex = 5;
-            this.btnUpdatePassword.Text = "Update Password";
-            this.btnUpdatePassword.UseVisualStyleBackColor = false;
-            this.btnUpdatePassword.Click += new System.EventHandler(this.btnUpdatePassword_Click);
+            this.cbSearchFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cbSearchFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbSearchFilter.FormattingEnabled = true;
+            this.cbSearchFilter.Items.AddRange(new object[] {
+            "Order Number",
+            "Date",
+            "Item,",
+            "Total"});
+            this.cbSearchFilter.Location = new System.Drawing.Point(434, 14);
+            this.cbSearchFilter.Name = "cbSearchFilter";
+            this.cbSearchFilter.Size = new System.Drawing.Size(135, 28);
+            this.cbSearchFilter.TabIndex = 5;
             // 
             // UserProfile
             // 
@@ -523,5 +587,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private System.Windows.Forms.Button btnSelectAddress;
         private System.Windows.Forms.Label lblOldPassword;
         private System.Windows.Forms.Button btnUpdatePassword;
+        private System.Windows.Forms.TextBox txtVerify;
+        private System.Windows.Forms.LinkLabel lblSendCode;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.ComboBox cbSearchFilter;
     }
 }

@@ -21,6 +21,7 @@ namespace MiniCapstone_TechStoreApp
         private Dictionary<string, ProductDB> _productsById = new Dictionary<string, ProductDB>();
         private List<DiscountDB> _activeDiscounts = new List<DiscountDB>(); // ---> ADDED: Cached active discounts
         private bool _isUpdatingGrid; // ---> ADDED: Prevents re-entrant cell/check events during refresh
+        private bool _isFormattingCardNumber; // ---> ADDED: Prevents re-entrant formatting during TextChanged
 
         // ==========================================
         // FORM INITIALIZATION & SETUP
@@ -75,6 +76,16 @@ namespace MiniCapstone_TechStoreApp
             cbExpiryMonth.SelectedIndex = 0;
             cbExpiryYear.SelectedIndex = 0;
 
+            if (txtCardNumber != null)
+            {
+                txtCardNumber.MaxLength = 22; // 19 digits + up to 3 spaces
+            }
+
+            if (txtCVV != null)
+            {
+                txtCVV.MaxLength = 4;
+            }
+
             UpdateCardPaymentVisibility(); // ---> ADDED
         }
 
@@ -87,6 +98,20 @@ namespace MiniCapstone_TechStoreApp
             btnRemove.Click += btnRemoveSelected_Click; // ---> Rename if your Remove Selected button has another name
             btnOrder.Click += btnOrder_Click; // ---> Rename if your Order button has another name
             txtSearchCart.TextChanged += txtSearchCart_TextChanged;
+
+            if (txtCardNumber != null)
+            {
+                txtCardNumber.KeyPress -= txtCardNumber_KeyPress;
+                txtCardNumber.KeyPress += txtCardNumber_KeyPress;
+                txtCardNumber.TextChanged -= txtCardNumber_TextChanged;
+                txtCardNumber.TextChanged += txtCardNumber_TextChanged;
+            }
+
+            if (txtCVV != null)
+            {
+                txtCVV.KeyPress -= txtDigitsOnly_KeyPress;
+                txtCVV.KeyPress += txtDigitsOnly_KeyPress;
+            }
         }
 
         // ==========================================
@@ -161,27 +186,6 @@ namespace MiniCapstone_TechStoreApp
                     MessageBoxIcon.Error);
             }
         }
-
-        //private async Task LoadActiveDiscountsAsync(List<string> productIds) // ---> ADDED
-        //{
-        //    if (productIds == null || productIds.Count == 0)
-        //    {
-        //        _activeDiscounts = new List<DiscountDB>();
-        //        return;
-        //    }
-
-        //    DateTime now = DateTime.UtcNow;
-        //    List<DiscountDB> candidates = await _db.Discounts
-        //        .Find(d => d.IsActive && productIds.Contains(d.DiscountedProducts))
-        //        .ToListAsync();
-
-        //    _activeDiscounts = candidates
-        //        .Where(d =>
-        //            (d.StartAt == default(DateTime) || d.StartAt <= now) &&
-        //            (d.EndAt == default(DateTime) || d.EndAt >= now) &&
-        //            (d.UsageLimit <= 0 || d.UsageCount < d.UsageLimit))
-        //        .ToList();
-        //}
 
         private async Task LoadActiveDiscountsAsync(List<string> productIds)
         {
@@ -482,8 +486,90 @@ namespace MiniCapstone_TechStoreApp
         }
 
         // =========================================
-        // Credit Card Validation Helper
+        // Credit Card Formatting & Validation Helper
         // =========================================
+
+        private void txtDigitsOnly_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void txtCardNumber_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void txtCardNumber_TextChanged(object sender, EventArgs e)
+        {
+            if (_isFormattingCardNumber || txtCardNumber == null)
+            {
+                return;
+            }
+
+            _isFormattingCardNumber = true;
+            try
+            {
+                string raw = txtCardNumber.Text ?? string.Empty;
+                int selectionStart = Math.Max(0, Math.Min(txtCardNumber.SelectionStart, raw.Length));
+
+                int digitsBeforeCaret = raw.Take(selectionStart).Count(char.IsDigit);
+                string digitsOnly = new string(raw.Where(char.IsDigit).Take(19).ToArray());
+
+                string formatted = FormatCardNumberGroups(digitsOnly);
+                if (string.Equals(raw, formatted, StringComparison.Ordinal))
+                {
+                    return;
+                }
+
+                txtCardNumber.Text = formatted;
+
+                int newCaretPos = 0;
+                int seenDigits = 0;
+                while (newCaretPos < formatted.Length && seenDigits < digitsBeforeCaret)
+                {
+                    if (char.IsDigit(formatted[newCaretPos]))
+                    {
+                        seenDigits++;
+                    }
+                    newCaretPos++;
+                }
+
+                if (newCaretPos < formatted.Length && formatted[newCaretPos] == ' ' && digitsBeforeCaret > 0)
+                {
+                    newCaretPos++;
+                }
+
+                txtCardNumber.SelectionStart = Math.Min(newCaretPos, formatted.Length);
+                txtCardNumber.SelectionLength = 0;
+            }
+            finally
+            {
+                _isFormattingCardNumber = false;
+            }
+        }
+
+        private static string FormatCardNumberGroups(string digitsOnly)
+        {
+            if (string.IsNullOrEmpty(digitsOnly))
+            {
+                return string.Empty;
+            }
+
+            List<string> groups = new List<string>();
+            for (int i = 0; i < digitsOnly.Length; i += 4)
+            {
+                int len = Math.Min(4, digitsOnly.Length - i);
+                groups.Add(digitsOnly.Substring(i, len));
+            }
+
+            return string.Join(" ", groups);
+        }
 
         private bool IsCreditCardSelected()
         {
@@ -660,9 +746,9 @@ namespace MiniCapstone_TechStoreApp
 
                     decimal itemDiscount = 0m;
                     DiscountDB discount = _activeDiscounts.FirstOrDefault(d =>
-    d                                   .DiscountedProducts != null &&
-    d                                   .DiscountedProducts.Any(p =>
-                                        p.ProductID == cartItem.ProductId));
+                        d.DiscountedProducts != null &&
+                        d.DiscountedProducts.Any(p =>
+                            p.ProductID == cartItem.ProductId));
                     if (discount != null)
                     {
                         string type = (discount.DiscountType ?? string.Empty).Trim();
@@ -781,10 +867,10 @@ namespace MiniCapstone_TechStoreApp
                     ClearSimulatedCardFields();
 
                     OrderReceiptPdfHelper.OfferSaveAndOpenReceipt(
-                    this,
-                    newOrder,
-                    UserSession.CurrentUser?.Username,
-                    UserSession.CurrentUser?.Email);
+                        this,
+                        newOrder,
+                        UserSession.CurrentUser?.Username,
+                        UserSession.CurrentUser?.Email);
 
                     await LoadCartAsync();
                 }

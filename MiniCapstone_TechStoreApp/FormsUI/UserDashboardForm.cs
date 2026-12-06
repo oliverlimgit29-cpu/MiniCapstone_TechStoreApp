@@ -16,6 +16,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private MongoDBConnector _db;
         private bool _productsLoaded;
         private List<ProductDB> _allProducts = new List<ProductDB>();
+        private ServiceHelper _services;
         private FormNavigator navigator;
         private UserProductDetails _embeddedDetailsForm; // ---> ADDED: Tracks the detail form hosted inside pnlProductDetails
 
@@ -28,6 +29,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private const int BatchesPerLoad = 2; // 5 * 2 = 10 products per rendered page
 
         public UserDashboardForm(FormNavigator navigator)
+            : this(null, navigator)
+        {
+        }
+
+        public UserDashboardForm(ServiceHelper services, FormNavigator navigator)
         {
             InitializeComponent();
             InitializeDetailsPanel(); // ---> ADDED: Keeps pnlProductDetails hidden initially
@@ -37,6 +43,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             WireUpPageControls();
 
             this.VisibleChanged += UserDashboardForm_VisibleChanged;
+            this._services = services;
             this.navigator = navigator;
         }
 
@@ -885,16 +892,22 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         {
             try
             {
-                UserProfile profileForm = new UserProfile();
-
-                profileForm.FormClosed += (s, args) =>
+                if (navigator != null)
                 {
-                    DisplayLoggedInUser();
-                    this.Show();
-                };
+                    navigator.ShowUserProfile();
+                }
+                else
+                {
+                    UserProfile profileForm = new UserProfile(_services, navigator);
+                    profileForm.FormClosed += (s, args) =>
+                    {
+                        DisplayLoggedInUser();
+                        this.Show();
+                    };
 
-                this.Hide();
-                profileForm.Show();
+                    this.Hide();
+                    profileForm.Show();
+                }
             }
             catch (Exception ex)
             {

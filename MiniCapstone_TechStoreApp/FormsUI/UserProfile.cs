@@ -1,6 +1,7 @@
 ﻿using MiniCapstone_TechStoreApp.DatabaseMongoDB;
 using MiniCapstone_TechStoreApp.Helper;
 using MiniCapstone_TechStoreApp.Models;
+using MiniCapstone_TechStoreApp.Services;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
@@ -17,14 +18,14 @@ namespace MiniCapstone_TechStoreApp.FormsUI
     public partial class UserProfile : Form
     {
         private readonly MongoDBConnector _db = new MongoDBConnector();
+        private AuthenticatorService _authService;
+        private readonly ServiceHelper _services;
+        private readonly FormNavigator _navigator;
         private List<OrderDB> _allOrders = new List<OrderDB>();
-        //private FormNavigator navigator;
 
         public UserProfile()
         {
             InitializeComponent();
-
-            //this.navigator = navigator;
 
             ConfigureOrderHistoryGrid();
             InitializeOrderFilterControls();
@@ -32,7 +33,173 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             txtAddress.Text = UserSession.CurrentUser?.Address ?? string.Empty;
 
             WireUpOrderHistoryEvents();
+            WireUpSecurityEvents();
             this.Shown += UserProfile_Shown;
+        }
+
+        public UserProfile(ServiceHelper services, FormNavigator navigator) : this()
+        {
+            _services = services;
+            _authService = services?.AuthService;
+            _navigator = navigator;
+        }
+
+        private AuthenticatorService EnsureAuthService()
+        {
+            if (_authService != null)
+            {
+                return _authService;
+            }
+
+            if (_services?.AuthService != null)
+            {
+                _authService = _services.AuthService;
+                return _authService;
+            }
+
+            EmailService emailService = new EmailService();
+            EmailVerificationService verificationService = new EmailVerificationService(_db, emailService);
+            _authService = new AuthenticatorService(_db, verificationService);
+            return _authService;
+        }
+
+        private void WireUpSecurityEvents()
+        {
+            if (txtVerify != null)
+            {
+                txtVerify.MaxLength = 6;
+                txtVerify.KeyPress -= txtVerify_KeyPress;
+                txtVerify.KeyPress += txtVerify_KeyPress;
+            }
+
+            if (lblSendCode != null)
+            {
+                lblSendCode.LinkClicked -= lblSendCode_LinkClicked;
+                lblSendCode.LinkClicked += lblSendCode_LinkClicked;
+            }
+
+            if (btnUpdatePassword != null)
+            {
+                btnUpdatePassword.Click -= btnUpdatePassword_Click;
+                btnUpdatePassword.Click += btnUpdatePassword_Click;
+            }
+        }
+
+        private void txtVerify_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private async void lblSendCode_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string email = UserSession.CurrentUser?.Email?.Trim();
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                MessageBox.Show(
+                    "Please log in again to receive a verification code.",
+                    "Session Required",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                AuthenticatorService authService = EnsureAuthService();
+                if (lblSendCode != null) lblSendCode.Enabled = false;
+                if (btnUpdatePassword != null) btnUpdatePassword.Enabled = false;
+
+                await authService.SendForgotPasswordCodeAsync(email);
+
+                MessageBox.Show(
+                    "Verification code has been successfully sent to your email.",
+                    "Verification Code Sent",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                txtVerify?.Focus();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Send Code Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (lblSendCode != null) lblSendCode.Enabled = true;
+                if (btnUpdatePassword != null) btnUpdatePassword.Enabled = true;
+            }
+        }
+
+        private async void btnUpdatePassword_Click(object sender, EventArgs e)
+        {
+            string userId = UserSession.CurrentUser?.Id;
+            string userEmail = UserSession.CurrentUser?.Email?.Trim();
+
+            if (string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(userEmail))
+            {
+                MessageBox.Show(
+                    "Please log in again to update your password.",
+                    "Session Required",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            string code = txtVerify?.Text?.Trim() ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(code))
+            {
+                MessageBox.Show(
+                    "Please enter the verification code.",
+                    "Verification Required",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                txtVerify?.Focus();
+                return;
+            }
+
+            if (_navigator == null)
+            {
+                MessageBox.Show(
+                    "Form navigator is not initialized.",
+                    "Initialization Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+
+            try
+            {
+                AuthenticatorService authService = EnsureAuthService();
+                if (btnUpdatePassword != null) btnUpdatePassword.Enabled = false;
+                if (lblSendCode != null) lblSendCode.Enabled = false;
+
+                await authService.VerifyForgotPasswordCodeAsync(userEmail, code);
+
+                if (txtVerify != null)
+                {
+                    txtVerify.Text = string.Empty;
+                }
+
+                MessageBox.Show(
+                    "Verification code verified.",
+                    "Verified",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                _navigator.ShowChangePassword(_services, userEmail, isLoggedInChange: true);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Verification Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (btnUpdatePassword != null) btnUpdatePassword.Enabled = true;
+                if (lblSendCode != null) lblSendCode.Enabled = true;
+            }
         }
 
         private void ConfigureOrderHistoryGrid()
@@ -70,6 +237,25 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             {
                 cbOrderStatus.SelectedIndex = 0;
             }
+
+            if (cbSearchFilter != null)
+            {
+                if (cbSearchFilter.Items.Count == 0)
+                {
+                    cbSearchFilter.Items.AddRange(new object[]
+                    {
+                        "Order Number",
+                        "Date",
+                        "Items",
+                        "Total"
+                    });
+                }
+
+                if (cbSearchFilter.SelectedIndex < 0)
+                {
+                    cbSearchFilter.SelectedIndex = 0;
+                }
+            }
         }
 
         private void WireUpOrderHistoryEvents()
@@ -84,6 +270,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 cbOrderStatus.SelectedIndexChanged += OrderFilterChanged;
             }
 
+            if (cbSearchFilter != null)
+            {
+                cbSearchFilter.SelectedIndexChanged += OrderFilterChanged;
+            }
+
             if (dgvOrderHistory != null)
             {
                 dgvOrderHistory.CellContentClick += dgvOrderHistory_CellContentClick;
@@ -92,6 +283,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async void UserProfile_Shown(object sender, EventArgs e)
         {
+            PopulateAccountInformation(null);
+            if (txtAddress != null)
+            {
+                txtAddress.Text = UserSession.CurrentUser?.Address ?? string.Empty;
+            }
             await LoadOrderHistoryAsync();
         }
 
@@ -153,14 +349,51 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             string keyword = txtSearchOrder?.Text?.Trim();
             if (!string.IsNullOrWhiteSpace(keyword))
             {
-                filtered = filtered.Where(o =>
-                    (!string.IsNullOrWhiteSpace(o.OrderNumber) &&
-                     o.OrderNumber.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0) ||
-                    (!string.IsNullOrWhiteSpace(o.OrderStatus) &&
-                     o.OrderStatus.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0) ||
-                    (o.Items != null && o.Items.Any(item =>
-                        !string.IsNullOrWhiteSpace(item.ProductName) &&
-                        item.ProductName.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0)));
+                string searchField = (cbSearchFilter?.SelectedItem?.ToString() ?? "Order Number")
+                    .Trim()
+                    .TrimEnd(',');
+
+                if (string.Equals(searchField, "Date", StringComparison.OrdinalIgnoreCase))
+                {
+                    filtered = filtered.Where(o =>
+                    {
+                        DateTime displayDate = o.CreatedAt == default(DateTime)
+                            ? DateTime.Now
+                            : o.CreatedAt.ToLocalTime();
+
+                        return displayDate.ToString("yyyy-MM-dd HH:mm")
+                            .IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0;
+                    });
+                }
+                else if (string.Equals(searchField, "Items", StringComparison.OrdinalIgnoreCase))
+                {
+                    filtered = filtered.Where(o =>
+                        o.Items != null && o.Items.Any(item =>
+                            !string.IsNullOrWhiteSpace(item.ProductName) &&
+                            item.ProductName.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0));
+                }
+                else if (string.Equals(searchField, "Total", StringComparison.OrdinalIgnoreCase))
+                {
+                    string normalizedKeyword = keyword.Replace("₱", string.Empty)
+                                                      .Replace(",", string.Empty)
+                                                      .Trim();
+
+                    filtered = filtered.Where(o =>
+                    {
+                        string formattedTotal = $"₱{o.TotalAmount:N2}";
+                        string plainTotal = o.TotalAmount.ToString("F2");
+
+                        return formattedTotal.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                               (!string.IsNullOrWhiteSpace(normalizedKeyword) &&
+                                plainTotal.IndexOf(normalizedKeyword, StringComparison.OrdinalIgnoreCase) >= 0);
+                    });
+                }
+                else
+                {
+                    filtered = filtered.Where(o =>
+                        !string.IsNullOrWhiteSpace(o.OrderNumber) &&
+                        o.OrderNumber.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0);
+                }
             }
 
             PopulateOrderHistoryGrid(filtered.ToList());
@@ -529,7 +762,17 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void btnReturn_Click_1(object sender, EventArgs e)
         {
-            this.Close();
+            if (_navigator != null)
+            {
+                string role = string.IsNullOrWhiteSpace(UserSession.CurrentUser?.Role)
+                    ? "Buyer"
+                    : UserSession.CurrentUser.Role;
+                _navigator.ShowDashboard(role);
+            }
+            else
+            {
+                this.Close();
+            }
         }
 
         private void btnSelectAddress_Click(object sender, EventArgs e)
@@ -614,27 +857,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             lblUserName.Text = string.IsNullOrWhiteSpace(current.Username) ? "N/A" : current.Username;
             lblEmail.Text = string.IsNullOrWhiteSpace(current.Email) ? "N/A" : current.Email;
-        }
-
-        private void btnUpdatePassword_Click(object sender, EventArgs e)
-        {
-            //string userId = UserSession.CurrentUser?.Id;
-            //string userEmail = UserSession.CurrentUser?.Email;
-
-            //if (string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(userEmail))
-            //{
-            //    MessageBox.Show(
-            //        "Please log in again to update your password.",
-            //        "Session Required",
-            //        MessageBoxButtons.OK,
-            //        MessageBoxIcon.Warning);
-            //    return;
-            //}
-
-            //navigator.ForgotPassword();
-            //// Open your email-verification form first via FormNavigation,
-            //// then proceed to ChangePasswordForm once the email code is verified.
-            //// Replace the method name below with the exact static method in your FormNavigation class.
         }
     }
 }

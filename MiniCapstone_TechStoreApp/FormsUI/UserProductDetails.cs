@@ -19,12 +19,15 @@ namespace MiniCapstone_TechStoreApp
         // FIELDS & DATABASE CONNECTION
         // ==========================================
 
+        private const string LockedFeedbackMessage = "Order this item first to leave feedback.";
+
         private readonly ProductDB _product;
         private readonly MongoDBConnector _db = new MongoDBConnector();
 
         private string _editingFeedbackId = null;
         private string _editingOrderId = null;
         private List<string> _availableOrderIdsForFeedback = new List<string>();
+        private bool _isFeedbackInputLocked = false;
 
         // ---> ADDED: Event raised after feedback is saved so parent forms (like UserDashboardForm) can refresh product cards with the updated average rating
         public event EventHandler<ProductDB> FeedbackSubmitted;
@@ -97,6 +100,35 @@ namespace MiniCapstone_TechStoreApp
             }
         }
 
+        private void SetFeedbackInputEnabled(bool canWriteFeedback)
+        {
+            if (txtFeedback == null)
+            {
+                return;
+            }
+
+            if (!canWriteFeedback)
+            {
+                _isFeedbackInputLocked = true;
+                txtFeedback.ReadOnly = true;
+                txtFeedback.Enabled = false;
+                txtFeedback.ForeColor = Color.DimGray;
+                txtFeedback.Text = LockedFeedbackMessage;
+            }
+            else
+            {
+                if (_isFeedbackInputLocked || string.Equals(txtFeedback.Text, LockedFeedbackMessage, StringComparison.Ordinal))
+                {
+                    txtFeedback.Clear();
+                }
+
+                _isFeedbackInputLocked = false;
+                txtFeedback.ReadOnly = false;
+                txtFeedback.Enabled = true;
+                txtFeedback.ForeColor = SystemColors.WindowText;
+            }
+        }
+
         // ==========================================
         // ORDER ELIGIBILITY & FEEDBACK LOADING
         // ==========================================
@@ -152,6 +184,7 @@ namespace MiniCapstone_TechStoreApp
             if (_product == null || string.IsNullOrWhiteSpace(_product.Id) || string.IsNullOrWhiteSpace(buyerId))
             {
                 _availableOrderIdsForFeedback = new List<string>();
+                SetFeedbackInputEnabled(false);
                 if (btnSubmitFeedback != null)
                 {
                     btnSubmitFeedback.Enabled = false;
@@ -173,10 +206,14 @@ namespace MiniCapstone_TechStoreApp
                 .Where(id => !usedOrderIds.Contains(id))
                 .ToList();
 
+            bool isEditing = !string.IsNullOrWhiteSpace(_editingFeedbackId);
+            bool canInteract = isEditing || _availableOrderIdsForFeedback.Count > 0;
+
+            SetFeedbackInputEnabled(canInteract);
+
             if (btnSubmitFeedback != null)
             {
-                bool isEditing = !string.IsNullOrWhiteSpace(_editingFeedbackId);
-                btnSubmitFeedback.Enabled = isEditing || _availableOrderIdsForFeedback.Count > 0;
+                btnSubmitFeedback.Enabled = canInteract;
             }
         }
 
@@ -219,6 +256,8 @@ namespace MiniCapstone_TechStoreApp
             _editingFeedbackId = feedback.Id;
             _editingOrderId = feedback.OrderId;
 
+            SetFeedbackInputEnabled(true);
+
             int clampedRating = Math.Max(1, Math.Min(5, feedback.Rating));
             cbRating.SelectedItem = clampedRating;
             txtFeedback.Text = feedback.Comment ?? string.Empty;
@@ -251,16 +290,9 @@ namespace MiniCapstone_TechStoreApp
                     return;
                 }
 
-                string comment = txtFeedback.Text?.Trim();
-                if (string.IsNullOrWhiteSpace(comment))
-                {
-                    MessageBox.Show(
-                        "Please enter your feedback before submitting.",
-                        "Feedback Required",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    return;
-                }
+                string comment = _isFeedbackInputLocked || string.Equals(txtFeedback.Text, LockedFeedbackMessage, StringComparison.Ordinal)
+                    ? string.Empty
+                    : (txtFeedback.Text?.Trim() ?? string.Empty);
 
                 int rating = cbRating.SelectedItem is int selectedRating ? selectedRating : 5;
                 DateTime now = DateTime.UtcNow;
@@ -335,9 +367,13 @@ namespace MiniCapstone_TechStoreApp
                 _product.AverageRating = newAverage;
                 FeedbackSubmitted?.Invoke(this, _product);
 
-                txtFeedback.Clear();
                 ResetFeedbackEditorState();
                 await LoadAndRenderFeedbacksAsync();
+
+                if (!_isFeedbackInputLocked)
+                {
+                    txtFeedback.Clear();
+                }
 
                 MessageBox.Show(
                     isEditing
