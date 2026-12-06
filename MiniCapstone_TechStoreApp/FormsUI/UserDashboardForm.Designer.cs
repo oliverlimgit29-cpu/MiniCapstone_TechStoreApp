@@ -196,8 +196,9 @@
             // 
             this.txtSearchBar.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.txtSearchBar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchBar.Location = new System.Drawing.Point(376, 9);
-            this.txtSearchBar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtSearchBar.Location = new System.Drawing.Point(502, 11);
+            this.txtSearchBar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtSearchBar.MaxLength = 100;
             this.txtSearchBar.Name = "txtSearchBar";
             this.txtSearchBar.Size = new System.Drawing.Size(324, 23);
             this.txtSearchBar.TabIndex = 2;

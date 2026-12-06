@@ -12,6 +12,9 @@ namespace MiniCapstone_TechStoreApp.Helper
 {
     public static class OrderReceiptPdfHelper
     {
+        private const int MaxLineLength = 65;
+        private const string FieldPrefixPadding = "                 "; // 17 spaces to align with values after ": "
+
         public static string SaveReceiptPdf(
             OrderDB order,
             string customerUsername,
@@ -121,22 +124,28 @@ namespace MiniCapstone_TechStoreApp.Helper
                 ? DateTime.Now
                 : order.CreatedAt.ToLocalTime();
 
+            string safeCustomerName = SafePdfText(
+                string.IsNullOrWhiteSpace(customerUsername) ? "Customer" : customerUsername);
+            string safeCustomerEmail = SafePdfText(customerEmail);
+            string safeShippingAddress = SafePdfText(
+                string.IsNullOrWhiteSpace(order.ShippingAddress) ? "N/A" : order.ShippingAddress);
+
             lines.Add("TECHSTORE - OFFICIAL ORDER RECEIPT");
-            lines.Add("=================================================================");
-            lines.Add($"Order Number   : {SafePdfText(order.OrderNumber)}");
-            lines.Add($"Date Ordered   : {SafePdfText(orderedLocal.ToString("yyyy-MM-dd HH:mm:ss"))}");
-            lines.Add($"Customer Name  : {SafePdfText(string.IsNullOrWhiteSpace(customerUsername) ? "Customer" : customerUsername)}");
-            if (!string.IsNullOrWhiteSpace(customerEmail))
+            lines.Add(new string('=', MaxLineLength));
+            AddWrappedFieldLines(lines, "Order Number   : ", SafePdfText(order.OrderNumber));
+            AddWrappedFieldLines(lines, "Date Ordered   : ", SafePdfText(orderedLocal.ToString("yyyy-MM-dd HH:mm:ss")));
+            AddWrappedFieldLines(lines, "Customer Name  : ", safeCustomerName);
+            if (!string.IsNullOrWhiteSpace(safeCustomerEmail))
             {
-                lines.Add($"Customer Email : {SafePdfText(customerEmail)}");
+                AddWrappedFieldLines(lines, "Customer Email : ", safeCustomerEmail);
             }
-            lines.Add($"Order Status   : {SafePdfText(order.OrderStatus ?? "Pending")}");
-            lines.Add($"Payment Method : {SafePdfText(order.PaymentMethod ?? "N/A")}");
-            lines.Add($"Payment Status : {SafePdfText(order.PaymentStatus ?? "Pending")}");
-            lines.Add($"Shipping Addr  : {SafePdfText(order.ShippingAddress ?? "N/A")}");
-            lines.Add("-----------------------------------------------------------------");
+            AddWrappedFieldLines(lines, "Order Status   : ", SafePdfText(order.OrderStatus ?? "Pending"));
+            AddWrappedFieldLines(lines, "Payment Method : ", SafePdfText(order.PaymentMethod ?? "N/A"));
+            AddWrappedFieldLines(lines, "Payment Status : ", SafePdfText(order.PaymentStatus ?? "Pending"));
+            AddWrappedFieldLines(lines, "Shipping Addr  : ", safeShippingAddress);
+            lines.Add(new string('-', MaxLineLength));
             lines.Add("ITEMS");
-            lines.Add("-----------------------------------------------------------------");
+            lines.Add(new string('-', MaxLineLength));
 
             if (order.Items != null && order.Items.Count > 0)
             {
@@ -154,20 +163,116 @@ namespace MiniCapstone_TechStoreApp.Helper
                 lines.Add("No items listed.");
             }
 
-            lines.Add("-----------------------------------------------------------------");
+            lines.Add(new string('-', MaxLineLength));
             lines.Add($"Subtotal       : PHP {order.Subtotal:N2}");
             lines.Add($"Item Discount  : -PHP {order.DiscountAmount:N2}");
             if (order.DiscountSnapshot != null && !string.IsNullOrWhiteSpace(order.DiscountSnapshot.DiscountName))
             {
-                lines.Add($"Applied Promo  : {SafePdfText(order.DiscountSnapshot.DiscountName)}");
+                AddWrappedFieldLines(lines, "Applied Promo  : ", SafePdfText(order.DiscountSnapshot.DiscountName));
             }
             lines.Add($"Shipping Fee   : PHP {order.ShippingFee:N2}");
-            lines.Add("=================================================================");
+            lines.Add(new string('=', MaxLineLength));
             lines.Add($"TOTAL PAYMENT  : PHP {order.TotalAmount:N2}");
-            lines.Add("=================================================================");
+            lines.Add(new string('=', MaxLineLength));
             lines.Add("Thank you for shopping with TechStore!");
 
             return CreateSinglePagePdf(lines);
+        }
+
+        private static void AddWrappedFieldLines(List<string> targetLines, string firstLinePrefix, string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                targetLines.Add(firstLinePrefix);
+                return;
+            }
+
+            int availableWidth = Math.Max(10, MaxLineLength - firstLinePrefix.Length);
+            List<string> wrappedChunks = WrapText(value, availableWidth);
+
+            for (int i = 0; i < wrappedChunks.Count; i++)
+            {
+                string prefix = i == 0 ? firstLinePrefix : FieldPrefixPadding;
+                targetLines.Add(prefix + wrappedChunks[i]);
+            }
+        }
+
+        private static List<string> WrapText(string text, int maxWidth)
+        {
+            List<string> result = new List<string>();
+            if (string.IsNullOrEmpty(text) || maxWidth <= 0)
+            {
+                result.Add(string.Empty);
+                return result;
+            }
+
+            string[] words = text.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (words.Length == 0)
+            {
+                result.Add(string.Empty);
+                return result;
+            }
+
+            StringBuilder currentLine = new StringBuilder();
+
+            foreach (string rawWord in words)
+            {
+                string word = rawWord;
+
+                // Hard-wrap single words/tokens longer than maxWidth so they never overflow
+                while (word.Length > maxWidth)
+                {
+                    int remainingSpace = maxWidth - currentLine.Length;
+                    if (currentLine.Length > 0 && remainingSpace > 1)
+                    {
+                        currentLine.Append(' ');
+                        remainingSpace--;
+                    }
+                    else if (currentLine.Length > 0)
+                    {
+                        result.Add(currentLine.ToString());
+                        currentLine.Clear();
+                        remainingSpace = maxWidth;
+                    }
+
+                    int takeLen = Math.Min(word.Length, remainingSpace);
+                    currentLine.Append(word.Substring(0, takeLen));
+                    word = word.Substring(takeLen);
+
+                    if (currentLine.Length >= maxWidth)
+                    {
+                        result.Add(currentLine.ToString());
+                        currentLine.Clear();
+                    }
+                }
+
+                if (word.Length == 0)
+                {
+                    continue;
+                }
+
+                if (currentLine.Length == 0)
+                {
+                    currentLine.Append(word);
+                }
+                else if (currentLine.Length + 1 + word.Length <= maxWidth)
+                {
+                    currentLine.Append(' ').Append(word);
+                }
+                else
+                {
+                    result.Add(currentLine.ToString());
+                    currentLine.Clear();
+                    currentLine.Append(word);
+                }
+            }
+
+            if (currentLine.Length > 0)
+            {
+                result.Add(currentLine.ToString());
+            }
+
+            return result;
         }
 
         private static byte[] CreateSinglePagePdf(List<string> lines)

@@ -51,29 +51,32 @@
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
             this.lblDiscountRecords = new System.Windows.Forms.Label();
-            this.dgvDiscountRecords = new System.Windows.Forms.DataGridView();
             this.nudUsageLimit = new System.Windows.Forms.NumericUpDown();
             this.lblUsageLimit = new System.Windows.Forms.Label();
-            this.pnlHeader2 = new System.Windows.Forms.Panel();
             this.dgvProductList = new System.Windows.Forms.DataGridView();
+            this.tlpDiscountManagement = new System.Windows.Forms.TableLayoutPanel();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvDiscountRecords)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudUsageLimit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProductList)).BeginInit();
+            this.tlpDiscountManagement.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(51)))), ((int)(((byte)(63)))));
+            this.tlpDiscountManagement.SetColumnSpan(this.pnlHeader, 20);
             this.pnlHeader.Controls.Add(this.lblHeaderSubtitle);
             this.pnlHeader.Controls.Add(this.pbIcon);
             this.pnlHeader.Controls.Add(this.lblDiscountManagement);
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlHeader.EdgeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(41)))), ((int)(((byte)(50)))));
-            this.pnlHeader.Location = new System.Drawing.Point(-3, -1);
+            this.pnlHeader.Location = new System.Drawing.Point(3, 3);
             this.pnlHeader.Name = "pnlHeader";
             this.pnlHeader.Padding = new System.Windows.Forms.Padding(5);
-            this.pnlHeader.Size = new System.Drawing.Size(669, 134);
+            this.pnlHeader.Size = new System.Drawing.Size(1338, 116);
             this.pnlHeader.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlHeader.TabIndex = 0;
             this.pnlHeader.Text = "panel1";
@@ -83,7 +86,7 @@
             this.lblHeaderSubtitle.AutoSize = true;
             this.lblHeaderSubtitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblHeaderSubtitle.ForeColor = System.Drawing.Color.LightSkyBlue;
-            this.lblHeaderSubtitle.Location = new System.Drawing.Point(30, 86);
+            this.lblHeaderSubtitle.Location = new System.Drawing.Point(35, 84);
             this.lblHeaderSubtitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblHeaderSubtitle.Name = "lblHeaderSubtitle";
             this.lblHeaderSubtitle.Size = new System.Drawing.Size(382, 20);
@@ -94,7 +97,7 @@
             // 
             this.pbIcon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(51)))), ((int)(((byte)(63)))));
             this.pbIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.Mentahan_foto_removebg_preview;
-            this.pbIcon.Location = new System.Drawing.Point(25, 23);
+            this.pbIcon.Location = new System.Drawing.Point(30, 21);
             this.pbIcon.Name = "pbIcon";
             this.pbIcon.Size = new System.Drawing.Size(67, 60);
             this.pbIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -106,7 +109,7 @@
             this.lblDiscountManagement.AutoSize = true;
             this.lblDiscountManagement.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDiscountManagement.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblDiscountManagement.Location = new System.Drawing.Point(88, 42);
+            this.lblDiscountManagement.Location = new System.Drawing.Point(93, 40);
             this.lblDiscountManagement.Name = "lblDiscountManagement";
             this.lblDiscountManagement.Size = new System.Drawing.Size(271, 29);
             this.lblDiscountManagement.TabIndex = 0;
@@ -115,20 +118,23 @@
             // lblDiscountDetails
             // 
             this.lblDiscountDetails.AutoSize = true;
+            this.tlpDiscountManagement.SetColumnSpan(this.lblDiscountDetails, 5);
+            this.lblDiscountDetails.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblDiscountDetails.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDiscountDetails.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.lblDiscountDetails.Location = new System.Drawing.Point(17, 150);
+            this.lblDiscountDetails.Location = new System.Drawing.Point(3, 122);
             this.lblDiscountDetails.Name = "lblDiscountDetails";
-            this.lblDiscountDetails.Size = new System.Drawing.Size(202, 29);
+            this.lblDiscountDetails.Size = new System.Drawing.Size(213, 37);
             this.lblDiscountDetails.TabIndex = 1;
             this.lblDiscountDetails.Text = "Discount Details";
             // 
             // lblID
             // 
             this.lblID.AutoSize = true;
+            this.tlpDiscountManagement.SetColumnSpan(this.lblID, 4);
             this.lblID.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblID.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblID.Location = new System.Drawing.Point(31, 185);
+            this.lblID.Location = new System.Drawing.Point(3, 159);
             this.lblID.Name = "lblID";
             this.lblID.Size = new System.Drawing.Size(112, 25);
             this.lblID.TabIndex = 2;
@@ -137,108 +143,125 @@
             // lblDiscountID
             // 
             this.lblDiscountID.AutoSize = true;
+            this.lblDiscountID.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblDiscountID.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDiscountID.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblDiscountID.Location = new System.Drawing.Point(31, 222);
+            this.lblDiscountID.Location = new System.Drawing.Point(3, 198);
             this.lblDiscountID.Name = "lblDiscountID";
-            this.lblDiscountID.Size = new System.Drawing.Size(33, 25);
+            this.lblDiscountID.Size = new System.Drawing.Size(45, 41);
             this.lblDiscountID.TabIndex = 3;
             this.lblDiscountID.Text = "ID";
             // 
             // lblDiscountName
             // 
             this.lblDiscountName.AutoSize = true;
+            this.tlpDiscountManagement.SetColumnSpan(this.lblDiscountName, 2);
+            this.lblDiscountName.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblDiscountName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDiscountName.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblDiscountName.Location = new System.Drawing.Point(293, 185);
+            this.lblDiscountName.Location = new System.Drawing.Point(277, 159);
             this.lblDiscountName.Name = "lblDiscountName";
-            this.lblDiscountName.Size = new System.Drawing.Size(145, 25);
+            this.lblDiscountName.Size = new System.Drawing.Size(282, 39);
             this.lblDiscountName.TabIndex = 4;
-            this.lblDiscountName.Text = "Discount Name";
+            this.lblDiscountName.Text = "Discount Name*";
             // 
             // txtDiscountName
             // 
+            this.txtDiscountName.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtDiscountName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDiscountName.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.txtDiscountName.Location = new System.Drawing.Point(304, 222);
+            this.txtDiscountName.ForeColor = System.Drawing.SystemColors.ScrollBar;
+            this.txtDiscountName.Location = new System.Drawing.Point(311, 201);
             this.txtDiscountName.Name = "txtDiscountName";
-            this.txtDiscountName.Size = new System.Drawing.Size(221, 30);
+            this.txtDiscountName.Size = new System.Drawing.Size(248, 30);
             this.txtDiscountName.TabIndex = 5;
             this.txtDiscountName.Text = "Enter discount name";
             // 
             // lblProduct
             // 
             this.lblProduct.AutoSize = true;
+            this.tlpDiscountManagement.SetColumnSpan(this.lblProduct, 2);
+            this.lblProduct.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblProduct.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblProduct.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblProduct.Location = new System.Drawing.Point(681, 69);
+            this.lblProduct.Location = new System.Drawing.Point(3, 321);
             this.lblProduct.Name = "lblProduct";
-            this.lblProduct.Size = new System.Drawing.Size(79, 25);
+            this.lblProduct.Size = new System.Drawing.Size(86, 43);
             this.lblProduct.TabIndex = 6;
-            this.lblProduct.Text = "Product";
+            this.lblProduct.Text = "Product:";
             // 
             // lblDiscountType
             // 
             this.lblDiscountType.AutoSize = true;
+            this.tlpDiscountManagement.SetColumnSpan(this.lblDiscountType, 4);
+            this.lblDiscountType.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblDiscountType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDiscountType.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblDiscountType.Location = new System.Drawing.Point(31, 258);
+            this.lblDiscountType.Location = new System.Drawing.Point(3, 239);
             this.lblDiscountType.Name = "lblDiscountType";
-            this.lblDiscountType.Size = new System.Drawing.Size(111, 25);
+            this.lblDiscountType.Size = new System.Drawing.Size(213, 28);
             this.lblDiscountType.TabIndex = 7;
-            this.lblDiscountType.Text = "Discount %";
+            this.lblDiscountType.Text = "Discount %*";
             // 
             // cbProduct
             // 
+            this.tlpDiscountManagement.SetColumnSpan(this.cbProduct, 2);
+            this.cbProduct.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cbProduct.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbProduct.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.cbProduct.ForeColor = System.Drawing.SystemColors.ScrollBar;
             this.cbProduct.FormattingEnabled = true;
-            this.cbProduct.Location = new System.Drawing.Point(686, 100);
+            this.cbProduct.Location = new System.Drawing.Point(95, 324);
             this.cbProduct.Name = "cbProduct";
-            this.cbProduct.Size = new System.Drawing.Size(207, 33);
+            this.cbProduct.Size = new System.Drawing.Size(176, 33);
             this.cbProduct.TabIndex = 8;
             this.cbProduct.Text = "Select Product";
             // 
             // lblDiscountValue
             // 
             this.lblDiscountValue.AutoSize = true;
+            this.tlpDiscountManagement.SetColumnSpan(this.lblDiscountValue, 2);
+            this.lblDiscountValue.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblDiscountValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDiscountValue.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblDiscountValue.Location = new System.Drawing.Point(293, 258);
+            this.lblDiscountValue.Location = new System.Drawing.Point(277, 239);
             this.lblDiscountValue.Name = "lblDiscountValue";
-            this.lblDiscountValue.Size = new System.Drawing.Size(144, 25);
+            this.lblDiscountValue.Size = new System.Drawing.Size(282, 28);
             this.lblDiscountValue.TabIndex = 10;
-            this.lblDiscountValue.Text = "Discount Value";
+            this.lblDiscountValue.Text = "Discount Value*";
             // 
             // lblStartDate
             // 
             this.lblStartDate.AutoSize = true;
+            this.tlpDiscountManagement.SetColumnSpan(this.lblStartDate, 3);
+            this.lblStartDate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblStartDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStartDate.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblStartDate.Location = new System.Drawing.Point(31, 343);
+            this.lblStartDate.Location = new System.Drawing.Point(565, 159);
             this.lblStartDate.Name = "lblStartDate";
-            this.lblStartDate.Size = new System.Drawing.Size(105, 25);
+            this.lblStartDate.Size = new System.Drawing.Size(117, 39);
             this.lblStartDate.TabIndex = 11;
             this.lblStartDate.Text = "Start Date:";
             // 
             // txtDiscountValue
             // 
+            this.txtDiscountValue.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtDiscountValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDiscountValue.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.txtDiscountValue.Location = new System.Drawing.Point(304, 289);
+            this.txtDiscountValue.ForeColor = System.Drawing.SystemColors.ScrollBar;
+            this.txtDiscountValue.Location = new System.Drawing.Point(311, 270);
             this.txtDiscountValue.Name = "txtDiscountValue";
-            this.txtDiscountValue.Size = new System.Drawing.Size(221, 30);
+            this.txtDiscountValue.Size = new System.Drawing.Size(248, 30);
             this.txtDiscountValue.TabIndex = 12;
             this.txtDiscountValue.Text = "Enter Discount Value";
             // 
             // lblEndDate
             // 
             this.lblEndDate.AutoSize = true;
+            this.tlpDiscountManagement.SetColumnSpan(this.lblEndDate, 3);
+            this.lblEndDate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblEndDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblEndDate.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblEndDate.Location = new System.Drawing.Point(31, 422);
+            this.lblEndDate.Location = new System.Drawing.Point(565, 239);
             this.lblEndDate.Name = "lblEndDate";
-            this.lblEndDate.Size = new System.Drawing.Size(99, 25);
+            this.lblEndDate.Size = new System.Drawing.Size(117, 28);
             this.lblEndDate.TabIndex = 13;
             this.lblEndDate.Text = "End Date:";
             // 
@@ -246,20 +269,24 @@
             // 
             this.dtpStartDate.CalendarTitleBackColor = System.Drawing.SystemColors.ControlText;
             this.dtpStartDate.CalendarTitleForeColor = System.Drawing.SystemColors.ScrollBar;
+            this.tlpDiscountManagement.SetColumnSpan(this.dtpStartDate, 3);
+            this.dtpStartDate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dtpStartDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpStartDate.Location = new System.Drawing.Point(36, 371);
+            this.dtpStartDate.Location = new System.Drawing.Point(570, 201);
             this.dtpStartDate.Name = "dtpStartDate";
-            this.dtpStartDate.Size = new System.Drawing.Size(360, 30);
+            this.dtpStartDate.Size = new System.Drawing.Size(379, 30);
             this.dtpStartDate.TabIndex = 14;
             // 
             // cbDiscountPercentage
             // 
+            this.tlpDiscountManagement.SetColumnSpan(this.cbDiscountPercentage, 3);
+            this.cbDiscountPercentage.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cbDiscountPercentage.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbDiscountPercentage.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.cbDiscountPercentage.ForeColor = System.Drawing.SystemColors.ScrollBar;
             this.cbDiscountPercentage.FormattingEnabled = true;
-            this.cbDiscountPercentage.Location = new System.Drawing.Point(36, 289);
+            this.cbDiscountPercentage.Location = new System.Drawing.Point(3, 270);
             this.cbDiscountPercentage.Name = "cbDiscountPercentage";
-            this.cbDiscountPercentage.Size = new System.Drawing.Size(207, 33);
+            this.cbDiscountPercentage.Size = new System.Drawing.Size(213, 33);
             this.cbDiscountPercentage.TabIndex = 9;
             this.cbDiscountPercentage.Text = "Percentage (%)";
             this.cbDiscountPercentage.SelectedIndexChanged += new System.EventHandler(this.cbDiscountPercentage_SelectedIndexChanged);
@@ -268,20 +295,23 @@
             // 
             this.dtpEndDate.CalendarTitleBackColor = System.Drawing.SystemColors.ControlText;
             this.dtpEndDate.CalendarTitleForeColor = System.Drawing.SystemColors.ScrollBar;
+            this.tlpDiscountManagement.SetColumnSpan(this.dtpEndDate, 3);
+            this.dtpEndDate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dtpEndDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpEndDate.Location = new System.Drawing.Point(36, 450);
+            this.dtpEndDate.Location = new System.Drawing.Point(570, 270);
             this.dtpEndDate.Name = "dtpEndDate";
-            this.dtpEndDate.Size = new System.Drawing.Size(360, 30);
+            this.dtpEndDate.Size = new System.Drawing.Size(379, 30);
             this.dtpEndDate.TabIndex = 15;
             // 
             // btnAdd
             // 
             this.btnAdd.BackColor = System.Drawing.Color.Green;
+            this.btnAdd.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnAdd.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAdd.ForeColor = System.Drawing.Color.White;
-            this.btnAdd.Location = new System.Drawing.Point(36, 580);
+            this.btnAdd.Location = new System.Drawing.Point(1017, 270);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(94, 46);
+            this.btnAdd.Size = new System.Drawing.Size(95, 48);
             this.btnAdd.TabIndex = 17;
             this.btnAdd.Text = "+ Add";
             this.btnAdd.UseVisualStyleBackColor = false;
@@ -289,11 +319,12 @@
             // btnDelete
             // 
             this.btnDelete.BackColor = System.Drawing.Color.DarkRed;
+            this.btnDelete.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnDelete.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDelete.ForeColor = System.Drawing.Color.White;
-            this.btnDelete.Location = new System.Drawing.Point(149, 580);
+            this.btnDelete.Location = new System.Drawing.Point(1118, 270);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(94, 46);
+            this.btnDelete.Size = new System.Drawing.Size(95, 48);
             this.btnDelete.TabIndex = 18;
             this.btnDelete.Text = "Delete";
             this.btnDelete.UseVisualStyleBackColor = false;
@@ -301,11 +332,12 @@
             // btnClear
             // 
             this.btnClear.BackColor = System.Drawing.Color.Ivory;
+            this.btnClear.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnClear.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClear.ForeColor = System.Drawing.Color.Black;
-            this.btnClear.Location = new System.Drawing.Point(267, 580);
+            this.btnClear.Location = new System.Drawing.Point(1219, 270);
             this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(94, 46);
+            this.btnClear.Size = new System.Drawing.Size(76, 48);
             this.btnClear.TabIndex = 19;
             this.btnClear.Text = "Clear";
             this.btnClear.UseVisualStyleBackColor = false;
@@ -313,29 +345,22 @@
             // lblDiscountRecords
             // 
             this.lblDiscountRecords.AutoSize = true;
+            this.lblDiscountRecords.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblDiscountRecords.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDiscountRecords.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.lblDiscountRecords.Location = new System.Drawing.Point(681, 386);
+            this.lblDiscountRecords.Location = new System.Drawing.Point(688, 321);
             this.lblDiscountRecords.Name = "lblDiscountRecords";
-            this.lblDiscountRecords.Size = new System.Drawing.Size(226, 29);
+            this.lblDiscountRecords.Size = new System.Drawing.Size(261, 43);
             this.lblDiscountRecords.TabIndex = 20;
             this.lblDiscountRecords.Text = "Discount Records:";
             // 
-            // dgvDiscountRecords
-            // 
-            this.dgvDiscountRecords.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDiscountRecords.Location = new System.Drawing.Point(686, 418);
-            this.dgvDiscountRecords.Name = "dgvDiscountRecords";
-            this.dgvDiscountRecords.RowHeadersWidth = 62;
-            this.dgvDiscountRecords.RowTemplate.Height = 28;
-            this.dgvDiscountRecords.Size = new System.Drawing.Size(646, 234);
-            this.dgvDiscountRecords.TabIndex = 21;
-            // 
             // nudUsageLimit
             // 
+            this.tlpDiscountManagement.SetColumnSpan(this.nudUsageLimit, 3);
+            this.nudUsageLimit.Dock = System.Windows.Forms.DockStyle.Fill;
             this.nudUsageLimit.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.nudUsageLimit.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.nudUsageLimit.Location = new System.Drawing.Point(36, 532);
+            this.nudUsageLimit.Location = new System.Drawing.Point(1017, 201);
             this.nudUsageLimit.Maximum = new decimal(new int[] {
             1000,
             0,
@@ -347,7 +372,7 @@
             0,
             0});
             this.nudUsageLimit.Name = "nudUsageLimit";
-            this.nudUsageLimit.Size = new System.Drawing.Size(249, 30);
+            this.nudUsageLimit.Size = new System.Drawing.Size(278, 30);
             this.nudUsageLimit.TabIndex = 22;
             this.nudUsageLimit.Value = new decimal(new int[] {
             50,
@@ -358,72 +383,120 @@
             // lblUsageLimit
             // 
             this.lblUsageLimit.AutoSize = true;
+            this.tlpDiscountManagement.SetColumnSpan(this.lblUsageLimit, 3);
+            this.lblUsageLimit.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblUsageLimit.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUsageLimit.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblUsageLimit.Location = new System.Drawing.Point(31, 504);
+            this.lblUsageLimit.Location = new System.Drawing.Point(1017, 159);
             this.lblUsageLimit.Name = "lblUsageLimit";
-            this.lblUsageLimit.Size = new System.Drawing.Size(254, 25);
+            this.lblUsageLimit.Size = new System.Drawing.Size(278, 39);
             this.lblUsageLimit.TabIndex = 23;
             this.lblUsageLimit.Text = "Maximum Number of Users:";
-            // 
-            // pnlHeader2
-            // 
-            this.pnlHeader2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(51)))), ((int)(((byte)(63)))));
-            this.pnlHeader2.Location = new System.Drawing.Point(-3, -1);
-            this.pnlHeader2.Name = "pnlHeader2";
-            this.pnlHeader2.Size = new System.Drawing.Size(1351, 60);
-            this.pnlHeader2.TabIndex = 24;
             // 
             // dgvProductList
             // 
             this.dgvProductList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvProductList.Location = new System.Drawing.Point(686, 139);
+            this.tlpDiscountManagement.SetColumnSpan(this.dgvProductList, 8);
+            this.dgvProductList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvProductList.Location = new System.Drawing.Point(3, 367);
             this.dgvProductList.Name = "dgvProductList";
             this.dgvProductList.RowHeadersWidth = 62;
             this.dgvProductList.RowTemplate.Height = 28;
-            this.dgvProductList.Size = new System.Drawing.Size(646, 233);
+            this.dgvProductList.Size = new System.Drawing.Size(677, 294);
             this.dgvProductList.TabIndex = 25;
+            // 
+            // tlpDiscountManagement
+            // 
+            this.tlpDiscountManagement.ColumnCount = 20;
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 0.0008206269F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 0.0006516744F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 0.002064148F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 0.00342894F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 3.794643F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 3.050595F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 9.449405F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 4.092262F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 2.529762F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 18.89881F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 0.4249818F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 8.630953F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 0.2170435F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 19.86607F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 4.613095F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.514881F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.514881F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 6.101191F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 1.264881F));
+            this.tlpDiscountManagement.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 1.785714F));
+            this.tlpDiscountManagement.Controls.Add(this.lblDiscountRecords, 13, 6);
+            this.tlpDiscountManagement.Controls.Add(this.lblUsageLimit, 15, 2);
+            this.tlpDiscountManagement.Controls.Add(this.dgvProductList, 4, 7);
+            this.tlpDiscountManagement.Controls.Add(this.btnClear, 17, 5);
+            this.tlpDiscountManagement.Controls.Add(this.nudUsageLimit, 15, 3);
+            this.tlpDiscountManagement.Controls.Add(this.btnDelete, 16, 5);
+            this.tlpDiscountManagement.Controls.Add(this.pnlHeader, 0, 0);
+            this.tlpDiscountManagement.Controls.Add(this.lblDiscountDetails, 2, 1);
+            this.tlpDiscountManagement.Controls.Add(this.lblID, 3, 2);
+            this.tlpDiscountManagement.Controls.Add(this.lblDiscountID, 4, 3);
+            this.tlpDiscountManagement.Controls.Add(this.lblDiscountType, 3, 4);
+            this.tlpDiscountManagement.Controls.Add(this.btnAdd, 15, 5);
+            this.tlpDiscountManagement.Controls.Add(this.cbDiscountPercentage, 4, 5);
+            this.tlpDiscountManagement.Controls.Add(this.dtpEndDate, 11, 5);
+            this.tlpDiscountManagement.Controls.Add(this.lblProduct, 4, 6);
+            this.tlpDiscountManagement.Controls.Add(this.dtpStartDate, 11, 3);
+            this.tlpDiscountManagement.Controls.Add(this.cbProduct, 6, 6);
+            this.tlpDiscountManagement.Controls.Add(this.lblEndDate, 10, 4);
+            this.tlpDiscountManagement.Controls.Add(this.lblDiscountName, 8, 2);
+            this.tlpDiscountManagement.Controls.Add(this.lblStartDate, 10, 2);
+            this.tlpDiscountManagement.Controls.Add(this.lblDiscountValue, 8, 4);
+            this.tlpDiscountManagement.Controls.Add(this.txtDiscountName, 9, 3);
+            this.tlpDiscountManagement.Controls.Add(this.txtDiscountValue, 9, 5);
+            this.tlpDiscountManagement.Controls.Add(this.dataGridView1, 13, 7);
+            this.tlpDiscountManagement.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tlpDiscountManagement.Location = new System.Drawing.Point(0, 0);
+            this.tlpDiscountManagement.Name = "tlpDiscountManagement";
+            this.tlpDiscountManagement.RowCount = 8;
+            this.tlpDiscountManagement.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 18.40121F));
+            this.tlpDiscountManagement.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.580694F));
+            this.tlpDiscountManagement.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.882353F));
+            this.tlpDiscountManagement.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 6.184012F));
+            this.tlpDiscountManagement.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 4.223227F));
+            this.tlpDiscountManagement.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.13253F));
+            this.tlpDiscountManagement.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 6.475904F));
+            this.tlpDiscountManagement.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 45.09804F));
+            this.tlpDiscountManagement.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tlpDiscountManagement.Size = new System.Drawing.Size(1344, 664);
+            this.tlpDiscountManagement.TabIndex = 26;
+            // 
+            // dataGridView1
+            // 
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.tlpDiscountManagement.SetColumnSpan(this.dataGridView1, 7);
+            this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dataGridView1.Location = new System.Drawing.Point(688, 367);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.RowHeadersWidth = 62;
+            this.dataGridView1.RowTemplate.Height = 28;
+            this.dataGridView1.Size = new System.Drawing.Size(653, 294);
+            this.dataGridView1.TabIndex = 26;
             // 
             // AdminDiscountContent
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1344, 664);
-            this.Controls.Add(this.dgvProductList);
-            this.Controls.Add(this.lblUsageLimit);
-            this.Controls.Add(this.nudUsageLimit);
-            this.Controls.Add(this.dgvDiscountRecords);
-            this.Controls.Add(this.lblDiscountRecords);
-            this.Controls.Add(this.btnClear);
-            this.Controls.Add(this.btnDelete);
-            this.Controls.Add(this.btnAdd);
-            this.Controls.Add(this.dtpEndDate);
-            this.Controls.Add(this.dtpStartDate);
-            this.Controls.Add(this.lblEndDate);
-            this.Controls.Add(this.txtDiscountValue);
-            this.Controls.Add(this.lblStartDate);
-            this.Controls.Add(this.lblDiscountValue);
-            this.Controls.Add(this.cbDiscountPercentage);
-            this.Controls.Add(this.cbProduct);
-            this.Controls.Add(this.lblDiscountType);
-            this.Controls.Add(this.lblProduct);
-            this.Controls.Add(this.txtDiscountName);
-            this.Controls.Add(this.lblDiscountName);
-            this.Controls.Add(this.lblDiscountID);
-            this.Controls.Add(this.lblID);
-            this.Controls.Add(this.lblDiscountDetails);
-            this.Controls.Add(this.pnlHeader);
-            this.Controls.Add(this.pnlHeader2);
+            this.Controls.Add(this.tlpDiscountManagement);
             this.Name = "AdminDiscountContent";
             this.Text = "AdminDiscountContent";
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvDiscountRecords)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudUsageLimit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProductList)).EndInit();
+            this.tlpDiscountManagement.ResumeLayout(false);
+            this.tlpDiscountManagement.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -452,10 +525,10 @@
         private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.Label lblDiscountRecords;
-        private System.Windows.Forms.DataGridView dgvDiscountRecords;
         private System.Windows.Forms.NumericUpDown nudUsageLimit;
         private System.Windows.Forms.Label lblUsageLimit;
-        private System.Windows.Forms.Panel pnlHeader2;
         private System.Windows.Forms.DataGridView dgvProductList;
+        private System.Windows.Forms.TableLayoutPanel tlpDiscountManagement;
+        private System.Windows.Forms.DataGridView dataGridView1;
     }
 }

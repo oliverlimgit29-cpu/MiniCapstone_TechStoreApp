@@ -103,7 +103,7 @@
             this.linkLblBackToLogin.Size = new System.Drawing.Size(99, 20);
             this.linkLblBackToLogin.TabIndex = 8;
             this.linkLblBackToLogin.TabStop = true;
-            this.linkLblBackToLogin.Text = "Back to Login";
+            this.linkLblBackToLogin.Text = "Return";
             this.linkLblBackToLogin.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(119)))), ((int)(((byte)(70)))));
             this.linkLblBackToLogin.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLblBackToLogin_LinkClicked);
             // 

@@ -18,6 +18,7 @@ namespace MiniCapstone_TechStoreApp.Helper
         public UserDashboardForm UserDashboard { get; private set; }
         public ForgotPassword ForgotPasswordForm { get; private set; }
         public ChangePasswordForm ChangePasswordForm { get; private set; }
+        public UserProfile UserProfileForm { get; private set; }
 
         private Form[] allForms;
         private bool exitRequested = false;
@@ -28,19 +29,21 @@ namespace MiniCapstone_TechStoreApp.Helper
             VerifyEmailForm = new VerifyEmailForm(services, this);
             LoginForm = new LoginForm(services, this);
             AdminDashboard = new AdminDashboardForm(services, this);
-            UserDashboard = new UserDashboardForm(this);
+            UserDashboard = new UserDashboardForm(services, this);
             ForgotPasswordForm = new ForgotPassword(services, this);
             ChangePasswordForm = new ChangePasswordForm();
+            UserProfileForm = new UserProfile(services, this);
 
             allForms = new Form[]
             {
-            RegistrationForm,
-            VerifyEmailForm,
-            LoginForm,
-            AdminDashboard,
-            UserDashboard,
-            ForgotPasswordForm,
-            ChangePasswordForm
+                RegistrationForm,
+                VerifyEmailForm,
+                LoginForm,
+                AdminDashboard,
+                UserDashboard,
+                ForgotPasswordForm,
+                ChangePasswordForm,
+                UserProfileForm
             };
 
             foreach (Form form in allForms)
@@ -96,11 +99,17 @@ namespace MiniCapstone_TechStoreApp.Helper
         {
             ShowOnly(ForgotPasswordForm);
         }
+
         // ADDED: Passes verified email context and shows ChangePasswordForm using ShowOnly.
-        public void ShowChangePassword(ServiceHelper services, string verifiedEmail)
+        public void ShowChangePassword(ServiceHelper services, string verifiedEmail, bool isLoggedInChange = false)
         {
-            ChangePasswordForm.SetResetContext(services, this, verifiedEmail);
+            ChangePasswordForm.SetResetContext(services, this, verifiedEmail, isLoggedInChange);
             ShowOnly(ChangePasswordForm);
+        }
+
+        public void ShowUserProfile()
+        {
+            ShowOnly(UserProfileForm);
         }
 
         private void Form_FormClosing(object sender, FormClosingEventArgs e)
