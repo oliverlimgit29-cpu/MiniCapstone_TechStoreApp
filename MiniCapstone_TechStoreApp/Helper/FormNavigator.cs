@@ -62,6 +62,9 @@ namespace MiniCapstone_TechStoreApp.Helper
                     form.Hide();
             }
 
+            target.WindowState = FormWindowState.Maximized;
+            target.StartPosition = FormStartPosition.CenterScreen;
+
             target.Show();
             target.BringToFront();
             target.Activate();

@@ -17,6 +17,20 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.services = services;
             this.authService = services.AuthService;
             this.navigator = navigator;
+
+            CenterForgotPasswordPanel();
+        }
+
+        private void CenterForgotPasswordPanel()
+        {
+            int panelWidth = pnlLogin.Width;
+            int panelHeight = pnlLogin.Height;
+            FormLayoutHelper.CenterPanel(this, pnlLogin, panelWidth, panelHeight);
+        }
+
+        private void ForgotPasswordForm_Resize(object sender, EventArgs e)
+        {
+            CenterForgotPasswordPanel();
         }
 
         private async void lblSendCode_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

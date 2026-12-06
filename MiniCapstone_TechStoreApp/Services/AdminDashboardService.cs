@@ -136,7 +136,7 @@ namespace MiniCapstone_TechStoreApp.Services
             List<OrderDB> recentOrders = await orders
                 .Find(FilterDefinition<OrderDB>.Empty)
                 .SortByDescending(x => x.CreatedAt)
-                .Limit(10)
+                .Limit(20)
                 .ToListAsync();
 
             List<RecentOrderRow> result = new List<RecentOrderRow>();

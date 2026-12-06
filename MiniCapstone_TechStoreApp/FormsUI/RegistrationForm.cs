@@ -7,9 +7,12 @@ using System.ComponentModel.Design;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net.Mail;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace MiniCapstone_TechStoreApp.FormsUI
 {
@@ -18,6 +21,14 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private readonly AuthenticatorService authService;
         private ServiceHelper services;
         private FormNavigator navigator;
+
+        private Timer usernameTimer;
+        private Timer emailTimer;
+
+        bool usernameIsValid = false;
+        bool passwordIsValid = false;
+        bool confirmPasswordIsValid = false;
+        bool emailIsValid = false;
 
 
         public RegistrationForm(ServiceHelper services, FormNavigator navigator)
@@ -28,6 +39,15 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.navigator = navigator;
 
             CenterRegisterPanel();
+            btnRegister.Enabled = false;
+
+            usernameTimer = new Timer();
+            usernameTimer.Interval = 500;
+            usernameTimer.Tick += ValidateUsername;
+
+            emailTimer = new Timer();
+            emailTimer.Interval = 500;
+            emailTimer.Tick += ValidateEmail;
         }
 
         private void CenterRegisterPanel()
@@ -47,6 +67,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             string username = txtUsername.Text.Trim();
             string email = txtEmail.Text.Trim();
             string password = txtPassword.Text;
+            string confirmPassword = txtConfirmPassword.Text;
 
             if (string.IsNullOrWhiteSpace(username) ||
                 string.IsNullOrWhiteSpace(email) ||
@@ -56,10 +77,14 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 return;
             }
 
-            //potentially add requirement for small and big letter and number and special character
-            if (password.Length < 8)
+            if (password.Length < 8 || password.Length > 20 ||
+                Regex.IsMatch(password, @"\s") ||
+                !Regex.IsMatch(password, @"[A-Z]") ||
+                !Regex.IsMatch(password, @"[a-z]") ||
+                !Regex.IsMatch(password, @"\d") ||
+                !Regex.IsMatch(password, @"[^a-zA-Z0-9]"))
             {
-                MessageBox.Show("Password must contain at least 8 characters.");
+                MessageBox.Show("Please enter a valid password.");
                 return;
             }
 
@@ -73,6 +98,29 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 );
 
                 txtUsername.Focus();
+                return;
+            }
+
+            if (password != confirmPassword)
+            {
+                MessageBox.Show("Passwords do not match.");
+                txtConfirmPassword.Focus();
+                return;
+            }
+
+            if (!IsValidEmail(email))
+            {
+                MessageBox.Show("Please enter a valid email address.");
+                txtEmail.Focus();
+                return;
+            }
+
+            if (!usernameIsValid || 
+                !passwordIsValid ||
+                !confirmPasswordIsValid || 
+                !emailIsValid)
+            {
+                MessageBox.Show("Please wait for all fields to finish validating.");
                 return;
             }
 
@@ -92,13 +140,328 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             finally
             {
-                btnRegister.Enabled = true;
+                EnableRegister();
             }
         }
 
         private void linkLblLogin_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             navigator.ShowLogin();
+        }
+
+
+        bool isPasswordShown = false;
+        bool isConfirmPasswordShown = false;
+        private void picBoxShowPassword_Click(object sender, EventArgs e)
+        {
+            isPasswordShown = !isPasswordShown;
+            txtPassword.UseSystemPasswordChar = !isPasswordShown;
+
+            if (isPasswordShown)
+            {
+                picBoxShowPassword.Image = Properties.Resources.eyeShowIcon;
+            }
+            else
+            {
+                picBoxShowPassword.Image = Properties.Resources.eyeHideIcon;
+            }
+
+        }
+
+        private void picBoxShowConfirmPassword_Click(object sender, EventArgs e)
+        {
+            isConfirmPasswordShown = !isConfirmPasswordShown;
+            txtConfirmPassword.UseSystemPasswordChar = !isConfirmPasswordShown;
+
+            if (isConfirmPasswordShown)
+            {
+                picBoxShowConfirmPassword.Image = Properties.Resources.eyeShowIcon;
+            }
+            else
+            {
+                picBoxShowConfirmPassword.Image = Properties.Resources.eyeHideIcon;
+            }
+        }
+
+        private void txtUsername_TextChanged(object sender, EventArgs e)
+        {
+            usernameTimer.Stop();
+            usernameTimer.Start();
+        }
+
+        private async void ValidateUsername(object sender, EventArgs e)
+        {
+            usernameTimer.Stop();
+            string username = txtUsername.Text.Trim();
+
+            usernameIsValid = false;
+
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                lblWarningUsername.Text = "Username is required";
+                lblWarningUsername.Visible = true;
+            }
+
+            //Underscore allowed for username
+            else if (!Regex.IsMatch(username, @"^[a-zA-Z0-9_]+$"))
+            {
+                lblWarningUsername.Text = "Username must not contain spaces and special characters";
+                lblWarningUsername.Visible = true;
+            }
+
+            else if (username.Length < 3)
+            {
+                lblWarningUsername.Text = "Username must be between 3-20 characters only";
+                lblWarningUsername.Visible = true;
+            }
+
+            else if (await authService.UsernameExistsAsync(username) == true)
+            {
+                lblWarningUsername.Text = "Username is already taken";
+                lblWarningUsername.Visible = true;
+            }
+
+            else if (username.Length == 20)
+            {
+                lblWarningUsername.Text = "Maximum limit of 20 characters reached";
+                lblWarningUsername.Visible = true;
+
+                usernameIsValid = true;
+            }
+
+            else
+            {
+                lblWarningUsername.Visible = false;
+
+                usernameIsValid = true;
+            }
+
+            EnableRegister();
+        }
+
+        private void txtUsername_Enter(object sender, EventArgs e)
+        {
+            if (txtUsername.Text.Trim().Length == 20)
+            {
+                lblWarningUsername.Text = "Maximum limit of 20 characters reached";
+                lblWarningUsername.Visible = true;
+            }
+        }
+        private void txtUsername_Leave(object sender, EventArgs e)
+        {
+            if (lblWarningUsername.Text.Trim() == "Maximum limit of 20 characters reached")
+            {
+                lblWarningUsername.Visible = false;
+            }
+        }
+
+        private void txtPassword_TextChanged(object sender, EventArgs e)
+        {
+            string password = txtPassword.Text;
+            passwordIsValid = false;
+
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                lblWarningPassword.Text = "Password is required";
+                lblWarningPassword.Visible = true;
+            }
+
+            else if (Regex.IsMatch(password, @"\s"))
+            {
+                lblWarningPassword.Text = "Password must not contain spaces";
+                lblWarningPassword.Visible = true;
+            }
+
+            else if (password.Length < 8 || password.Length > 20)
+            {
+                lblWarningPassword.Text = "Password must be between 8-20 characters only";
+                lblWarningPassword.Visible = true;
+            }
+
+            else if (!Regex.IsMatch(password, @"[A-Z]") ||
+                     !Regex.IsMatch(password, @"[a-z]") ||
+                     !Regex.IsMatch(password, @"\d") ||
+                     !Regex.IsMatch(password, @"[^a-zA-Z0-9]"))
+            {
+                lblWarningPassword.Text = "Password must contain at least 1 uppercase, lowercase, number, and special character";
+                lblWarningPassword.Visible = true;
+            }
+
+            else if (password.Length == 20)
+            {
+                lblWarningPassword.Text = "Maximum limit of 20 characters reached";
+                lblWarningPassword.Visible = true;
+
+                passwordIsValid = true;
+            }
+
+            else
+            {
+                lblWarningPassword.Visible = false;
+
+                passwordIsValid = true;
+            }
+
+            txtConfirmPassword_TextChanged(null, EventArgs.Empty);
+
+            EnableRegister();
+        }
+
+        private void txtPassword_Enter(object sender, EventArgs e)
+        {
+            if (lblWarningPassword.Text.Trim().Length == 20)
+            {
+                lblWarningPassword.Text = "Maximum limit of 20 characters reached";
+                lblWarningPassword.Visible = true;
+            }
+        }
+
+        private void txtPassword_Leave(object sender, EventArgs e)
+        {
+            if (lblWarningPassword.Text.Trim() == "Maximum limit of 20 characters reached")
+            {
+                lblWarningPassword.Visible = false;
+            }
+        }
+
+        private void txtConfirmPassword_TextChanged(object sender, EventArgs e)
+        {
+            string password = txtPassword.Text;
+            string confirmPassword = txtConfirmPassword.Text;
+
+            confirmPasswordIsValid = false;
+
+            if (string.IsNullOrEmpty(confirmPassword))
+            {
+                lblWarningConfirmPassword.Text = "Please confirm your password";
+                lblWarningConfirmPassword.Visible = true;
+            }
+
+            else if (password != confirmPassword)
+            {
+                lblWarningConfirmPassword.Text = "Passwords do not match";
+                lblWarningConfirmPassword.Visible = true;
+            }
+
+            else
+            {
+                lblWarningConfirmPassword.Visible = false;
+
+                confirmPasswordIsValid = true;
+            }
+
+            EnableRegister();
+        }
+
+        private void txtConfirmPassword_Leave(object sender, EventArgs e)
+        {
+            txtConfirmPassword_TextChanged(sender, e);
+        }
+
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+            emailTimer.Stop();
+            emailTimer.Start();
+        }
+
+        private void ValidateEmail(object sender, EventArgs e)
+        {
+            emailTimer.Stop();
+
+            emailIsValid = false;
+
+            string email = txtEmail.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                lblWarningEmail.Text = "Email is required.";
+                lblWarningEmail.Visible = true;
+            }
+            else if (!IsValidEmail(email))
+            {
+                lblWarningEmail.Text = "Invalid email address.";
+                lblWarningEmail.Visible = true;
+            }
+            else
+            {
+                lblWarningEmail.Visible = false;
+
+                emailIsValid = true;
+            }
+
+            EnableRegister();
+        }
+
+        private bool IsValidEmail(string email)
+        {
+            try
+            {
+                MailAddress address = new MailAddress(email);
+
+                if (address.Address != email)
+                    return false;
+
+                // Require a domain extension
+                string domain = email.Substring(email.LastIndexOf('@') + 1);
+
+                if (!domain.Contains("."))
+                    return false;
+
+                // Ensure the extension has at least 2 characters
+                string extension = domain.Substring(domain.LastIndexOf('.') + 1);
+
+                if (extension.Length < 2)
+                    return false;
+
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private void RegistrationForm_VisibleChanged(object sender, EventArgs e)
+        {
+            usernameTimer.Stop();
+            emailTimer.Stop();
+
+            if (this.Visible)
+            {
+                txtUsername.Text = string.Empty;
+                txtPassword.Text = string.Empty;
+                txtConfirmPassword.Text = string.Empty;
+                txtEmail.Text = string.Empty;
+
+                isConfirmPasswordShown = false;
+                isPasswordShown = false;
+                txtPassword.UseSystemPasswordChar = true;
+                txtConfirmPassword.UseSystemPasswordChar = true;
+                picBoxShowPassword.Image = Properties.Resources.eyeHideIcon;
+                picBoxShowConfirmPassword.Image = Properties.Resources.eyeHideIcon;
+
+                usernameIsValid = false;
+                passwordIsValid = false;
+                confirmPasswordIsValid = false;
+                emailIsValid = false;
+
+                lblWarningUsername.Visible = false;
+                lblWarningPassword.Visible = false;
+                lblWarningConfirmPassword.Visible = false;
+                lblWarningEmail.Visible = false;
+
+                EnableRegister();
+            }
+        }
+
+        private void EnableRegister()
+        {
+            btnRegister.Enabled =
+                usernameIsValid &&
+                passwordIsValid &&
+                confirmPasswordIsValid &&
+                emailIsValid;
         }
     }
 }

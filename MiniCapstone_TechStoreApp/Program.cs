@@ -30,6 +30,8 @@ namespace MiniCapstone_TechStoreApp
                 //Application.Run(navigator.AdminDashboard);
                 //Application.Run(navigator.UserDashboard);
                 Application.Run(navigator.LoginForm);
+                //Application.Run(new VerifyEmailForm(services, navigator));
+                //Application.Run(new ChangePasswordForm());
                 //Application.Run(new UserProfile());
                 //Application.Run(navigator.UserCart());
 
