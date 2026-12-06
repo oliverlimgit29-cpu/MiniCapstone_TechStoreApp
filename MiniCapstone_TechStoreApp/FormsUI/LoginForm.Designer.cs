@@ -183,7 +183,6 @@
             this.txtUsername.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
             this.txtUsername.UseSystemPasswordChar = false;
             this.txtUsername.TextChanged += new System.EventHandler(this.txtUsername_TextChanged);
-            this.txtUsername.Enter += new System.EventHandler(this.txtUsername_Enter);
             this.txtUsername.Leave += new System.EventHandler(this.txtUsername_Leave);
             // 
             // txtPassword
@@ -203,7 +202,6 @@
             this.txtPassword.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
             this.txtPassword.UseSystemPasswordChar = true;
             this.txtPassword.TextChanged += new System.EventHandler(this.txtPassword_TextChanged);
-            this.txtPassword.Enter += new System.EventHandler(this.txtPassword_Enter);
             this.txtPassword.Leave += new System.EventHandler(this.txtPassword_Leave);
             // 
             // dungeonLabel2

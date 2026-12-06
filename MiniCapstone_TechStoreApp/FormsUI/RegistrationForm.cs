@@ -434,6 +434,13 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 txtConfirmPassword.Text = string.Empty;
                 txtEmail.Text = string.Empty;
 
+                isConfirmPasswordShown = false;
+                isPasswordShown = false;
+                txtPassword.UseSystemPasswordChar = true;
+                txtConfirmPassword.UseSystemPasswordChar = true;
+                picBoxShowPassword.Image = Properties.Resources.eyeHideIcon;
+                picBoxShowConfirmPassword.Image = Properties.Resources.eyeHideIcon;
+
                 usernameIsValid = false;
                 passwordIsValid = false;
                 confirmPasswordIsValid = false;

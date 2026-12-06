@@ -61,15 +61,15 @@
             this.btnVerify.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnVerify.InactiveColorA = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(252)))), ((int)(((byte)(252)))));
             this.btnVerify.InactiveColorB = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(237)))), ((int)(((byte)(236)))));
-            this.btnVerify.Location = new System.Drawing.Point(87, 313);
+            this.btnVerify.Location = new System.Drawing.Point(69, 313);
             this.btnVerify.Name = "btnVerify";
             this.btnVerify.PressedColorA = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
             this.btnVerify.PressedColorB = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
             this.btnVerify.PressedContourColorA = System.Drawing.Color.FromArgb(((int)(((byte)(167)))), ((int)(((byte)(167)))), ((int)(((byte)(167)))));
             this.btnVerify.PressedContourColorB = System.Drawing.Color.FromArgb(((int)(((byte)(167)))), ((int)(((byte)(167)))), ((int)(((byte)(167)))));
-            this.btnVerify.Size = new System.Drawing.Size(168, 39);
+            this.btnVerify.Size = new System.Drawing.Size(204, 39);
             this.btnVerify.TabIndex = 1;
-            this.btnVerify.Text = "Verify Code";
+            this.btnVerify.Text = "Verify";
             this.btnVerify.TextAlignment = System.Drawing.StringAlignment.Center;
             this.btnVerify.Click += new System.EventHandler(this.btnVerify_Click);
             // 
@@ -164,7 +164,7 @@
             this.linkLblRegister.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.linkLblRegister.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
             this.linkLblRegister.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.linkLblRegister.Location = new System.Drawing.Point(113, 390);
+            this.linkLblRegister.Location = new System.Drawing.Point(113, 375);
             this.linkLblRegister.Name = "linkLblRegister";
             this.linkLblRegister.Size = new System.Drawing.Size(116, 20);
             this.linkLblRegister.TabIndex = 10;

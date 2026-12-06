@@ -1,17 +1,18 @@
-﻿using System;
+﻿using BCrypt.Net;
+// ADDED: Namespace for ServiceHelper and FormNavigator.
+using MiniCapstone_TechStoreApp.Helper;
+using MiniCapstone_TechStoreApp.Services;
+using MongoDB.Driver;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-// ADDED: Namespace for ServiceHelper and FormNavigator.
-using MiniCapstone_TechStoreApp.Helper;
-using MiniCapstone_TechStoreApp.Services;
-using MongoDB.Driver;
-using BCrypt.Net;
 
 namespace MiniCapstone_TechStoreApp.FormsUI
 {
@@ -22,10 +23,15 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private FormNavigator navigator;
         private string verifiedEmail;
 
+        private bool newPasswordIsValid = false;
+        private bool confirmPasswordIsValid = false;
+
         public ChangePasswordForm()
         {
             InitializeComponent();
             CenterChangePasswordPanel();
+
+            btnChangePassword.Enabled = false;
         }
 
         // ADDED: Sets context and verified email when navigated from ForgotPassword via FormNavigator.
@@ -218,6 +224,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             {
                 picBoxNewPassword.Image = Properties.Resources.eyeHideIcon;
             }
+
+            txtNewPassword.Focus();
         }
 
         private void picBoxConfirmPassword_Click(object sender, EventArgs e)
@@ -227,14 +235,145 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             if (isConfirmPasswordShown)
             {
-                picBoxNewPassword.Image = Properties.Resources.eyeShowIcon;
+                picBoxConfirmPassword.Image = Properties.Resources.eyeShowIcon;
             }
             else
             {
-                picBoxNewPassword.Image = Properties.Resources.eyeHideIcon;
+                picBoxConfirmPassword.Image = Properties.Resources.eyeHideIcon;
+            }
+
+            txtConfirmPassword.Focus();
+        }
+
+        private void txtNewPassword_TextChanged(object sender, EventArgs e)
+        {
+            string password = txtNewPassword.Text;
+            newPasswordIsValid = false;
+
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                lblWarningPassword.Text = "Password is required";
+                lblWarningPassword.Visible = true;
+            }
+
+            else if (Regex.IsMatch(password, @"\s"))
+            {
+                lblWarningPassword.Text = "Password must not contain spaces";
+                lblWarningPassword.Visible = true;
+            }
+
+            else if (password.Length < 8 || password.Length > 20)
+            {
+                lblWarningPassword.Text = "Password must be between 8-20 characters only";
+                lblWarningPassword.Visible = true;
+            }
+
+            else if (!Regex.IsMatch(password, @"[A-Z]") ||
+                     !Regex.IsMatch(password, @"[a-z]") ||
+                     !Regex.IsMatch(password, @"\d") ||
+                     !Regex.IsMatch(password, @"[^a-zA-Z0-9]"))
+            {
+                lblWarningPassword.Text = "Password must contain at least 1 uppercase, lowercase, number, and special character";
+                lblWarningPassword.Visible = true;
+            }
+
+            else if (password.Length == 20)
+            {
+                lblWarningPassword.Text = "Maximum limit of 20 characters reached";
+                lblWarningPassword.Visible = true;
+
+                newPasswordIsValid = true;
+            }
+
+            else
+            {
+                lblWarningPassword.Visible = false;
+
+                newPasswordIsValid = true;
+            }
+
+            txtConfirmPassword_TextChanged(null, EventArgs.Empty);
+
+            EnableChangePassword();
+        }
+
+        private void txtPassword_Enter(object sender, EventArgs e)
+        {
+            if (txtNewPassword.Text.Length == 20)
+            {
+                lblWarningPassword.Text = "Maximum limit of 20 characters reached";
+                lblWarningPassword.Visible = true;
             }
         }
 
+        private void txtPassword_Leave(object sender, EventArgs e)
+        {
+            if (txtNewPassword.Text == "Maximum limit of 20 characters reached")
+            {
+                lblWarningPassword.Visible = false;
+            }
+        }
 
+        private void txtConfirmPassword_TextChanged(object sender, EventArgs e)
+        {
+            string newPassword = txtNewPassword.Text;
+            string confirmPassword = txtConfirmPassword.Text;
+
+            confirmPasswordIsValid = false;
+
+            if (string.IsNullOrEmpty(confirmPassword))
+            {
+                lblWarningConfirmPassword.Text = "Please confirm your password";
+                lblWarningConfirmPassword.Visible = true;
+            }
+
+            else if (newPassword != confirmPassword)
+            {
+                lblWarningConfirmPassword.Text = "Passwords do not match";
+                lblWarningConfirmPassword.Visible = true;
+            }
+
+            else
+            {
+                lblWarningConfirmPassword.Visible = false;
+
+                confirmPasswordIsValid = true;
+            }
+
+            EnableChangePassword();
+        }
+
+        private void txtConfirmPassword_Leave(object sender, EventArgs e)
+        {
+            txtConfirmPassword_TextChanged(sender, e);
+        }
+
+        private void EnableChangePassword()
+        {
+            btnChangePassword.Enabled = newPasswordIsValid && confirmPasswordIsValid;
+        }
+
+        private void ChangePasswordForm_VisibleChanged(object sender, EventArgs e)
+        {
+            if (this.Visible)
+            {
+                btnChangePassword.Enabled = false;
+
+                txtNewPassword.Text = string.Empty;
+                txtConfirmPassword.Text = string.Empty;
+
+                txtNewPassword.UseSystemPasswordChar = true;
+                txtConfirmPassword.UseSystemPasswordChar = true;
+
+                picBoxNewPassword.Image = Properties.Resources.eyeHideIcon;
+                picBoxConfirmPassword.Image = Properties.Resources.eyeHideIcon;
+
+                lblWarningPassword.Visible = false;
+                lblWarningConfirmPassword.Visible = false;
+
+                newPasswordIsValid = false;
+                confirmPasswordIsValid = false;
+            }
+        }
     }
 }

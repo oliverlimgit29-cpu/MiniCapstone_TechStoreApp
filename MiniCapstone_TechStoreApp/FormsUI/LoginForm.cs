@@ -13,6 +13,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace MiniCapstone_TechStoreApp
 {
@@ -51,6 +52,21 @@ namespace MiniCapstone_TechStoreApp
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
 
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                lblWarningUsername.Text = "Username is required";
+                lblWarningUsername.Visible = true;
+                txtUsername.Focus();
+                return;
+            }
+            else if (string.IsNullOrWhiteSpace(password))
+            {
+                lblWarningPassword.Text = "Password is required";
+                lblWarningPassword.Visible = true;
+                txtPassword.Focus();
+                return;
+            }
+
             btnLogin.Enabled = false;
 
             try
@@ -65,13 +81,21 @@ namespace MiniCapstone_TechStoreApp
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Login Error");
+                MessageBox.Show(
+                    ex.Message,
+                    "Login Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                txtPassword.Text = string.Empty;
+                txtPassword.Focus();
             }
             finally
             {
                 btnLogin.Enabled = true;
-                txtPassword.Text = string.Empty;
-                txtUsername.Text = string.Empty;
+                //txtPassword.Text = string.Empty;
+                //txtUsername.Text = string.Empty;
             }
         }
 
@@ -100,6 +124,8 @@ namespace MiniCapstone_TechStoreApp
             {
                 picBoxShowPassword.Image = Properties.Resources.eyeHideIcon;
             }
+
+            txtPassword.Focus();
         }
 
         private void LoginForm_VisibleChanged(object sender, EventArgs e)
@@ -108,12 +134,25 @@ namespace MiniCapstone_TechStoreApp
             {
                 txtPassword.Text = string.Empty;
                 txtUsername.Text = string.Empty;
+
+                isPasswordShown = false;
+                txtPassword.UseSystemPasswordChar = true;
+                picBoxShowPassword.Image = Properties.Resources.eyeHideIcon;
+
+                lblWarningUsername.Visible = false;
+                lblWarningPassword.Visible = false;
             }
         }
 
         private void txtPassword_TextChanged(object sender, EventArgs e)
         {
-            if (txtPassword.Text.Length == 20)
+            if (string.IsNullOrWhiteSpace(txtPassword.Text))
+            {
+                lblWarningPassword.Text = "Password is required";
+                lblWarningPassword.Visible = true;
+            }
+
+            else if (txtPassword.Text.Length == 20)
             {
                 lblWarningPassword.Text = "Maximum limit of 20 characters reached";
                 lblWarningPassword.Visible = true;
@@ -122,15 +161,6 @@ namespace MiniCapstone_TechStoreApp
             else
             {
                 lblWarningPassword.Visible = false;
-            }
-        }
-
-        private void txtPassword_Enter(object sender, EventArgs e)
-        {
-            if (lblWarningPassword.Text.Trim().Length == 20)
-            {
-                lblWarningPassword.Text = "Maximum limit of 20 characters reached";
-                lblWarningPassword.Visible = true;
             }
         }
 
@@ -144,7 +174,12 @@ namespace MiniCapstone_TechStoreApp
 
         private void txtUsername_TextChanged(object sender, EventArgs e)
         {
-            if (txtUsername.Text.Length == 20)
+            if (string.IsNullOrWhiteSpace(txtUsername.Text))
+            {
+                lblWarningUsername.Text = "Username is required";
+                lblWarningUsername.Visible = true;
+            }
+            else if (txtUsername.Text.Length == 20)
             {
                 lblWarningUsername.Text = "Maximum limit of 20 characters reached";
                 lblWarningUsername.Visible = true;
@@ -153,15 +188,6 @@ namespace MiniCapstone_TechStoreApp
             else
             {
                 lblWarningUsername.Visible = false;
-            }
-        }
-
-        private void txtUsername_Enter(object sender, EventArgs e)
-        {
-            if (txtUsername.Text.Trim().Length == 20)
-            {
-                lblWarningUsername.Text = "Maximum limit of 20 characters reached";
-                lblWarningUsername.Visible = true;
             }
         }
 

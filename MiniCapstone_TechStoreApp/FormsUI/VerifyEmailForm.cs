@@ -75,9 +75,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         {
             string code = GetVerificationCode();
 
-            if (code.Length != 6)
+            if (code.Length != 6 || !System.Text.RegularExpressions.Regex.IsMatch(code, @"^\d{6}$"))
             {
-                MessageBox.Show("Please enter the six-digit verification code.");
+                lblWarningVerificationCode.Text = "Please enter a valid six-digit verification code.";
+                lblWarningVerificationCode.Visible = true;
                 return;
             }
 
@@ -99,6 +100,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             catch (Exception ex)
             {
+                lblWarningVerificationCode.Text = "Invalid verification code";
                 lblWarningVerificationCode.Visible = true;
                 //MessageBox.Show(ex.Message, "Verification Error");
             }
@@ -134,17 +136,26 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         {
             if (this.Visible)
             {
-                txtCode1.Text = string.Empty;
-                txtCode2.Text = string.Empty;
-                txtCode3.Text = string.Empty;
-                txtCode4.Text = string.Empty;
-                txtCode5.Text = string.Empty;
-                txtCode6.Text = string.Empty;
+                lblWarningVerificationCode.Visible = false;
+
+                foreach (Control box in codeBoxes)
+                {
+                    box.Text = string.Empty;
+                }
+
+                for (int i = 0; i < codeBoxes.Length; i++)
+                {
+                    codeBoxes[i].Enabled = (i == 0);
+                }
+
+                txtCode1.Focus();
             }
         }
 
         private void VerificationCode_TextChanged(object sender, EventArgs e)
         {
+            lblWarningVerificationCode.Visible = false;
+
             TextBox current = sender as TextBox;
 
             if (current == null)
