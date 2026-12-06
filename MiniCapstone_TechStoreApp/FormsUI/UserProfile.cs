@@ -17,11 +17,14 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 {
     public partial class UserProfile : Form
     {
+        private const string SearchPlaceholderText = "Search";
+
         private readonly MongoDBConnector _db = new MongoDBConnector();
         private AuthenticatorService _authService;
         private readonly ServiceHelper _services;
         private readonly FormNavigator _navigator;
         private List<OrderDB> _allOrders = new List<OrderDB>();
+        private bool _isSearchPlaceholderActive;
 
         public UserProfile()
         {
@@ -29,6 +32,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             ConfigureOrderHistoryGrid();
             InitializeOrderFilterControls();
+            InitializeSearchPlaceholder();
             PopulateAccountInformation(null);
             txtAddress.Text = UserSession.CurrentUser?.Address ?? string.Empty;
 
@@ -258,26 +262,100 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
         }
 
+        private void InitializeSearchPlaceholder()
+        {
+            if (txtSearchOrder == null)
+            {
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtSearchOrder.Text) ||
+                string.Equals(txtSearchOrder.Text, SearchPlaceholderText, StringComparison.Ordinal))
+            {
+                ShowSearchPlaceholder();
+            }
+            else
+            {
+                _isSearchPlaceholderActive = false;
+                txtSearchOrder.ForeColor = Color.Black;
+            }
+        }
+
+        private void ShowSearchPlaceholder()
+        {
+            if (txtSearchOrder == null)
+            {
+                return;
+            }
+
+            _isSearchPlaceholderActive = true;
+            txtSearchOrder.Text = SearchPlaceholderText;
+            txtSearchOrder.ForeColor = Color.Gray;
+        }
+
+        private void ClearSearchPlaceholder()
+        {
+            if (txtSearchOrder == null || !_isSearchPlaceholderActive)
+            {
+                return;
+            }
+
+            _isSearchPlaceholderActive = false;
+            txtSearchOrder.Text = string.Empty;
+            txtSearchOrder.ForeColor = Color.Black;
+        }
+
+        private string GetSearchKeyword()
+        {
+            if (txtSearchOrder == null || _isSearchPlaceholderActive)
+            {
+                return string.Empty;
+            }
+
+            return txtSearchOrder.Text?.Trim() ?? string.Empty;
+        }
+
         private void WireUpOrderHistoryEvents()
         {
             if (txtSearchOrder != null)
             {
+                txtSearchOrder.Enter -= txtSearchOrder_Enter;
+                txtSearchOrder.Enter += txtSearchOrder_Enter;
+                txtSearchOrder.Leave -= txtSearchOrder_Leave;
+                txtSearchOrder.Leave += txtSearchOrder_Leave;
+                txtSearchOrder.TextChanged -= OrderFilterChanged;
                 txtSearchOrder.TextChanged += OrderFilterChanged;
             }
 
             if (cbOrderStatus != null)
             {
+                cbOrderStatus.SelectedIndexChanged -= OrderFilterChanged;
                 cbOrderStatus.SelectedIndexChanged += OrderFilterChanged;
             }
 
             if (cbSearchFilter != null)
             {
+                cbSearchFilter.SelectedIndexChanged -= OrderFilterChanged;
                 cbSearchFilter.SelectedIndexChanged += OrderFilterChanged;
             }
 
             if (dgvOrderHistory != null)
             {
+                dgvOrderHistory.CellContentClick -= dgvOrderHistory_CellContentClick;
                 dgvOrderHistory.CellContentClick += dgvOrderHistory_CellContentClick;
+            }
+        }
+
+        private void txtSearchOrder_Enter(object sender, EventArgs e)
+        {
+            ClearSearchPlaceholder();
+        }
+
+        private void txtSearchOrder_Leave(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSearchOrder?.Text))
+            {
+                ShowSearchPlaceholder();
             }
         }
 
@@ -287,6 +365,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             if (txtAddress != null)
             {
                 txtAddress.Text = UserSession.CurrentUser?.Address ?? string.Empty;
+            }
+            if (txtSearchOrder != null && !txtSearchOrder.Focused && string.IsNullOrWhiteSpace(txtSearchOrder.Text))
+            {
+                ShowSearchPlaceholder();
             }
             await LoadOrderHistoryAsync();
         }
@@ -325,6 +407,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void OrderFilterChanged(object sender, EventArgs e)
         {
+            if (_isSearchPlaceholderActive)
+            {
+                return;
+            }
+
             ApplyOrderFilters();
         }
 
@@ -346,7 +433,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     string.Equals(o.OrderStatus.Trim(), selectedStatus, StringComparison.OrdinalIgnoreCase));
             }
 
-            string keyword = txtSearchOrder?.Text?.Trim();
+            string keyword = GetSearchKeyword();
             if (!string.IsNullOrWhiteSpace(keyword))
             {
                 string searchField = (cbSearchFilter?.SelectedItem?.ToString() ?? "Order Number")

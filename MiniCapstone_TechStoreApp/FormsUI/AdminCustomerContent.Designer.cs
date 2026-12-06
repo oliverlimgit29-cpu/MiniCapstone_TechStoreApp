@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlCustomerHeader = new ReaLTaiizor.Controls.Panel();
             this.picUserIcon = new System.Windows.Forms.PictureBox();
             this.lblHeaderSubtitle = new System.Windows.Forms.Label();
@@ -80,10 +80,11 @@
             this.pnlCustomerHeader.Controls.Add(this.lblHeaderTitle);
             this.pnlCustomerHeader.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlCustomerHeader.EdgeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(41)))), ((int)(((byte)(50)))));
-            this.pnlCustomerHeader.Location = new System.Drawing.Point(3, 3);
+            this.pnlCustomerHeader.Location = new System.Drawing.Point(4, 4);
+            this.pnlCustomerHeader.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlCustomerHeader.Name = "pnlCustomerHeader";
-            this.pnlCustomerHeader.Padding = new System.Windows.Forms.Padding(5);
-            this.pnlCustomerHeader.Size = new System.Drawing.Size(734, 65);
+            this.pnlCustomerHeader.Padding = new System.Windows.Forms.Padding(7, 6, 7, 6);
+            this.pnlCustomerHeader.Size = new System.Drawing.Size(979, 80);
             this.pnlCustomerHeader.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlCustomerHeader.TabIndex = 0;
             this.pnlCustomerHeader.Text = "panel1";
@@ -92,9 +93,10 @@
             // 
             this.picUserIcon.BackColor = System.Drawing.Color.Transparent;
             this.picUserIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.customer;
-            this.picUserIcon.Location = new System.Drawing.Point(17, 17);
+            this.picUserIcon.Location = new System.Drawing.Point(23, 21);
+            this.picUserIcon.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.picUserIcon.Name = "picUserIcon";
-            this.picUserIcon.Size = new System.Drawing.Size(24, 24);
+            this.picUserIcon.Size = new System.Drawing.Size(32, 30);
             this.picUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picUserIcon.TabIndex = 2;
             this.picUserIcon.TabStop = false;
@@ -104,9 +106,10 @@
             this.lblHeaderSubtitle.AutoSize = true;
             this.lblHeaderSubtitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblHeaderSubtitle.ForeColor = System.Drawing.Color.LightSkyBlue;
-            this.lblHeaderSubtitle.Location = new System.Drawing.Point(16, 46);
+            this.lblHeaderSubtitle.Location = new System.Drawing.Point(21, 57);
+            this.lblHeaderSubtitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblHeaderSubtitle.Name = "lblHeaderSubtitle";
-            this.lblHeaderSubtitle.Size = new System.Drawing.Size(172, 13);
+            this.lblHeaderSubtitle.Size = new System.Drawing.Size(228, 17);
             this.lblHeaderSubtitle.TabIndex = 1;
             this.lblHeaderSubtitle.Text = "View registered customer accounts";
             // 
@@ -115,9 +118,10 @@
             this.lblHeaderTitle.AutoSize = true;
             this.lblHeaderTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblHeaderTitle.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.lblHeaderTitle.Location = new System.Drawing.Point(41, 21);
+            this.lblHeaderTitle.Location = new System.Drawing.Point(55, 26);
+            this.lblHeaderTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblHeaderTitle.Name = "lblHeaderTitle";
-            this.lblHeaderTitle.Size = new System.Drawing.Size(235, 20);
+            this.lblHeaderTitle.Size = new System.Drawing.Size(285, 25);
             this.lblHeaderTitle.TabIndex = 0;
             this.lblHeaderTitle.Text = "Manage Customer Accounts";
             // 
@@ -127,9 +131,10 @@
             this.txtSearch.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSearch.ForeColor = System.Drawing.Color.DimGray;
-            this.txtSearch.Location = new System.Drawing.Point(13, 197);
+            this.txtSearch.Location = new System.Drawing.Point(17, 245);
+            this.txtSearch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(714, 21);
+            this.txtSearch.Size = new System.Drawing.Size(952, 24);
             this.txtSearch.TabIndex = 3;
             this.txtSearch.Text = "Search username or email...";
             this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
@@ -143,14 +148,14 @@
             this.dgvCustomers.AllowUserToResizeColumns = false;
             this.dgvCustomers.AllowUserToResizeRows = false;
             this.dgvCustomers.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCustomers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCustomers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvCustomers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCustomers.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.customerName,
@@ -161,24 +166,26 @@
             this.customerViewDetails,
             this.customerChangeStatus});
             this.tableLayoutPanel1.SetColumnSpan(this.dgvCustomers, 2);
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.Silver;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvCustomers.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.Silver;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvCustomers.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvCustomers.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvCustomers.Location = new System.Drawing.Point(13, 246);
+            this.dgvCustomers.Location = new System.Drawing.Point(17, 306);
+            this.dgvCustomers.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dgvCustomers.Name = "dgvCustomers";
             this.dgvCustomers.ReadOnly = true;
+            this.dgvCustomers.RowHeadersWidth = 51;
             this.dgvCustomers.RowTemplate.DefaultCellStyle.ForeColor = System.Drawing.Color.Black;
             this.dgvCustomers.RowTemplate.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.LightGray;
             this.dgvCustomers.RowTemplate.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.Black;
             this.dgvCustomers.RowTemplate.ReadOnly = true;
             this.dgvCustomers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCustomers.Size = new System.Drawing.Size(714, 370);
+            this.dgvCustomers.Size = new System.Drawing.Size(952, 452);
             this.dgvCustomers.TabIndex = 4;
             this.dgvCustomers.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCustomers_CellContentClick);
             this.dgvCustomers.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvCustomers_CellFormatting);
@@ -187,30 +194,35 @@
             // customerName
             // 
             this.customerName.HeaderText = "Username";
+            this.customerName.MinimumWidth = 6;
             this.customerName.Name = "customerName";
             this.customerName.ReadOnly = true;
             // 
             // customerEmail
             // 
             this.customerEmail.HeaderText = "Email";
+            this.customerEmail.MinimumWidth = 6;
             this.customerEmail.Name = "customerEmail";
             this.customerEmail.ReadOnly = true;
             // 
             // customerAddress
             // 
             this.customerAddress.HeaderText = "Address";
+            this.customerAddress.MinimumWidth = 6;
             this.customerAddress.Name = "customerAddress";
             this.customerAddress.ReadOnly = true;
             // 
             // customerStatus
             // 
             this.customerStatus.HeaderText = "Account Status";
+            this.customerStatus.MinimumWidth = 6;
             this.customerStatus.Name = "customerStatus";
             this.customerStatus.ReadOnly = true;
             // 
             // customerDeactivatedUntil
             // 
             this.customerDeactivatedUntil.HeaderText = "Deactivated Until";
+            this.customerDeactivatedUntil.MinimumWidth = 6;
             this.customerDeactivatedUntil.Name = "customerDeactivatedUntil";
             this.customerDeactivatedUntil.ReadOnly = true;
             // 
@@ -219,6 +231,7 @@
             this.customerViewDetails.FillWeight = 40F;
             this.customerViewDetails.HeaderText = "View Details";
             this.customerViewDetails.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.customerViewDetails.MinimumWidth = 6;
             this.customerViewDetails.Name = "customerViewDetails";
             this.customerViewDetails.ReadOnly = true;
             this.customerViewDetails.Resizable = System.Windows.Forms.DataGridViewTriState.True;
@@ -229,6 +242,7 @@
             this.customerChangeStatus.FillWeight = 40F;
             this.customerChangeStatus.HeaderText = "Manage Status";
             this.customerChangeStatus.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.customerChangeStatus.MinimumWidth = 6;
             this.customerChangeStatus.Name = "customerChangeStatus";
             this.customerChangeStatus.ReadOnly = true;
             this.customerChangeStatus.Resizable = System.Windows.Forms.DataGridViewTriState.True;
@@ -240,9 +254,10 @@
             this.lblRegCustomer.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.lblRegCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRegCustomer.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblRegCustomer.Location = new System.Drawing.Point(13, 226);
+            this.lblRegCustomer.Location = new System.Drawing.Point(17, 282);
+            this.lblRegCustomer.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblRegCustomer.Name = "lblRegCustomer";
-            this.lblRegCustomer.Size = new System.Drawing.Size(354, 17);
+            this.lblRegCustomer.Size = new System.Drawing.Size(472, 20);
             this.lblRegCustomer.TabIndex = 5;
             this.lblRegCustomer.Text = "Registered Customers";
             // 
@@ -253,9 +268,10 @@
             this.pnlActive.Controls.Add(this.lblTotalAct);
             this.pnlActive.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlActive.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.pnlActive.Location = new System.Drawing.Point(373, 74);
+            this.pnlActive.Location = new System.Drawing.Point(497, 92);
+            this.pnlActive.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlActive.Name = "pnlActive";
-            this.pnlActive.Size = new System.Drawing.Size(354, 53);
+            this.pnlActive.Size = new System.Drawing.Size(472, 65);
             this.pnlActive.TabIndex = 2;
             // 
             // lblTotalActive
@@ -264,9 +280,10 @@
             this.lblTotalActive.BackColor = System.Drawing.Color.Transparent;
             this.lblTotalActive.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalActive.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblTotalActive.Location = new System.Drawing.Point(18, 27);
+            this.lblTotalActive.Location = new System.Drawing.Point(24, 33);
+            this.lblTotalActive.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTotalActive.Name = "lblTotalActive";
-            this.lblTotalActive.Size = new System.Drawing.Size(24, 25);
+            this.lblTotalActive.Size = new System.Drawing.Size(29, 31);
             this.lblTotalActive.TabIndex = 2;
             this.lblTotalActive.Text = "0";
             // 
@@ -275,9 +292,10 @@
             this.lblTotalAct.AutoSize = true;
             this.lblTotalAct.BackColor = System.Drawing.Color.Transparent;
             this.lblTotalAct.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalAct.Location = new System.Drawing.Point(20, 10);
+            this.lblTotalAct.Location = new System.Drawing.Point(27, 12);
+            this.lblTotalAct.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTotalAct.Name = "lblTotalAct";
-            this.lblTotalAct.Size = new System.Drawing.Size(78, 16);
+            this.lblTotalAct.Size = new System.Drawing.Size(97, 20);
             this.lblTotalAct.TabIndex = 2;
             this.lblTotalAct.Text = "Total Active";
             // 
@@ -288,9 +306,10 @@
             this.pnlTotal.Controls.Add(this.lblTotalReg);
             this.pnlTotal.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlTotal.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.pnlTotal.Location = new System.Drawing.Point(13, 74);
+            this.pnlTotal.Location = new System.Drawing.Point(17, 92);
+            this.pnlTotal.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlTotal.Name = "pnlTotal";
-            this.pnlTotal.Size = new System.Drawing.Size(354, 53);
+            this.pnlTotal.Size = new System.Drawing.Size(472, 65);
             this.pnlTotal.TabIndex = 1;
             // 
             // lblTotalRegistered
@@ -298,9 +317,10 @@
             this.lblTotalRegistered.AutoSize = true;
             this.lblTotalRegistered.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalRegistered.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblTotalRegistered.Location = new System.Drawing.Point(18, 27);
+            this.lblTotalRegistered.Location = new System.Drawing.Point(24, 33);
+            this.lblTotalRegistered.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTotalRegistered.Name = "lblTotalRegistered";
-            this.lblTotalRegistered.Size = new System.Drawing.Size(24, 25);
+            this.lblTotalRegistered.Size = new System.Drawing.Size(29, 31);
             this.lblTotalRegistered.TabIndex = 1;
             this.lblTotalRegistered.Text = "0";
             // 
@@ -309,19 +329,20 @@
             this.lblTotalReg.AutoSize = true;
             this.lblTotalReg.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalReg.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblTotalReg.Location = new System.Drawing.Point(20, 10);
+            this.lblTotalReg.Location = new System.Drawing.Point(27, 12);
+            this.lblTotalReg.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTotalReg.Name = "lblTotalReg";
-            this.lblTotalReg.Size = new System.Drawing.Size(108, 16);
+            this.lblTotalReg.Size = new System.Drawing.Size(132, 20);
             this.lblTotalReg.TabIndex = 0;
             this.lblTotalReg.Text = "Total Registered";
             // 
             // tableLayoutPanel1
             // 
             this.tableLayoutPanel1.ColumnCount = 4;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 10F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 13F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 10F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 13F));
             this.tableLayoutPanel1.Controls.Add(this.panel2, 2, 2);
             this.tableLayoutPanel1.Controls.Add(this.panel1, 1, 2);
             this.tableLayoutPanel1.Controls.Add(this.dgvCustomers, 1, 5);
@@ -333,6 +354,7 @@
             this.tableLayoutPanel1.Controls.Add(this.panel3, 2, 4);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
+            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 6;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.63166F));
@@ -341,7 +363,7 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 4.361874F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 3.877221F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 60.58158F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(740, 619);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(987, 762);
             this.tableLayoutPanel1.TabIndex = 6;
             // 
             // panel2
@@ -351,9 +373,10 @@
             this.panel2.Controls.Add(this.label4);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel2.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.panel2.Location = new System.Drawing.Point(373, 133);
+            this.panel2.Location = new System.Drawing.Point(497, 165);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(354, 58);
+            this.panel2.Size = new System.Drawing.Size(472, 71);
             this.panel2.TabIndex = 3;
             // 
             // lblPermanentDeactivated
@@ -361,9 +384,10 @@
             this.lblPermanentDeactivated.AutoSize = true;
             this.lblPermanentDeactivated.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPermanentDeactivated.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblPermanentDeactivated.Location = new System.Drawing.Point(18, 27);
+            this.lblPermanentDeactivated.Location = new System.Drawing.Point(24, 33);
+            this.lblPermanentDeactivated.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblPermanentDeactivated.Name = "lblPermanentDeactivated";
-            this.lblPermanentDeactivated.Size = new System.Drawing.Size(24, 25);
+            this.lblPermanentDeactivated.Size = new System.Drawing.Size(29, 31);
             this.lblPermanentDeactivated.TabIndex = 1;
             this.lblPermanentDeactivated.Text = "0";
             // 
@@ -372,9 +396,10 @@
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label4.Location = new System.Drawing.Point(20, 10);
+            this.label4.Location = new System.Drawing.Point(27, 12);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(158, 16);
+            this.label4.Size = new System.Drawing.Size(196, 20);
             this.label4.TabIndex = 0;
             this.label4.Text = "Permanently Deactivated";
             // 
@@ -385,9 +410,10 @@
             this.panel1.Controls.Add(this.label2);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.panel1.Location = new System.Drawing.Point(13, 133);
+            this.panel1.Location = new System.Drawing.Point(17, 165);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(354, 58);
+            this.panel1.Size = new System.Drawing.Size(472, 71);
             this.panel1.TabIndex = 2;
             // 
             // lblTemporaryDeactivated
@@ -395,9 +421,10 @@
             this.lblTemporaryDeactivated.AutoSize = true;
             this.lblTemporaryDeactivated.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTemporaryDeactivated.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblTemporaryDeactivated.Location = new System.Drawing.Point(18, 27);
+            this.lblTemporaryDeactivated.Location = new System.Drawing.Point(24, 33);
+            this.lblTemporaryDeactivated.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTemporaryDeactivated.Name = "lblTemporaryDeactivated";
-            this.lblTemporaryDeactivated.Size = new System.Drawing.Size(24, 25);
+            this.lblTemporaryDeactivated.Size = new System.Drawing.Size(29, 31);
             this.lblTemporaryDeactivated.TabIndex = 1;
             this.lblTemporaryDeactivated.Text = "0";
             // 
@@ -406,9 +433,10 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label2.Location = new System.Drawing.Point(20, 10);
+            this.label2.Location = new System.Drawing.Point(27, 12);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(156, 16);
+            this.label2.Size = new System.Drawing.Size(191, 20);
             this.label2.TabIndex = 0;
             this.label2.Text = "Temporarily Deactivated";
             // 
@@ -417,9 +445,10 @@
             this.panel3.Controls.Add(this.label1);
             this.panel3.Controls.Add(this.cbAccountStatus);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel3.Location = new System.Drawing.Point(373, 223);
+            this.panel3.Location = new System.Drawing.Point(497, 277);
+            this.panel3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(354, 17);
+            this.panel3.Size = new System.Drawing.Size(472, 21);
             this.panel3.TabIndex = 6;
             // 
             // label1
@@ -429,9 +458,10 @@
             this.label1.Dock = System.Windows.Forms.DockStyle.Right;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label1.Location = new System.Drawing.Point(50, 0);
+            this.label1.Location = new System.Drawing.Point(72, 0);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(148, 16);
+            this.label1.Size = new System.Drawing.Size(193, 20);
             this.label1.TabIndex = 3;
             this.label1.Text = "Filter by Account Status:";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -445,17 +475,19 @@
             "Active",
             "Temporarily Deactivated",
             "Permanently Deactivated"});
-            this.cbAccountStatus.Location = new System.Drawing.Point(198, 0);
+            this.cbAccountStatus.Location = new System.Drawing.Point(265, 0);
+            this.cbAccountStatus.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbAccountStatus.Name = "cbAccountStatus";
-            this.cbAccountStatus.Size = new System.Drawing.Size(156, 21);
+            this.cbAccountStatus.Size = new System.Drawing.Size(207, 24);
             this.cbAccountStatus.TabIndex = 4;
             // 
             // AdminCustomerContent
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(740, 619);
+            this.ClientSize = new System.Drawing.Size(987, 762);
             this.Controls.Add(this.tableLayoutPanel1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "AdminCustomerContent";
             this.Text = "AdminCustomerContent";
             this.Load += new System.EventHandler(this.AdminCustomerContent_Load);
