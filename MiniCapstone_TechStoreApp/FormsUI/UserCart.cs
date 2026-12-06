@@ -5,6 +5,7 @@ using MiniCapstone_TechStoreApp.Models;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,6 +15,7 @@ namespace MiniCapstone_TechStoreApp
 {
     public partial class UserCart : Form
     {
+        private const string SearchPlaceholderText = "Search";
         private const decimal ShippingCostFee = 30.00m; // ---> ADDED: Flat shipping cost
 
         private readonly MongoDBConnector _db = new MongoDBConnector();
@@ -22,6 +24,7 @@ namespace MiniCapstone_TechStoreApp
         private List<DiscountDB> _activeDiscounts = new List<DiscountDB>(); // ---> ADDED: Cached active discounts
         private bool _isUpdatingGrid; // ---> ADDED: Prevents re-entrant cell/check events during refresh
         private bool _isFormattingCardNumber; // ---> ADDED: Prevents re-entrant formatting during TextChanged
+        private bool _isSearchPlaceholderActive;
 
         // ==========================================
         // FORM INITIALIZATION & SETUP
@@ -32,6 +35,7 @@ namespace MiniCapstone_TechStoreApp
             InitializeComponent();
             ConfigureCartGrid();
             InitializePaymentControls();
+            InitializeSearchPlaceholder();
             WireUpCartEvents(); // ---> ADDED
             this.Shown += UserCart_Shown;
         }
@@ -89,6 +93,59 @@ namespace MiniCapstone_TechStoreApp
             UpdateCardPaymentVisibility(); // ---> ADDED
         }
 
+        private void InitializeSearchPlaceholder()
+        {
+            if (txtSearchCart == null)
+            {
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtSearchCart.Text) ||
+                string.Equals(txtSearchCart.Text, SearchPlaceholderText, StringComparison.Ordinal))
+            {
+                ShowSearchPlaceholder();
+            }
+            else
+            {
+                _isSearchPlaceholderActive = false;
+                txtSearchCart.ForeColor = Color.Black;
+            }
+        }
+
+        private void ShowSearchPlaceholder()
+        {
+            if (txtSearchCart == null)
+            {
+                return;
+            }
+
+            _isSearchPlaceholderActive = true;
+            txtSearchCart.Text = SearchPlaceholderText;
+            txtSearchCart.ForeColor = Color.Gray;
+        }
+
+        private void ClearSearchPlaceholder()
+        {
+            if (txtSearchCart == null || !_isSearchPlaceholderActive)
+            {
+                return;
+            }
+
+            _isSearchPlaceholderActive = false;
+            txtSearchCart.Text = string.Empty;
+            txtSearchCart.ForeColor = Color.Black;
+        }
+
+        private string GetSearchKeyword()
+        {
+            if (txtSearchCart == null || _isSearchPlaceholderActive)
+            {
+                return string.Empty;
+            }
+
+            return txtSearchCart.Text?.Trim() ?? string.Empty;
+        }
+
         private void WireUpCartEvents() // ---> ADDED
         {
             dgvUserCart.CellContentClick += dgvUserCart_CellContentClick;
@@ -97,7 +154,16 @@ namespace MiniCapstone_TechStoreApp
             cbPaymentMethod.SelectedIndexChanged += cbPaymentMethod_SelectedIndexChanged;
             btnRemove.Click += btnRemoveSelected_Click; // ---> Rename if your Remove Selected button has another name
             btnOrder.Click += btnOrder_Click; // ---> Rename if your Order button has another name
-            txtSearchCart.TextChanged += txtSearchCart_TextChanged;
+
+            if (txtSearchCart != null)
+            {
+                txtSearchCart.Enter -= txtSearchCart_Enter;
+                txtSearchCart.Enter += txtSearchCart_Enter;
+                txtSearchCart.Leave -= txtSearchCart_Leave;
+                txtSearchCart.Leave += txtSearchCart_Leave;
+                txtSearchCart.TextChanged -= txtSearchCart_TextChanged;
+                txtSearchCart.TextChanged += txtSearchCart_TextChanged;
+            }
 
             if (txtCardNumber != null)
             {
@@ -114,12 +180,30 @@ namespace MiniCapstone_TechStoreApp
             }
         }
 
+        private void txtSearchCart_Enter(object sender, EventArgs e)
+        {
+            ClearSearchPlaceholder();
+        }
+
+        private void txtSearchCart_Leave(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSearchCart?.Text))
+            {
+                ShowSearchPlaceholder();
+            }
+        }
+
         // ==========================================
         // CART LOADING & DATABASE RETRIEVAL
         // ==========================================
 
         private async void UserCart_Shown(object sender, EventArgs e)
         {
+            if (txtSearchCart != null && !txtSearchCart.Focused && string.IsNullOrWhiteSpace(txtSearchCart.Text))
+            {
+                ShowSearchPlaceholder();
+            }
+
             await LoadCartAsync();
         }
 
@@ -175,6 +259,7 @@ namespace MiniCapstone_TechStoreApp
 
                 await LoadActiveDiscountsAsync(activeProductIds); // ---> CHANGED: loads discounts for active items only
                 PopulateCartGrid(activeItems); // ---> CHANGED: binds only active items to dgvUserCart
+                FilterCartGrid(GetSearchKeyword());
                 RecalculatePaymentDetails();
             }
             catch (Exception ex)
@@ -252,7 +337,12 @@ namespace MiniCapstone_TechStoreApp
 
         private void txtSearchCart_TextChanged(object sender, EventArgs e)
         {
-            FilterCartGrid(txtSearchCart.Text);
+            if (_isSearchPlaceholderActive)
+            {
+                return;
+            }
+
+            FilterCartGrid(GetSearchKeyword());
         }
 
         private void FilterCartGrid(string keyword)

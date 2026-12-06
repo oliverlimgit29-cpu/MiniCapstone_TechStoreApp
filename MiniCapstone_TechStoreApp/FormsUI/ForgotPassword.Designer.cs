@@ -53,7 +53,7 @@
             this.pnlLogin.Controls.Add(this.dungeonLabel2);
             this.pnlLogin.Controls.Add(this.btnVerify);
             this.pnlLogin.EdgeColor = System.Drawing.Color.White;
-            this.pnlLogin.Location = new System.Drawing.Point(263, 15);
+            this.pnlLogin.Location = new System.Drawing.Point(607, 215);
             this.pnlLogin.Margin = new System.Windows.Forms.Padding(4);
             this.pnlLogin.Name = "pnlLogin";
             this.pnlLogin.Padding = new System.Windows.Forms.Padding(6);
@@ -87,7 +87,7 @@
             this.lblSendCode.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblSendCode.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
             this.lblSendCode.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.lblSendCode.Location = new System.Drawing.Point(346, 168);
+            this.lblSendCode.Location = new System.Drawing.Point(346, 160);
             this.lblSendCode.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSendCode.Name = "lblSendCode";
             this.lblSendCode.Size = new System.Drawing.Size(93, 23);
@@ -199,7 +199,7 @@
             this.airForm1.Name = "airForm1";
             this.airForm1.NoRounding = false;
             this.airForm1.Sizable = false;
-            this.airForm1.Size = new System.Drawing.Size(1021, 500);
+            this.airForm1.Size = new System.Drawing.Size(1708, 900);
             this.airForm1.SmartBounds = false;
             this.airForm1.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.airForm1.TabIndex = 0;
@@ -216,7 +216,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1021, 500);
+            this.ClientSize = new System.Drawing.Size(1708, 900);
             this.Controls.Add(this.airForm1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Margin = new System.Windows.Forms.Padding(4);

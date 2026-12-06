@@ -13,12 +13,15 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 {
     public partial class UserDashboardForm : Form
     {
+        private const string SearchPlaceholderText = "Search";
+
         private MongoDBConnector _db;
         private bool _productsLoaded;
         private List<ProductDB> _allProducts = new List<ProductDB>();
         private ServiceHelper _services;
         private FormNavigator navigator;
         private UserProductDetails _embeddedDetailsForm; // ---> ADDED: Tracks the detail form hosted inside pnlProductDetails
+        private bool _isSearchPlaceholderActive;
 
         // Retained batching constants and page state for 10-product page navigation
         private List<ProductDB> _filteredProducts = new List<ProductDB>();
@@ -39,6 +42,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             InitializeDetailsPanel(); // ---> ADDED: Keeps pnlProductDetails hidden initially
             DisplayLoggedInUser();
             WireUpFilterCheckboxes();
+            InitializeSearchPlaceholder();
             WireUpSearchControls();
             WireUpPageControls();
 
@@ -220,6 +224,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             if (this.Visible)
             {
                 DisplayLoggedInUser();
+                if (txtSearchBar != null && !txtSearchBar.Focused && string.IsNullOrWhiteSpace(txtSearchBar.Text))
+                {
+                    ShowSearchPlaceholder();
+                }
             }
         }
 
@@ -244,11 +252,79 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             cbBrandLenovo.CheckedChanged += FilterChanged;
         }
 
+        private void InitializeSearchPlaceholder()
+        {
+            if (txtSearchBar == null)
+            {
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtSearchBar.Text) ||
+                string.Equals(txtSearchBar.Text, SearchPlaceholderText, StringComparison.Ordinal))
+            {
+                ShowSearchPlaceholder();
+            }
+            else
+            {
+                _isSearchPlaceholderActive = false;
+                txtSearchBar.ForeColor = Color.Black;
+            }
+        }
+
+        private void ShowSearchPlaceholder()
+        {
+            if (txtSearchBar == null)
+            {
+                return;
+            }
+
+            _isSearchPlaceholderActive = true;
+            txtSearchBar.Text = SearchPlaceholderText;
+            txtSearchBar.ForeColor = Color.Gray;
+        }
+
+        private void ClearSearchPlaceholder()
+        {
+            if (txtSearchBar == null || !_isSearchPlaceholderActive)
+            {
+                return;
+            }
+
+            _isSearchPlaceholderActive = false;
+            txtSearchBar.Text = string.Empty;
+            txtSearchBar.ForeColor = Color.Black;
+        }
+
+        private string GetSearchKeyword()
+        {
+            if (txtSearchBar == null || _isSearchPlaceholderActive)
+            {
+                return string.Empty;
+            }
+
+            return txtSearchBar.Text?.Trim() ?? string.Empty;
+        }
+
         private void WireUpSearchControls()
         {
             btnSearch.Click += btnSearch_Click;
+            txtSearchBar.Enter += txtSearchBar_Enter;
+            txtSearchBar.Leave += txtSearchBar_Leave;
             txtSearchBar.TextChanged += txtSearchBar_TextChanged;
             txtSearchBar.KeyDown += txtSearchBar_KeyDown;
+        }
+
+        private void txtSearchBar_Enter(object sender, EventArgs e)
+        {
+            ClearSearchPlaceholder();
+        }
+
+        private void txtSearchBar_Leave(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSearchBar?.Text))
+            {
+                ShowSearchPlaceholder();
+            }
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
@@ -258,6 +334,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void txtSearchBar_TextChanged(object sender, EventArgs e)
         {
+            if (_isSearchPlaceholderActive)
+            {
+                return;
+            }
+
             if (string.IsNullOrWhiteSpace(txtSearchBar.Text))
             {
                 ApplyFilters();
@@ -323,7 +404,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                             StringComparison.OrdinalIgnoreCase)));
                 }
 
-                string searchText = txtSearchBar.Text.Trim();
+                string searchText = GetSearchKeyword();
 
                 if (!string.IsNullOrWhiteSpace(searchText))
                 {
@@ -357,6 +438,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             base.OnShown(e);
 
             DisplayLoggedInUser();
+            if (txtSearchBar != null && !txtSearchBar.Focused && string.IsNullOrWhiteSpace(txtSearchBar.Text))
+            {
+                ShowSearchPlaceholder();
+            }
 
             if (DesignMode || _productsLoaded)
             {
@@ -882,9 +967,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             finally
             {
-                txtSearchBar.Text = string.Empty;
+                ShowSearchPlaceholder();
                 UncheckAllCheckBoxes(this);
                 CloseEmbeddedDetailsForm(hidePanel: true); // ---> ADDED: Closes the product details panel when navigating away
+                ApplyFilters();
             }
         }
 
@@ -921,9 +1007,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             finally
             {
-                txtSearchBar.Text = string.Empty;
+                ShowSearchPlaceholder();
                 UncheckAllCheckBoxes(this);
                 CloseEmbeddedDetailsForm(hidePanel: true);
+                ApplyFilters();
             }
         }
 

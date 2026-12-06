@@ -37,6 +37,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.isLoggedInChange = isLoggedInChange;
         }
 
+
         private void NavigateAfterFlow()
         {
             bool returnToProfile = isLoggedInChange && UserSession.CurrentUser != null && navigator != null;

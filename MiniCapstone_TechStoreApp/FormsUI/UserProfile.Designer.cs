@@ -545,7 +545,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.cbSearchFilter.Items.AddRange(new object[] {
             "Order Number",
             "Date",
-            "Item,",
+            "Item",
             "Total"});
             this.cbSearchFilter.Location = new System.Drawing.Point(434, 14);
             this.cbSearchFilter.Name = "cbSearchFilter";

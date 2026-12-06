@@ -17,6 +17,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.services = services;
             this.authService = services.AuthService;
             this.navigator = navigator;
+
         }
 
         private async void lblSendCode_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
