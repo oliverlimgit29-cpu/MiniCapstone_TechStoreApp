@@ -61,11 +61,14 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.txtAddress = new System.Windows.Forms.TextBox();
             this.btnSaveAddress = new System.Windows.Forms.Button();
             this.pnlSecurity = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.lblSendCode = new System.Windows.Forms.LinkLabel();
             this.txtVerify = new System.Windows.Forms.TextBox();
             this.btnUpdatePassword = new System.Windows.Forms.Button();
             this.lblSecurityTitle = new System.Windows.Forms.Label();
             this.lblOldPassword = new System.Windows.Forms.Label();
             this.pnlOrders = new System.Windows.Forms.Panel();
+            this.cbSearchFilter = new System.Windows.Forms.ComboBox();
             this.btnReturn = new System.Windows.Forms.Button();
             this.lblOrderTitle = new System.Windows.Forms.Label();
             this.txtSearchOrder = new System.Windows.Forms.TextBox();
@@ -78,9 +81,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.colOrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colViewDetails = new System.Windows.Forms.DataGridViewButtonColumn();
             this.lblPageTitle = new System.Windows.Forms.Label();
-            this.lblSendCode = new System.Windows.Forms.LinkLabel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.cbSearchFilter = new System.Windows.Forms.ComboBox();
             this.pnlTop.SuspendLayout();
             this.pnlAccount.SuspendLayout();
             this.pnlAddress.SuspendLayout();
@@ -294,6 +294,35 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.pnlSecurity.Size = new System.Drawing.Size(360, 220);
             this.pnlSecurity.TabIndex = 2;
             // 
+            // label1
+            // 
+            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.Color.Gray;
+            this.label1.Location = new System.Drawing.Point(17, 43);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(178, 20);
+            this.label1.TabIndex = 5;
+            this.label1.Text = "Password and Verification";
+            // 
+            // lblSendCode
+            // 
+            this.lblSendCode.AutoSize = true;
+            this.lblSendCode.BackColor = System.Drawing.Color.Transparent;
+            this.lblSendCode.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblSendCode.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
+            this.lblSendCode.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.lblSendCode.Location = new System.Drawing.Point(239, 140);
+            this.lblSendCode.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSendCode.Name = "lblSendCode";
+            this.lblSendCode.Size = new System.Drawing.Size(93, 23);
+            this.lblSendCode.TabIndex = 8;
+            this.lblSendCode.TabStop = true;
+            this.lblSendCode.Text = "Send Code";
+            this.lblSendCode.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(119)))), ((int)(((byte)(70)))));
+            // 
             // txtVerify
             // 
             this.txtVerify.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -362,6 +391,21 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.pnlOrders.Padding = new System.Windows.Forms.Padding(20, 10, 20, 15);
             this.pnlOrders.Size = new System.Drawing.Size(1100, 455);
             this.pnlOrders.TabIndex = 3;
+            // 
+            // cbSearchFilter
+            // 
+            this.cbSearchFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cbSearchFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbSearchFilter.FormattingEnabled = true;
+            this.cbSearchFilter.Items.AddRange(new object[] {
+            "Order Number",
+            "Date",
+            "Items",
+            "Total"});
+            this.cbSearchFilter.Location = new System.Drawing.Point(434, 14);
+            this.cbSearchFilter.Name = "cbSearchFilter";
+            this.cbSearchFilter.Size = new System.Drawing.Size(135, 28);
+            this.cbSearchFilter.TabIndex = 5;
             // 
             // btnReturn
             // 
@@ -507,50 +551,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblPageTitle.Size = new System.Drawing.Size(177, 45);
             this.lblPageTitle.TabIndex = 0;
             this.lblPageTitle.Text = "My Profile";
-            // 
-            // lblSendCode
-            // 
-            this.lblSendCode.AutoSize = true;
-            this.lblSendCode.BackColor = System.Drawing.Color.Transparent;
-            this.lblSendCode.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSendCode.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
-            this.lblSendCode.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.lblSendCode.Location = new System.Drawing.Point(239, 140);
-            this.lblSendCode.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblSendCode.Name = "lblSendCode";
-            this.lblSendCode.Size = new System.Drawing.Size(93, 23);
-            this.lblSendCode.TabIndex = 8;
-            this.lblSendCode.TabStop = true;
-            this.lblSendCode.Text = "Send Code";
-            this.lblSendCode.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(119)))), ((int)(((byte)(70)))));
-            // 
-            // label1
-            // 
-            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.label1.AutoSize = true;
-            this.label1.ForeColor = System.Drawing.Color.Gray;
-            this.label1.Location = new System.Drawing.Point(17, 43);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(178, 20);
-            this.label1.TabIndex = 5;
-            this.label1.Text = "Password and Verification";
-            // 
-            // cbSearchFilter
-            // 
-            this.cbSearchFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cbSearchFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbSearchFilter.FormattingEnabled = true;
-            this.cbSearchFilter.Items.AddRange(new object[] {
-            "Order Number",
-            "Date",
-            "Item,",
-            "Total"});
-            this.cbSearchFilter.Location = new System.Drawing.Point(434, 14);
-            this.cbSearchFilter.Name = "cbSearchFilter";
-            this.cbSearchFilter.Size = new System.Drawing.Size(135, 28);
-            this.cbSearchFilter.TabIndex = 5;
             // 
             // UserProfile
             // 
