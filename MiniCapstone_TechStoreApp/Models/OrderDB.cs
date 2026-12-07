@@ -42,6 +42,17 @@ namespace MiniCapstone_TechStoreApp.Models
         public DateTime CreatedAt { get; set; }
 
         public DateTime UpdatedAt { get; set; }
+
+        [BsonElement("PreviousOrderStatus")]
+        [BsonIgnoreIfNull]
+        public string PreviousOrderStatus { get; set; }
+
+        [BsonElement("CancellationRequestedAt")]
+        [BsonIgnoreIfNull]
+        public DateTime? CancellationRequestedAt { get; set; }
+
+        [BsonElement("StockDeducted")]
+        public bool StockDeducted { get; set; }
     }
 
     public class OrderItemDB

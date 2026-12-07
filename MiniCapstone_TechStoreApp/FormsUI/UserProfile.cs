@@ -764,6 +764,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     Builders<OrderDB>.Filter.In(o => o.OrderStatus, new[] { "Pending", "Processing", "Shipped" }));
 
                 var update = Builders<OrderDB>.Update
+                    .Set(o => o.PreviousOrderStatus, currentStatus)
+                    .Set(o => o.CancellationRequestedAt, now)
                     .Set(o => o.OrderStatus, "Cancellation Requested")
                     .Set(o => o.UpdatedAt, now);
 

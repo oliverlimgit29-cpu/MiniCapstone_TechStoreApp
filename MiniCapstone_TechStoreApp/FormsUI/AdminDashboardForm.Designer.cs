@@ -42,8 +42,10 @@
             this.btnDashboard = new ReaLTaiizor.Controls.Button();
             this.frmRounder = new ReaLTaiizor.Controls.ParrotFormEllipse();
             this.pnlContent = new ReaLTaiizor.Controls.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pnlSidebar.SuspendLayout();
             this.pnlBottomSidebar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlSidebar
@@ -61,6 +63,7 @@
             this.pnlSidebar.Controls.Add(this.btnInventory);
             this.pnlSidebar.Controls.Add(this.btnOrder);
             this.pnlSidebar.Controls.Add(this.btnDashboard);
+            this.pnlSidebar.Controls.Add(this.pictureBox1);
             this.pnlSidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlSidebar.HideControls = false;
             this.pnlSidebar.InterpolationType = System.Drawing.Drawing2D.InterpolationMode.HighQualityBilinear;
@@ -142,7 +145,7 @@
             this.btnFeedback.Image = ((System.Drawing.Image)(resources.GetObject("btnFeedback.Image")));
             this.btnFeedback.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnFeedback.InactiveColor = System.Drawing.Color.Transparent;
-            this.btnFeedback.Location = new System.Drawing.Point(9, 388);
+            this.btnFeedback.Location = new System.Drawing.Point(9, 428);
             this.btnFeedback.Name = "btnFeedback";
             this.btnFeedback.PressedBorderColor = System.Drawing.Color.Blue;
             this.btnFeedback.PressedColor = System.Drawing.Color.Blue;
@@ -156,11 +159,11 @@
             // 
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.label1.Location = new System.Drawing.Point(45, 31);
+            this.label1.Location = new System.Drawing.Point(50, 64);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(65, 24);
+            this.label1.Size = new System.Drawing.Size(54, 20);
             this.label1.TabIndex = 7;
             this.label1.Text = "Admin";
             // 
@@ -175,7 +178,7 @@
             this.btnDiscount.Image = ((System.Drawing.Image)(resources.GetObject("btnDiscount.Image")));
             this.btnDiscount.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDiscount.InactiveColor = System.Drawing.Color.Transparent;
-            this.btnDiscount.Location = new System.Drawing.Point(9, 260);
+            this.btnDiscount.Location = new System.Drawing.Point(9, 300);
             this.btnDiscount.Name = "btnDiscount";
             this.btnDiscount.PressedBorderColor = System.Drawing.Color.Blue;
             this.btnDiscount.PressedColor = System.Drawing.Color.Blue;
@@ -196,7 +199,7 @@
             this.btnCustomer.Image = ((System.Drawing.Image)(resources.GetObject("btnCustomer.Image")));
             this.btnCustomer.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnCustomer.InactiveColor = System.Drawing.Color.Transparent;
-            this.btnCustomer.Location = new System.Drawing.Point(9, 324);
+            this.btnCustomer.Location = new System.Drawing.Point(9, 364);
             this.btnCustomer.Name = "btnCustomer";
             this.btnCustomer.PressedBorderColor = System.Drawing.Color.Blue;
             this.btnCustomer.PressedColor = System.Drawing.Color.Blue;
@@ -217,7 +220,7 @@
             this.btnInventory.Image = ((System.Drawing.Image)(resources.GetObject("btnInventory.Image")));
             this.btnInventory.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnInventory.InactiveColor = System.Drawing.Color.Transparent;
-            this.btnInventory.Location = new System.Drawing.Point(9, 132);
+            this.btnInventory.Location = new System.Drawing.Point(9, 172);
             this.btnInventory.Name = "btnInventory";
             this.btnInventory.PressedBorderColor = System.Drawing.Color.Blue;
             this.btnInventory.PressedColor = System.Drawing.Color.Blue;
@@ -239,7 +242,7 @@
             this.btnOrder.Image = ((System.Drawing.Image)(resources.GetObject("btnOrder.Image")));
             this.btnOrder.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnOrder.InactiveColor = System.Drawing.Color.Transparent;
-            this.btnOrder.Location = new System.Drawing.Point(9, 196);
+            this.btnOrder.Location = new System.Drawing.Point(9, 236);
             this.btnOrder.Name = "btnOrder";
             this.btnOrder.PressedBorderColor = System.Drawing.Color.Blue;
             this.btnOrder.PressedColor = System.Drawing.Color.Blue;
@@ -260,7 +263,7 @@
             this.btnDashboard.Image = ((System.Drawing.Image)(resources.GetObject("btnDashboard.Image")));
             this.btnDashboard.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDashboard.InactiveColor = System.Drawing.Color.Transparent;
-            this.btnDashboard.Location = new System.Drawing.Point(9, 68);
+            this.btnDashboard.Location = new System.Drawing.Point(9, 108);
             this.btnDashboard.Name = "btnDashboard";
             this.btnDashboard.Padding = new System.Windows.Forms.Padding(12);
             this.btnDashboard.PressedBorderColor = System.Drawing.Color.Blue;
@@ -290,6 +293,17 @@
             this.pnlContent.TabIndex = 1;
             this.pnlContent.Text = "panel1";
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox1.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.Logo_TechyShop2_;
+            this.pictureBox1.Location = new System.Drawing.Point(4, 0);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(146, 61);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 11;
+            this.pictureBox1.TabStop = false;
+            // 
             // AdminDashboardForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -310,6 +324,7 @@
             this.pnlSidebar.ResumeLayout(false);
             this.pnlSidebar.PerformLayout();
             this.pnlBottomSidebar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -329,5 +344,6 @@
         private ReaLTaiizor.Controls.Button btnFeedback;
         private ReaLTaiizor.Controls.Button btnLogOut;
         private System.Windows.Forms.Panel pnlBottomSidebar;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

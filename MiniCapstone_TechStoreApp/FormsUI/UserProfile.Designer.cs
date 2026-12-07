@@ -126,7 +126,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblAccountTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(85)))), ((int)(((byte)(130)))));
             this.lblAccountTitle.Location = new System.Drawing.Point(17, 15);
             this.lblAccountTitle.Name = "lblAccountTitle";
-            this.lblAccountTitle.Size = new System.Drawing.Size(209, 28);
+            this.lblAccountTitle.Size = new System.Drawing.Size(169, 21);
             this.lblAccountTitle.TabIndex = 0;
             this.lblAccountTitle.Text = "Account Information";
             // 
@@ -139,7 +139,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblUserNameTitle.ForeColor = System.Drawing.Color.Gray;
             this.lblUserNameTitle.Location = new System.Drawing.Point(20, 65);
             this.lblUserNameTitle.Name = "lblUserNameTitle";
-            this.lblUserNameTitle.Size = new System.Drawing.Size(75, 20);
+            this.lblUserNameTitle.Size = new System.Drawing.Size(60, 15);
             this.lblUserNameTitle.TabIndex = 1;
             this.lblUserNameTitle.Text = "Username";
             // 
@@ -152,7 +152,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblEmailTitle.ForeColor = System.Drawing.Color.Gray;
             this.lblEmailTitle.Location = new System.Drawing.Point(20, 130);
             this.lblEmailTitle.Name = "lblEmailTitle";
-            this.lblEmailTitle.Size = new System.Drawing.Size(46, 20);
+            this.lblEmailTitle.Size = new System.Drawing.Size(36, 15);
             this.lblEmailTitle.TabIndex = 3;
             this.lblEmailTitle.Text = "Email";
             // 
@@ -166,7 +166,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblUserName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
             this.lblUserName.Location = new System.Drawing.Point(20, 85);
             this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(101, 25);
+            this.lblUserName.Size = new System.Drawing.Size(80, 20);
             this.lblUserName.TabIndex = 2;
             this.lblUserName.Text = "Username";
             // 
@@ -180,7 +180,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
             this.lblEmail.Location = new System.Drawing.Point(20, 151);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(136, 23);
+            this.lblEmail.Size = new System.Drawing.Size(109, 19);
             this.lblEmail.TabIndex = 4;
             this.lblEmail.Text = "user@email.com";
             // 
@@ -228,7 +228,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblAddressTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(85)))), ((int)(((byte)(130)))));
             this.lblAddressTitle.Location = new System.Drawing.Point(17, 15);
             this.lblAddressTitle.Name = "lblAddressTitle";
-            this.lblAddressTitle.Size = new System.Drawing.Size(173, 28);
+            this.lblAddressTitle.Size = new System.Drawing.Size(139, 21);
             this.lblAddressTitle.TabIndex = 0;
             this.lblAddressTitle.Text = "Delivery Address";
             // 
@@ -241,7 +241,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblAddress.ForeColor = System.Drawing.Color.Gray;
             this.lblAddress.Location = new System.Drawing.Point(20, 53);
             this.lblAddress.Name = "lblAddress";
-            this.lblAddress.Size = new System.Drawing.Size(113, 20);
+            this.lblAddress.Size = new System.Drawing.Size(88, 15);
             this.lblAddress.TabIndex = 1;
             this.lblAddress.Text = "Default address";
             // 
@@ -330,7 +330,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.txtVerify.Location = new System.Drawing.Point(27, 110);
             this.txtVerify.MaxLength = 100;
             this.txtVerify.Name = "txtVerify";
-            this.txtVerify.Size = new System.Drawing.Size(305, 27);
+            this.txtVerify.Size = new System.Drawing.Size(305, 23);
             this.txtVerify.TabIndex = 5;
             // 
             // btnUpdatePassword
@@ -360,7 +360,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblSecurityTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(85)))), ((int)(((byte)(130)))));
             this.lblSecurityTitle.Location = new System.Drawing.Point(17, 15);
             this.lblSecurityTitle.Name = "lblSecurityTitle";
-            this.lblSecurityTitle.Size = new System.Drawing.Size(89, 28);
+            this.lblSecurityTitle.Size = new System.Drawing.Size(72, 21);
             this.lblSecurityTitle.TabIndex = 0;
             this.lblSecurityTitle.Text = "Security";
             // 
@@ -372,7 +372,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblOldPassword.AutoSize = true;
             this.lblOldPassword.Location = new System.Drawing.Point(27, 82);
             this.lblOldPassword.Name = "lblOldPassword";
-            this.lblOldPassword.Size = new System.Drawing.Size(85, 20);
+            this.lblOldPassword.Size = new System.Drawing.Size(67, 15);
             this.lblOldPassword.TabIndex = 1;
             this.lblOldPassword.Text = "Verify Code";
             // 
@@ -430,7 +430,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblOrderTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
             this.lblOrderTitle.Location = new System.Drawing.Point(20, 12);
             this.lblOrderTitle.Name = "lblOrderTitle";
-            this.lblOrderTitle.Size = new System.Drawing.Size(176, 35);
+            this.lblOrderTitle.Size = new System.Drawing.Size(142, 28);
             this.lblOrderTitle.TabIndex = 0;
             this.lblOrderTitle.Text = "Order History";
             // 
@@ -441,7 +441,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.txtSearchOrder.Location = new System.Drawing.Point(575, 15);
             this.txtSearchOrder.MaxLength = 100;
             this.txtSearchOrder.Name = "txtSearchOrder";
-            this.txtSearchOrder.Size = new System.Drawing.Size(305, 27);
+            this.txtSearchOrder.Size = new System.Drawing.Size(305, 23);
             this.txtSearchOrder.TabIndex = 1;
             // 
             // cbOrderStatus
@@ -455,11 +455,12 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             "Processing",
             "Shipped",
             "Delivered",
+            "Cancellation Request",
             "Cancelled",
             "Returned"});
             this.cbOrderStatus.Location = new System.Drawing.Point(890, 15);
             this.cbOrderStatus.Name = "cbOrderStatus";
-            this.cbOrderStatus.Size = new System.Drawing.Size(185, 28);
+            this.cbOrderStatus.Size = new System.Drawing.Size(185, 23);
             this.cbOrderStatus.TabIndex = 2;
             // 
             // dgvOrderHistory
@@ -548,13 +549,13 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
             this.lblPageTitle.Location = new System.Drawing.Point(22, 15);
             this.lblPageTitle.Name = "lblPageTitle";
-            this.lblPageTitle.Size = new System.Drawing.Size(177, 45);
+            this.lblPageTitle.Size = new System.Drawing.Size(141, 36);
             this.lblPageTitle.TabIndex = 0;
             this.lblPageTitle.Text = "My Profile";
             // 
             // UserProfile
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.ClientSize = new System.Drawing.Size(1100, 700);

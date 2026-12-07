@@ -56,6 +56,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async Task LoadCustomersAsync()
         {
+            loadingIndicator.Visible = true;
             try
             {
                 dgvCustomers.Rows.Clear();
@@ -115,6 +116,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
+            }
+            finally
+            {
+                loadingIndicator.Visible = false;
             }
         }
         private async void AdminCustomerContent_Load(object sender, EventArgs e)

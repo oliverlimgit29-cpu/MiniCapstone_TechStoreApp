@@ -14,7 +14,8 @@ namespace MiniCapstone_TechStoreApp.DatabaseMongoDB
 {
     public class MongoDBConnector
     {
-        private IMongoDatabase database;
+        private readonly MongoClient client;
+        private readonly IMongoDatabase database;
         public MongoDBConnector()
         {
             string connectionString = Environment.GetEnvironmentVariable("MINICAPSTONE_MONGODB_CONNECTIONSTRING");
@@ -24,9 +25,14 @@ namespace MiniCapstone_TechStoreApp.DatabaseMongoDB
                 throw new Exception("MongoDB connection string is missing.");
             }
 
-            MongoClient client = new MongoClient(connectionString);
+            client = new MongoClient(connectionString);
 
             database = client.GetDatabase("TechStoreDB");
+        }
+
+        public MongoClient Client
+        {
+            get { return client; }
         }
 
         public IMongoCollection<UserDB> Users

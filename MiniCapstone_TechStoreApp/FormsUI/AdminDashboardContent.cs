@@ -36,6 +36,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async Task LoadRecentOrdersAsync()
         {
+            loadingIndicatorOrder.Visible = true;
             try
             {
                 List<RecentOrderRow> recentOrders = await adminDashboardService.GetRecentOrdersAsync();
@@ -58,6 +59,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 MessageBox.Show(
                     "Unable to load recent orders: " + ex.Message
                 );
+            }
+            finally
+            {
+                loadingIndicatorOrder.Visible = false;
             }
         }
 
@@ -124,6 +129,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async Task LoadSalesOverviewAsync()
         {
+            loadingIndicatorSales.Visible = true;
             try
             {
                 List<MonthlySalesRow> sales =
@@ -158,6 +164,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
+            }
+            finally
+            {
+                loadingIndicatorSales.Visible = false;
             }
         }
 

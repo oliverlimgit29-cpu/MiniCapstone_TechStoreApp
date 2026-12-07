@@ -33,19 +33,20 @@
             this.dungeonLabel2 = new ReaLTaiizor.Controls.DungeonLabel();
             this.AirFormEmailVerify = new ReaLTaiizor.Forms.AirForm();
             this.pnlVerifyEmail = new ReaLTaiizor.Controls.Panel();
-            this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.linkLblResendCode = new ReaLTaiizor.Controls.DungeonLinkLabel();
+            this.dungeonLabel5 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.txtCode6 = new System.Windows.Forms.TextBox();
+            this.txtCode5 = new System.Windows.Forms.TextBox();
+            this.txtCode4 = new System.Windows.Forms.TextBox();
+            this.txtCode3 = new System.Windows.Forms.TextBox();
+            this.txtCode2 = new System.Windows.Forms.TextBox();
+            this.txtCode1 = new System.Windows.Forms.TextBox();
+            this.dungeonLabel3 = new ReaLTaiizor.Controls.DungeonLabel();
             this.linkLblRegister = new ReaLTaiizor.Controls.DungeonLinkLabel();
             this.lblWarningVerificationCode = new ReaLTaiizor.Controls.SkyLabel();
-            this.dungeonLabel3 = new ReaLTaiizor.Controls.DungeonLabel();
-            this.txtCode1 = new System.Windows.Forms.TextBox();
-            this.txtCode2 = new System.Windows.Forms.TextBox();
-            this.txtCode3 = new System.Windows.Forms.TextBox();
-            this.txtCode4 = new System.Windows.Forms.TextBox();
-            this.txtCode5 = new System.Windows.Forms.TextBox();
-            this.txtCode6 = new System.Windows.Forms.TextBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.dungeonLabel5 = new ReaLTaiizor.Controls.DungeonLabel();
-            this.linkLblResendCode = new ReaLTaiizor.Controls.DungeonLinkLabel();
+            this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.foreverClose1 = new ReaLTaiizor.Controls.ForeverClose();
             this.AirFormEmailVerify.SuspendLayout();
             this.pnlVerifyEmail.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -102,6 +103,7 @@
             // 
             this.AirFormEmailVerify.BackColor = System.Drawing.Color.Gainsboro;
             this.AirFormEmailVerify.BorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.AirFormEmailVerify.Controls.Add(this.foreverClose1);
             this.AirFormEmailVerify.Controls.Add(this.pnlVerifyEmail);
             this.AirFormEmailVerify.Controls.Add(this.pictureBox1);
             this.AirFormEmailVerify.Customization = "AAAA/1paWv9ycnL/";
@@ -151,10 +153,118 @@
             this.pnlVerifyEmail.TabIndex = 10;
             this.pnlVerifyEmail.Text = "panel1";
             // 
-            // parrotControlEllipse1
+            // linkLblResendCode
             // 
-            this.parrotControlEllipse1.CornerRadius = 15;
-            this.parrotControlEllipse1.EffectedControl = this.pnlVerifyEmail;
+            this.linkLblResendCode.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.linkLblResendCode.AutoSize = true;
+            this.linkLblResendCode.BackColor = System.Drawing.Color.Transparent;
+            this.linkLblResendCode.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.linkLblResendCode.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
+            this.linkLblResendCode.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.linkLblResendCode.Location = new System.Drawing.Point(202, 260);
+            this.linkLblResendCode.Name = "linkLblResendCode";
+            this.linkLblResendCode.Size = new System.Drawing.Size(74, 15);
+            this.linkLblResendCode.TabIndex = 39;
+            this.linkLblResendCode.TabStop = true;
+            this.linkLblResendCode.Text = "Resend code";
+            this.linkLblResendCode.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(119)))), ((int)(((byte)(70)))));
+            this.linkLblResendCode.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLblResendCode_LinkClicked);
+            // 
+            // dungeonLabel5
+            // 
+            this.dungeonLabel5.AutoSize = true;
+            this.dungeonLabel5.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
+            this.dungeonLabel5.Location = new System.Drawing.Point(66, 260);
+            this.dungeonLabel5.Name = "dungeonLabel5";
+            this.dungeonLabel5.Size = new System.Drawing.Size(140, 15);
+            this.dungeonLabel5.TabIndex = 38;
+            this.dungeonLabel5.Text = "Did not receive the code?";
+            // 
+            // txtCode6
+            // 
+            this.txtCode6.Location = new System.Drawing.Point(244, 205);
+            this.txtCode6.MaxLength = 1;
+            this.txtCode6.Name = "txtCode6";
+            this.txtCode6.Size = new System.Drawing.Size(29, 23);
+            this.txtCode6.TabIndex = 36;
+            this.txtCode6.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtCode6.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
+            this.txtCode6.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
+            this.txtCode6.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
+            // 
+            // txtCode5
+            // 
+            this.txtCode5.Location = new System.Drawing.Point(209, 205);
+            this.txtCode5.MaxLength = 1;
+            this.txtCode5.Name = "txtCode5";
+            this.txtCode5.Size = new System.Drawing.Size(29, 23);
+            this.txtCode5.TabIndex = 35;
+            this.txtCode5.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtCode5.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
+            this.txtCode5.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
+            this.txtCode5.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
+            // 
+            // txtCode4
+            // 
+            this.txtCode4.Location = new System.Drawing.Point(174, 205);
+            this.txtCode4.MaxLength = 1;
+            this.txtCode4.Name = "txtCode4";
+            this.txtCode4.Size = new System.Drawing.Size(29, 23);
+            this.txtCode4.TabIndex = 34;
+            this.txtCode4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtCode4.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
+            this.txtCode4.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
+            this.txtCode4.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
+            // 
+            // txtCode3
+            // 
+            this.txtCode3.Location = new System.Drawing.Point(139, 205);
+            this.txtCode3.MaxLength = 1;
+            this.txtCode3.Name = "txtCode3";
+            this.txtCode3.Size = new System.Drawing.Size(29, 23);
+            this.txtCode3.TabIndex = 33;
+            this.txtCode3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtCode3.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
+            this.txtCode3.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
+            this.txtCode3.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
+            // 
+            // txtCode2
+            // 
+            this.txtCode2.Location = new System.Drawing.Point(104, 205);
+            this.txtCode2.MaxLength = 1;
+            this.txtCode2.Name = "txtCode2";
+            this.txtCode2.Size = new System.Drawing.Size(29, 23);
+            this.txtCode2.TabIndex = 32;
+            this.txtCode2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtCode2.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
+            this.txtCode2.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
+            this.txtCode2.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
+            // 
+            // txtCode1
+            // 
+            this.txtCode1.Location = new System.Drawing.Point(69, 205);
+            this.txtCode1.MaxLength = 1;
+            this.txtCode1.Name = "txtCode1";
+            this.txtCode1.Size = new System.Drawing.Size(29, 23);
+            this.txtCode1.TabIndex = 31;
+            this.txtCode1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtCode1.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
+            this.txtCode1.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
+            this.txtCode1.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
+            // 
+            // dungeonLabel3
+            // 
+            this.dungeonLabel3.AutoSize = true;
+            this.dungeonLabel3.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel3.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
+            this.dungeonLabel3.Location = new System.Drawing.Point(79, 22);
+            this.dungeonLabel3.Name = "dungeonLabel3";
+            this.dungeonLabel3.Size = new System.Drawing.Size(185, 30);
+            this.dungeonLabel3.TabIndex = 25;
+            this.dungeonLabel3.Text = "Email Verification";
             // 
             // linkLblRegister
             // 
@@ -186,90 +296,6 @@
             this.lblWarningVerificationCode.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lblWarningVerificationCode.Visible = false;
             // 
-            // dungeonLabel3
-            // 
-            this.dungeonLabel3.AutoSize = true;
-            this.dungeonLabel3.BackColor = System.Drawing.Color.Transparent;
-            this.dungeonLabel3.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dungeonLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
-            this.dungeonLabel3.Location = new System.Drawing.Point(79, 22);
-            this.dungeonLabel3.Name = "dungeonLabel3";
-            this.dungeonLabel3.Size = new System.Drawing.Size(185, 30);
-            this.dungeonLabel3.TabIndex = 25;
-            this.dungeonLabel3.Text = "Email Verification";
-            // 
-            // txtCode1
-            // 
-            this.txtCode1.Location = new System.Drawing.Point(69, 205);
-            this.txtCode1.MaxLength = 1;
-            this.txtCode1.Name = "txtCode1";
-            this.txtCode1.Size = new System.Drawing.Size(29, 23);
-            this.txtCode1.TabIndex = 31;
-            this.txtCode1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.txtCode1.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
-            this.txtCode1.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
-            this.txtCode1.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
-            // 
-            // txtCode2
-            // 
-            this.txtCode2.Location = new System.Drawing.Point(104, 205);
-            this.txtCode2.MaxLength = 1;
-            this.txtCode2.Name = "txtCode2";
-            this.txtCode2.Size = new System.Drawing.Size(29, 23);
-            this.txtCode2.TabIndex = 32;
-            this.txtCode2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.txtCode2.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
-            this.txtCode2.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
-            this.txtCode2.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
-            // 
-            // txtCode3
-            // 
-            this.txtCode3.Location = new System.Drawing.Point(139, 205);
-            this.txtCode3.MaxLength = 1;
-            this.txtCode3.Name = "txtCode3";
-            this.txtCode3.Size = new System.Drawing.Size(29, 23);
-            this.txtCode3.TabIndex = 33;
-            this.txtCode3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.txtCode3.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
-            this.txtCode3.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
-            this.txtCode3.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
-            // 
-            // txtCode4
-            // 
-            this.txtCode4.Location = new System.Drawing.Point(174, 205);
-            this.txtCode4.MaxLength = 1;
-            this.txtCode4.Name = "txtCode4";
-            this.txtCode4.Size = new System.Drawing.Size(29, 23);
-            this.txtCode4.TabIndex = 34;
-            this.txtCode4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.txtCode4.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
-            this.txtCode4.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
-            this.txtCode4.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
-            // 
-            // txtCode5
-            // 
-            this.txtCode5.Location = new System.Drawing.Point(209, 205);
-            this.txtCode5.MaxLength = 1;
-            this.txtCode5.Name = "txtCode5";
-            this.txtCode5.Size = new System.Drawing.Size(29, 23);
-            this.txtCode5.TabIndex = 35;
-            this.txtCode5.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.txtCode5.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
-            this.txtCode5.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
-            this.txtCode5.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
-            // 
-            // txtCode6
-            // 
-            this.txtCode6.Location = new System.Drawing.Point(244, 205);
-            this.txtCode6.MaxLength = 1;
-            this.txtCode6.Name = "txtCode6";
-            this.txtCode6.Size = new System.Drawing.Size(29, 23);
-            this.txtCode6.TabIndex = 36;
-            this.txtCode6.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.txtCode6.TextChanged += new System.EventHandler(this.VerificationCode_TextChanged);
-            this.txtCode6.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
-            this.txtCode6.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
-            // 
             // pictureBox1
             // 
             this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -280,34 +306,29 @@
             this.pictureBox1.TabIndex = 11;
             this.pictureBox1.TabStop = false;
             // 
-            // dungeonLabel5
+            // parrotControlEllipse1
             // 
-            this.dungeonLabel5.AutoSize = true;
-            this.dungeonLabel5.BackColor = System.Drawing.Color.Transparent;
-            this.dungeonLabel5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dungeonLabel5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
-            this.dungeonLabel5.Location = new System.Drawing.Point(66, 260);
-            this.dungeonLabel5.Name = "dungeonLabel5";
-            this.dungeonLabel5.Size = new System.Drawing.Size(140, 15);
-            this.dungeonLabel5.TabIndex = 38;
-            this.dungeonLabel5.Text = "Did not receive the code?";
+            this.parrotControlEllipse1.CornerRadius = 15;
+            this.parrotControlEllipse1.EffectedControl = this.pnlVerifyEmail;
             // 
-            // linkLblResendCode
+            // foreverClose1
             // 
-            this.linkLblResendCode.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.linkLblResendCode.AutoSize = true;
-            this.linkLblResendCode.BackColor = System.Drawing.Color.Transparent;
-            this.linkLblResendCode.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.linkLblResendCode.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
-            this.linkLblResendCode.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.linkLblResendCode.Location = new System.Drawing.Point(202, 260);
-            this.linkLblResendCode.Name = "linkLblResendCode";
-            this.linkLblResendCode.Size = new System.Drawing.Size(74, 15);
-            this.linkLblResendCode.TabIndex = 39;
-            this.linkLblResendCode.TabStop = true;
-            this.linkLblResendCode.Text = "Resend code";
-            this.linkLblResendCode.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(119)))), ((int)(((byte)(70)))));
-            this.linkLblResendCode.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLblResendCode_LinkClicked);
+            this.foreverClose1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.foreverClose1.BackColor = System.Drawing.Color.White;
+            this.foreverClose1.BaseColor = System.Drawing.Color.Red;
+            this.foreverClose1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.foreverClose1.DefaultLocation = true;
+            this.foreverClose1.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.foreverClose1.Font = new System.Drawing.Font("Marlett", 10F);
+            this.foreverClose1.Location = new System.Drawing.Point(782, 0);
+            this.foreverClose1.Name = "foreverClose1";
+            this.foreverClose1.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.foreverClose1.Size = new System.Drawing.Size(18, 18);
+            this.foreverClose1.TabIndex = 13;
+            this.foreverClose1.Text = "foreverClose1";
+            this.foreverClose1.TextColor = System.Drawing.Color.White;
             // 
             // VerifyEmailForm
             // 
@@ -356,5 +377,6 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private ReaLTaiizor.Controls.DungeonLinkLabel linkLblResendCode;
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel5;
+        private ReaLTaiizor.Controls.ForeverClose foreverClose1;
     }
 }

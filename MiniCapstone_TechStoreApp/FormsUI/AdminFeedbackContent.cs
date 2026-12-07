@@ -32,10 +32,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async Task LoadFeedbacksAsync()
         {
+            isLoadingFeedbacks = true;
+            loadingIndicator.Visible = true;
             try
             {
-                isLoadingFeedbacks = true;
-
                 List<AdminFeedbackRow> feedbackList = await adminFeedbackService.GetFeedbackListAsync();
                 dgvFeedback.Rows.Clear();
 
@@ -69,6 +69,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             finally
             {
                 isLoadingFeedbacks = false;
+                loadingIndicator.Visible = false;
             }
         }
 
@@ -318,7 +319,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             lblVisibleFeedback.Text = summary.Visible.ToString();
             lblHiddenFeedback.Text = summary.Hidden.ToString();
-
         }
     }
 }
