@@ -5,6 +5,7 @@ using MiniCapstone_TechStoreApp.Models;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,14 +15,17 @@ namespace MiniCapstone_TechStoreApp
 {
     public partial class UserCart : Form
     {
-        private const decimal ShippingCostFee = 30.00m; // ---> ADDED: Flat shipping cost
+        private const decimal ShippingCostFee = 300.00m; // ---> ADDED: Flat shipping cost
+        private const string SearchPlaceholder = "Search";
 
         private readonly MongoDBConnector _db = new MongoDBConnector();
+        private readonly CheckBox _chkSelectAll = new CheckBox();
         private CartDB _currentCart;
         private Dictionary<string, ProductDB> _productsById = new Dictionary<string, ProductDB>();
         private List<DiscountDB> _activeDiscounts = new List<DiscountDB>(); // ---> ADDED: Cached active discounts
         private bool _isUpdatingGrid; // ---> ADDED: Prevents re-entrant cell/check events during refresh
         private bool _isFormattingCardNumber; // ---> ADDED: Prevents re-entrant formatting during TextChanged
+        private bool _isSyncingSelectAll;
 
         // ==========================================
         // FORM INITIALIZATION & SETUP
@@ -32,14 +36,52 @@ namespace MiniCapstone_TechStoreApp
             InitializeComponent();
             ConfigureCartGrid();
             InitializePaymentControls();
+            ConfigureSearchPlaceholder(txtSearchCart);
             WireUpCartEvents(); // ---> ADDED
             this.Shown += UserCart_Shown;
+        }
+
+        private void ConfigureSearchPlaceholder(TextBox textBox)
+        {
+            if (textBox == null)
+            {
+                return;
+            }
+
+            textBox.ForeColor = Color.Gray;
+            textBox.Text = SearchPlaceholder;
+
+            textBox.Enter += (s, e) =>
+            {
+                if (string.Equals(textBox.Text, SearchPlaceholder, StringComparison.Ordinal))
+                {
+                    textBox.Text = string.Empty;
+                    textBox.ForeColor = Color.Black;
+                }
+            };
+
+            textBox.Leave += (s, e) =>
+            {
+                if (string.IsNullOrWhiteSpace(textBox.Text))
+                {
+                    textBox.Text = SearchPlaceholder;
+                    textBox.ForeColor = Color.Gray;
+                }
+            };
+        }
+
+        private static string GetEffectiveSearchText(TextBox textBox)
+        {
+            string raw = textBox?.Text?.Trim() ?? string.Empty;
+            return string.Equals(raw, SearchPlaceholder, StringComparison.OrdinalIgnoreCase)
+                ? string.Empty
+                : raw;
         }
 
         private void ConfigureCartGrid()
         {
             dgvUserCart.AllowUserToAddRows = false;
-            dgvUserCart.RowHeadersVisible = false; // ---> ADDED: Hides blank left row-header strip
+            dgvUserCart.RowHeadersVisible = false;
             dgvUserCart.RowTemplate.Height = 64;
 
             if (dgvUserCart.Columns["Image"] is DataGridViewImageColumn imgCol)
@@ -50,6 +92,133 @@ namespace MiniCapstone_TechStoreApp
             if (dgvUserCart.Columns["ItemID"] != null)
             {
                 dgvUserCart.Columns["ItemID"].Visible = false;
+            }
+
+            ApplyUnselectedStyleToActionColumn("CheckItem");
+            ApplyUnselectedStyleToActionColumn("MinusButton");
+            ApplyUnselectedStyleToActionColumn("AddButton");
+
+            InitializeSelectAllHeaderCheckBox();
+        }
+
+        private void ApplyUnselectedStyleToActionColumn(string columnName)
+        {
+            if (dgvUserCart?.Columns.Contains(columnName) == true)
+            {
+                DataGridViewColumn col = dgvUserCart.Columns[columnName];
+                col.DefaultCellStyle.SelectionBackColor = Color.White;
+                col.DefaultCellStyle.SelectionForeColor = Color.Black;
+            }
+        }
+
+        private void InitializeSelectAllHeaderCheckBox()
+        {
+            if (dgvUserCart == null || _chkSelectAll.Parent == dgvUserCart)
+            {
+                return;
+            }
+
+            _chkSelectAll.Size = new Size(15, 15);
+            _chkSelectAll.BackColor = Color.Transparent;
+            _chkSelectAll.Cursor = Cursors.Hand;
+            _chkSelectAll.CheckedChanged += chkSelectAll_CheckedChanged;
+
+            dgvUserCart.Controls.Add(_chkSelectAll);
+            dgvUserCart.ColumnWidthChanged += (s, e) => PositionSelectAllHeaderCheckBox();
+            dgvUserCart.Scroll += (s, e) => PositionSelectAllHeaderCheckBox();
+            dgvUserCart.SizeChanged += (s, e) => PositionSelectAllHeaderCheckBox();
+            dgvUserCart.DataBindingComplete += (s, e) => PositionSelectAllHeaderCheckBox();
+
+            PositionSelectAllHeaderCheckBox();
+        }
+
+        private void PositionSelectAllHeaderCheckBox()
+        {
+            if (dgvUserCart == null)
+            {
+                return;
+            }
+
+            if (!dgvUserCart.Columns.Contains("CheckItem"))
+            {
+                _chkSelectAll.Visible = false;
+                return;
+            }
+
+            int colIndex = dgvUserCart.Columns["CheckItem"].Index;
+            Rectangle headerRect = dgvUserCart.GetCellDisplayRectangle(colIndex, -1, true);
+
+            if (headerRect.Width <= 0 || headerRect.Height <= 0)
+            {
+                _chkSelectAll.Visible = false;
+                return;
+            }
+
+            _chkSelectAll.Visible = true;
+            _chkSelectAll.Location = new Point(
+                headerRect.X + (headerRect.Width - _chkSelectAll.Width) / 2,
+                headerRect.Y + (headerRect.Height - _chkSelectAll.Height) / 2);
+        }
+
+        private void chkSelectAll_CheckedChanged(object sender, EventArgs e)
+        {
+            if (_isSyncingSelectAll || _isUpdatingGrid || dgvUserCart == null || !dgvUserCart.Columns.Contains("CheckItem"))
+            {
+                return;
+            }
+
+            _isUpdatingGrid = true;
+            try
+            {
+                bool targetState = _chkSelectAll.Checked;
+                foreach (DataGridViewRow row in dgvUserCart.Rows)
+                {
+                    if (row.IsNewRow || !row.Visible)
+                    {
+                        continue;
+                    }
+
+                    if (row.Cells["CheckItem"] is DataGridViewCheckBoxCell)
+                    {
+                        row.Cells["CheckItem"].Value = targetState;
+                    }
+                }
+            }
+            finally
+            {
+                _isUpdatingGrid = false;
+            }
+
+            RecalculatePaymentDetails();
+        }
+
+        private void SyncSelectAllHeaderCheckBoxState()
+        {
+            if (_isSyncingSelectAll || dgvUserCart == null || !dgvUserCart.Columns.Contains("CheckItem"))
+            {
+                return;
+            }
+
+            List<DataGridViewRow> visibleRows = dgvUserCart.Rows
+                .Cast<DataGridViewRow>()
+                .Where(r => !r.IsNewRow && r.Visible)
+                .ToList();
+
+            _isSyncingSelectAll = true;
+            try
+            {
+                if (visibleRows.Count == 0)
+                {
+                    _chkSelectAll.Checked = false;
+                    return;
+                }
+
+                _chkSelectAll.Checked = visibleRows.All(r =>
+                    r.Cells["CheckItem"]?.Value is bool b && b);
+            }
+            finally
+            {
+                _isSyncingSelectAll = false;
             }
         }
 
@@ -91,8 +260,13 @@ namespace MiniCapstone_TechStoreApp
 
         private void WireUpCartEvents() // ---> ADDED
         {
+            dgvUserCart.CellContentClick -= dgvUserCart_CellContentClick;
             dgvUserCart.CellContentClick += dgvUserCart_CellContentClick;
+            dgvUserCart.CellMouseClick -= dgvUserCart_CellMouseClick;
+            dgvUserCart.CellMouseClick += dgvUserCart_CellMouseClick;
+            dgvUserCart.CurrentCellDirtyStateChanged -= dgvUserCart_CurrentCellDirtyStateChanged;
             dgvUserCart.CurrentCellDirtyStateChanged += dgvUserCart_CurrentCellDirtyStateChanged;
+            dgvUserCart.CellValueChanged -= dgvUserCart_CellValueChanged;
             dgvUserCart.CellValueChanged += dgvUserCart_CellValueChanged;
             cbPaymentMethod.SelectedIndexChanged += cbPaymentMethod_SelectedIndexChanged;
             btnRemove.Click += btnRemoveSelected_Click; // ---> Rename if your Remove Selected button has another name
@@ -120,6 +294,7 @@ namespace MiniCapstone_TechStoreApp
 
         private async void UserCart_Shown(object sender, EventArgs e)
         {
+            PositionSelectAllHeaderCheckBox();
             await LoadCartAsync();
         }
 
@@ -131,6 +306,7 @@ namespace MiniCapstone_TechStoreApp
                 if (string.IsNullOrWhiteSpace(buyerId))
                 {
                     dgvUserCart.Rows.Clear();
+                    SyncSelectAllHeaderCheckBoxState();
                     RecalculatePaymentDetails();
                     return;
                 }
@@ -231,14 +407,14 @@ namespace MiniCapstone_TechStoreApp
 
                     int rowIndex = dgvUserCart.Rows.Add(
                         false,                   // Check Item
-                        thumbnail,              // Image
-                        item.ProductName,       // Item Name
-                        $"₱{item.UnitPrice:N2}", // Item Price
-                        "-",                    // MinusButton
-                        item.Quantity,          // ItemQuantity (QTY)
-                        "+",                    // AddButton
-                        $"₱{itemSubtotal:N2}",  // Subtotal
-                        item.ProductId          // ItemID (hidden)
+                        thumbnail,               // Image
+                        item.ProductName,        // Item Name
+                        $"₱{item.UnitPrice:N2}",  // Item Price
+                        "-",                     // MinusButton
+                        item.Quantity,           // ItemQuantity (QTY)
+                        "+",                     // AddButton
+                        $"₱{itemSubtotal:N2}",   // Subtotal
+                        item.ProductId           // ItemID (hidden)
                     );
 
                     dgvUserCart.Rows[rowIndex].Tag = item;
@@ -248,11 +424,14 @@ namespace MiniCapstone_TechStoreApp
             {
                 _isUpdatingGrid = false; // ---> ADDED
             }
+
+            SyncSelectAllHeaderCheckBoxState();
+            PositionSelectAllHeaderCheckBox();
         }
 
         private void txtSearchCart_TextChanged(object sender, EventArgs e)
         {
-            FilterCartGrid(txtSearchCart.Text);
+            FilterCartGrid(GetEffectiveSearchText(txtSearchCart));
         }
 
         private void FilterCartGrid(string keyword)
@@ -293,6 +472,9 @@ namespace MiniCapstone_TechStoreApp
             {
                 dgvUserCart.ResumeLayout();
             }
+
+            SyncSelectAllHeaderCheckBoxState();
+            PositionSelectAllHeaderCheckBox();
         }
 
         private object GetItemNameCellValue(DataGridViewRow row)
@@ -321,6 +503,91 @@ namespace MiniCapstone_TechStoreApp
         // ==========================================
         // 1. PLUS / MINUS QUANTITY & CHECKBOX UPDATES
         // ==========================================
+
+        private async void dgvUserCart_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (_isUpdatingGrid || e.RowIndex < 0 || e.ColumnIndex < 0 || dgvUserCart == null)
+            {
+                return;
+            }
+
+            string colName = dgvUserCart.Columns[e.ColumnIndex].Name;
+            DataGridViewRow row = dgvUserCart.Rows[e.RowIndex];
+            if (row.IsNewRow)
+            {
+                return;
+            }
+
+            if (colName == "CheckItem" && row.Cells["CheckItem"] is DataGridViewCheckBoxCell)
+            {
+                Rectangle cellRect = dgvUserCart.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, false);
+                Rectangle boxRect = new Rectangle(
+                    cellRect.X + (cellRect.Width - 18) / 2,
+                    cellRect.Y + (cellRect.Height - 18) / 2,
+                    18,
+                    18);
+
+                if (boxRect.Contains(e.Location))
+                {
+                    return;
+                }
+
+                bool current = row.Cells["CheckItem"]?.Value is bool b && b;
+                _isUpdatingGrid = true;
+                try
+                {
+                    row.Cells["CheckItem"].Value = !current;
+                    dgvUserCart.EndEdit();
+                }
+                finally
+                {
+                    _isUpdatingGrid = false;
+                }
+
+                SyncSelectAllHeaderCheckBoxState();
+                RecalculatePaymentDetails();
+                return;
+            }
+
+            CartItemDB item = row.Tag as CartItemDB;
+            if (item == null)
+            {
+                return;
+            }
+
+            if (colName == "AddButton")
+            {
+                int maxStock = GetMaxStockForProduct(item.ProductId);
+                if (item.Quantity >= maxStock)
+                {
+                    MessageBox.Show(
+                        $"Maximum available stock for {item.ProductName} is {maxStock}.",
+                        "Stock Limit",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    return;
+                }
+
+                item.Quantity += 1;
+                UpdateRowQuantityAndSubtotal(row, item);
+                await SaveCartToDatabaseAsync();
+                RecalculatePaymentDetails();
+                dgvUserCart.ClearSelection();
+            }
+            else if (colName == "MinusButton")
+            {
+                if (item.Quantity <= 1)
+                {
+                    return;
+                }
+
+                item.Quantity -= 1;
+                UpdateRowQuantityAndSubtotal(row, item);
+                await SaveCartToDatabaseAsync();
+                RecalculatePaymentDetails();
+                dgvUserCart.ClearSelection();
+            }
+        }
 
         private async void dgvUserCart_CellContentClick(object sender, DataGridViewCellEventArgs e) // ---> ADDED
         {
@@ -388,6 +655,7 @@ namespace MiniCapstone_TechStoreApp
 
             if (dgvUserCart.Columns[e.ColumnIndex].Name == "CheckItem")
             {
+                SyncSelectAllHeaderCheckBoxState();
                 RecalculatePaymentDetails();
             }
         }
@@ -957,6 +1225,7 @@ namespace MiniCapstone_TechStoreApp
                 }
 
                 await SaveCartToDatabaseAsync();
+                SyncSelectAllHeaderCheckBoxState();
                 RecalculatePaymentDetails();
             }
             catch (Exception ex)
