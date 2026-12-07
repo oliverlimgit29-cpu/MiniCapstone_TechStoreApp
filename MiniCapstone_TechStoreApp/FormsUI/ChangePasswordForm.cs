@@ -2,6 +2,8 @@
 // ADDED: Namespace for ServiceHelper and FormNavigator.
 using MiniCapstone_TechStoreApp.Helper;
 using MiniCapstone_TechStoreApp.Services;
+using MiniCapstone_TechStoreApp.DatabaseMongoDB;
+using MiniCapstone_TechStoreApp.Models;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;

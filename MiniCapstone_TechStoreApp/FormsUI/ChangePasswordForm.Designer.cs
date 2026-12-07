@@ -29,6 +29,11 @@
         private void InitializeComponent()
         {
             this.pnlLogin = new ReaLTaiizor.Controls.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.lblWarningConfirmPassword = new ReaLTaiizor.Controls.SkyLabel();
+            this.lblWarningPassword = new ReaLTaiizor.Controls.SkyLabel();
+            this.picBoxNewPassword = new System.Windows.Forms.PictureBox();
+            this.picBoxConfirmPassword = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.linkLblBackToLogin = new ReaLTaiizor.Controls.DungeonLinkLabel();
             this.lblNewPassword = new ReaLTaiizor.Controls.DungeonLabel();
@@ -39,18 +44,13 @@
             this.dungeonLabel6 = new ReaLTaiizor.Controls.DungeonLabel();
             this.dungeonLabel1 = new ReaLTaiizor.Controls.DungeonLabel();
             this.airForm1 = new ReaLTaiizor.Forms.AirForm();
-            this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
-            this.picBoxConfirmPassword = new System.Windows.Forms.PictureBox();
-            this.picBoxNewPassword = new System.Windows.Forms.PictureBox();
-            this.lblWarningPassword = new ReaLTaiizor.Controls.SkyLabel();
-            this.lblWarningConfirmPassword = new ReaLTaiizor.Controls.SkyLabel();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.label1 = new System.Windows.Forms.Label();
+            this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
             this.pnlLogin.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picBoxNewPassword)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBoxConfirmPassword)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.airForm1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picBoxConfirmPassword)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picBoxNewPassword)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
             // 
@@ -80,6 +80,63 @@
             this.pnlLogin.TabIndex = 10;
             this.pnlLogin.Text = "panel1";
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(106, 103);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(185, 30);
+            this.label1.TabIndex = 25;
+            this.label1.Text = "Change Password";
+            // 
+            // lblWarningConfirmPassword
+            // 
+            this.lblWarningConfirmPassword.AutoSize = true;
+            this.lblWarningConfirmPassword.Font = new System.Drawing.Font("Verdana", 6.75F, System.Drawing.FontStyle.Bold);
+            this.lblWarningConfirmPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblWarningConfirmPassword.Location = new System.Drawing.Point(43, 283);
+            this.lblWarningConfirmPassword.Name = "lblWarningConfirmPassword";
+            this.lblWarningConfirmPassword.Size = new System.Drawing.Size(236, 12);
+            this.lblWarningConfirmPassword.TabIndex = 19;
+            this.lblWarningConfirmPassword.Text = "Password and Confirm Password do not match";
+            this.lblWarningConfirmPassword.Visible = false;
+            // 
+            // lblWarningPassword
+            // 
+            this.lblWarningPassword.Font = new System.Drawing.Font("Verdana", 6.75F, System.Drawing.FontStyle.Bold);
+            this.lblWarningPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblWarningPassword.Location = new System.Drawing.Point(43, 199);
+            this.lblWarningPassword.Name = "lblWarningPassword";
+            this.lblWarningPassword.Size = new System.Drawing.Size(309, 31);
+            this.lblWarningPassword.TabIndex = 18;
+            this.lblWarningPassword.Text = "Password must be betwen 8-20 characters only";
+            this.lblWarningPassword.Visible = false;
+            // 
+            // picBoxNewPassword
+            // 
+            this.picBoxNewPassword.BackColor = System.Drawing.Color.White;
+            this.picBoxNewPassword.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.eyeHideIcon;
+            this.picBoxNewPassword.Location = new System.Drawing.Point(327, 173);
+            this.picBoxNewPassword.Name = "picBoxNewPassword";
+            this.picBoxNewPassword.Size = new System.Drawing.Size(22, 18);
+            this.picBoxNewPassword.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picBoxNewPassword.TabIndex = 25;
+            this.picBoxNewPassword.TabStop = false;
+            this.picBoxNewPassword.Click += new System.EventHandler(this.picBoxNewPassword_Click);
+            // 
+            // picBoxConfirmPassword
+            // 
+            this.picBoxConfirmPassword.BackColor = System.Drawing.Color.White;
+            this.picBoxConfirmPassword.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.eyeHideIcon;
+            this.picBoxConfirmPassword.Location = new System.Drawing.Point(327, 258);
+            this.picBoxConfirmPassword.Name = "picBoxConfirmPassword";
+            this.picBoxConfirmPassword.Size = new System.Drawing.Size(22, 18);
+            this.picBoxConfirmPassword.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picBoxConfirmPassword.TabIndex = 24;
+            this.picBoxConfirmPassword.TabStop = false;
+            this.picBoxConfirmPassword.Click += new System.EventHandler(this.picBoxConfirmPassword_Click);
+            // 
             // pictureBox1
             // 
             this.pictureBox1.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.Logo_TechyShop2_;
@@ -98,9 +155,9 @@
             this.linkLblBackToLogin.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.linkLblBackToLogin.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
             this.linkLblBackToLogin.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.linkLblBackToLogin.Location = new System.Drawing.Point(149, 373);
+            this.linkLblBackToLogin.Location = new System.Drawing.Point(172, 371);
             this.linkLblBackToLogin.Name = "linkLblBackToLogin";
-            this.linkLblBackToLogin.Size = new System.Drawing.Size(99, 20);
+            this.linkLblBackToLogin.Size = new System.Drawing.Size(52, 20);
             this.linkLblBackToLogin.TabIndex = 8;
             this.linkLblBackToLogin.TabStop = true;
             this.linkLblBackToLogin.Text = "Return";
@@ -241,58 +298,6 @@
             this.airForm1.TransparencyKey = System.Drawing.Color.Fuchsia;
             this.airForm1.Transparent = false;
             // 
-            // parrotControlEllipse1
-            // 
-            this.parrotControlEllipse1.CornerRadius = 15;
-            this.parrotControlEllipse1.EffectedControl = this.pnlLogin;
-            // 
-            // picBoxConfirmPassword
-            // 
-            this.picBoxConfirmPassword.BackColor = System.Drawing.Color.White;
-            this.picBoxConfirmPassword.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.eyeHideIcon;
-            this.picBoxConfirmPassword.Location = new System.Drawing.Point(327, 258);
-            this.picBoxConfirmPassword.Name = "picBoxConfirmPassword";
-            this.picBoxConfirmPassword.Size = new System.Drawing.Size(22, 18);
-            this.picBoxConfirmPassword.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picBoxConfirmPassword.TabIndex = 24;
-            this.picBoxConfirmPassword.TabStop = false;
-            this.picBoxConfirmPassword.Click += new System.EventHandler(this.picBoxConfirmPassword_Click);
-            // 
-            // picBoxNewPassword
-            // 
-            this.picBoxNewPassword.BackColor = System.Drawing.Color.White;
-            this.picBoxNewPassword.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.eyeHideIcon;
-            this.picBoxNewPassword.Location = new System.Drawing.Point(327, 173);
-            this.picBoxNewPassword.Name = "picBoxNewPassword";
-            this.picBoxNewPassword.Size = new System.Drawing.Size(22, 18);
-            this.picBoxNewPassword.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picBoxNewPassword.TabIndex = 25;
-            this.picBoxNewPassword.TabStop = false;
-            this.picBoxNewPassword.Click += new System.EventHandler(this.picBoxNewPassword_Click);
-            // 
-            // lblWarningPassword
-            // 
-            this.lblWarningPassword.Font = new System.Drawing.Font("Verdana", 6.75F, System.Drawing.FontStyle.Bold);
-            this.lblWarningPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblWarningPassword.Location = new System.Drawing.Point(43, 199);
-            this.lblWarningPassword.Name = "lblWarningPassword";
-            this.lblWarningPassword.Size = new System.Drawing.Size(309, 31);
-            this.lblWarningPassword.TabIndex = 18;
-            this.lblWarningPassword.Text = "Password must be betwen 8-20 characters only";
-            this.lblWarningPassword.Visible = false;
-            // 
-            // lblWarningConfirmPassword
-            // 
-            this.lblWarningConfirmPassword.AutoSize = true;
-            this.lblWarningConfirmPassword.Font = new System.Drawing.Font("Verdana", 6.75F, System.Drawing.FontStyle.Bold);
-            this.lblWarningConfirmPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblWarningConfirmPassword.Location = new System.Drawing.Point(43, 283);
-            this.lblWarningConfirmPassword.Name = "lblWarningConfirmPassword";
-            this.lblWarningConfirmPassword.Size = new System.Drawing.Size(236, 12);
-            this.lblWarningConfirmPassword.TabIndex = 19;
-            this.lblWarningConfirmPassword.Text = "Password and Confirm Password do not match";
-            this.lblWarningConfirmPassword.Visible = false;
-            // 
             // pictureBox2
             // 
             this.pictureBox2.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -303,15 +308,10 @@
             this.pictureBox2.TabIndex = 12;
             this.pictureBox2.TabStop = false;
             // 
-            // label1
+            // parrotControlEllipse1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(106, 103);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(185, 30);
-            this.label1.TabIndex = 25;
-            this.label1.Text = "Change Password";
+            this.parrotControlEllipse1.CornerRadius = 15;
+            this.parrotControlEllipse1.EffectedControl = this.pnlLogin;
             // 
             // ChangePasswordForm
             // 
@@ -331,10 +331,10 @@
             this.Resize += new System.EventHandler(this.ChangePasswordForm_Resize);
             this.pnlLogin.ResumeLayout(false);
             this.pnlLogin.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picBoxNewPassword)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBoxConfirmPassword)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.airForm1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.picBoxConfirmPassword)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picBoxNewPassword)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
 
