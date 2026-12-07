@@ -303,7 +303,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.label1.ForeColor = System.Drawing.Color.Gray;
             this.label1.Location = new System.Drawing.Point(17, 43);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(142, 15);
+            this.label1.Size = new System.Drawing.Size(178, 20);
             this.label1.TabIndex = 5;
             this.label1.Text = "Password and Verification";
             // 
@@ -317,7 +317,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblSendCode.Location = new System.Drawing.Point(239, 140);
             this.lblSendCode.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSendCode.Name = "lblSendCode";
-            this.lblSendCode.Size = new System.Drawing.Size(75, 19);
+            this.lblSendCode.Size = new System.Drawing.Size(93, 23);
             this.lblSendCode.TabIndex = 8;
             this.lblSendCode.TabStop = true;
             this.lblSendCode.Text = "Send Code";
@@ -400,11 +400,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.cbSearchFilter.Items.AddRange(new object[] {
             "Order Number",
             "Date",
-            "Item,",
+            "Items",
             "Total"});
             this.cbSearchFilter.Location = new System.Drawing.Point(434, 14);
             this.cbSearchFilter.Name = "cbSearchFilter";
-            this.cbSearchFilter.Size = new System.Drawing.Size(135, 23);
+            this.cbSearchFilter.Size = new System.Drawing.Size(135, 28);
             this.cbSearchFilter.TabIndex = 5;
             // 
             // btnReturn

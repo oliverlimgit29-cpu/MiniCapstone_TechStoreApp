@@ -17,11 +17,14 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 {
     public partial class UserProfile : Form
     {
+        private const string SearchPlaceholder = "Search";
+
         private readonly MongoDBConnector _db = new MongoDBConnector();
         private AuthenticatorService _authService;
         private readonly ServiceHelper _services;
         private readonly FormNavigator _navigator;
         private List<OrderDB> _allOrders = new List<OrderDB>();
+        private bool _isRefreshingProfile;
 
         public UserProfile()
         {
@@ -29,12 +32,14 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             ConfigureOrderHistoryGrid();
             InitializeOrderFilterControls();
+            ConfigureSearchPlaceholder(txtSearchOrder);
             PopulateAccountInformation(null);
             txtAddress.Text = UserSession.CurrentUser?.Address ?? string.Empty;
 
             WireUpOrderHistoryEvents();
             WireUpSecurityEvents();
             this.Shown += UserProfile_Shown;
+            this.VisibleChanged += UserProfile_VisibleChanged;
         }
 
         public UserProfile(ServiceHelper services, FormNavigator navigator) : this()
@@ -42,6 +47,43 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             _services = services;
             _authService = services?.AuthService;
             _navigator = navigator;
+        }
+
+        private void ConfigureSearchPlaceholder(TextBox textBox)
+        {
+            if (textBox == null)
+            {
+                return;
+            }
+
+            textBox.ForeColor = Color.Gray;
+            textBox.Text = SearchPlaceholder;
+
+            textBox.Enter += (s, e) =>
+            {
+                if (string.Equals(textBox.Text, SearchPlaceholder, StringComparison.Ordinal))
+                {
+                    textBox.Text = string.Empty;
+                    textBox.ForeColor = Color.Black;
+                }
+            };
+
+            textBox.Leave += (s, e) =>
+            {
+                if (string.IsNullOrWhiteSpace(textBox.Text))
+                {
+                    textBox.Text = SearchPlaceholder;
+                    textBox.ForeColor = Color.Gray;
+                }
+            };
+        }
+
+        private static string GetEffectiveSearchText(TextBox textBox)
+        {
+            string raw = textBox?.Text?.Trim() ?? string.Empty;
+            return string.Equals(raw, SearchPlaceholder, StringComparison.OrdinalIgnoreCase)
+                ? string.Empty
+                : raw;
         }
 
         private AuthenticatorService EnsureAuthService()
@@ -283,12 +325,74 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async void UserProfile_Shown(object sender, EventArgs e)
         {
-            PopulateAccountInformation(null);
-            if (txtAddress != null)
+            await RefreshUserProfileAsync();
+        }
+
+        private async void UserProfile_VisibleChanged(object sender, EventArgs e)
+        {
+            if (!this.Visible || DesignMode)
             {
-                txtAddress.Text = UserSession.CurrentUser?.Address ?? string.Empty;
+                return;
             }
-            await LoadOrderHistoryAsync();
+
+            await RefreshUserProfileAsync();
+        }
+
+        private async Task RefreshUserProfileAsync()
+        {
+            if (_isRefreshingProfile)
+            {
+                return;
+            }
+
+            _isRefreshingProfile = true;
+            try
+            {
+                UserDB sessionUser = UserSession.CurrentUser;
+                string userId = sessionUser?.Id;
+
+                if (string.IsNullOrWhiteSpace(userId))
+                {
+                    PopulateAccountInformation(null);
+                    if (txtAddress != null)
+                    {
+                        txtAddress.Text = string.Empty;
+                    }
+                    _allOrders = new List<OrderDB>();
+                    PopulateOrderHistoryGrid(_allOrders);
+                    return;
+                }
+
+                PopulateAccountInformation(sessionUser);
+                if (txtAddress != null)
+                {
+                    txtAddress.Text = sessionUser.Address ?? string.Empty;
+                }
+
+                UserDB freshUser = await _db.Users
+                    .Find(u => u.Id == userId)
+                    .FirstOrDefaultAsync();
+
+                if (freshUser != null)
+                {
+                    sessionUser.Username = freshUser.Username;
+                    sessionUser.Email = freshUser.Email;
+                    sessionUser.Role = freshUser.Role;
+                    sessionUser.Address = freshUser.Address;
+
+                    PopulateAccountInformation(freshUser);
+                    if (txtAddress != null && !txtAddress.Focused)
+                    {
+                        txtAddress.Text = freshUser.Address ?? string.Empty;
+                    }
+                }
+
+                await LoadOrderHistoryAsync();
+            }
+            finally
+            {
+                _isRefreshingProfile = false;
+            }
         }
 
         private async Task LoadOrderHistoryAsync()
@@ -346,7 +450,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     string.Equals(o.OrderStatus.Trim(), selectedStatus, StringComparison.OrdinalIgnoreCase));
             }
 
-            string keyword = txtSearchOrder?.Text?.Trim();
+            string keyword = GetEffectiveSearchText(txtSearchOrder);
             if (!string.IsNullOrWhiteSpace(keyword))
             {
                 string searchField = (cbSearchFilter?.SelectedItem?.ToString() ?? "Order Number")
@@ -854,6 +958,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             UserDB current = user ?? UserSession.CurrentUser;
             if (current == null)
             {
+                lblUserName.Text = "N/A";
+                lblEmail.Text = "N/A";
                 return;
             }
 
