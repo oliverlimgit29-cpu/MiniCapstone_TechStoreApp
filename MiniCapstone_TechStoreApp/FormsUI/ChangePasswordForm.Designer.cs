@@ -46,6 +46,7 @@
             this.airForm1 = new ReaLTaiizor.Forms.AirForm();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.foreverClose1 = new ReaLTaiizor.Controls.ForeverClose();
             this.pnlLogin.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picBoxNewPassword)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picBoxConfirmPassword)).BeginInit();
@@ -277,6 +278,7 @@
             // 
             this.airForm1.BackColor = System.Drawing.Color.Gainsboro;
             this.airForm1.BorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.airForm1.Controls.Add(this.foreverClose1);
             this.airForm1.Controls.Add(this.pnlLogin);
             this.airForm1.Controls.Add(this.pictureBox2);
             this.airForm1.Customization = "AAAA/wAAAP9ycnL/";
@@ -312,6 +314,25 @@
             // 
             this.parrotControlEllipse1.CornerRadius = 15;
             this.parrotControlEllipse1.EffectedControl = this.pnlLogin;
+            // 
+            // foreverClose1
+            // 
+            this.foreverClose1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.foreverClose1.BackColor = System.Drawing.Color.White;
+            this.foreverClose1.BaseColor = System.Drawing.Color.Red;
+            this.foreverClose1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.foreverClose1.DefaultLocation = true;
+            this.foreverClose1.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.foreverClose1.Font = new System.Drawing.Font("Marlett", 10F);
+            this.foreverClose1.Location = new System.Drawing.Point(799, 0);
+            this.foreverClose1.Name = "foreverClose1";
+            this.foreverClose1.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.foreverClose1.Size = new System.Drawing.Size(18, 18);
+            this.foreverClose1.TabIndex = 13;
+            this.foreverClose1.Text = "foreverClose1";
+            this.foreverClose1.TextColor = System.Drawing.Color.White;
             // 
             // ChangePasswordForm
             // 
@@ -360,5 +381,6 @@
         private ReaLTaiizor.Controls.SkyLabel lblWarningConfirmPassword;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Label label1;
+        private ReaLTaiizor.Controls.ForeverClose foreverClose1;
     }
 }

@@ -31,7 +31,6 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlCustomerHeader = new ReaLTaiizor.Controls.Panel();
-            this.picUserIcon = new System.Windows.Forms.PictureBox();
             this.lblHeaderSubtitle = new System.Windows.Forms.Label();
             this.lblHeaderTitle = new System.Windows.Forms.Label();
             this.txtSearch = new System.Windows.Forms.TextBox();
@@ -60,8 +59,10 @@
             this.panel3 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.cbAccountStatus = new System.Windows.Forms.ComboBox();
+            this.picUserIcon = new System.Windows.Forms.PictureBox();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.loadingIndicator = new ReaLTaiizor.Controls.ProgressIndicator();
             this.pnlCustomerHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).BeginInit();
             this.pnlActive.SuspendLayout();
             this.pnlTotal.SuspendLayout();
@@ -69,6 +70,8 @@
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).BeginInit();
+            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlCustomerHeader
@@ -87,17 +90,6 @@
             this.pnlCustomerHeader.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlCustomerHeader.TabIndex = 0;
             this.pnlCustomerHeader.Text = "panel1";
-            // 
-            // picUserIcon
-            // 
-            this.picUserIcon.BackColor = System.Drawing.Color.Transparent;
-            this.picUserIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.customer;
-            this.picUserIcon.Location = new System.Drawing.Point(17, 17);
-            this.picUserIcon.Name = "picUserIcon";
-            this.picUserIcon.Size = new System.Drawing.Size(24, 24);
-            this.picUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picUserIcon.TabIndex = 2;
-            this.picUserIcon.TabStop = false;
             // 
             // lblHeaderSubtitle
             // 
@@ -143,6 +135,7 @@
             this.dgvCustomers.AllowUserToResizeColumns = false;
             this.dgvCustomers.AllowUserToResizeRows = false;
             this.dgvCustomers.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvCustomers.BackgroundColor = System.Drawing.SystemColors.Control;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -160,7 +153,6 @@
             this.customerDeactivatedUntil,
             this.customerViewDetails,
             this.customerChangeStatus});
-            this.tableLayoutPanel1.SetColumnSpan(this.dgvCustomers, 2);
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -170,7 +162,7 @@
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgvCustomers.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvCustomers.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvCustomers.Location = new System.Drawing.Point(13, 246);
+            this.dgvCustomers.Location = new System.Drawing.Point(0, 0);
             this.dgvCustomers.Name = "dgvCustomers";
             this.dgvCustomers.ReadOnly = true;
             this.dgvCustomers.RowTemplate.DefaultCellStyle.ForeColor = System.Drawing.Color.Black;
@@ -324,13 +316,13 @@
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 10F));
             this.tableLayoutPanel1.Controls.Add(this.panel2, 2, 2);
             this.tableLayoutPanel1.Controls.Add(this.panel1, 1, 2);
-            this.tableLayoutPanel1.Controls.Add(this.dgvCustomers, 1, 5);
             this.tableLayoutPanel1.Controls.Add(this.lblRegCustomer, 1, 4);
             this.tableLayoutPanel1.Controls.Add(this.pnlCustomerHeader, 0, 0);
             this.tableLayoutPanel1.Controls.Add(this.pnlTotal, 1, 1);
             this.tableLayoutPanel1.Controls.Add(this.pnlActive, 2, 1);
             this.tableLayoutPanel1.Controls.Add(this.txtSearch, 1, 3);
             this.tableLayoutPanel1.Controls.Add(this.panel3, 2, 4);
+            this.tableLayoutPanel1.Controls.Add(this.panel4, 1, 5);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
@@ -450,6 +442,42 @@
             this.cbAccountStatus.Size = new System.Drawing.Size(156, 21);
             this.cbAccountStatus.TabIndex = 4;
             // 
+            // picUserIcon
+            // 
+            this.picUserIcon.BackColor = System.Drawing.Color.Transparent;
+            this.picUserIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.customer;
+            this.picUserIcon.Location = new System.Drawing.Point(17, 17);
+            this.picUserIcon.Name = "picUserIcon";
+            this.picUserIcon.Size = new System.Drawing.Size(24, 24);
+            this.picUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picUserIcon.TabIndex = 2;
+            this.picUserIcon.TabStop = false;
+            // 
+            // panel4
+            // 
+            this.tableLayoutPanel1.SetColumnSpan(this.panel4, 2);
+            this.panel4.Controls.Add(this.loadingIndicator);
+            this.panel4.Controls.Add(this.dgvCustomers);
+            this.panel4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel4.Location = new System.Drawing.Point(13, 246);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(714, 370);
+            this.panel4.TabIndex = 7;
+            // 
+            // loadingIndicator
+            // 
+            this.loadingIndicator.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicator.Location = new System.Drawing.Point(288, 150);
+            this.loadingIndicator.MinimumSize = new System.Drawing.Size(50, 50);
+            this.loadingIndicator.Name = "loadingIndicator";
+            this.loadingIndicator.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicator.P_AnimationSpeed = 100;
+            this.loadingIndicator.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicator.Size = new System.Drawing.Size(105, 105);
+            this.loadingIndicator.TabIndex = 7;
+            this.loadingIndicator.Text = "progressIndicator1";
+            this.loadingIndicator.Visible = false;
+            // 
             // AdminCustomerContent
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -461,7 +489,6 @@
             this.Load += new System.EventHandler(this.AdminCustomerContent_Load);
             this.pnlCustomerHeader.ResumeLayout(false);
             this.pnlCustomerHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).EndInit();
             this.pnlActive.ResumeLayout(false);
             this.pnlActive.PerformLayout();
@@ -475,6 +502,8 @@
             this.panel1.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).EndInit();
+            this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -511,5 +540,7 @@
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox cbAccountStatus;
+        private System.Windows.Forms.Panel panel4;
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicator;
     }
 }

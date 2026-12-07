@@ -28,12 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tblPanelAdminDashboard = new System.Windows.Forms.TableLayoutPanel();
             this.pnlDiscounts = new System.Windows.Forms.Panel();
             this.lblActiveDiscounts = new System.Windows.Forms.Label();
@@ -48,8 +48,10 @@
             this.lblNewCustomers = new System.Windows.Forms.Label();
             this.lbl = new System.Windows.Forms.Label();
             this.pnlSalesOverview = new System.Windows.Forms.Panel();
+            this.loadingIndicatorSales = new ReaLTaiizor.Controls.ProgressIndicator();
             this.chartSalesOverview = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.pnlRecentOrders = new System.Windows.Forms.Panel();
+            this.loadingIndicatorOrder = new ReaLTaiizor.Controls.ProgressIndicator();
             this.dgvRecentOrders = new ReaLTaiizor.Controls.PoisonDataGridView();
             this.OrderID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Customer = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -256,6 +258,7 @@
             // 
             this.pnlSalesOverview.BackColor = System.Drawing.Color.White;
             this.tblPanelAdminDashboard.SetColumnSpan(this.pnlSalesOverview, 4);
+            this.pnlSalesOverview.Controls.Add(this.loadingIndicatorSales);
             this.pnlSalesOverview.Controls.Add(this.chartSalesOverview);
             this.pnlSalesOverview.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlSalesOverview.Location = new System.Drawing.Point(3, 192);
@@ -264,19 +267,33 @@
             this.pnlSalesOverview.Size = new System.Drawing.Size(437, 255);
             this.pnlSalesOverview.TabIndex = 4;
             // 
+            // loadingIndicatorSales
+            // 
+            this.loadingIndicatorSales.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicatorSales.Location = new System.Drawing.Point(166, 75);
+            this.loadingIndicatorSales.MinimumSize = new System.Drawing.Size(50, 50);
+            this.loadingIndicatorSales.Name = "loadingIndicatorSales";
+            this.loadingIndicatorSales.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicatorSales.P_AnimationSpeed = 100;
+            this.loadingIndicatorSales.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicatorSales.Size = new System.Drawing.Size(105, 105);
+            this.loadingIndicatorSales.TabIndex = 7;
+            this.loadingIndicatorSales.Text = "progressIndicator1";
+            this.loadingIndicatorSales.Visible = false;
+            // 
             // chartSalesOverview
             // 
-            chartArea1.Name = "ChartArea1";
-            this.chartSalesOverview.ChartAreas.Add(chartArea1);
+            chartArea4.Name = "ChartArea1";
+            this.chartSalesOverview.ChartAreas.Add(chartArea4);
             this.chartSalesOverview.Dock = System.Windows.Forms.DockStyle.Fill;
-            legend1.Name = "Legend1";
-            this.chartSalesOverview.Legends.Add(legend1);
+            legend4.Name = "Legend1";
+            this.chartSalesOverview.Legends.Add(legend4);
             this.chartSalesOverview.Location = new System.Drawing.Point(0, 0);
             this.chartSalesOverview.Name = "chartSalesOverview";
-            series1.ChartArea = "ChartArea1";
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            this.chartSalesOverview.Series.Add(series1);
+            series4.ChartArea = "ChartArea1";
+            series4.Legend = "Legend1";
+            series4.Name = "Series1";
+            this.chartSalesOverview.Series.Add(series4);
             this.chartSalesOverview.Size = new System.Drawing.Size(437, 255);
             this.chartSalesOverview.TabIndex = 5;
             this.chartSalesOverview.Text = "chart1";
@@ -285,6 +302,7 @@
             // 
             this.pnlRecentOrders.BackColor = System.Drawing.Color.White;
             this.tblPanelAdminDashboard.SetColumnSpan(this.pnlRecentOrders, 4);
+            this.pnlRecentOrders.Controls.Add(this.loadingIndicatorOrder);
             this.pnlRecentOrders.Controls.Add(this.dgvRecentOrders);
             this.pnlRecentOrders.Controls.Add(this.pnlRecentOrdersHeader);
             this.pnlRecentOrders.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -293,6 +311,20 @@
             this.tblPanelAdminDashboard.SetRowSpan(this.pnlRecentOrders, 2);
             this.pnlRecentOrders.Size = new System.Drawing.Size(439, 255);
             this.pnlRecentOrders.TabIndex = 5;
+            // 
+            // loadingIndicatorOrder
+            // 
+            this.loadingIndicatorOrder.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicatorOrder.Location = new System.Drawing.Point(167, 75);
+            this.loadingIndicatorOrder.MinimumSize = new System.Drawing.Size(50, 50);
+            this.loadingIndicatorOrder.Name = "loadingIndicatorOrder";
+            this.loadingIndicatorOrder.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicatorOrder.P_AnimationSpeed = 100;
+            this.loadingIndicatorOrder.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicatorOrder.Size = new System.Drawing.Size(105, 105);
+            this.loadingIndicatorOrder.TabIndex = 6;
+            this.loadingIndicatorOrder.Text = "progressIndicator1";
+            this.loadingIndicatorOrder.Visible = false;
             // 
             // dgvRecentOrders
             // 
@@ -304,14 +336,14 @@
             this.dgvRecentOrders.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvRecentOrders.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dgvRecentOrders.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvRecentOrders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvRecentOrders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
             this.dgvRecentOrders.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvRecentOrders.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.OrderID,
@@ -319,14 +351,14 @@
             this.Total,
             this.Status,
             this.Date});
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.DodgerBlue;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvRecentOrders.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
+            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.DodgerBlue;
+            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvRecentOrders.DefaultCellStyle = dataGridViewCellStyle11;
             this.dgvRecentOrders.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvRecentOrders.EnableHeadersVisualStyles = false;
             this.dgvRecentOrders.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -335,14 +367,14 @@
             this.dgvRecentOrders.Name = "dgvRecentOrders";
             this.dgvRecentOrders.ReadOnly = true;
             this.dgvRecentOrders.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvRecentOrders.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvRecentOrders.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
             this.dgvRecentOrders.RowHeadersVisible = false;
             this.dgvRecentOrders.RowHeadersWidth = 20;
             this.dgvRecentOrders.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
@@ -567,5 +599,7 @@
         private System.Windows.Forms.RadioButton rbtn3Months;
         private System.Windows.Forms.RadioButton rbtn12Months;
         private System.Windows.Forms.RadioButton rbtn6Months;
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicatorOrder;
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicatorSales;
     }
 }

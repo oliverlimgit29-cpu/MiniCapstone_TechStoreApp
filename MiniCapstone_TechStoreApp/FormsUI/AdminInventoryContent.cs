@@ -67,9 +67,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             loadCts = new CancellationTokenSource();
             CancellationToken token = loadCts.Token;
 
+            loadingIndicatorInventory.Visible = true;
             try
             {
-                SetFormEnabled(false);
+                //SetFormEnabled(false);
                 allProducts = await adminInventoryService.GetAllProductsAsync();
 
                 if (token.IsCancellationRequested ||
@@ -84,7 +85,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                             .ToList();
 
                 DisplayProducts(allProducts);
-                SetFormEnabled(true);
+                //SetFormEnabled(true);
             }
             catch (OperationCanceledException)
             {
@@ -106,7 +107,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             finally
             {
                 isLoading = false;
-
+                loadingIndicatorInventory.Visible = false;
                 if (loadCts != null)
                 {
                     loadCts.Dispose();
@@ -126,9 +127,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 foreach (ProductDB p in products)
                 {
-                    if (token.IsCancellationRequested ||
-                   IsDisposed ||
-                   Disposing)
+                    if (token.IsCancellationRequested || IsDisposed || Disposing)
                         return;
 
                     Image productImage = ImageHelper.ConvertBytesToImage(p.ImageData);
@@ -251,7 +250,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             loadCts = new CancellationTokenSource();
             CancellationToken token = loadCts.Token;
-
+            loadingIndicatorStockHistory.Visible = true;
             try
             {
                 List<AdminStockHistoryRow> history = await adminStockService.GetStockHistoryAsync();
@@ -309,7 +308,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             finally
             {
                 isLoading = false;
-
+                loadingIndicatorStockHistory.Visible = false;
                 if (loadCts != null)
                 {
                     loadCts.Dispose();
@@ -321,7 +320,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private async void AdminInventoryContent_Load(object sender, EventArgs e)
         {
             InitializeFilters();
-            
+
             await LoadProductsAsync();
             await LoadStockHistoryAsync();
 
@@ -330,7 +329,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void filterOrSearchChange(object sender, EventArgs e)
         {
+            loadingIndicatorInventory.Visible = true;
             ApplyFilters();
+            loadingIndicatorInventory.Visible = false;
         }
 
         private async void btnAddProduct_Click(object sender, EventArgs e)

@@ -28,8 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlHeader = new ReaLTaiizor.Controls.Panel();
-            this.pbIcon = new System.Windows.Forms.PictureBox();
             this.lblOrder = new System.Windows.Forms.Label();
             this.lblCustomerOrders = new System.Windows.Forms.Label();
             this.cbOrderCategory = new System.Windows.Forms.ComboBox();
@@ -37,29 +38,34 @@
             this.cbOrderStatus = new System.Windows.Forms.ComboBox();
             this.dtpOrderDate = new System.Windows.Forms.DateTimePicker();
             this.lblOrderDate = new System.Windows.Forms.Label();
-            this.dgvListOfOrders = new System.Windows.Forms.DataGridView();
-            this.columnOrderID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.columnOrderCustomer = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.columnOrderPaidBy = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.columnOrderTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.columnOrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvOrders = new System.Windows.Forms.DataGridView();
             this.pnlTotalOrders = new System.Windows.Forms.Panel();
-            this.lblTotalOrdersNumber = new System.Windows.Forms.Label();
             this.lblTotalOrders = new System.Windows.Forms.Label();
             this.pnlStatus = new System.Windows.Forms.Panel();
             this.lblStatus = new System.Windows.Forms.Label();
-            this.lblTotalStatusNumber = new System.Windows.Forms.Label();
-            this.lblTotalStatus = new System.Windows.Forms.Label();
             this.lblListOfOrders = new System.Windows.Forms.Label();
             this.txtSearchOrderID = new System.Windows.Forms.TextBox();
             this.btnOrderGo = new System.Windows.Forms.Button();
             this.tlpOrder = new System.Windows.Forms.TableLayoutPanel();
+            this.pbIcon = new System.Windows.Forms.PictureBox();
+            this.columnOrderID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderCustomer = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderPaymentMethod = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderPaymentStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderViewDetails = new System.Windows.Forms.DataGridViewImageColumn();
+            this.columnOrderUpdateStatus = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.loadingIndicatorOrder = new ReaLTaiizor.Controls.ProgressIndicator();
             this.pnlHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvListOfOrders)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOrders)).BeginInit();
             this.pnlTotalOrders.SuspendLayout();
             this.pnlStatus.SuspendLayout();
             this.tlpOrder.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).BeginInit();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -70,33 +76,24 @@
             this.pnlHeader.Controls.Add(this.lblOrder);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlHeader.EdgeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(41)))), ((int)(((byte)(50)))));
-            this.pnlHeader.Location = new System.Drawing.Point(3, 3);
+            this.pnlHeader.Location = new System.Drawing.Point(2, 2);
+            this.pnlHeader.Margin = new System.Windows.Forms.Padding(2);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Padding = new System.Windows.Forms.Padding(5);
-            this.pnlHeader.Size = new System.Drawing.Size(1338, 97);
+            this.pnlHeader.Padding = new System.Windows.Forms.Padding(3);
+            this.pnlHeader.Size = new System.Drawing.Size(892, 63);
             this.pnlHeader.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlHeader.TabIndex = 1;
             this.pnlHeader.Text = "panel1";
-            // 
-            // pbIcon
-            // 
-            this.pbIcon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(51)))), ((int)(((byte)(63)))));
-            this.pbIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.ordericon_removebg_preview;
-            this.pbIcon.Location = new System.Drawing.Point(26, 20);
-            this.pbIcon.Name = "pbIcon";
-            this.pbIcon.Size = new System.Drawing.Size(67, 60);
-            this.pbIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pbIcon.TabIndex = 1;
-            this.pbIcon.TabStop = false;
             // 
             // lblOrder
             // 
             this.lblOrder.AutoSize = true;
             this.lblOrder.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOrder.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblOrder.Location = new System.Drawing.Point(89, 39);
+            this.lblOrder.Location = new System.Drawing.Point(59, 25);
+            this.lblOrder.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblOrder.Name = "lblOrder";
-            this.lblOrder.Size = new System.Drawing.Size(81, 29);
+            this.lblOrder.Size = new System.Drawing.Size(54, 20);
             this.lblOrder.TabIndex = 0;
             this.lblOrder.Text = "Order";
             // 
@@ -106,45 +103,75 @@
             this.tlpOrder.SetColumnSpan(this.lblCustomerOrders, 2);
             this.lblCustomerOrders.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCustomerOrders.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblCustomerOrders.Location = new System.Drawing.Point(27, 103);
+            this.lblCustomerOrders.Location = new System.Drawing.Point(18, 67);
+            this.lblCustomerOrders.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblCustomerOrders.Name = "lblCustomerOrders";
-            this.lblCustomerOrders.Size = new System.Drawing.Size(244, 32);
+            this.lblCustomerOrders.Size = new System.Drawing.Size(169, 24);
             this.lblCustomerOrders.TabIndex = 2;
             this.lblCustomerOrders.Text = "Customer Orders";
             // 
             // cbOrderCategory
             // 
+            this.cbOrderCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbOrderCategory.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbOrderCategory.ForeColor = System.Drawing.SystemColors.ScrollBar;
             this.cbOrderCategory.FormattingEnabled = true;
-            this.cbOrderCategory.Location = new System.Drawing.Point(27, 147);
+            this.cbOrderCategory.Items.AddRange(new object[] {
+            "All Categories",
+            "Desktop",
+            "Laptop",
+            "Mouse",
+            "Keyboard",
+            "Monitor",
+            "Phone"});
+            this.cbOrderCategory.Location = new System.Drawing.Point(18, 96);
+            this.cbOrderCategory.Margin = new System.Windows.Forms.Padding(2);
             this.cbOrderCategory.Name = "cbOrderCategory";
-            this.cbOrderCategory.Size = new System.Drawing.Size(172, 33);
+            this.cbOrderCategory.Size = new System.Drawing.Size(122, 24);
             this.cbOrderCategory.TabIndex = 3;
-            this.cbOrderCategory.Text = "All Categories";
             // 
             // cbOrderBrand
             // 
             this.tlpOrder.SetColumnSpan(this.cbOrderBrand, 2);
+            this.cbOrderBrand.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbOrderBrand.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbOrderBrand.ForeColor = System.Drawing.SystemColors.ScrollBar;
             this.cbOrderBrand.FormattingEnabled = true;
-            this.cbOrderBrand.Location = new System.Drawing.Point(205, 147);
+            this.cbOrderBrand.Items.AddRange(new object[] {
+            "All Brands",
+            "Apple",
+            "Huawei",
+            "Samsung",
+            "ASUS",
+            "Lenovo",
+            "Xiaomi"});
+            this.cbOrderBrand.Location = new System.Drawing.Point(147, 96);
+            this.cbOrderBrand.Margin = new System.Windows.Forms.Padding(2);
             this.cbOrderBrand.Name = "cbOrderBrand";
-            this.cbOrderBrand.Size = new System.Drawing.Size(172, 33);
+            this.cbOrderBrand.Size = new System.Drawing.Size(115, 24);
             this.cbOrderBrand.TabIndex = 4;
-            this.cbOrderBrand.Text = "All Brands";
             // 
             // cbOrderStatus
             // 
+            this.cbOrderStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbOrderStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbOrderStatus.ForeColor = System.Drawing.SystemColors.ScrollBar;
             this.cbOrderStatus.FormattingEnabled = true;
-            this.cbOrderStatus.Location = new System.Drawing.Point(383, 147);
+            this.cbOrderStatus.Items.AddRange(new object[] {
+            "All Status",
+            "Pending",
+            "Processing",
+            "Shipped",
+            "Delivered",
+            "Cancellation Requested",
+            "Cancelled",
+            "Return Requested",
+            "Returned"});
+            this.cbOrderStatus.Location = new System.Drawing.Point(266, 96);
+            this.cbOrderStatus.Margin = new System.Windows.Forms.Padding(2);
             this.cbOrderStatus.Name = "cbOrderStatus";
-            this.cbOrderStatus.Size = new System.Drawing.Size(192, 33);
+            this.cbOrderStatus.Size = new System.Drawing.Size(175, 24);
             this.cbOrderStatus.TabIndex = 5;
-            this.cbOrderStatus.Text = "Status";
             // 
             // dtpOrderDate
             // 
@@ -152,153 +179,118 @@
             this.dtpOrderDate.CalendarTitleBackColor = System.Drawing.SystemColors.ControlText;
             this.dtpOrderDate.CalendarTitleForeColor = System.Drawing.SystemColors.ScrollBar;
             this.dtpOrderDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpOrderDate.Location = new System.Drawing.Point(682, 147);
+            this.dtpOrderDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpOrderDate.Location = new System.Drawing.Point(508, 96);
+            this.dtpOrderDate.Margin = new System.Windows.Forms.Padding(2);
             this.dtpOrderDate.Name = "dtpOrderDate";
-            this.dtpOrderDate.Size = new System.Drawing.Size(339, 30);
+            this.dtpOrderDate.Size = new System.Drawing.Size(171, 23);
             this.dtpOrderDate.TabIndex = 6;
+            this.dtpOrderDate.ValueChanged += new System.EventHandler(this.dtpOrderDate_ValueChanged);
             // 
             // lblOrderDate
             // 
             this.lblOrderDate.AutoSize = true;
             this.lblOrderDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOrderDate.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblOrderDate.Location = new System.Drawing.Point(584, 144);
+            this.lblOrderDate.Location = new System.Drawing.Point(445, 94);
+            this.lblOrderDate.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblOrderDate.Name = "lblOrderDate";
-            this.lblOrderDate.Size = new System.Drawing.Size(77, 25);
+            this.lblOrderDate.Size = new System.Drawing.Size(54, 17);
             this.lblOrderDate.TabIndex = 7;
             this.lblOrderDate.Text = "DATE:";
             // 
-            // dgvListOfOrders
+            // dgvOrders
             // 
-            this.dgvListOfOrders.BackgroundColor = System.Drawing.SystemColors.ScrollBar;
-            this.dgvListOfOrders.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvListOfOrders.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dgvOrders.AllowUserToAddRows = false;
+            this.dgvOrders.AllowUserToDeleteRows = false;
+            this.dgvOrders.AllowUserToResizeColumns = false;
+            this.dgvOrders.AllowUserToResizeRows = false;
+            this.dgvOrders.BackgroundColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvOrders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvOrders.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvOrders.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.columnOrderID,
             this.columnOrderCustomer,
-            this.columnOrderPaidBy,
             this.columnOrderTotal,
-            this.columnOrderStatus});
-            this.tlpOrder.SetColumnSpan(this.dgvListOfOrders, 7);
-            this.dgvListOfOrders.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvListOfOrders.Location = new System.Drawing.Point(27, 301);
-            this.dgvListOfOrders.Name = "dgvListOfOrders";
-            this.dgvListOfOrders.RowHeadersWidth = 62;
-            this.dgvListOfOrders.RowTemplate.Height = 28;
-            this.dgvListOfOrders.Size = new System.Drawing.Size(1296, 360);
-            this.dgvListOfOrders.TabIndex = 8;
-            // 
-            // columnOrderID
-            // 
-            this.columnOrderID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.columnOrderID.HeaderText = "Order ID";
-            this.columnOrderID.MinimumWidth = 8;
-            this.columnOrderID.Name = "columnOrderID";
-            // 
-            // columnOrderCustomer
-            // 
-            this.columnOrderCustomer.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.columnOrderCustomer.HeaderText = "Customer";
-            this.columnOrderCustomer.MinimumWidth = 8;
-            this.columnOrderCustomer.Name = "columnOrderCustomer";
-            // 
-            // columnOrderPaidBy
-            // 
-            this.columnOrderPaidBy.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.columnOrderPaidBy.HeaderText = "Paid by:";
-            this.columnOrderPaidBy.MinimumWidth = 8;
-            this.columnOrderPaidBy.Name = "columnOrderPaidBy";
-            // 
-            // columnOrderTotal
-            // 
-            this.columnOrderTotal.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.columnOrderTotal.HeaderText = "Total";
-            this.columnOrderTotal.MinimumWidth = 8;
-            this.columnOrderTotal.Name = "columnOrderTotal";
-            // 
-            // columnOrderStatus
-            // 
-            this.columnOrderStatus.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.columnOrderStatus.HeaderText = "Status";
-            this.columnOrderStatus.MinimumWidth = 8;
-            this.columnOrderStatus.Name = "columnOrderStatus";
+            this.columnOrderPaymentMethod,
+            this.columnOrderPaymentStatus,
+            this.columnOrderStatus,
+            this.columnOrderDate,
+            this.columnOrderViewDetails,
+            this.columnOrderUpdateStatus});
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.Silver;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvOrders.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvOrders.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvOrders.Location = new System.Drawing.Point(0, 0);
+            this.dgvOrders.Margin = new System.Windows.Forms.Padding(2);
+            this.dgvOrders.MultiSelect = false;
+            this.dgvOrders.Name = "dgvOrders";
+            this.dgvOrders.RowTemplate.DefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvOrders.RowTemplate.Height = 28;
+            this.dgvOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvOrders.Size = new System.Drawing.Size(860, 232);
+            this.dgvOrders.TabIndex = 8;
+            this.dgvOrders.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvOrders_CellContentClick);
+            this.dgvOrders.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgvOrders_RowPostPaint);
             // 
             // pnlTotalOrders
             // 
             this.pnlTotalOrders.BackColor = System.Drawing.Color.MidnightBlue;
             this.tlpOrder.SetColumnSpan(this.pnlTotalOrders, 2);
-            this.pnlTotalOrders.Controls.Add(this.lblTotalOrdersNumber);
             this.pnlTotalOrders.Controls.Add(this.lblTotalOrders);
-            this.pnlTotalOrders.Location = new System.Drawing.Point(27, 193);
+            this.pnlTotalOrders.Location = new System.Drawing.Point(18, 126);
+            this.pnlTotalOrders.Margin = new System.Windows.Forms.Padding(2);
             this.pnlTotalOrders.Name = "pnlTotalOrders";
-            this.pnlTotalOrders.Size = new System.Drawing.Size(271, 69);
+            this.pnlTotalOrders.Size = new System.Drawing.Size(181, 45);
             this.pnlTotalOrders.TabIndex = 9;
-            // 
-            // lblTotalOrdersNumber
-            // 
-            this.lblTotalOrdersNumber.AutoSize = true;
-            this.lblTotalOrdersNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalOrdersNumber.ForeColor = System.Drawing.Color.White;
-            this.lblTotalOrdersNumber.Location = new System.Drawing.Point(141, 11);
-            this.lblTotalOrdersNumber.Name = "lblTotalOrdersNumber";
-            this.lblTotalOrdersNumber.Size = new System.Drawing.Size(38, 26);
-            this.lblTotalOrdersNumber.TabIndex = 11;
-            this.lblTotalOrdersNumber.Text = "00";
             // 
             // lblTotalOrders
             // 
             this.lblTotalOrders.AutoSize = true;
             this.lblTotalOrders.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalOrders.ForeColor = System.Drawing.Color.White;
-            this.lblTotalOrders.Location = new System.Drawing.Point(6, 11);
+            this.lblTotalOrders.Location = new System.Drawing.Point(4, 13);
+            this.lblTotalOrders.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTotalOrders.Name = "lblTotalOrders";
-            this.lblTotalOrders.Size = new System.Drawing.Size(129, 22);
+            this.lblTotalOrders.Size = new System.Drawing.Size(110, 15);
             this.lblTotalOrders.TabIndex = 10;
-            this.lblTotalOrders.Text = "Total Orders:";
+            this.lblTotalOrders.Text = "Total Orders: 00";
             // 
             // pnlStatus
             // 
             this.pnlStatus.BackColor = System.Drawing.Color.MidnightBlue;
             this.tlpOrder.SetColumnSpan(this.pnlStatus, 2);
             this.pnlStatus.Controls.Add(this.lblStatus);
-            this.pnlStatus.Controls.Add(this.lblTotalStatusNumber);
-            this.pnlStatus.Controls.Add(this.lblTotalStatus);
-            this.pnlStatus.Location = new System.Drawing.Point(304, 193);
+            this.pnlStatus.Location = new System.Drawing.Point(203, 126);
+            this.pnlStatus.Margin = new System.Windows.Forms.Padding(2);
             this.pnlStatus.Name = "pnlStatus";
-            this.pnlStatus.Size = new System.Drawing.Size(272, 69);
+            this.pnlStatus.Size = new System.Drawing.Size(238, 45);
             this.pnlStatus.TabIndex = 10;
             // 
             // lblStatus
             // 
-            this.lblStatus.AutoSize = true;
             this.lblStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStatus.ForeColor = System.Drawing.Color.White;
-            this.lblStatus.Location = new System.Drawing.Point(81, 11);
+            this.lblStatus.Location = new System.Drawing.Point(6, 0);
+            this.lblStatus.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(87, 22);
+            this.lblStatus.Size = new System.Drawing.Size(219, 45);
             this.lblStatus.TabIndex = 11;
-            this.lblStatus.Text = "(Status):";
-            // 
-            // lblTotalStatusNumber
-            // 
-            this.lblTotalStatusNumber.AutoSize = true;
-            this.lblTotalStatusNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalStatusNumber.ForeColor = System.Drawing.Color.White;
-            this.lblTotalStatusNumber.Location = new System.Drawing.Point(174, 8);
-            this.lblTotalStatusNumber.Name = "lblTotalStatusNumber";
-            this.lblTotalStatusNumber.Size = new System.Drawing.Size(38, 26);
-            this.lblTotalStatusNumber.TabIndex = 11;
-            this.lblTotalStatusNumber.Text = "00";
-            // 
-            // lblTotalStatus
-            // 
-            this.lblTotalStatus.AutoSize = true;
-            this.lblTotalStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalStatus.ForeColor = System.Drawing.Color.White;
-            this.lblTotalStatus.Location = new System.Drawing.Point(6, 11);
-            this.lblTotalStatus.Name = "lblTotalStatus";
-            this.lblTotalStatus.Size = new System.Drawing.Size(79, 22);
-            this.lblTotalStatus.TabIndex = 10;
-            this.lblTotalStatus.Text = "Total of";
+            this.lblStatus.Text = "Cancellation Requested: 00";
+            this.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblListOfOrders
             // 
@@ -307,49 +299,51 @@
             this.lblListOfOrders.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblListOfOrders.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblListOfOrders.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblListOfOrders.Location = new System.Drawing.Point(27, 265);
+            this.lblListOfOrders.Location = new System.Drawing.Point(18, 173);
+            this.lblListOfOrders.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblListOfOrders.Name = "lblListOfOrders";
-            this.lblListOfOrders.Size = new System.Drawing.Size(271, 33);
+            this.lblListOfOrders.Size = new System.Drawing.Size(181, 21);
             this.lblListOfOrders.TabIndex = 11;
             this.lblListOfOrders.Text = "List of orders:";
             // 
             // txtSearchOrderID
             // 
+            this.txtSearchOrderID.Dock = System.Windows.Forms.DockStyle.Right;
             this.txtSearchOrderID.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSearchOrderID.ForeColor = System.Drawing.SystemColors.ScrollBar;
-            this.txtSearchOrderID.Location = new System.Drawing.Point(1027, 147);
+            this.txtSearchOrderID.Location = new System.Drawing.Point(689, 96);
+            this.txtSearchOrderID.Margin = new System.Windows.Forms.Padding(2);
             this.txtSearchOrderID.Name = "txtSearchOrderID";
-            this.txtSearchOrderID.Size = new System.Drawing.Size(284, 32);
+            this.txtSearchOrderID.Size = new System.Drawing.Size(191, 24);
             this.txtSearchOrderID.TabIndex = 12;
-            this.txtSearchOrderID.Text = "🔍︎ Search Order ID";
             // 
             // btnOrderGo
             // 
             this.btnOrderGo.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.btnOrderGo.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnOrderGo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOrderGo.Location = new System.Drawing.Point(584, 193);
+            this.btnOrderGo.Location = new System.Drawing.Point(445, 126);
+            this.btnOrderGo.Margin = new System.Windows.Forms.Padding(2);
             this.btnOrderGo.Name = "btnOrderGo";
-            this.btnOrderGo.Size = new System.Drawing.Size(92, 37);
+            this.btnOrderGo.Size = new System.Drawing.Size(59, 24);
             this.btnOrderGo.TabIndex = 14;
             this.btnOrderGo.Text = "GO";
             this.btnOrderGo.UseVisualStyleBackColor = false;
+            this.btnOrderGo.Click += new System.EventHandler(this.btnOrderGo_Click);
             // 
             // tlpOrder
             // 
             this.tlpOrder.ColumnCount = 9;
             this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 1.785714F));
-            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 13.31845F));
-            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.366071F));
-            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 5.877976F));
-            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.95536F));
-            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.291667F));
-            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25.66964F));
+            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.39732F));
+            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 6.25F));
+            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.03125F));
+            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 19.97768F));
+            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.03125F));
+            this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 19.53125F));
             this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 22.47024F));
             this.tlpOrder.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 1.264881F));
-            this.tlpOrder.Controls.Add(this.dgvListOfOrders, 1, 5);
             this.tlpOrder.Controls.Add(this.lblListOfOrders, 1, 4);
-            this.tlpOrder.Controls.Add(this.btnOrderGo, 5, 3);
             this.tlpOrder.Controls.Add(this.pnlHeader, 0, 0);
             this.tlpOrder.Controls.Add(this.txtSearchOrderID, 7, 2);
             this.tlpOrder.Controls.Add(this.pnlStatus, 3, 3);
@@ -358,10 +352,13 @@
             this.tlpOrder.Controls.Add(this.cbOrderCategory, 1, 2);
             this.tlpOrder.Controls.Add(this.cbOrderBrand, 2, 2);
             this.tlpOrder.Controls.Add(this.cbOrderStatus, 4, 2);
-            this.tlpOrder.Controls.Add(this.lblOrderDate, 5, 2);
             this.tlpOrder.Controls.Add(this.dtpOrderDate, 6, 2);
+            this.tlpOrder.Controls.Add(this.btnOrderGo, 5, 3);
+            this.tlpOrder.Controls.Add(this.lblOrderDate, 5, 2);
+            this.tlpOrder.Controls.Add(this.panel1, 1, 5);
             this.tlpOrder.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpOrder.Location = new System.Drawing.Point(0, 0);
+            this.tlpOrder.Margin = new System.Windows.Forms.Padding(2);
             this.tlpOrder.Name = "tlpOrder";
             this.tlpOrder.RowCount = 6;
             this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 15.66265F));
@@ -370,29 +367,134 @@
             this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.44578F));
             this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.120482F));
             this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 54.96988F));
-            this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tlpOrder.Size = new System.Drawing.Size(1344, 664);
+            this.tlpOrder.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 13F));
+            this.tlpOrder.Size = new System.Drawing.Size(896, 432);
             this.tlpOrder.TabIndex = 15;
+            // 
+            // pbIcon
+            // 
+            this.pbIcon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(51)))), ((int)(((byte)(63)))));
+            this.pbIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.ordericon_removebg_preview;
+            this.pbIcon.Location = new System.Drawing.Point(17, 13);
+            this.pbIcon.Margin = new System.Windows.Forms.Padding(2);
+            this.pbIcon.Name = "pbIcon";
+            this.pbIcon.Size = new System.Drawing.Size(45, 39);
+            this.pbIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbIcon.TabIndex = 1;
+            this.pbIcon.TabStop = false;
+            // 
+            // columnOrderID
+            // 
+            this.columnOrderID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.columnOrderID.HeaderText = "Order ID";
+            this.columnOrderID.MinimumWidth = 8;
+            this.columnOrderID.Name = "columnOrderID";
+            this.columnOrderID.ReadOnly = true;
+            // 
+            // columnOrderCustomer
+            // 
+            this.columnOrderCustomer.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.columnOrderCustomer.HeaderText = "Customer";
+            this.columnOrderCustomer.MinimumWidth = 8;
+            this.columnOrderCustomer.Name = "columnOrderCustomer";
+            this.columnOrderCustomer.ReadOnly = true;
+            // 
+            // columnOrderTotal
+            // 
+            this.columnOrderTotal.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.columnOrderTotal.HeaderText = "Total";
+            this.columnOrderTotal.MinimumWidth = 8;
+            this.columnOrderTotal.Name = "columnOrderTotal";
+            this.columnOrderTotal.ReadOnly = true;
+            // 
+            // columnOrderPaymentMethod
+            // 
+            this.columnOrderPaymentMethod.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.columnOrderPaymentMethod.HeaderText = "Payment Method";
+            this.columnOrderPaymentMethod.MinimumWidth = 8;
+            this.columnOrderPaymentMethod.Name = "columnOrderPaymentMethod";
+            this.columnOrderPaymentMethod.ReadOnly = true;
+            // 
+            // columnOrderPaymentStatus
+            // 
+            this.columnOrderPaymentStatus.HeaderText = "Payment Status";
+            this.columnOrderPaymentStatus.Name = "columnOrderPaymentStatus";
+            this.columnOrderPaymentStatus.ReadOnly = true;
+            // 
+            // columnOrderStatus
+            // 
+            this.columnOrderStatus.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.columnOrderStatus.HeaderText = "Order Status";
+            this.columnOrderStatus.MinimumWidth = 8;
+            this.columnOrderStatus.Name = "columnOrderStatus";
+            this.columnOrderStatus.ReadOnly = true;
+            // 
+            // columnOrderDate
+            // 
+            this.columnOrderDate.HeaderText = "Date Created";
+            this.columnOrderDate.Name = "columnOrderDate";
+            this.columnOrderDate.ReadOnly = true;
+            this.columnOrderDate.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            // 
+            // columnOrderViewDetails
+            // 
+            this.columnOrderViewDetails.FillWeight = 30F;
+            this.columnOrderViewDetails.HeaderText = "View Details";
+            this.columnOrderViewDetails.Name = "columnOrderViewDetails";
+            this.columnOrderViewDetails.ReadOnly = true;
+            this.columnOrderViewDetails.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            // 
+            // columnOrderUpdateStatus
+            // 
+            this.columnOrderUpdateStatus.FillWeight = 30F;
+            this.columnOrderUpdateStatus.HeaderText = "Update Status";
+            this.columnOrderUpdateStatus.Name = "columnOrderUpdateStatus";
+            this.columnOrderUpdateStatus.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            // 
+            // panel1
+            // 
+            this.tlpOrder.SetColumnSpan(this.panel1, 7);
+            this.panel1.Controls.Add(this.loadingIndicatorOrder);
+            this.panel1.Controls.Add(this.dgvOrders);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel1.Location = new System.Drawing.Point(19, 197);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(860, 232);
+            this.panel1.TabIndex = 15;
+            // 
+            // loadingIndicatorOrder
+            // 
+            this.loadingIndicatorOrder.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicatorOrder.Location = new System.Drawing.Point(378, 92);
+            this.loadingIndicatorOrder.MinimumSize = new System.Drawing.Size(50, 50);
+            this.loadingIndicatorOrder.Name = "loadingIndicatorOrder";
+            this.loadingIndicatorOrder.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicatorOrder.P_AnimationSpeed = 100;
+            this.loadingIndicatorOrder.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicatorOrder.Size = new System.Drawing.Size(105, 105);
+            this.loadingIndicatorOrder.TabIndex = 9;
+            this.loadingIndicatorOrder.Text = "progressIndicator1";
+            this.loadingIndicatorOrder.Visible = false;
             // 
             // AdminOrderContent
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1344, 664);
+            this.ClientSize = new System.Drawing.Size(896, 432);
             this.Controls.Add(this.tlpOrder);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "AdminOrderContent";
             this.Text = "AdminOrderContent";
+            this.Load += new System.EventHandler(this.AdminOrderContent_Load);
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvListOfOrders)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOrders)).EndInit();
             this.pnlTotalOrders.ResumeLayout(false);
             this.pnlTotalOrders.PerformLayout();
             this.pnlStatus.ResumeLayout(false);
-            this.pnlStatus.PerformLayout();
             this.tlpOrder.ResumeLayout(false);
             this.tlpOrder.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).EndInit();
+            this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -408,22 +510,25 @@
         private System.Windows.Forms.ComboBox cbOrderStatus;
         private System.Windows.Forms.DateTimePicker dtpOrderDate;
         private System.Windows.Forms.Label lblOrderDate;
-        private System.Windows.Forms.DataGridView dgvListOfOrders;
+        private System.Windows.Forms.DataGridView dgvOrders;
         private System.Windows.Forms.Panel pnlTotalOrders;
-        private System.Windows.Forms.Label lblTotalOrdersNumber;
         private System.Windows.Forms.Label lblTotalOrders;
         private System.Windows.Forms.Panel pnlStatus;
         private System.Windows.Forms.Label lblStatus;
-        private System.Windows.Forms.Label lblTotalStatusNumber;
-        private System.Windows.Forms.Label lblTotalStatus;
         private System.Windows.Forms.Label lblListOfOrders;
         private System.Windows.Forms.TextBox txtSearchOrderID;
         private System.Windows.Forms.Button btnOrderGo;
+        private System.Windows.Forms.TableLayoutPanel tlpOrder;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderID;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderCustomer;
-        private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderPaidBy;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderTotal;
+        private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderPaymentMethod;
+        private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderPaymentStatus;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderStatus;
-        private System.Windows.Forms.TableLayoutPanel tlpOrder;
+        private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderDate;
+        private System.Windows.Forms.DataGridViewImageColumn columnOrderViewDetails;
+        private System.Windows.Forms.DataGridViewButtonColumn columnOrderUpdateStatus;
+        private System.Windows.Forms.Panel panel1;
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicatorOrder;
     }
 }
