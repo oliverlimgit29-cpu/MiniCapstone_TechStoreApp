@@ -185,37 +185,40 @@ namespace MiniCapstone_TechStoreApp.Services
         // ==========================================
 
         public async Task<bool> UpdateOrderStatusesAsync(
-            string orderId,
-            string newOrderStatus,
-            string newPaymentStatus = null)
+    string orderId,
+    string newOrderStatus,
+    string newPaymentStatus = null)
         {
             if (string.IsNullOrWhiteSpace(orderId))
                 throw new ArgumentException("Order ID is required.");
 
-            if (string.IsNullOrWhiteSpace(newOrderStatus))
-                throw new ArgumentException("Order status is required.");
+            bool hasOrderInput = !string.IsNullOrWhiteSpace(newOrderStatus);
+            bool hasPaymentInput = !string.IsNullOrWhiteSpace(newPaymentStatus);
 
-            newOrderStatus = newOrderStatus.Trim();
+            if (!hasOrderInput && !hasPaymentInput)
+                throw new ArgumentException("Order status or payment status is required.");
 
-            if (newPaymentStatus != null)
+            string requestedOrderStatus = hasOrderInput ? newOrderStatus.Trim() : null;
+            string targetPaymentStatus = null;
+
+            if (hasPaymentInput)
             {
-                newPaymentStatus = newPaymentStatus.Trim();
+                targetPaymentStatus = newPaymentStatus.Trim();
 
-                if (newPaymentStatus == "Paid (Simulated)")
-                    newPaymentStatus = "Paid";
+                if (targetPaymentStatus == "Paid (Simulated)")
+                    targetPaymentStatus = "Paid";
 
                 string[] validPaymentStatuses =
                 {
-                    "Pending",
-                    "Paid",
-                    "Failed",
-                    "Refunded"
-                };
+            "Pending",
+            "Paid",
+            "Failed",
+            "Refunded"
+        };
 
-                if (!validPaymentStatuses.Contains(newPaymentStatus))
+                if (!validPaymentStatuses.Contains(targetPaymentStatus))
                 {
-                    throw new InvalidOperationException(
-                        "Invalid payment status.");
+                    throw new InvalidOperationException("Invalid payment status.");
                 }
             }
 
@@ -227,30 +230,78 @@ namespace MiniCapstone_TechStoreApp.Services
                 try
                 {
                     var orderFilter =
-                        Builders<OrderDB>.Filter.Eq(
-                            o => o.Id, orderId);
+                        Builders<OrderDB>.Filter.Eq(o => o.Id, orderId);
 
                     OrderDB order = await db.Orders
                         .Find(session, orderFilter)
                         .FirstOrDefaultAsync();
 
                     if (order == null)
-                        throw new InvalidOperationException(
-                            "Order not found.");
+                        throw new InvalidOperationException("Order not found.");
 
                     string currentStatus = order.OrderStatus;
 
-                    // Validate the requested transition.
-                    ValidateOrderTransition(
-                        order,
-                        newOrderStatus);
+                    // Resolve UI rejection labels into concrete target statuses.
+                    string targetOrderStatus = currentStatus;
+                    if (hasOrderInput)
+                    {
+                        if (requestedOrderStatus == "Reject Cancellation Request")
+                        {
+                            targetOrderStatus = !string.IsNullOrWhiteSpace(order.PreviousOrderStatus)
+                                ? order.PreviousOrderStatus.Trim()
+                                : "Processing";
+                        }
+                        else if (requestedOrderStatus == "Reject Return Request")
+                        {
+                            targetOrderStatus = "Delivered";
+                        }
+                        else
+                        {
+                            targetOrderStatus = requestedOrderStatus;
+                        }
+                    }
+
+                    bool orderStatusChanged =
+                        !string.Equals(currentStatus, targetOrderStatus, StringComparison.Ordinal);
+
+                    bool paymentStatusChanged =
+                        !string.IsNullOrWhiteSpace(targetPaymentStatus) &&
+                        !string.Equals(order.PaymentStatus, targetPaymentStatus, StringComparison.Ordinal);
+
+                    // Approved returns always set PaymentStatus to Refunded.
+                    if (currentStatus == "Return Requested" && targetOrderStatus == "Returned")
+                    {
+                        targetPaymentStatus = "Refunded";
+                        paymentStatusChanged =
+                            !string.Equals(order.PaymentStatus, "Refunded", StringComparison.Ordinal);
+                    }
+
+                    if (!orderStatusChanged && !paymentStatusChanged)
+                    {
+                        throw new InvalidOperationException(
+                            "No status changes were detected for this order.");
+                    }
+
+                    if (orderStatusChanged)
+                    {
+                        ValidateOrderTransition(order, targetOrderStatus);
+                    }
+
+                    if (paymentStatusChanged &&
+                        targetPaymentStatus == "Refunded" &&
+                        order.PaymentStatus != "Paid" &&
+                        !(currentStatus == "Return Requested" && targetOrderStatus == "Returned"))
+                    {
+                        throw new InvalidOperationException(
+                            "Only paid orders can be marked as Refunded.");
+                    }
 
                     // ==================================
                     // SHIPPING: DEDUCT INVENTORY
                     // ==================================
 
                     if (currentStatus == "Processing" &&
-                        newOrderStatus == "Shipped")
+                        targetOrderStatus == "Shipped")
                     {
                         if (order.StockDeducted)
                         {
@@ -258,33 +309,21 @@ namespace MiniCapstone_TechStoreApp.Services
                                 "Stock has already been deducted for this order.");
                         }
 
-                        await DeductOrderStockAsync(
-                            session, order);
+                        await DeductOrderStockAsync(session, order);
                     }
 
                     // ==================================
                     // CANCELLATION: RESTORE INVENTORY
                     // ==================================
 
-                    if (currentStatus == "Cancellation Requested" &&
-                        newOrderStatus == "Cancelled")
+                    if (orderStatusChanged &&
+                        targetOrderStatus == "Cancelled" &&
+                        order.StockDeducted)
                     {
-                        bool wasShipped =
-                            order.PreviousOrderStatus == "Shipped";
-
-                        if (wasShipped)
-                        {
-                            if (!order.StockDeducted)
-                            {
-                                throw new InvalidOperationException(
-                                    "Cannot restore stock because this order's stock was not recorded as deducted.");
-                            }
-
-                            await RestoreOrderStockAsync(
-                                session,
-                                order,
-                                "Adjustment");
-                        }
+                        await RestoreOrderStockAsync(
+                            session,
+                            order,
+                            "Adjustment");
                     }
 
                     // ==================================
@@ -292,7 +331,7 @@ namespace MiniCapstone_TechStoreApp.Services
                     // ==================================
 
                     if (currentStatus == "Return Requested" &&
-                        newOrderStatus == "Returned")
+                        targetOrderStatus == "Returned")
                     {
                         if (!order.StockDeducted)
                         {
@@ -312,76 +351,41 @@ namespace MiniCapstone_TechStoreApp.Services
 
                     DateTime now = DateTime.UtcNow;
 
-                    var update =
-                        Builders<OrderDB>.Update
-                            .Set(o => o.OrderStatus, newOrderStatus)
-                            .Set(o => o.UpdatedAt, now);
+                    var update = Builders<OrderDB>.Update
+                        .Set(o => o.OrderStatus, targetOrderStatus)
+                        .Set(o => o.UpdatedAt, now);
 
-                    // Mark stock as deducted after shipping.
-                    if (newOrderStatus == "Shipped")
+                    if (targetOrderStatus == "Shipped")
                     {
-                        update = update.Set(
-                            o => o.StockDeducted, true);
+                        update = update.Set(o => o.StockDeducted, true);
+                    }
+                    else if ((targetOrderStatus == "Cancelled" || targetOrderStatus == "Returned") &&
+                             order.StockDeducted)
+                    {
+                        update = update.Set(o => o.StockDeducted, false);
                     }
 
-                    // Mark stock as restored after cancellation.
-                    if (newOrderStatus == "Cancelled" &&
-                        order.StockDeducted &&
-                        order.PreviousOrderStatus == "Shipped")
+                    if (paymentStatusChanged)
                     {
-                        update = update.Set(
-                            o => o.StockDeducted, false);
+                        update = update.Set(o => o.PaymentStatus, targetPaymentStatus);
                     }
 
-                    // Mark stock as restored after return.
-                    if (newOrderStatus == "Returned")
-                    {
-                        update = update.Set(
-                            o => o.StockDeducted, false);
-                    }
-
-                    // Automatically refund approved returns.
-                    if (newOrderStatus == "Returned")
-                    {
-                        update = update.Set(
-                            o => o.PaymentStatus, "Refunded");
-                    }
-                    else if (!string.IsNullOrWhiteSpace(newPaymentStatus))
-                    {
-                        if (newPaymentStatus == "Refunded")
-                        {
-                            throw new InvalidOperationException(
-                                "Payment can only be marked Refunded when the order is returned.");
-                        }
-
-                        update = update.Set(
-                            o => o.PaymentStatus,
-                            newPaymentStatus);
-                    }
-
-                    // Clear cancellation request information.
-                    if (currentStatus == "Cancellation Requested")
+                    if (currentStatus == "Cancellation Requested" && orderStatusChanged)
                     {
                         update = update
                             .Unset(o => o.PreviousOrderStatus)
                             .Unset(o => o.CancellationRequestedAt);
                     }
 
-                    // Clear request information after return approval/rejection.
-                    // Return requests do not use PreviousOrderStatus.
-                    var conditionalFilter =
-                        Builders<OrderDB>.Filter.And(
-                            Builders<OrderDB>.Filter.Eq(
-                                o => o.Id, orderId),
-                            Builders<OrderDB>.Filter.Eq(
-                                o => o.OrderStatus, currentStatus)
-                        );
+                    var conditionalFilter = Builders<OrderDB>.Filter.And(
+                        Builders<OrderDB>.Filter.Eq(o => o.Id, orderId),
+                        Builders<OrderDB>.Filter.Eq(o => o.OrderStatus, currentStatus)
+                    );
 
-                    UpdateResult updateResult =
-                        await db.Orders.UpdateOneAsync(
-                            session,
-                            conditionalFilter,
-                            update);
+                    UpdateResult updateResult = await db.Orders.UpdateOneAsync(
+                        session,
+                        conditionalFilter,
+                        update);
 
                     if (updateResult.ModifiedCount != 1)
                     {
@@ -390,7 +394,6 @@ namespace MiniCapstone_TechStoreApp.Services
                     }
 
                     await session.CommitTransactionAsync();
-
                     return true;
                 }
                 catch
@@ -400,10 +403,6 @@ namespace MiniCapstone_TechStoreApp.Services
                 }
             }
         }
-
-        // ==========================================
-        // VALIDATE ORDER STATUS TRANSITIONS
-        // ==========================================
 
         private void ValidateOrderTransition(
             OrderDB order,
@@ -420,33 +419,31 @@ namespace MiniCapstone_TechStoreApp.Services
             switch (currentStatus)
             {
                 case "Pending":
-
-                    if (newStatus != "Processing")
+                    if (newStatus != "Processing" && newStatus != "Cancelled")
                         throw InvalidTransition();
-
                     break;
 
                 case "Processing":
-
-                    if (newStatus != "Shipped")
+                    if (newStatus != "Shipped" && newStatus != "Cancelled")
                         throw InvalidTransition();
-
                     break;
 
                 case "Shipped":
-
                     if (newStatus != "Delivered")
                         throw InvalidTransition();
+                    break;
 
+                case "Delivered":
+                    if (newStatus != "Return Requested")
+                        throw InvalidTransition();
                     break;
 
                 case "Cancellation Requested":
-
                     if (newStatus == "Cancelled")
                         break;
 
-                    // Reject cancellation and restore the previous status.
-                    if (newStatus == order.PreviousOrderStatus &&
+                    if (!string.IsNullOrWhiteSpace(order.PreviousOrderStatus) &&
+                        string.Equals(newStatus, order.PreviousOrderStatus.Trim(), StringComparison.Ordinal) &&
                         (newStatus == "Pending" ||
                          newStatus == "Processing" ||
                          newStatus == "Shipped"))
@@ -457,17 +454,11 @@ namespace MiniCapstone_TechStoreApp.Services
                     throw InvalidTransition();
 
                 case "Return Requested":
-
-                    if (newStatus != "Returned" &&
-                        newStatus != "Delivered")
-                    {
+                    if (newStatus != "Returned" && newStatus != "Delivered")
                         throw InvalidTransition();
-                    }
-
                     break;
 
                 default:
-
                     throw new InvalidOperationException(
                         "This order cannot be updated because its current status is " +
                         currentStatus + ".");
@@ -672,276 +663,5 @@ namespace MiniCapstone_TechStoreApp.Services
                     : "N/A"
             };
         }
-
-        //public async Task<bool> UpdateOrderStatusesAsync(
-        //    string orderId,
-        //    string newOrderStatus,
-        //    string newPaymentStatus)
-        //{
-        //    if (string.IsNullOrWhiteSpace(orderId))
-        //        throw new ArgumentException("Invalid order ID.");
-
-        //    var order = await db.Orders.Find(
-        //        o => o.Id == orderId
-        //    ).FirstOrDefaultAsync();
-
-        //    if (order == null)
-        //        throw new Exception("Order not found.");
-
-        //    string currentStatus = order.OrderStatus;
-        //    string currentPaymentStatus = order.PaymentStatus;
-
-        //    // Validate order status transition
-        //    bool validTransition = false;
-
-        //    switch (currentStatus)
-        //    {
-        //        case "Pending":
-        //            validTransition =
-        //                newOrderStatus == "Processing" ||
-        //                newOrderStatus == "Cancellation Requested";
-        //            break;
-
-        //        case "Processing":
-        //            validTransition =
-        //                newOrderStatus == "Shipped" ||
-        //                newOrderStatus == "Cancellation Requested";
-        //            break;
-
-        //        case "Shipped":
-        //            validTransition =
-        //                newOrderStatus == "Delivered" ||
-        //                newOrderStatus == "Cancellation Requested";
-        //            break;
-
-        //        case "Delivered":
-        //            validTransition =
-        //                newOrderStatus == "Return Requested";
-        //            break;
-
-        //        case "Cancellation Requested";
-
-        //            if (newOrderStatus == "Cancelled")
-        //            {
-        //                // Approve cancellation
-        //                // Restore stock exactly once.
-        //            }
-        //            else if (newOrderStatus == order.PreviousOrderStatus)
-        //            {
-        //                // Reject cancellation
-        //                // Restore the original order status.
-        //            }
-        //            else
-        //            {
-        //                throw new Exception("Invalid cancellation action.");
-        //            }
-
-        //            break;
-
-        //        case "Return Requested":
-
-        //            if (newOrderStatus == "Returned")
-        //            {
-        //                // Approve return.
-        //                // Process returned items and refund if applicable.
-        //            }
-        //            else if (newOrderStatus == "Delivered")
-        //            {
-        //                // Reject return request.
-        //            }
-        //            else
-        //            {
-        //                throw new Exception("Invalid return action.");
-        //            }
-
-        //            break;
-        //    }
-
-        //    if (!validTransition && newOrderStatus != currentStatus)
-        //        throw new Exception("Invalid order status transition.");
-
-        //    // Validate payment status
-        //    string[] allowedPaymentStatuses =
-        //    {
-        //        "Pending",
-        //        "Paid",
-        //        "Failed",
-        //        "Refunded"
-        //    };
-
-        //    if (!allowedPaymentStatuses.Contains(newPaymentStatus))
-        //        throw new Exception("Invalid payment status.");
-
-        //    // Cancellation approval requires refund if already paid.
-        //    if (newOrderStatus == "Cancelled" &&
-        //        currentPaymentStatus == "Paid" &&
-        //        newPaymentStatus != "Refunded")
-        //    {
-        //        throw new Exception(
-        //            "A paid order must be refunded before cancellation is completed."
-        //        );
-        //    }
-
-        //    // Returned orders must be refunded if payment was received.
-        //    if (newOrderStatus == "Returned" &&
-        //        currentPaymentStatus == "Paid" &&
-        //        newPaymentStatus != "Refunded")
-        //    {
-        //        throw new Exception(
-        //            "A paid returned order must be refunded."
-        //        );
-        //    }
-
-        //    var update = Builders<OrderDB>.Update
-        //        .Set(o => o.OrderStatus, newOrderStatus)
-        //        .Set(o => o.PaymentStatus, newPaymentStatus)
-        //        .Set(o => o.UpdatedAt, DateTime.UtcNow)
-        //        .Unset(o => o.PreviousOrderStatus)
-        //        .Unset(o => o.CancellationRequestedAt);
-
-        //    // Clear previous status after resolving cancellation request.
-        //    if (currentStatus == "Cancellation Requested" &&
-        //        newOrderStatus != "Cancellation Requested")
-        //    {
-        //        update = update
-        //            .Unset(o => o.PreviousOrderStatus)
-        //            .Unset(o => o.CancellationRequestedAt);
-        //    }
-
-        //    // Restore stock when cancellation is approved.
-        //    if (newOrderStatus == "Cancelled" &&
-        //        currentStatus == "Cancellation Requested")
-        //    {
-        //        await RestoreCancelledOrderStockAsync(order);
-        //    }
-
-        //    var result = await db.Orders.UpdateOneAsync(
-        //        o => o.Id == orderId &&
-        //             o.OrderStatus == currentStatus &&
-        //             o.PaymentStatus == currentPaymentStatus,
-        //        update
-        //    );
-
-        //    return result.ModifiedCount > 0;
-        //}
-
-
-
-
-
-        //private async Task AdjustProductStockAsync(
-        //   IClientSessionHandle session,
-        //   string productId,
-        //   int quantityChanged,
-        //   string changeType,
-        //   string orderId = null)
-        //{
-        //    if (string.IsNullOrWhiteSpace(productId))
-        //        throw new ArgumentException("Product ID is required.");
-
-        //    if (quantityChanged == 0)
-        //        throw new ArgumentException("Stock adjustment cannot be zero.");
-
-        //    DateTime now = DateTime.UtcNow;
-
-        //    var productFilter = Builders<ProductDB>.Filter.And(
-        //        Builders<ProductDB>.Filter.Eq(p => p.Id, productId),
-        //        quantityChanged < 0
-        //            ? Builders<ProductDB>.Filter.Gte(
-        //                p => p.StockQuantity,
-        //                Math.Abs(quantityChanged))
-        //            : Builders<ProductDB>.Filter.Gte(p => p.StockQuantity, 0)
-        //    );
-
-        //    var productUpdate = Builders<ProductDB>.Update
-        //        .Inc(p => p.StockQuantity, quantityChanged)
-        //        .Set(p => p.UpdatedAt, now);
-
-        //    UpdateResult result = await db.Products.UpdateOneAsync(
-        //        session,
-        //        productFilter,
-        //        productUpdate);
-
-        //    if (result.MatchedCount == 0)
-        //    {
-        //        throw new InvalidOperationException(
-        //            "Product not found or insufficient stock.");
-        //    }
-
-        //    StockHistoryDB history = new StockHistoryDB
-        //    {
-        //        ProductId = productId,
-        //        ChangeType = changeType,
-        //        QuantityChanged = quantityChanged,
-        //        OrderReferenceId = orderId,
-        //        CreatedAt = now
-        //    };
-
-        //    await db.StockHistory.InsertOneAsync(session, history);
-        //}
-
-
-        //private async Task DeductOrderStockAsync(
-        //    IClientSessionHandle session,
-        //    OrderDB order)
-        //{
-        //    if (order.Items == null || order.Items.Count == 0)
-        //        throw new InvalidOperationException(
-        //            "Order has no items.");
-
-        //    foreach (OrderItemDB item in order.Items)
-        //    {
-        //        if (item.Quantity <= 0)
-        //            throw new InvalidOperationException(
-        //                "Invalid order item quantity.");
-
-        //        await AdjustProductStockAsync(
-        //            session,
-        //            item.ProductId,
-        //            -item.Quantity,
-        //            "Sale",
-        //            order.Id);
-        //    }
-        //}
-
-
-        //private async Task RestoreCancelledOrderStockAsync(
-        //    IClientSessionHandle session,
-        //    OrderDB order)
-        //{
-        //    if (order.Items == null || order.Items.Count == 0)
-        //        throw new InvalidOperationException(
-        //            "Order has no items.");
-
-        //    foreach (OrderItemDB item in order.Items)
-        //    {
-        //        await AdjustProductStockAsync(
-        //            session,
-        //            item.ProductId,
-        //            item.Quantity,
-        //            "Adjustment",
-        //            order.Id);
-        //    }
-        //}
-
-
-        //private async Task RestoreReturnedOrderStockAsync(
-        //    IClientSessionHandle session,
-        //    OrderDB order)
-        //{
-        //    if (order.Items == null || order.Items.Count == 0)
-        //        throw new InvalidOperationException(
-        //            "Order has no items.");
-
-        //    foreach (OrderItemDB item in order.Items)
-        //    {
-        //        await AdjustProductStockAsync(
-        //            session,
-        //            item.ProductId,
-        //            item.Quantity,
-        //            "Return",
-        //            order.Id);
-        //    }
-        //}
     }
 }

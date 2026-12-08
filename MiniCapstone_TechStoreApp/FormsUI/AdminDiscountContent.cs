@@ -64,13 +64,28 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                    (dgvDiscounts != null && (dgvDiscounts.IsDisposed || dgvDiscounts.Disposing));
         }
 
-        private async Task GenerateDiscountIDAsync()
+        private async Task<string> GenerateDiscountIDAsync()
         {
-            generatedDiscountID =
-                await discountService.GenerateDiscountIDAsync();
+            if (IsFormOrGridDisposed() || discountService == null)
+                return null;
 
-            lblDiscountID.Text = generatedDiscountID;
+            if (string.IsNullOrWhiteSpace(generatedDiscountID))
+            {
+                generatedDiscountID = await discountService.GenerateDiscountIDAsync();
+            }
+
+            if (!IsFormOrGridDisposed() &&
+                lblDiscountID != null &&
+                !lblDiscountID.IsDisposed &&
+                !string.IsNullOrWhiteSpace(generatedDiscountID))
+            {
+                lblDiscountID.Text = generatedDiscountID;
+            }
+
+            return generatedDiscountID;
         }
+
+
 
         private void ConfigureForm()
         {
@@ -730,9 +745,19 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     return;
                 }
 
-                // Construct discount.
+                string activeDiscountId = await GenerateDiscountIDAsync();
+                if (IsFormOrGridDisposed())
+                    return;
+
+                if (string.IsNullOrWhiteSpace(activeDiscountId))
+                {
+                    MessageBox.Show("Unable to generate a Discount ID.");
+                    return;
+                }
+
                 DiscountDB discount = new DiscountDB
                 {
+                    DiscountID = activeDiscountId,
                     DiscountName = txtDiscountName.Text.Trim(),
                     DiscountType = discountType,
                     DiscountValue = discountValue,
@@ -759,9 +784,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 await discountService.AddDiscountAsync(discount);
                 if (IsFormOrGridDisposed())
                     return;
-                await GenerateDiscountIDAsync();
 
                 selectedProductIds.Clear();
+                generatedDiscountID = null;
 
                 MessageBox.Show(
                     "Discount added successfully!\nDiscount ID: " +
@@ -771,6 +796,12 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     MessageBoxIcon.Information);
 
                 await RefreshGridsAsync();
+                if (IsFormOrGridDisposed())
+                    return;
+
+                await GenerateDiscountIDAsync();
+                if (IsFormOrGridDisposed())
+                    return;
 
                 ResetFields();
             }

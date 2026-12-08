@@ -429,6 +429,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             if (this.Visible)
             {
+                TextBoxHelper.DisableCopyPaste(txtPassword);
+                TextBoxHelper.DisableCopyPaste(txtConfirmPassword);
+
                 txtUsername.Text = string.Empty;
                 txtPassword.Text = string.Empty;
                 txtConfirmPassword.Text = string.Empty;

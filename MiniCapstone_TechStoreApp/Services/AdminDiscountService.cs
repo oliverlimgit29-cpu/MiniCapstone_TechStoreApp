@@ -165,11 +165,12 @@ namespace MiniCapstone_TechStoreApp.Services
         // Generate a unique discount ID before saving.
         public async Task<string> GenerateDiscountIDAsync()
         {
-            string discountID;
+            if (db?.Discounts == null)
+                throw new InvalidOperationException("Database discounts collection is not initialized.");
 
-            do
+            for (int attempt = 0; attempt < 20; attempt++)
             {
-                discountID =
+                string discountID =
                     "DISC-" + Guid.NewGuid().ToString("N")
                         .Substring(0, 8).ToUpperInvariant();
 
@@ -179,8 +180,9 @@ namespace MiniCapstone_TechStoreApp.Services
 
                 if (!exists)
                     return discountID;
+            }
 
-            } while (true);
+            throw new Exception("Unable to generate a unique Discount ID after multiple attempts.");
         }
     }
 }

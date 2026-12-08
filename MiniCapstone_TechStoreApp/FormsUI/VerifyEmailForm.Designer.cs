@@ -32,6 +32,7 @@
             this.dungeonLabel1 = new ReaLTaiizor.Controls.DungeonLabel();
             this.dungeonLabel2 = new ReaLTaiizor.Controls.DungeonLabel();
             this.AirFormEmailVerify = new ReaLTaiizor.Forms.AirForm();
+            this.foreverClose1 = new ReaLTaiizor.Controls.ForeverClose();
             this.pnlVerifyEmail = new ReaLTaiizor.Controls.Panel();
             this.linkLblResendCode = new ReaLTaiizor.Controls.DungeonLinkLabel();
             this.dungeonLabel5 = new ReaLTaiizor.Controls.DungeonLabel();
@@ -46,7 +47,6 @@
             this.lblWarningVerificationCode = new ReaLTaiizor.Controls.SkyLabel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
-            this.foreverClose1 = new ReaLTaiizor.Controls.ForeverClose();
             this.AirFormEmailVerify.SuspendLayout();
             this.pnlVerifyEmail.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -126,6 +126,25 @@
             this.AirFormEmailVerify.Transparent = false;
             this.AirFormEmailVerify.KeyDown += new System.Windows.Forms.KeyEventHandler(this.VerificationCode_KeyDown);
             this.AirFormEmailVerify.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.VerificationCode_KeyPress);
+            // 
+            // foreverClose1
+            // 
+            this.foreverClose1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.foreverClose1.BackColor = System.Drawing.Color.White;
+            this.foreverClose1.BaseColor = System.Drawing.Color.Red;
+            this.foreverClose1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.foreverClose1.DefaultLocation = true;
+            this.foreverClose1.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.foreverClose1.Font = new System.Drawing.Font("Marlett", 10F);
+            this.foreverClose1.Location = new System.Drawing.Point(770, 16);
+            this.foreverClose1.Name = "foreverClose1";
+            this.foreverClose1.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.foreverClose1.Size = new System.Drawing.Size(18, 18);
+            this.foreverClose1.TabIndex = 13;
+            this.foreverClose1.Text = "foreverClose1";
+            this.foreverClose1.TextColor = System.Drawing.Color.White;
             // 
             // pnlVerifyEmail
             // 
@@ -285,12 +304,11 @@
             // 
             // lblWarningVerificationCode
             // 
-            this.lblWarningVerificationCode.AutoSize = true;
             this.lblWarningVerificationCode.Font = new System.Drawing.Font("Verdana", 6.75F, System.Drawing.FontStyle.Bold);
             this.lblWarningVerificationCode.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblWarningVerificationCode.Location = new System.Drawing.Point(108, 237);
+            this.lblWarningVerificationCode.Location = new System.Drawing.Point(59, 237);
             this.lblWarningVerificationCode.Name = "lblWarningVerificationCode";
-            this.lblWarningVerificationCode.Size = new System.Drawing.Size(127, 12);
+            this.lblWarningVerificationCode.Size = new System.Drawing.Size(228, 23);
             this.lblWarningVerificationCode.TabIndex = 24;
             this.lblWarningVerificationCode.Text = "Invalid verification code";
             this.lblWarningVerificationCode.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -310,25 +328,6 @@
             // 
             this.parrotControlEllipse1.CornerRadius = 15;
             this.parrotControlEllipse1.EffectedControl = this.pnlVerifyEmail;
-            // 
-            // foreverClose1
-            // 
-            this.foreverClose1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.foreverClose1.BackColor = System.Drawing.Color.White;
-            this.foreverClose1.BaseColor = System.Drawing.Color.Red;
-            this.foreverClose1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.foreverClose1.DefaultLocation = true;
-            this.foreverClose1.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.foreverClose1.Font = new System.Drawing.Font("Marlett", 10F);
-            this.foreverClose1.Location = new System.Drawing.Point(782, 0);
-            this.foreverClose1.Name = "foreverClose1";
-            this.foreverClose1.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.foreverClose1.Size = new System.Drawing.Size(18, 18);
-            this.foreverClose1.TabIndex = 13;
-            this.foreverClose1.Text = "foreverClose1";
-            this.foreverClose1.TextColor = System.Drawing.Color.White;
             // 
             // VerifyEmailForm
             // 
