@@ -31,9 +31,20 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlCustomerHeader = new ReaLTaiizor.Controls.Panel();
+            this.picUserIcon = new System.Windows.Forms.PictureBox();
             this.lblHeaderSubtitle = new System.Windows.Forms.Label();
             this.lblHeaderTitle = new System.Windows.Forms.Label();
             this.dgvFeedback = new System.Windows.Forms.DataGridView();
+            this.feedbackCustomer = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackMessage = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackRating = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackSKU = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackOrder = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackView = new System.Windows.Forms.DataGridViewImageColumn();
+            this.feedbackShowHide = new System.Windows.Forms.DataGridViewImageColumn();
+            this.feedbackShow = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.lblRegCustomer = new System.Windows.Forms.Label();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
@@ -48,22 +59,12 @@
             this.label2 = new System.Windows.Forms.Label();
             this.cbVisibility = new System.Windows.Forms.ComboBox();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.cbRating = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.picUserIcon = new System.Windows.Forms.PictureBox();
+            this.cbRating = new System.Windows.Forms.ComboBox();
             this.panel5 = new System.Windows.Forms.Panel();
             this.loadingIndicator = new ReaLTaiizor.Controls.ProgressIndicator();
-            this.feedbackCustomer = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackMessage = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackRating = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackSKU = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackOrder = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackView = new System.Windows.Forms.DataGridViewImageColumn();
-            this.feedbackShowHide = new System.Windows.Forms.DataGridViewImageColumn();
-            this.feedbackShow = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.pnlCustomerHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvFeedback)).BeginInit();
             this.tableLayoutPanel2.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -71,7 +72,6 @@
             this.pnlSearch.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).BeginInit();
             this.panel5.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -91,6 +91,17 @@
             this.pnlCustomerHeader.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlCustomerHeader.TabIndex = 0;
             this.pnlCustomerHeader.Text = "panel1";
+            // 
+            // picUserIcon
+            // 
+            this.picUserIcon.BackColor = System.Drawing.Color.Transparent;
+            this.picUserIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.White_Chat_Bubble_Icon;
+            this.picUserIcon.Location = new System.Drawing.Point(17, 17);
+            this.picUserIcon.Name = "picUserIcon";
+            this.picUserIcon.Size = new System.Drawing.Size(24, 24);
+            this.picUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picUserIcon.TabIndex = 2;
+            this.picUserIcon.TabStop = false;
             // 
             // lblHeaderSubtitle
             // 
@@ -159,255 +170,10 @@
             this.dgvFeedback.RowTemplate.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.White;
             this.dgvFeedback.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.dgvFeedback.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvFeedback.Size = new System.Drawing.Size(829, 405);
+            this.dgvFeedback.Size = new System.Drawing.Size(828, 405);
             this.dgvFeedback.TabIndex = 4;
             this.dgvFeedback.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvFeedback_CellContentClick);
             this.dgvFeedback.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgvFeedback_RowPostPaint);
-            // 
-            // lblRegCustomer
-            // 
-            this.lblRegCustomer.AccessibleName = "Rea";
-            this.lblRegCustomer.AutoSize = true;
-            this.lblRegCustomer.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.lblRegCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRegCustomer.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblRegCustomer.Location = new System.Drawing.Point(13, 191);
-            this.lblRegCustomer.Name = "lblRegCustomer";
-            this.lblRegCustomer.Size = new System.Drawing.Size(404, 17);
-            this.lblRegCustomer.TabIndex = 5;
-            this.lblRegCustomer.Text = "Feedback List";
-            // 
-            // txtSearch
-            // 
-            this.txtSearch.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.txtSearch.ForeColor = System.Drawing.SystemColors.WindowFrame;
-            this.txtSearch.Location = new System.Drawing.Point(0, -1);
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(829, 20);
-            this.txtSearch.TabIndex = 3;
-            this.txtSearch.Text = "Search customer, email, SKU, or order ID...";
-            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
-            this.txtSearch.Enter += new System.EventHandler(this.txtSearch_Enter);
-            this.txtSearch.Leave += new System.EventHandler(this.txtSearch_Leave);
-            // 
-            // tableLayoutPanel2
-            // 
-            this.tableLayoutPanel2.ColumnCount = 5;
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 10F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 49.04762F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 26.10778F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 24.79042F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 17F));
-            this.tableLayoutPanel2.Controls.Add(this.lblRegCustomer, 1, 3);
-            this.tableLayoutPanel2.Controls.Add(this.panel2, 1, 1);
-            this.tableLayoutPanel2.Controls.Add(this.panel3, 2, 1);
-            this.tableLayoutPanel2.Controls.Add(this.pnlCustomerHeader, 0, 0);
-            this.tableLayoutPanel2.Controls.Add(this.pnlSearch, 1, 2);
-            this.tableLayoutPanel2.Controls.Add(this.panel1, 3, 3);
-            this.tableLayoutPanel2.Controls.Add(this.panel4, 2, 3);
-            this.tableLayoutPanel2.Controls.Add(this.panel5, 1, 4);
-            this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(0, 0);
-            this.tableLayoutPanel2.Name = "tableLayoutPanel2";
-            this.tableLayoutPanel2.RowCount = 5;
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 13.43042F));
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.45955F));
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 4.045307F));
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 3.721683F));
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 66.34304F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(863, 619);
-            this.tableLayoutPanel2.TabIndex = 7;
-            // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.LightGray;
-            this.panel2.Controls.Add(this.lblVisibleFeedback);
-            this.panel2.Controls.Add(this.lblTotalReg);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(13, 86);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(404, 71);
-            this.panel2.TabIndex = 2;
-            // 
-            // lblVisibleFeedback
-            // 
-            this.lblVisibleFeedback.AutoSize = true;
-            this.lblVisibleFeedback.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblVisibleFeedback.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblVisibleFeedback.Location = new System.Drawing.Point(18, 36);
-            this.lblVisibleFeedback.Name = "lblVisibleFeedback";
-            this.lblVisibleFeedback.Size = new System.Drawing.Size(24, 25);
-            this.lblVisibleFeedback.TabIndex = 1;
-            this.lblVisibleFeedback.Text = "0";
-            // 
-            // lblTotalReg
-            // 
-            this.lblTotalReg.AutoSize = true;
-            this.lblTotalReg.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalReg.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblTotalReg.Location = new System.Drawing.Point(20, 10);
-            this.lblTotalReg.Name = "lblTotalReg";
-            this.lblTotalReg.Size = new System.Drawing.Size(113, 16);
-            this.lblTotalReg.TabIndex = 0;
-            this.lblTotalReg.Text = "Visible Feedback";
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.LightGray;
-            this.tableLayoutPanel2.SetColumnSpan(this.panel3, 2);
-            this.panel3.Controls.Add(this.lblHiddenFeedback);
-            this.panel3.Controls.Add(this.label4);
-            this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel3.Location = new System.Drawing.Point(423, 86);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(419, 71);
-            this.panel3.TabIndex = 3;
-            // 
-            // lblHiddenFeedback
-            // 
-            this.lblHiddenFeedback.AutoSize = true;
-            this.lblHiddenFeedback.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHiddenFeedback.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblHiddenFeedback.Location = new System.Drawing.Point(18, 36);
-            this.lblHiddenFeedback.Name = "lblHiddenFeedback";
-            this.lblHiddenFeedback.Size = new System.Drawing.Size(24, 25);
-            this.lblHiddenFeedback.TabIndex = 1;
-            this.lblHiddenFeedback.Text = "0";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label4.Location = new System.Drawing.Point(20, 10);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(116, 16);
-            this.label4.TabIndex = 0;
-            this.label4.Text = "Hidden Feedback";
-            // 
-            // pnlSearch
-            // 
-            this.tableLayoutPanel2.SetColumnSpan(this.pnlSearch, 3);
-            this.pnlSearch.Controls.Add(this.txtSearch);
-            this.pnlSearch.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlSearch.Location = new System.Drawing.Point(13, 163);
-            this.pnlSearch.Name = "pnlSearch";
-            this.pnlSearch.Size = new System.Drawing.Size(829, 19);
-            this.pnlSearch.TabIndex = 7;
-            // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.cbVisibility);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel1.Location = new System.Drawing.Point(641, 188);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(201, 17);
-            this.panel1.TabIndex = 8;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label2.Location = new System.Drawing.Point(6, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(109, 16);
-            this.label2.TabIndex = 10;
-            this.label2.Text = "Filter by Visibility:";
-            // 
-            // cbVisibility
-            // 
-            this.cbVisibility.Dock = System.Windows.Forms.DockStyle.Right;
-            this.cbVisibility.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbVisibility.FormattingEnabled = true;
-            this.cbVisibility.Items.AddRange(new object[] {
-            "All",
-            "Visible",
-            "Hidden"});
-            this.cbVisibility.Location = new System.Drawing.Point(115, 0);
-            this.cbVisibility.Name = "cbVisibility";
-            this.cbVisibility.Size = new System.Drawing.Size(86, 21);
-            this.cbVisibility.TabIndex = 9;
-            // 
-            // panel4
-            // 
-            this.panel4.Controls.Add(this.label1);
-            this.panel4.Controls.Add(this.cbRating);
-            this.panel4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel4.Location = new System.Drawing.Point(423, 188);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(212, 17);
-            this.panel4.TabIndex = 9;
-            // 
-            // cbRating
-            // 
-            this.cbRating.Dock = System.Windows.Forms.DockStyle.Right;
-            this.cbRating.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbRating.FormattingEnabled = true;
-            this.cbRating.Items.AddRange(new object[] {
-            "All Ratings",
-            "1 Star",
-            "2 Stars",
-            "3 Stars",
-            "4 Stars",
-            "5 Stars"});
-            this.cbRating.Location = new System.Drawing.Point(126, 0);
-            this.cbRating.Name = "cbRating";
-            this.cbRating.Size = new System.Drawing.Size(86, 21);
-            this.cbRating.TabIndex = 7;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label1.Location = new System.Drawing.Point(27, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(99, 16);
-            this.label1.TabIndex = 2;
-            this.label1.Text = "Filter by Rating:";
-            // 
-            // picUserIcon
-            // 
-            this.picUserIcon.BackColor = System.Drawing.Color.Transparent;
-            this.picUserIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.White_Chat_Bubble_Icon;
-            this.picUserIcon.Location = new System.Drawing.Point(17, 17);
-            this.picUserIcon.Name = "picUserIcon";
-            this.picUserIcon.Size = new System.Drawing.Size(24, 24);
-            this.picUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picUserIcon.TabIndex = 2;
-            this.picUserIcon.TabStop = false;
-            // 
-            // panel5
-            // 
-            this.tableLayoutPanel2.SetColumnSpan(this.panel5, 3);
-            this.panel5.Controls.Add(this.loadingIndicator);
-            this.panel5.Controls.Add(this.dgvFeedback);
-            this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel5.Location = new System.Drawing.Point(13, 211);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(829, 405);
-            this.panel5.TabIndex = 10;
-            // 
-            // loadingIndicator
-            // 
-            this.loadingIndicator.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.loadingIndicator.BackColor = System.Drawing.SystemColors.Control;
-            this.loadingIndicator.Location = new System.Drawing.Point(362, 150);
-            this.loadingIndicator.MinimumSize = new System.Drawing.Size(50, 50);
-            this.loadingIndicator.Name = "loadingIndicator";
-            this.loadingIndicator.P_AnimationColor = System.Drawing.Color.DimGray;
-            this.loadingIndicator.P_AnimationSpeed = 100;
-            this.loadingIndicator.P_BaseColor = System.Drawing.Color.DarkGray;
-            this.loadingIndicator.Size = new System.Drawing.Size(105, 105);
-            this.loadingIndicator.TabIndex = 5;
-            this.loadingIndicator.Text = "progressIndicator1";
-            this.loadingIndicator.Visible = false;
             // 
             // feedbackCustomer
             // 
@@ -494,6 +260,240 @@
             this.feedbackShow.TrueValue = "True";
             this.feedbackShow.Visible = false;
             // 
+            // lblRegCustomer
+            // 
+            this.lblRegCustomer.AccessibleName = "Rea";
+            this.lblRegCustomer.AutoSize = true;
+            this.lblRegCustomer.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.lblRegCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRegCustomer.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.lblRegCustomer.Location = new System.Drawing.Point(13, 191);
+            this.lblRegCustomer.Name = "lblRegCustomer";
+            this.lblRegCustomer.Size = new System.Drawing.Size(403, 17);
+            this.lblRegCustomer.TabIndex = 5;
+            this.lblRegCustomer.Text = "Feedback List";
+            // 
+            // txtSearch
+            // 
+            this.txtSearch.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.txtSearch.ForeColor = System.Drawing.SystemColors.WindowFrame;
+            this.txtSearch.Location = new System.Drawing.Point(0, -1);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(828, 20);
+            this.txtSearch.TabIndex = 3;
+            this.txtSearch.Text = "Search customer, email, SKU, or order ID...";
+            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
+            this.txtSearch.Enter += new System.EventHandler(this.txtSearch_Enter);
+            this.txtSearch.Leave += new System.EventHandler(this.txtSearch_Leave);
+            // 
+            // tableLayoutPanel2
+            // 
+            this.tableLayoutPanel2.ColumnCount = 5;
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 10F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 49.04762F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 26.10778F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 24.79042F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 18F));
+            this.tableLayoutPanel2.Controls.Add(this.lblRegCustomer, 1, 3);
+            this.tableLayoutPanel2.Controls.Add(this.panel2, 1, 1);
+            this.tableLayoutPanel2.Controls.Add(this.panel3, 2, 1);
+            this.tableLayoutPanel2.Controls.Add(this.pnlCustomerHeader, 0, 0);
+            this.tableLayoutPanel2.Controls.Add(this.pnlSearch, 1, 2);
+            this.tableLayoutPanel2.Controls.Add(this.panel1, 3, 3);
+            this.tableLayoutPanel2.Controls.Add(this.panel4, 2, 3);
+            this.tableLayoutPanel2.Controls.Add(this.panel5, 1, 4);
+            this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(0, 0);
+            this.tableLayoutPanel2.Name = "tableLayoutPanel2";
+            this.tableLayoutPanel2.RowCount = 5;
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 13.43042F));
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.45955F));
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 4.045307F));
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 3.721683F));
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 66.34304F));
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(863, 619);
+            this.tableLayoutPanel2.TabIndex = 7;
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.Color.LightGray;
+            this.panel2.Controls.Add(this.lblVisibleFeedback);
+            this.panel2.Controls.Add(this.lblTotalReg);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel2.Location = new System.Drawing.Point(13, 86);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(403, 71);
+            this.panel2.TabIndex = 2;
+            // 
+            // lblVisibleFeedback
+            // 
+            this.lblVisibleFeedback.AutoSize = true;
+            this.lblVisibleFeedback.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVisibleFeedback.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.lblVisibleFeedback.Location = new System.Drawing.Point(18, 36);
+            this.lblVisibleFeedback.Name = "lblVisibleFeedback";
+            this.lblVisibleFeedback.Size = new System.Drawing.Size(24, 25);
+            this.lblVisibleFeedback.TabIndex = 1;
+            this.lblVisibleFeedback.Text = "0";
+            // 
+            // lblTotalReg
+            // 
+            this.lblTotalReg.AutoSize = true;
+            this.lblTotalReg.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalReg.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.lblTotalReg.Location = new System.Drawing.Point(20, 10);
+            this.lblTotalReg.Name = "lblTotalReg";
+            this.lblTotalReg.Size = new System.Drawing.Size(113, 16);
+            this.lblTotalReg.TabIndex = 0;
+            this.lblTotalReg.Text = "Visible Feedback";
+            // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.LightGray;
+            this.tableLayoutPanel2.SetColumnSpan(this.panel3, 2);
+            this.panel3.Controls.Add(this.lblHiddenFeedback);
+            this.panel3.Controls.Add(this.label4);
+            this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel3.Location = new System.Drawing.Point(422, 86);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(419, 71);
+            this.panel3.TabIndex = 3;
+            // 
+            // lblHiddenFeedback
+            // 
+            this.lblHiddenFeedback.AutoSize = true;
+            this.lblHiddenFeedback.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHiddenFeedback.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.lblHiddenFeedback.Location = new System.Drawing.Point(18, 36);
+            this.lblHiddenFeedback.Name = "lblHiddenFeedback";
+            this.lblHiddenFeedback.Size = new System.Drawing.Size(24, 25);
+            this.lblHiddenFeedback.TabIndex = 1;
+            this.lblHiddenFeedback.Text = "0";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label4.Location = new System.Drawing.Point(20, 10);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(116, 16);
+            this.label4.TabIndex = 0;
+            this.label4.Text = "Hidden Feedback";
+            // 
+            // pnlSearch
+            // 
+            this.tableLayoutPanel2.SetColumnSpan(this.pnlSearch, 3);
+            this.pnlSearch.Controls.Add(this.txtSearch);
+            this.pnlSearch.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlSearch.Location = new System.Drawing.Point(13, 163);
+            this.pnlSearch.Name = "pnlSearch";
+            this.pnlSearch.Size = new System.Drawing.Size(828, 19);
+            this.pnlSearch.TabIndex = 7;
+            // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.cbVisibility);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel1.Location = new System.Drawing.Point(640, 188);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(201, 17);
+            this.panel1.TabIndex = 8;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label2.Location = new System.Drawing.Point(6, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(109, 16);
+            this.label2.TabIndex = 10;
+            this.label2.Text = "Filter by Visibility:";
+            // 
+            // cbVisibility
+            // 
+            this.cbVisibility.Dock = System.Windows.Forms.DockStyle.Right;
+            this.cbVisibility.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbVisibility.FormattingEnabled = true;
+            this.cbVisibility.Items.AddRange(new object[] {
+            "All",
+            "Visible",
+            "Hidden"});
+            this.cbVisibility.Location = new System.Drawing.Point(115, 0);
+            this.cbVisibility.Name = "cbVisibility";
+            this.cbVisibility.Size = new System.Drawing.Size(86, 21);
+            this.cbVisibility.TabIndex = 9;
+            // 
+            // panel4
+            // 
+            this.panel4.Controls.Add(this.label1);
+            this.panel4.Controls.Add(this.cbRating);
+            this.panel4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel4.Location = new System.Drawing.Point(422, 188);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(212, 17);
+            this.panel4.TabIndex = 9;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label1.Location = new System.Drawing.Point(27, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(99, 16);
+            this.label1.TabIndex = 2;
+            this.label1.Text = "Filter by Rating:";
+            // 
+            // cbRating
+            // 
+            this.cbRating.Dock = System.Windows.Forms.DockStyle.Right;
+            this.cbRating.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbRating.FormattingEnabled = true;
+            this.cbRating.Items.AddRange(new object[] {
+            "All Ratings",
+            "1 Star",
+            "2 Stars",
+            "3 Stars",
+            "4 Stars",
+            "5 Stars"});
+            this.cbRating.Location = new System.Drawing.Point(126, 0);
+            this.cbRating.Name = "cbRating";
+            this.cbRating.Size = new System.Drawing.Size(86, 21);
+            this.cbRating.TabIndex = 7;
+            // 
+            // panel5
+            // 
+            this.tableLayoutPanel2.SetColumnSpan(this.panel5, 3);
+            this.panel5.Controls.Add(this.loadingIndicator);
+            this.panel5.Controls.Add(this.dgvFeedback);
+            this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel5.Location = new System.Drawing.Point(13, 211);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(828, 405);
+            this.panel5.TabIndex = 10;
+            // 
+            // loadingIndicator
+            // 
+            this.loadingIndicator.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicator.BackColor = System.Drawing.SystemColors.Control;
+            this.loadingIndicator.Location = new System.Drawing.Point(362, 150);
+            this.loadingIndicator.MinimumSize = new System.Drawing.Size(50, 50);
+            this.loadingIndicator.Name = "loadingIndicator";
+            this.loadingIndicator.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicator.P_AnimationSpeed = 100;
+            this.loadingIndicator.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicator.Size = new System.Drawing.Size(105, 105);
+            this.loadingIndicator.TabIndex = 5;
+            this.loadingIndicator.Text = "progressIndicator1";
+            this.loadingIndicator.Visible = false;
+            // 
             // AdminFeedbackContent
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -505,6 +505,7 @@
             this.Load += new System.EventHandler(this.AdminFeedbackContent_Load);
             this.pnlCustomerHeader.ResumeLayout(false);
             this.pnlCustomerHeader.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvFeedback)).EndInit();
             this.tableLayoutPanel2.ResumeLayout(false);
             this.tableLayoutPanel2.PerformLayout();
@@ -518,7 +519,6 @@
             this.panel1.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).EndInit();
             this.panel5.ResumeLayout(false);
             this.ResumeLayout(false);
 

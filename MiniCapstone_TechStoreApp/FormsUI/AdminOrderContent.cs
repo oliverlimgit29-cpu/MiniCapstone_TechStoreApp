@@ -81,10 +81,28 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     row.Cells["columnOrderID"].Value = order.OrderNumber;
                     row.Cells["columnOrdercustomer"].Value = order.CustomerName;
                     row.Cells["columnOrderTotal"].Value = order.TotalAmount.ToString("C2");
-                    row.Cells["columnOrderPaymentStatus"].Value = order.PaymentStatus;
-                    row.Cells["columnOrderPaymentMethod"].Value = order.PaymentMethod;
+
+                    if (order.PaymentStatus.Contains("Paid"))
+                    {
+                        row.Cells["columnOrderPaymentStatus"].Value = "Paid";
+                    }
+                    else
+                    {
+                        row.Cells["columnOrderPaymentStatus"].Value = order.PaymentStatus;
+                    }
+
+                    if (order.PaymentMethod.Contains("Credit"))
+                    {
+                        row.Cells["columnOrderPaymentMethod"].Value = "Credit Card";
+                    } 
+                    else
+                    {
+                        row.Cells["columnOrderPaymentMethod"].Value = order.PaymentMethod;
+                    }
+                    
                     row.Cells["columnOrderStatus"].Value = order.OrderStatus;
-                    row.Cells["columnOrderDate"].Value = order.CreatedAt;
+                    row.Cells["columnOrderDate"].Value = order.CreatedAt.ToString("MMM dd, yyyy");
+                    row.Cells["columnOrderViewReceipt"].Value = Properties.Resources.infoIcon;
                     row.Cells["columnOrderUpdateStatus"].Value = "🖉";
 
                     row.Tag = order.Id;
@@ -145,38 +163,81 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             if (e.RowIndex < 0)
                 return;
 
-            if (dgvOrders.Columns[e.ColumnIndex].Name !=
-                "columnOrderUpdateStatus")
-                return;
-
             DataGridViewRow row = dgvOrders.Rows[e.RowIndex];
 
             string orderId = row.Tag != null
                 ? row.Tag.ToString()
                 : null;
 
-            if (string.IsNullOrWhiteSpace(orderId))
-                return;
-
-            string orderNumber = Convert.ToString(
-                row.Cells["columnOrderID"].Value);
-
-            string orderStatus = Convert.ToString(
-                row.Cells["columnOrderStatus"].Value);
-
-            string paymentStatus = Convert.ToString(
-                row.Cells["columnOrderPaymentStatus"].Value);
-
-            using (AdminOrderManageStatus form =
-                new AdminOrderManageStatus(
-                    services,
-                    orderId,
-                    orderNumber,
-                    orderStatus,
-                    paymentStatus))
+            if (dgvOrders.Columns[e.ColumnIndex].Name == "columnOrderUpdateStatus")
             {
-                if (form.ShowDialog() == DialogResult.OK)
-                    await LoadOrdersAsync();
+                if (string.IsNullOrWhiteSpace(orderId))
+                    return;
+
+                string orderNumber = Convert.ToString(
+                    row.Cells["columnOrderID"].Value);
+
+                string orderStatus = Convert.ToString(
+                    row.Cells["columnOrderStatus"].Value);
+
+                string paymentStatus = Convert.ToString(
+                    row.Cells["columnOrderPaymentStatus"].Value);
+
+                using (AdminOrderManageStatus form =
+                    new AdminOrderManageStatus(
+                        services,
+                        orderId,
+                        orderNumber,
+                        orderStatus,
+                        paymentStatus))
+                {
+                    if (form.ShowDialog() == DialogResult.OK)
+                        await LoadOrdersAsync();
+                }
+            }
+
+            if ((dgvOrders.Columns[e.ColumnIndex].Name == "columnOrderViewReceipt"))
+            {
+                if (string.IsNullOrWhiteSpace(orderId)) return;
+                try
+                {
+                    this.Cursor = Cursors.WaitCursor;
+
+                    AdminOrderReceiptData receipt =
+                        await services.AdminOrderService.GetOrderReceiptAsync(orderId);
+
+                    if (receipt == null)
+                    {
+                        MessageBox.Show(
+                            "The order receipt could not be found.",
+                            "Receipt Not Found",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+
+                        return;
+                    }
+
+                    using (AdminOrderViewReceipt receiptForm =
+                        new AdminOrderViewReceipt(
+                            receipt.Order,
+                            receipt.CustomerUsername,
+                            receipt.CustomerEmail))
+                    {
+                        receiptForm.ShowDialog(this);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        "Unable to display the order receipt:\n" + ex.Message,
+                        "Receipt Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+                finally
+                {
+                    this.Cursor = Cursors.Default;
+                }
             }
         }
 

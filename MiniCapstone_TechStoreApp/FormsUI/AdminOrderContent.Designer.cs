@@ -31,6 +31,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlHeader = new ReaLTaiizor.Controls.Panel();
+            this.pbIcon = new System.Windows.Forms.PictureBox();
             this.lblOrder = new System.Windows.Forms.Label();
             this.lblCustomerOrders = new System.Windows.Forms.Label();
             this.cbOrderCategory = new System.Windows.Forms.ComboBox();
@@ -39,6 +40,15 @@
             this.dtpOrderDate = new System.Windows.Forms.DateTimePicker();
             this.lblOrderDate = new System.Windows.Forms.Label();
             this.dgvOrders = new System.Windows.Forms.DataGridView();
+            this.columnOrderID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderCustomer = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderPaymentMethod = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderPaymentStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.columnOrderViewReceipt = new System.Windows.Forms.DataGridViewImageColumn();
+            this.columnOrderUpdateStatus = new System.Windows.Forms.DataGridViewButtonColumn();
             this.pnlTotalOrders = new System.Windows.Forms.Panel();
             this.lblTotalOrders = new System.Windows.Forms.Label();
             this.pnlStatus = new System.Windows.Forms.Panel();
@@ -47,24 +57,14 @@
             this.txtSearchOrderID = new System.Windows.Forms.TextBox();
             this.btnOrderGo = new System.Windows.Forms.Button();
             this.tlpOrder = new System.Windows.Forms.TableLayoutPanel();
-            this.pbIcon = new System.Windows.Forms.PictureBox();
-            this.columnOrderID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.columnOrderCustomer = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.columnOrderTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.columnOrderPaymentMethod = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.columnOrderPaymentStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.columnOrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.columnOrderDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.columnOrderViewDetails = new System.Windows.Forms.DataGridViewImageColumn();
-            this.columnOrderUpdateStatus = new System.Windows.Forms.DataGridViewButtonColumn();
             this.panel1 = new System.Windows.Forms.Panel();
             this.loadingIndicatorOrder = new ReaLTaiizor.Controls.ProgressIndicator();
             this.pnlHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvOrders)).BeginInit();
             this.pnlTotalOrders.SuspendLayout();
             this.pnlStatus.SuspendLayout();
             this.tlpOrder.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).BeginInit();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -84,6 +84,18 @@
             this.pnlHeader.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlHeader.TabIndex = 1;
             this.pnlHeader.Text = "panel1";
+            // 
+            // pbIcon
+            // 
+            this.pbIcon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(51)))), ((int)(((byte)(63)))));
+            this.pbIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.ordericon_removebg_preview;
+            this.pbIcon.Location = new System.Drawing.Point(17, 13);
+            this.pbIcon.Margin = new System.Windows.Forms.Padding(2);
+            this.pbIcon.Name = "pbIcon";
+            this.pbIcon.Size = new System.Drawing.Size(45, 39);
+            this.pbIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbIcon.TabIndex = 1;
+            this.pbIcon.TabStop = false;
             // 
             // lblOrder
             // 
@@ -223,7 +235,7 @@
             this.columnOrderPaymentStatus,
             this.columnOrderStatus,
             this.columnOrderDate,
-            this.columnOrderViewDetails,
+            this.columnOrderViewReceipt,
             this.columnOrderUpdateStatus});
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
@@ -245,6 +257,75 @@
             this.dgvOrders.TabIndex = 8;
             this.dgvOrders.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvOrders_CellContentClick);
             this.dgvOrders.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgvOrders_RowPostPaint);
+            // 
+            // columnOrderID
+            // 
+            this.columnOrderID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.columnOrderID.HeaderText = "Order ID";
+            this.columnOrderID.MinimumWidth = 8;
+            this.columnOrderID.Name = "columnOrderID";
+            this.columnOrderID.ReadOnly = true;
+            // 
+            // columnOrderCustomer
+            // 
+            this.columnOrderCustomer.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.columnOrderCustomer.HeaderText = "Customer";
+            this.columnOrderCustomer.MinimumWidth = 8;
+            this.columnOrderCustomer.Name = "columnOrderCustomer";
+            this.columnOrderCustomer.ReadOnly = true;
+            // 
+            // columnOrderTotal
+            // 
+            this.columnOrderTotal.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.columnOrderTotal.HeaderText = "Total";
+            this.columnOrderTotal.MinimumWidth = 8;
+            this.columnOrderTotal.Name = "columnOrderTotal";
+            this.columnOrderTotal.ReadOnly = true;
+            // 
+            // columnOrderPaymentMethod
+            // 
+            this.columnOrderPaymentMethod.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.columnOrderPaymentMethod.HeaderText = "Payment Method";
+            this.columnOrderPaymentMethod.MinimumWidth = 8;
+            this.columnOrderPaymentMethod.Name = "columnOrderPaymentMethod";
+            this.columnOrderPaymentMethod.ReadOnly = true;
+            // 
+            // columnOrderPaymentStatus
+            // 
+            this.columnOrderPaymentStatus.HeaderText = "Payment Status";
+            this.columnOrderPaymentStatus.Name = "columnOrderPaymentStatus";
+            this.columnOrderPaymentStatus.ReadOnly = true;
+            // 
+            // columnOrderStatus
+            // 
+            this.columnOrderStatus.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.columnOrderStatus.HeaderText = "Order Status";
+            this.columnOrderStatus.MinimumWidth = 8;
+            this.columnOrderStatus.Name = "columnOrderStatus";
+            this.columnOrderStatus.ReadOnly = true;
+            // 
+            // columnOrderDate
+            // 
+            this.columnOrderDate.HeaderText = "Date Created";
+            this.columnOrderDate.Name = "columnOrderDate";
+            this.columnOrderDate.ReadOnly = true;
+            this.columnOrderDate.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            // 
+            // columnOrderViewReceipt
+            // 
+            this.columnOrderViewReceipt.FillWeight = 30F;
+            this.columnOrderViewReceipt.HeaderText = "View Receipt";
+            this.columnOrderViewReceipt.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.columnOrderViewReceipt.Name = "columnOrderViewReceipt";
+            this.columnOrderViewReceipt.ReadOnly = true;
+            this.columnOrderViewReceipt.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            // 
+            // columnOrderUpdateStatus
+            // 
+            this.columnOrderUpdateStatus.FillWeight = 30F;
+            this.columnOrderUpdateStatus.HeaderText = "Update Status";
+            this.columnOrderUpdateStatus.Name = "columnOrderUpdateStatus";
+            this.columnOrderUpdateStatus.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             // 
             // pnlTotalOrders
             // 
@@ -371,86 +452,6 @@
             this.tlpOrder.Size = new System.Drawing.Size(896, 432);
             this.tlpOrder.TabIndex = 15;
             // 
-            // pbIcon
-            // 
-            this.pbIcon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(51)))), ((int)(((byte)(63)))));
-            this.pbIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.ordericon_removebg_preview;
-            this.pbIcon.Location = new System.Drawing.Point(17, 13);
-            this.pbIcon.Margin = new System.Windows.Forms.Padding(2);
-            this.pbIcon.Name = "pbIcon";
-            this.pbIcon.Size = new System.Drawing.Size(45, 39);
-            this.pbIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pbIcon.TabIndex = 1;
-            this.pbIcon.TabStop = false;
-            // 
-            // columnOrderID
-            // 
-            this.columnOrderID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.columnOrderID.HeaderText = "Order ID";
-            this.columnOrderID.MinimumWidth = 8;
-            this.columnOrderID.Name = "columnOrderID";
-            this.columnOrderID.ReadOnly = true;
-            // 
-            // columnOrderCustomer
-            // 
-            this.columnOrderCustomer.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.columnOrderCustomer.HeaderText = "Customer";
-            this.columnOrderCustomer.MinimumWidth = 8;
-            this.columnOrderCustomer.Name = "columnOrderCustomer";
-            this.columnOrderCustomer.ReadOnly = true;
-            // 
-            // columnOrderTotal
-            // 
-            this.columnOrderTotal.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.columnOrderTotal.HeaderText = "Total";
-            this.columnOrderTotal.MinimumWidth = 8;
-            this.columnOrderTotal.Name = "columnOrderTotal";
-            this.columnOrderTotal.ReadOnly = true;
-            // 
-            // columnOrderPaymentMethod
-            // 
-            this.columnOrderPaymentMethod.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.columnOrderPaymentMethod.HeaderText = "Payment Method";
-            this.columnOrderPaymentMethod.MinimumWidth = 8;
-            this.columnOrderPaymentMethod.Name = "columnOrderPaymentMethod";
-            this.columnOrderPaymentMethod.ReadOnly = true;
-            // 
-            // columnOrderPaymentStatus
-            // 
-            this.columnOrderPaymentStatus.HeaderText = "Payment Status";
-            this.columnOrderPaymentStatus.Name = "columnOrderPaymentStatus";
-            this.columnOrderPaymentStatus.ReadOnly = true;
-            // 
-            // columnOrderStatus
-            // 
-            this.columnOrderStatus.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.columnOrderStatus.HeaderText = "Order Status";
-            this.columnOrderStatus.MinimumWidth = 8;
-            this.columnOrderStatus.Name = "columnOrderStatus";
-            this.columnOrderStatus.ReadOnly = true;
-            // 
-            // columnOrderDate
-            // 
-            this.columnOrderDate.HeaderText = "Date Created";
-            this.columnOrderDate.Name = "columnOrderDate";
-            this.columnOrderDate.ReadOnly = true;
-            this.columnOrderDate.Resizable = System.Windows.Forms.DataGridViewTriState.False;
-            // 
-            // columnOrderViewDetails
-            // 
-            this.columnOrderViewDetails.FillWeight = 30F;
-            this.columnOrderViewDetails.HeaderText = "View Details";
-            this.columnOrderViewDetails.Name = "columnOrderViewDetails";
-            this.columnOrderViewDetails.ReadOnly = true;
-            this.columnOrderViewDetails.Resizable = System.Windows.Forms.DataGridViewTriState.False;
-            // 
-            // columnOrderUpdateStatus
-            // 
-            this.columnOrderUpdateStatus.FillWeight = 30F;
-            this.columnOrderUpdateStatus.HeaderText = "Update Status";
-            this.columnOrderUpdateStatus.Name = "columnOrderUpdateStatus";
-            this.columnOrderUpdateStatus.Resizable = System.Windows.Forms.DataGridViewTriState.False;
-            // 
             // panel1
             // 
             this.tlpOrder.SetColumnSpan(this.panel1, 7);
@@ -487,13 +488,13 @@
             this.Load += new System.EventHandler(this.AdminOrderContent_Load);
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvOrders)).EndInit();
             this.pnlTotalOrders.ResumeLayout(false);
             this.pnlTotalOrders.PerformLayout();
             this.pnlStatus.ResumeLayout(false);
             this.tlpOrder.ResumeLayout(false);
             this.tlpOrder.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).EndInit();
             this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -519,6 +520,8 @@
         private System.Windows.Forms.TextBox txtSearchOrderID;
         private System.Windows.Forms.Button btnOrderGo;
         private System.Windows.Forms.TableLayoutPanel tlpOrder;
+        private System.Windows.Forms.Panel panel1;
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicatorOrder;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderID;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderCustomer;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderTotal;
@@ -526,9 +529,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderPaymentStatus;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderStatus;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnOrderDate;
-        private System.Windows.Forms.DataGridViewImageColumn columnOrderViewDetails;
+        private System.Windows.Forms.DataGridViewImageColumn columnOrderViewReceipt;
         private System.Windows.Forms.DataGridViewButtonColumn columnOrderUpdateStatus;
-        private System.Windows.Forms.Panel panel1;
-        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicatorOrder;
     }
 }
