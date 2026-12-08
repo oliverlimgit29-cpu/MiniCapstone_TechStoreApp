@@ -118,9 +118,15 @@ namespace MiniCapstone_TechStoreApp.Services
             }
 
             // Generate a unique discount ID.
-            discount.DiscountID =
-                "DISC-" + Guid.NewGuid().ToString("N")
-                    .Substring(0, 8).ToUpperInvariant();
+            if (string.IsNullOrWhiteSpace(discount.DiscountID))
+                throw new Exception("Discount ID has not been generated.");
+
+            bool idExists = await db.Discounts
+                .Find(x => x.DiscountID == discount.DiscountID)
+                .AnyAsync();
+
+            if (idExists)
+                throw new Exception("Discount ID already exists. Generate a new ID.");
 
             // Store product information as a snapshot.
             discount.DiscountedProducts = products.Select(x =>
@@ -154,6 +160,27 @@ namespace MiniCapstone_TechStoreApp.Services
                     .Set(x => x.UpdatedAt, DateTime.Now);
 
             await db.Discounts.UpdateManyAsync(filter, update);
+        }
+
+        // Generate a unique discount ID before saving.
+        public async Task<string> GenerateDiscountIDAsync()
+        {
+            string discountID;
+
+            do
+            {
+                discountID =
+                    "DISC-" + Guid.NewGuid().ToString("N")
+                        .Substring(0, 8).ToUpperInvariant();
+
+                bool exists = await db.Discounts
+                    .Find(x => x.DiscountID == discountID)
+                    .AnyAsync();
+
+                if (!exists)
+                    return discountID;
+
+            } while (true);
         }
     }
 }
