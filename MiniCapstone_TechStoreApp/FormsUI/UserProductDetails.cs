@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -39,15 +40,146 @@ namespace MiniCapstone_TechStoreApp
         public UserProductDetails()
         {
             InitializeComponent();
+            InitializeProductDetailsLoadingIndicator();
             cbRating.Items.AddRange(new object[] { 1, 2, 3, 4, 5 });
             cbRating.SelectedIndex = 4;
             btnAddCart.Click += btnAddCart_Click;
+            this.Resize += UserProductDetails_Resize;
         }
 
         public UserProductDetails(ProductDB product) : this()
         {
             _product = product;
             this.Shown += UserProductDetails_Shown;
+        }
+
+        // ==========================================
+        // PRODUCT DETAILS LOADING INDICATOR
+        // ==========================================
+
+        private void InitializeProductDetailsLoadingIndicator()
+        {
+            if (loadingIndicatorProductDetails == null || loadingIndicatorProductDetails.IsDisposed)
+            {
+                return;
+            }
+
+            if (flpFeedbacks != null && !flpFeedbacks.IsDisposed &&
+                loadingIndicatorProductDetails.Parent == flpFeedbacks &&
+                flpFeedbacks.Parent != null && !flpFeedbacks.Parent.IsDisposed)
+            {
+                flpFeedbacks.Parent.Controls.Add(loadingIndicatorProductDetails);
+            }
+
+            loadingIndicatorProductDetails.Anchor = AnchorStyles.None;
+            loadingIndicatorProductDetails.Visible = false;
+            SetProductDetailsLoadingIndicatorActive(false);
+            CenterProductDetailsLoadingIndicator();
+        }
+
+        private void CenterProductDetailsLoadingIndicator()
+        {
+            if (this.IsDisposed || loadingIndicatorProductDetails == null || loadingIndicatorProductDetails.IsDisposed)
+            {
+                return;
+            }
+
+            Control container = loadingIndicatorProductDetails.Parent;
+            if (container == null || container.IsDisposed)
+            {
+                return;
+            }
+
+            if (flpFeedbacks != null && !flpFeedbacks.IsDisposed && flpFeedbacks.Parent == container)
+            {
+                Rectangle area = flpFeedbacks.Bounds;
+                int x = area.Left + Math.Max(0, (area.Width - loadingIndicatorProductDetails.Width) / 2);
+                int y = area.Top + Math.Max(0, (area.Height - loadingIndicatorProductDetails.Height) / 2);
+                loadingIndicatorProductDetails.Location = new Point(x, y);
+            }
+            else if (pnlScrollContent != null && !pnlScrollContent.IsDisposed && pnlScrollContent.Parent == container)
+            {
+                Rectangle area = pnlScrollContent.Bounds;
+                int x = area.Left + Math.Max(0, (area.Width - loadingIndicatorProductDetails.Width) / 2);
+                int y = area.Top + Math.Max(0, (area.Height - loadingIndicatorProductDetails.Height) / 2);
+                loadingIndicatorProductDetails.Location = new Point(x, y);
+            }
+            else
+            {
+                int x = Math.Max(0, (container.ClientSize.Width - loadingIndicatorProductDetails.Width) / 2);
+                int y = Math.Max(0, (container.ClientSize.Height - loadingIndicatorProductDetails.Height) / 2);
+                loadingIndicatorProductDetails.Location = new Point(x, y);
+            }
+        }
+
+        private void SetProductDetailsLoading(bool isLoading)
+        {
+            if (this.IsDisposed || loadingIndicatorProductDetails == null || loadingIndicatorProductDetails.IsDisposed)
+            {
+                return;
+            }
+
+            if (isLoading)
+            {
+                CenterProductDetailsLoadingIndicator();
+                loadingIndicatorProductDetails.Visible = true;
+                loadingIndicatorProductDetails.BringToFront();
+                SetProductDetailsLoadingIndicatorActive(true);
+            }
+            else
+            {
+                SetProductDetailsLoadingIndicatorActive(false);
+                loadingIndicatorProductDetails.Visible = false;
+            }
+        }
+
+        private void SetProductDetailsLoadingIndicatorActive(bool active)
+        {
+            if (loadingIndicatorProductDetails == null || loadingIndicatorProductDetails.IsDisposed)
+            {
+                return;
+            }
+
+            try
+            {
+                Type t = loadingIndicatorProductDetails.GetType();
+                string methodName = active ? "Start" : "Stop";
+                MethodInfo method = t.GetMethod(methodName, BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+                if (method != null)
+                {
+                    method.Invoke(loadingIndicatorProductDetails, null);
+                    return;
+                }
+
+                PropertyInfo spinningProp = t.GetProperty("IsSpinning", BindingFlags.Instance | BindingFlags.Public);
+                if (spinningProp != null && spinningProp.CanWrite && spinningProp.PropertyType == typeof(bool))
+                {
+                    spinningProp.SetValue(loadingIndicatorProductDetails, active);
+                    return;
+                }
+
+                PropertyInfo activeProp = t.GetProperty("Active", BindingFlags.Instance | BindingFlags.Public);
+                if (activeProp != null && activeProp.CanWrite && activeProp.PropertyType == typeof(bool))
+                {
+                    activeProp.SetValue(loadingIndicatorProductDetails, active);
+                    return;
+                }
+
+                PropertyInfo enabledProp = t.GetProperty("Enabled", BindingFlags.Instance | BindingFlags.Public);
+                if (enabledProp != null && enabledProp.CanWrite && enabledProp.PropertyType == typeof(bool))
+                {
+                    enabledProp.SetValue(loadingIndicatorProductDetails, active);
+                }
+            }
+            catch
+            {
+                // Ignore if the custom spinner control animates automatically when Visible = true
+            }
+        }
+
+        private void UserProductDetails_Resize(object sender, EventArgs e)
+        {
+            CenterProductDetailsLoadingIndicator();
         }
 
         // ==========================================
@@ -219,31 +351,44 @@ namespace MiniCapstone_TechStoreApp
 
         private async Task LoadAndRenderFeedbacksAsync()
         {
-            if (_product == null || string.IsNullOrWhiteSpace(_product.Id))
+            SetProductDetailsLoading(true);
+            try
             {
-                RenderFeedbackList(Array.Empty<FeedbackDB>());
+                if (_product == null || string.IsNullOrWhiteSpace(_product.Id))
+                {
+                    RenderFeedbackList(Array.Empty<FeedbackDB>());
+                    await RefreshFeedbackEligibilityAsync();
+                    return;
+                }
+
+                List<FeedbackDB> productFeedbacks = (await _db.Feedbacks
+                        .Find(f => f.ProductId == _product.Id && f.IsVisible)
+                        .ToListAsync())
+                    .OrderByDescending(f => f.UpdatedAt ?? f.CreatedAt)
+                    .ToList();
+
+                if (this.IsDisposed)
+                {
+                    return;
+                }
+
+                if (productFeedbacks.Count > 0)
+                {
+                    double avgRating = productFeedbacks.Average(f => f.Rating);
+                    lblRating.Text = $"Rating: {avgRating:0.0}/5 ({productFeedbacks.Count})";
+                }
+                else
+                {
+                    lblRating.Text = "Rating: No ratings yet";
+                }
+
+                RenderFeedbackList(productFeedbacks);
                 await RefreshFeedbackEligibilityAsync();
-                return;
             }
-
-            List<FeedbackDB> productFeedbacks = (await _db.Feedbacks
-                    .Find(f => f.ProductId == _product.Id && f.IsVisible)
-                    .ToListAsync())
-                .OrderByDescending(f => f.UpdatedAt ?? f.CreatedAt)
-                .ToList();
-
-            if (productFeedbacks.Count > 0)
+            finally
             {
-                double avgRating = productFeedbacks.Average(f => f.Rating);
-                lblRating.Text = $"Rating: {avgRating:0.0}/5 ({productFeedbacks.Count})";
+                SetProductDetailsLoading(false);
             }
-            else
-            {
-                lblRating.Text = "Rating: No ratings yet";
-            }
-
-            RenderFeedbackList(productFeedbacks);
-            await RefreshFeedbackEligibilityAsync();
         }
 
         private void BeginEditFeedback(FeedbackDB feedback)
@@ -481,6 +626,7 @@ namespace MiniCapstone_TechStoreApp
             {
                 flpFeedbacks.ResumeLayout();
                 LayoutDetailsSections();
+                CenterProductDetailsLoadingIndicator();
             }
         }
 

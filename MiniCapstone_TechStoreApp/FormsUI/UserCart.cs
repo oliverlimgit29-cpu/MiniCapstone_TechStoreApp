@@ -8,6 +8,8 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Threading; // ---> ADDED
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -17,6 +19,8 @@ namespace MiniCapstone_TechStoreApp
     {
         private const decimal ShippingCostFee = 300.00m; // ---> ADDED: Flat shipping cost
         private const string SearchPlaceholder = "Search";
+        private const int MaxCardholderNameLength = 50;
+        private const int MaxCardDigits = 19;
 
         private readonly MongoDBConnector _db = new MongoDBConnector();
         private readonly CheckBox _chkSelectAll = new CheckBox();
@@ -25,7 +29,14 @@ namespace MiniCapstone_TechStoreApp
         private List<DiscountDB> _activeDiscounts = new List<DiscountDB>(); // ---> ADDED: Cached active discounts
         private bool _isUpdatingGrid; // ---> ADDED: Prevents re-entrant cell/check events during refresh
         private bool _isFormattingCardNumber; // ---> ADDED: Prevents re-entrant formatting during TextChanged
+        private bool _isFormattingCardholderName;
+        private bool _isFormattingCvv;
         private bool _isSyncingSelectAll;
+
+        // ---> ADDED: Lifecycle cancellation, closing flag, and one-time cleanup guard
+        private CancellationTokenSource _loadCts;
+        private bool _isClosing;
+        private bool _isCleanedUp;
 
         // ==========================================
         // FORM INITIALIZATION & SETUP
@@ -36,9 +47,202 @@ namespace MiniCapstone_TechStoreApp
             InitializeComponent();
             ConfigureCartGrid();
             InitializePaymentControls();
+            InitializeLoadingIndicator();
             ConfigureSearchPlaceholder(txtSearchCart);
             WireUpCartEvents(); // ---> ADDED
             this.Shown += UserCart_Shown;
+            this.Resize += UserCart_Resize;
+            this.FormClosing += UserCart_FormClosing; // ---> ADDED
+            this.Disposed += UserCart_Disposed; // ---> ADDED
+        }
+
+        // ---> ADDED: Quick guard for form disposal/closing during or after async operations
+        private bool IsSafeUi()
+        {
+            return !this.IsDisposed && !this.Disposing && !_isClosing;
+        }
+
+        private void UserCart_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            _isClosing = true;
+            CancelPendingLoad();
+        }
+
+        private void UserCart_Disposed(object sender, EventArgs e)
+        {
+            _isClosing = true;
+            CleanupCartResources();
+        }
+
+        private void CancelPendingLoad()
+        {
+            if (_loadCts != null)
+            {
+                try
+                {
+                    _loadCts.Cancel();
+                }
+                catch (ObjectDisposedException)
+                {
+                    // Already disposed
+                }
+            }
+        }
+
+        // ---> ADDED: Clean up token, cached bitmaps, and header checkbox without colliding with Designer.cs Dispose(bool)
+        private void CleanupCartResources()
+        {
+            if (_isCleanedUp)
+            {
+                return;
+            }
+            _isCleanedUp = true;
+
+            CancelPendingLoad();
+            if (_loadCts != null)
+            {
+                _loadCts.Dispose();
+                _loadCts = null;
+            }
+
+            if (dgvUserCart != null && !dgvUserCart.IsDisposed)
+            {
+                DisposeExistingRowImages();
+            }
+
+            if (_chkSelectAll != null && !_chkSelectAll.IsDisposed)
+            {
+                _chkSelectAll.CheckedChanged -= chkSelectAll_CheckedChanged;
+                if (_chkSelectAll.Parent != null)
+                {
+                    _chkSelectAll.Parent.Controls.Remove(_chkSelectAll);
+                }
+                _chkSelectAll.Dispose();
+            }
+        }
+
+        // ==========================================
+        // LOADING INDICATOR CENTERING & STATE
+        // ==========================================
+
+        private void InitializeLoadingIndicator()
+        {
+            if (loadingIndicatorUserCart == null || loadingIndicatorUserCart.IsDisposed)
+            {
+                return;
+            }
+
+            if (dgvUserCart != null && !dgvUserCart.IsDisposed &&
+                loadingIndicatorUserCart.Parent == dgvUserCart &&
+                dgvUserCart.Parent != null && !dgvUserCart.Parent.IsDisposed)
+            {
+                dgvUserCart.Parent.Controls.Add(loadingIndicatorUserCart);
+            }
+
+            loadingIndicatorUserCart.Anchor = AnchorStyles.None;
+            loadingIndicatorUserCart.Visible = false;
+            SetLoadingIndicatorActive(false);
+            CenterLoadingIndicator();
+        }
+
+        private void CenterLoadingIndicator()
+        {
+            if (!IsSafeUi() || loadingIndicatorUserCart == null || loadingIndicatorUserCart.IsDisposed)
+            {
+                return;
+            }
+
+            Control container = loadingIndicatorUserCart.Parent;
+            if (container == null || container.IsDisposed)
+            {
+                return;
+            }
+
+            if (dgvUserCart != null && !dgvUserCart.IsDisposed && dgvUserCart.Parent == container)
+            {
+                Rectangle area = dgvUserCart.Bounds;
+                int x = area.Left + Math.Max(0, (area.Width - loadingIndicatorUserCart.Width) / 2);
+                int y = area.Top + Math.Max(0, (area.Height - loadingIndicatorUserCart.Height) / 2);
+                loadingIndicatorUserCart.Location = new Point(x, y);
+            }
+            else
+            {
+                int x = Math.Max(0, (container.ClientSize.Width - loadingIndicatorUserCart.Width) / 2);
+                int y = Math.Max(0, (container.ClientSize.Height - loadingIndicatorUserCart.Height) / 2);
+                loadingIndicatorUserCart.Location = new Point(x, y);
+            }
+        }
+
+        private void SetCartLoading(bool isLoading)
+        {
+            if (!IsSafeUi() || loadingIndicatorUserCart == null || loadingIndicatorUserCart.IsDisposed)
+            {
+                return;
+            }
+
+            if (isLoading)
+            {
+                CenterLoadingIndicator();
+                loadingIndicatorUserCart.Visible = true;
+                loadingIndicatorUserCart.BringToFront();
+                SetLoadingIndicatorActive(true);
+            }
+            else
+            {
+                SetLoadingIndicatorActive(false);
+                loadingIndicatorUserCart.Visible = false;
+            }
+        }
+
+        private void SetLoadingIndicatorActive(bool active)
+        {
+            if (loadingIndicatorUserCart == null || loadingIndicatorUserCart.IsDisposed)
+            {
+                return;
+            }
+
+            try
+            {
+                Type t = loadingIndicatorUserCart.GetType();
+                string methodName = active ? "Start" : "Stop";
+                MethodInfo method = t.GetMethod(methodName, BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+                if (method != null)
+                {
+                    method.Invoke(loadingIndicatorUserCart, null);
+                    return;
+                }
+
+                PropertyInfo spinningProp = t.GetProperty("IsSpinning", BindingFlags.Instance | BindingFlags.Public);
+                if (spinningProp != null && spinningProp.CanWrite && spinningProp.PropertyType == typeof(bool))
+                {
+                    spinningProp.SetValue(loadingIndicatorUserCart, active);
+                    return;
+                }
+
+                PropertyInfo activeProp = t.GetProperty("Active", BindingFlags.Instance | BindingFlags.Public);
+                if (activeProp != null && activeProp.CanWrite && activeProp.PropertyType == typeof(bool))
+                {
+                    activeProp.SetValue(loadingIndicatorUserCart, active);
+                    return;
+                }
+
+                PropertyInfo enabledProp = t.GetProperty("Enabled", BindingFlags.Instance | BindingFlags.Public);
+                if (enabledProp != null && enabledProp.CanWrite && enabledProp.PropertyType == typeof(bool))
+                {
+                    enabledProp.SetValue(loadingIndicatorUserCart, active);
+                }
+            }
+            catch
+            {
+                // Ignore if the custom spinner control animates automatically when Visible = true
+            }
+        }
+
+        private void UserCart_Resize(object sender, EventArgs e)
+        {
+            if (!IsSafeUi()) return; // ---> ADDED
+            CenterLoadingIndicator();
+            PositionSelectAllHeaderCheckBox();
         }
 
         private void ConfigureSearchPlaceholder(TextBox textBox)
@@ -53,6 +257,7 @@ namespace MiniCapstone_TechStoreApp
 
             textBox.Enter += (s, e) =>
             {
+                if (!IsSafeUi()) return;
                 if (string.Equals(textBox.Text, SearchPlaceholder, StringComparison.Ordinal))
                 {
                     textBox.Text = string.Empty;
@@ -62,6 +267,7 @@ namespace MiniCapstone_TechStoreApp
 
             textBox.Leave += (s, e) =>
             {
+                if (!IsSafeUi()) return;
                 if (string.IsNullOrWhiteSpace(textBox.Text))
                 {
                     textBox.Text = SearchPlaceholder;
@@ -72,7 +278,7 @@ namespace MiniCapstone_TechStoreApp
 
         private static string GetEffectiveSearchText(TextBox textBox)
         {
-            string raw = textBox?.Text?.Trim() ?? string.Empty;
+            string raw = textBox != null && textBox.Text != null ? textBox.Text.Trim() : string.Empty;
             return string.Equals(raw, SearchPlaceholder, StringComparison.OrdinalIgnoreCase)
                 ? string.Empty
                 : raw;
@@ -80,11 +286,14 @@ namespace MiniCapstone_TechStoreApp
 
         private void ConfigureCartGrid()
         {
+            if (dgvUserCart == null || dgvUserCart.IsDisposed) return;
+
             dgvUserCart.AllowUserToAddRows = false;
             dgvUserCart.RowHeadersVisible = false;
             dgvUserCart.RowTemplate.Height = 64;
 
-            if (dgvUserCart.Columns["Image"] is DataGridViewImageColumn imgCol)
+            DataGridViewImageColumn imgCol = dgvUserCart.Columns["Image"] as DataGridViewImageColumn;
+            if (imgCol != null)
             {
                 imgCol.ImageLayout = DataGridViewImageCellLayout.Zoom;
             }
@@ -103,7 +312,7 @@ namespace MiniCapstone_TechStoreApp
 
         private void ApplyUnselectedStyleToActionColumn(string columnName)
         {
-            if (dgvUserCart?.Columns.Contains(columnName) == true)
+            if (dgvUserCart != null && !dgvUserCart.IsDisposed && dgvUserCart.Columns.Contains(columnName))
             {
                 DataGridViewColumn col = dgvUserCart.Columns[columnName];
                 col.DefaultCellStyle.SelectionBackColor = Color.White;
@@ -113,7 +322,7 @@ namespace MiniCapstone_TechStoreApp
 
         private void InitializeSelectAllHeaderCheckBox()
         {
-            if (dgvUserCart == null || _chkSelectAll.Parent == dgvUserCart)
+            if (dgvUserCart == null || dgvUserCart.IsDisposed || _chkSelectAll == null || _chkSelectAll.IsDisposed || _chkSelectAll.Parent == dgvUserCart)
             {
                 return;
             }
@@ -134,7 +343,7 @@ namespace MiniCapstone_TechStoreApp
 
         private void PositionSelectAllHeaderCheckBox()
         {
-            if (dgvUserCart == null)
+            if (!IsSafeUi() || dgvUserCart == null || dgvUserCart.IsDisposed || _chkSelectAll == null || _chkSelectAll.IsDisposed)
             {
                 return;
             }
@@ -162,7 +371,7 @@ namespace MiniCapstone_TechStoreApp
 
         private void chkSelectAll_CheckedChanged(object sender, EventArgs e)
         {
-            if (_isSyncingSelectAll || _isUpdatingGrid || dgvUserCart == null || !dgvUserCart.Columns.Contains("CheckItem"))
+            if (!IsSafeUi() || _isSyncingSelectAll || _isUpdatingGrid || dgvUserCart == null || dgvUserCart.IsDisposed || !dgvUserCart.Columns.Contains("CheckItem"))
             {
                 return;
             }
@@ -194,7 +403,7 @@ namespace MiniCapstone_TechStoreApp
 
         private void SyncSelectAllHeaderCheckBoxState()
         {
-            if (_isSyncingSelectAll || dgvUserCart == null || !dgvUserCart.Columns.Contains("CheckItem"))
+            if (!IsSafeUi() || _isSyncingSelectAll || dgvUserCart == null || dgvUserCart.IsDisposed || _chkSelectAll == null || _chkSelectAll.IsDisposed || !dgvUserCart.Columns.Contains("CheckItem"))
             {
                 return;
             }
@@ -214,7 +423,7 @@ namespace MiniCapstone_TechStoreApp
                 }
 
                 _chkSelectAll.Checked = visibleRows.All(r =>
-                    r.Cells["CheckItem"]?.Value is bool b && b);
+                    r.Cells["CheckItem"] != null && r.Cells["CheckItem"].Value is bool && (bool)r.Cells["CheckItem"].Value);
             }
             finally
             {
@@ -245,9 +454,15 @@ namespace MiniCapstone_TechStoreApp
             cbExpiryMonth.SelectedIndex = 0;
             cbExpiryYear.SelectedIndex = 0;
 
+            if (txtCardholderName != null && txtCardholderName.MaxLength <= 0)
+            {
+                txtCardholderName.MaxLength = MaxCardholderNameLength;
+            }
+
             if (txtCardNumber != null)
             {
-                txtCardNumber.MaxLength = 22; // 19 digits + up to 3 spaces
+                // 19 digits + up to 4 spaces between 4-digit groups
+                txtCardNumber.MaxLength = MaxCardDigits + 4;
             }
 
             if (txtCVV != null)
@@ -255,7 +470,42 @@ namespace MiniCapstone_TechStoreApp
                 txtCVV.MaxLength = 4;
             }
 
+            ResetCharacterLimitLabels();
             UpdateCardPaymentVisibility(); // ---> ADDED
+        }
+
+        private void ResetCharacterLimitLabels()
+        {
+            if (lblCharacterLimitCardholderName != null && !lblCharacterLimitCardholderName.IsDisposed)
+            {
+                lblCharacterLimitCardholderName.Visible = false;
+            }
+
+            if (lblCharacterLimitCardNumber != null && !lblCharacterLimitCardNumber.IsDisposed)
+            {
+                lblCharacterLimitCardNumber.Visible = false;
+            }
+
+            if (lblChracterLimitCVV != null && !lblChracterLimitCVV.IsDisposed)
+            {
+                lblChracterLimitCVV.Visible = false;
+            }
+        }
+
+        private static void SetLimitLabelVisible(Label label, bool visible)
+        {
+            if (label != null && !label.IsDisposed && label.Visible != visible)
+            {
+                label.Visible = visible;
+            }
+        }
+
+        private static bool IsAtMaxLengthWithoutSelection(TextBox textBox, int maxLength)
+        {
+            return textBox != null &&
+                   maxLength > 0 &&
+                   textBox.TextLength >= maxLength &&
+                   textBox.SelectionLength == 0;
         }
 
         private void WireUpCartEvents() // ---> ADDED
@@ -273,6 +523,14 @@ namespace MiniCapstone_TechStoreApp
             btnOrder.Click += btnOrder_Click; // ---> Rename if your Order button has another name
             txtSearchCart.TextChanged += txtSearchCart_TextChanged;
 
+            if (txtCardholderName != null)
+            {
+                txtCardholderName.KeyPress -= txtCardholderName_KeyPress;
+                txtCardholderName.KeyPress += txtCardholderName_KeyPress;
+                txtCardholderName.TextChanged -= txtCardholderName_TextChanged;
+                txtCardholderName.TextChanged += txtCardholderName_TextChanged;
+            }
+
             if (txtCardNumber != null)
             {
                 txtCardNumber.KeyPress -= txtCardNumber_KeyPress;
@@ -283,8 +541,10 @@ namespace MiniCapstone_TechStoreApp
 
             if (txtCVV != null)
             {
-                txtCVV.KeyPress -= txtDigitsOnly_KeyPress;
-                txtCVV.KeyPress += txtDigitsOnly_KeyPress;
+                txtCVV.KeyPress -= txtCVV_KeyPress;
+                txtCVV.KeyPress += txtCVV_KeyPress;
+                txtCVV.TextChanged -= txtCVV_TextChanged;
+                txtCVV.TextChanged += txtCVV_TextChanged;
             }
         }
 
@@ -294,17 +554,32 @@ namespace MiniCapstone_TechStoreApp
 
         private async void UserCart_Shown(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return; // ---> ADDED
             PositionSelectAllHeaderCheckBox();
+            CenterLoadingIndicator();
             await LoadCartAsync();
         }
 
         private async Task LoadCartAsync()
         {
+            if (!IsSafeUi()) return; // ---> ADDED
+
+            if (_loadCts != null) // ---> ADDED
+            {
+                try { _loadCts.Cancel(); } catch (ObjectDisposedException) { }
+                _loadCts.Dispose();
+                _loadCts = null;
+            }
+            _loadCts = new CancellationTokenSource(); // ---> ADDED
+            CancellationToken token = _loadCts.Token; // ---> ADDED
+
+            SetCartLoading(true);
             try
             {
-                string buyerId = UserSession.CurrentUser?.Id;
+                string buyerId = UserSession.CurrentUser != null ? UserSession.CurrentUser.Id : null;
                 if (string.IsNullOrWhiteSpace(buyerId))
                 {
+                    if (token.IsCancellationRequested || !IsSafeUi() || dgvUserCart == null || dgvUserCart.IsDisposed) return;
                     dgvUserCart.Rows.Clear();
                     SyncSelectAllHeaderCheckBoxState();
                     RecalculatePaymentDetails();
@@ -313,9 +588,13 @@ namespace MiniCapstone_TechStoreApp
 
                 _currentCart = await _db.Carts
                     .Find(c => c.BuyerId == buyerId)
-                    .FirstOrDefaultAsync();
+                    .FirstOrDefaultAsync(token);
 
-                List<CartItemDB> items = _currentCart?.Items ?? new List<CartItemDB>();
+                if (token.IsCancellationRequested || !IsSafeUi()) return;
+
+                List<CartItemDB> items = _currentCart != null && _currentCart.Items != null
+                    ? _currentCart.Items
+                    : new List<CartItemDB>();
 
                 List<string> productIds = items
                     .Where(i => !string.IsNullOrWhiteSpace(i.ProductId))
@@ -327,8 +606,9 @@ namespace MiniCapstone_TechStoreApp
                 {
                     List<ProductDB> products = await _db.Products
                         .Find(p => productIds.Contains(p.Id))
-                        .ToListAsync();
+                        .ToListAsync(token);
 
+                    if (token.IsCancellationRequested || !IsSafeUi()) return;
                     _productsById = products.ToDictionary(p => p.Id, p => p);
                 }
                 else
@@ -339,9 +619,11 @@ namespace MiniCapstone_TechStoreApp
                 // ---> ADDED: Only show items whose linked product is active
                 List<CartItemDB> activeItems = items
                     .Where(i =>
-                        !string.IsNullOrWhiteSpace(i.ProductId) &&
-                        _productsById.TryGetValue(i.ProductId, out ProductDB prod) &&
-                        prod.IsActive)
+                    {
+                        if (string.IsNullOrWhiteSpace(i.ProductId)) return false;
+                        ProductDB prod;
+                        return _productsById.TryGetValue(i.ProductId, out prod) && prod.IsActive;
+                    })
                     .ToList();
 
                 List<string> activeProductIds = activeItems // ---> ADDED
@@ -349,21 +631,39 @@ namespace MiniCapstone_TechStoreApp
                     .Distinct()
                     .ToList();
 
-                await LoadActiveDiscountsAsync(activeProductIds); // ---> CHANGED: loads discounts for active items only
+                await LoadActiveDiscountsAsync(activeProductIds, token); // ---> CHANGED: loads discounts for active items only
+                if (token.IsCancellationRequested || !IsSafeUi()) return;
+
                 PopulateCartGrid(activeItems); // ---> CHANGED: binds only active items to dgvUserCart
                 RecalculatePaymentDetails();
             }
+            catch (OperationCanceledException) // ---> ADDED
+            {
+                // Expected when form closes or reloads
+            }
+            catch (ObjectDisposedException) // ---> ADDED
+            {
+                // Form or controls were disposed
+            }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Error loading cart items: " + ex.Message,
-                    "Cart Load Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                if (IsSafeUi()) // ---> CHANGED: guarded and passed owner 'this'
+                {
+                    MessageBox.Show(
+                        this,
+                        "Error loading cart items: " + ex.Message,
+                        "Cart Load Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            finally
+            {
+                SetCartLoading(false);
             }
         }
 
-        private async Task LoadActiveDiscountsAsync(List<string> productIds)
+        private async Task LoadActiveDiscountsAsync(List<string> productIds, CancellationToken token = default(CancellationToken))
         {
             if (productIds == null || productIds.Count == 0)
             {
@@ -377,7 +677,7 @@ namespace MiniCapstone_TechStoreApp
             List<DiscountDB> candidates = await _db.Discounts
                 .Find(d => d.IsActive &&
                     d.DiscountedProducts.Any(p => productIds.Contains(p.ProductID)))
-                .ToListAsync();
+                .ToListAsync(token);
 
             _activeDiscounts = candidates
                 .Where(d =>
@@ -393,7 +693,14 @@ namespace MiniCapstone_TechStoreApp
 
         private void PopulateCartGrid(List<CartItemDB> items)
         {
+            // ---> ADDED: Guard against disposed grid or missing columns before adding rows
+            if (!IsSafeUi() || dgvUserCart == null || dgvUserCart.IsDisposed || dgvUserCart.Columns.Count == 0 || items == null)
+            {
+                return;
+            }
+
             _isUpdatingGrid = true; // ---> ADDED
+            dgvUserCart.SuspendLayout(); // ---> ADDED
             try
             {
                 DisposeExistingRowImages();
@@ -401,7 +708,10 @@ namespace MiniCapstone_TechStoreApp
 
                 foreach (CartItemDB item in items)
                 {
-                    _productsById.TryGetValue(item.ProductId ?? string.Empty, out ProductDB product);
+                    if (!IsSafeUi() || dgvUserCart.IsDisposed) return;
+
+                    ProductDB product;
+                    _productsById.TryGetValue(item.ProductId ?? string.Empty, out product);
                     System.Drawing.Image thumbnail = CreateProductThumbnail(product);
                     decimal itemSubtotal = item.UnitPrice * item.Quantity;
 
@@ -422,6 +732,10 @@ namespace MiniCapstone_TechStoreApp
             }
             finally
             {
+                if (!dgvUserCart.IsDisposed)
+                {
+                    dgvUserCart.ResumeLayout();
+                }
                 _isUpdatingGrid = false; // ---> ADDED
             }
 
@@ -431,17 +745,18 @@ namespace MiniCapstone_TechStoreApp
 
         private void txtSearchCart_TextChanged(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return; // ---> ADDED
             FilterCartGrid(GetEffectiveSearchText(txtSearchCart));
         }
 
         private void FilterCartGrid(string keyword)
         {
-            if (dgvUserCart == null)
+            if (!IsSafeUi() || dgvUserCart == null || dgvUserCart.IsDisposed)
             {
                 return;
             }
 
-            string search = keyword?.Trim() ?? string.Empty;
+            string search = keyword != null ? keyword.Trim() : string.Empty;
 
             dgvUserCart.SuspendLayout();
             try
@@ -457,7 +772,7 @@ namespace MiniCapstone_TechStoreApp
 
                     if (string.IsNullOrEmpty(search))
                     {
-                        row.Visible = true;
+                        if (!row.Visible) row.Visible = true;
                         continue;
                     }
 
@@ -465,12 +780,18 @@ namespace MiniCapstone_TechStoreApp
                     bool matches = nameValue != null &&
                                    nameValue.ToString().IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
 
-                    row.Visible = matches;
+                    if (row.Visible != matches)
+                    {
+                        row.Visible = matches;
+                    }
                 }
             }
             finally
             {
-                dgvUserCart.ResumeLayout();
+                if (!dgvUserCart.IsDisposed)
+                {
+                    dgvUserCart.ResumeLayout();
+                }
             }
 
             SyncSelectAllHeaderCheckBoxState();
@@ -491,7 +812,8 @@ namespace MiniCapstone_TechStoreApp
 
             foreach (DataGridViewColumn col in dgvUserCart.Columns)
             {
-                if (string.Equals(col.HeaderText?.Trim(), "Item Name", StringComparison.OrdinalIgnoreCase))
+                string header = col.HeaderText != null ? col.HeaderText.Trim() : string.Empty;
+                if (string.Equals(header, "Item Name", StringComparison.OrdinalIgnoreCase))
                 {
                     return row.Cells[col.Index].Value;
                 }
@@ -506,7 +828,7 @@ namespace MiniCapstone_TechStoreApp
 
         private async void dgvUserCart_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
-            if (_isUpdatingGrid || e.RowIndex < 0 || e.ColumnIndex < 0 || dgvUserCart == null)
+            if (!IsSafeUi() || _isUpdatingGrid || e.RowIndex < 0 || e.ColumnIndex < 0 || dgvUserCart == null || dgvUserCart.IsDisposed)
             {
                 return;
             }
@@ -532,7 +854,7 @@ namespace MiniCapstone_TechStoreApp
                     return;
                 }
 
-                bool current = row.Cells["CheckItem"]?.Value is bool b && b;
+                bool current = row.Cells["CheckItem"] != null && row.Cells["CheckItem"].Value is bool && (bool)row.Cells["CheckItem"].Value;
                 _isUpdatingGrid = true;
                 try
                 {
@@ -560,19 +882,24 @@ namespace MiniCapstone_TechStoreApp
                 int maxStock = GetMaxStockForProduct(item.ProductId);
                 if (item.Quantity >= maxStock)
                 {
-                    MessageBox.Show(
-                        $"Maximum available stock for {item.ProductName} is {maxStock}.",
-                        "Stock Limit",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
+                    if (IsSafeUi())
+                    {
+                        MessageBox.Show(
+                            this,
+                            $"Maximum available stock for {item.ProductName} is {maxStock}.",
+                            "Stock Limit",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+                    }
                     return;
                 }
 
                 item.Quantity += 1;
                 UpdateRowQuantityAndSubtotal(row, item);
                 await SaveCartToDatabaseAsync();
+                if (!IsSafeUi()) return;
                 RecalculatePaymentDetails();
-                dgvUserCart.ClearSelection();
+                if (dgvUserCart != null && !dgvUserCart.IsDisposed) dgvUserCart.ClearSelection();
             }
             else if (colName == "MinusButton")
             {
@@ -584,14 +911,15 @@ namespace MiniCapstone_TechStoreApp
                 item.Quantity -= 1;
                 UpdateRowQuantityAndSubtotal(row, item);
                 await SaveCartToDatabaseAsync();
+                if (!IsSafeUi()) return;
                 RecalculatePaymentDetails();
-                dgvUserCart.ClearSelection();
+                if (dgvUserCart != null && !dgvUserCart.IsDisposed) dgvUserCart.ClearSelection();
             }
         }
 
         private async void dgvUserCart_CellContentClick(object sender, DataGridViewCellEventArgs e) // ---> ADDED
         {
-            if (_isUpdatingGrid || e.RowIndex < 0 || e.ColumnIndex < 0)
+            if (!IsSafeUi() || _isUpdatingGrid || e.RowIndex < 0 || e.ColumnIndex < 0 || dgvUserCart == null || dgvUserCart.IsDisposed)
             {
                 return;
             }
@@ -610,17 +938,22 @@ namespace MiniCapstone_TechStoreApp
                 int maxStock = GetMaxStockForProduct(item.ProductId);
                 if (item.Quantity >= maxStock)
                 {
-                    MessageBox.Show(
-                        $"Maximum available stock for {item.ProductName} is {maxStock}.",
-                        "Stock Limit",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
+                    if (IsSafeUi())
+                    {
+                        MessageBox.Show(
+                            this,
+                            $"Maximum available stock for {item.ProductName} is {maxStock}.",
+                            "Stock Limit",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+                    }
                     return;
                 }
 
                 item.Quantity += 1;
                 UpdateRowQuantityAndSubtotal(row, item);
                 await SaveCartToDatabaseAsync();
+                if (!IsSafeUi()) return;
                 RecalculatePaymentDetails();
             }
             else if (colName == "MinusButton")
@@ -633,12 +966,15 @@ namespace MiniCapstone_TechStoreApp
                 item.Quantity -= 1;
                 UpdateRowQuantityAndSubtotal(row, item);
                 await SaveCartToDatabaseAsync();
+                if (!IsSafeUi()) return;
                 RecalculatePaymentDetails();
             }
         }
 
         private void dgvUserCart_CurrentCellDirtyStateChanged(object sender, EventArgs e) // ---> ADDED: Commits checkbox click immediately
         {
+            if (!IsSafeUi() || dgvUserCart == null || dgvUserCart.IsDisposed) return;
+
             if (dgvUserCart.IsCurrentCellDirty &&
                 dgvUserCart.CurrentCell is DataGridViewCheckBoxCell)
             {
@@ -648,7 +984,7 @@ namespace MiniCapstone_TechStoreApp
 
         private void dgvUserCart_CellValueChanged(object sender, DataGridViewCellEventArgs e) // ---> ADDED
         {
-            if (_isUpdatingGrid || e.RowIndex < 0 || e.ColumnIndex < 0)
+            if (!IsSafeUi() || _isUpdatingGrid || e.RowIndex < 0 || e.ColumnIndex < 0 || dgvUserCart == null || dgvUserCart.IsDisposed)
             {
                 return;
             }
@@ -662,8 +998,9 @@ namespace MiniCapstone_TechStoreApp
 
         private int GetMaxStockForProduct(string productId) // ---> ADDED
         {
+            ProductDB product;
             if (!string.IsNullOrWhiteSpace(productId) &&
-                _productsById.TryGetValue(productId, out ProductDB product) &&
+                _productsById.TryGetValue(productId, out product) &&
                 product.StockQuantity > 0)
             {
                 return product.StockQuantity;
@@ -685,12 +1022,14 @@ namespace MiniCapstone_TechStoreApp
 
         private void RecalculatePaymentDetails()
         {
+            if (!IsSafeUi() || dgvUserCart == null || dgvUserCart.IsDisposed) return;
+
             decimal merchandiseCost = 0m;
             decimal itemDiscountTotal = 0m;
 
             foreach (DataGridViewRow row in dgvUserCart.Rows)
             {
-                bool isChecked = row.Cells["CheckItem"]?.Value is bool b && b;
+                bool isChecked = row.Cells["CheckItem"] != null && row.Cells["CheckItem"].Value is bool && (bool)row.Cells["CheckItem"].Value;
 
                 if (!isChecked)
                     continue;
@@ -738,7 +1077,7 @@ namespace MiniCapstone_TechStoreApp
             // Shipping is charged only when at least one item is selected
             bool hasSelectedItems = dgvUserCart.Rows
                 .Cast<DataGridViewRow>()
-                .Any(r => r.Cells["CheckItem"]?.Value is bool c && c);
+                .Any(r => r.Cells["CheckItem"] != null && r.Cells["CheckItem"].Value is bool && (bool)r.Cells["CheckItem"].Value);
 
             decimal shippingCost = hasSelectedItems ? ShippingCostFee : 0m;
 
@@ -747,27 +1086,102 @@ namespace MiniCapstone_TechStoreApp
                 merchandiseCost - itemDiscountTotal + shippingCost);
 
             // Update payment summary
-            lblMerchendiseCost.Text = $"₱{merchandiseCost:N2}";
-            lblItemDiscount.Text = $"₱{itemDiscountTotal:N2}";
-            lblShippingCost.Text = $"₱{shippingCost:N2}";
-            lblTotalPayment.Text = $"₱{totalPayment:N2}";
+            if (lblMerchendiseCost != null && !lblMerchendiseCost.IsDisposed)
+                lblMerchendiseCost.Text = $"₱{merchandiseCost:N2}";
+            if (lblItemDiscount != null && !lblItemDiscount.IsDisposed)
+                lblItemDiscount.Text = $"₱{itemDiscountTotal:N2}";
+            if (lblShippingCost != null && !lblShippingCost.IsDisposed)
+                lblShippingCost.Text = $"₱{shippingCost:N2}";
+            if (lblTotalPayment != null && !lblTotalPayment.IsDisposed)
+                lblTotalPayment.Text = $"₱{totalPayment:N2}";
         }
 
         // =========================================
         // Credit Card Formatting & Validation Helper
         // =========================================
 
-        private void txtDigitsOnly_KeyPress(object sender, KeyPressEventArgs e)
+        private static bool IsAllowedCardholderChar(char c)
         {
-            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            return char.IsLetter(c) || c == ' ';
+        }
+
+        private void txtCardholderName_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar))
+            {
+                return;
+            }
+
+            int maxLen = txtCardholderName != null && txtCardholderName.MaxLength > 0 ? txtCardholderName.MaxLength : MaxCardholderNameLength;
+            if (IsAtMaxLengthWithoutSelection(txtCardholderName, maxLen))
+            {
+                SetLimitLabelVisible(lblCharacterLimitCardholderName, true);
+                e.Handled = true;
+                return;
+            }
+
+            if (!IsAllowedCardholderChar(e.KeyChar))
             {
                 e.Handled = true;
             }
         }
 
+        private void txtCardholderName_TextChanged(object sender, EventArgs e)
+        {
+            if (!IsSafeUi() || _isFormattingCardholderName || txtCardholderName == null || txtCardholderName.IsDisposed)
+            {
+                return;
+            }
+
+            _isFormattingCardholderName = true;
+            try
+            {
+                int maxLen = txtCardholderName.MaxLength > 0 ? txtCardholderName.MaxLength : MaxCardholderNameLength;
+                string raw = txtCardholderName.Text ?? string.Empty;
+                int selectionStart = Math.Max(0, Math.Min(txtCardholderName.SelectionStart, raw.Length));
+
+                int validBeforeCaret = raw.Take(selectionStart).Count(IsAllowedCardholderChar);
+                string filtered = new string(raw.Where(IsAllowedCardholderChar).ToArray());
+
+                bool exceededLimit = filtered.Length > maxLen;
+                if (exceededLimit)
+                {
+                    filtered = filtered.Substring(0, maxLen);
+                }
+
+                SetLimitLabelVisible(lblCharacterLimitCardholderName, exceededLimit);
+
+                if (string.Equals(raw, filtered, StringComparison.Ordinal))
+                {
+                    return;
+                }
+
+                txtCardholderName.Text = filtered;
+                txtCardholderName.SelectionStart = Math.Min(validBeforeCaret, filtered.Length);
+                txtCardholderName.SelectionLength = 0;
+            }
+            finally
+            {
+                _isFormattingCardholderName = false;
+            }
+        }
+
         private void txtCardNumber_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            if (char.IsControl(e.KeyChar))
+            {
+                return;
+            }
+
+            int currentDigits = (txtCardNumber != null && txtCardNumber.Text != null ? txtCardNumber.Text : string.Empty).Count(char.IsDigit);
+            if (currentDigits >= MaxCardDigits && (txtCardNumber != null && txtCardNumber.SelectionLength == 0))
+            {
+                SetLimitLabelVisible(lblCharacterLimitCardNumber, true);
+                e.Handled = true;
+                return;
+            }
+
+            if (!char.IsDigit(e.KeyChar))
             {
                 e.Handled = true;
             }
@@ -775,7 +1189,7 @@ namespace MiniCapstone_TechStoreApp
 
         private void txtCardNumber_TextChanged(object sender, EventArgs e)
         {
-            if (_isFormattingCardNumber || txtCardNumber == null)
+            if (!IsSafeUi() || _isFormattingCardNumber || txtCardNumber == null || txtCardNumber.IsDisposed)
             {
                 return;
             }
@@ -787,7 +1201,11 @@ namespace MiniCapstone_TechStoreApp
                 int selectionStart = Math.Max(0, Math.Min(txtCardNumber.SelectionStart, raw.Length));
 
                 int digitsBeforeCaret = raw.Take(selectionStart).Count(char.IsDigit);
-                string digitsOnly = new string(raw.Where(char.IsDigit).Take(19).ToArray());
+                int totalDigits = raw.Count(char.IsDigit);
+                bool exceededLimit = totalDigits > MaxCardDigits;
+
+                string digitsOnly = new string(raw.Where(char.IsDigit).Take(MaxCardDigits).ToArray());
+                SetLimitLabelVisible(lblCharacterLimitCardNumber, exceededLimit);
 
                 string formatted = FormatCardNumberGroups(digitsOnly);
                 if (string.Equals(raw, formatted, StringComparison.Ordinal))
@@ -822,6 +1240,67 @@ namespace MiniCapstone_TechStoreApp
             }
         }
 
+        private void txtCVV_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar))
+            {
+                return;
+            }
+
+            int maxLen = txtCVV != null && txtCVV.MaxLength > 0 ? txtCVV.MaxLength : 4;
+            if (IsAtMaxLengthWithoutSelection(txtCVV, maxLen))
+            {
+                SetLimitLabelVisible(lblChracterLimitCVV, true);
+                e.Handled = true;
+                return;
+            }
+
+            if (!char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void txtCVV_TextChanged(object sender, EventArgs e)
+        {
+            if (!IsSafeUi() || _isFormattingCvv || txtCVV == null || txtCVV.IsDisposed)
+            {
+                return;
+            }
+
+            _isFormattingCvv = true;
+            try
+            {
+                int maxLen = txtCVV.MaxLength > 0 ? txtCVV.MaxLength : 4;
+                string raw = txtCVV.Text ?? string.Empty;
+                int selectionStart = Math.Max(0, Math.Min(txtCVV.SelectionStart, raw.Length));
+
+                int digitsBeforeCaret = raw.Take(selectionStart).Count(char.IsDigit);
+                string digitsOnly = new string(raw.Where(char.IsDigit).ToArray());
+                bool exceededLimit = digitsOnly.Length > maxLen;
+
+                if (exceededLimit)
+                {
+                    digitsOnly = digitsOnly.Substring(0, maxLen);
+                }
+
+                SetLimitLabelVisible(lblChracterLimitCVV, exceededLimit);
+
+                if (string.Equals(raw, digitsOnly, StringComparison.Ordinal))
+                {
+                    return;
+                }
+
+                txtCVV.Text = digitsOnly;
+                txtCVV.SelectionStart = Math.Min(digitsBeforeCaret, digitsOnly.Length);
+                txtCVV.SelectionLength = 0;
+            }
+            finally
+            {
+                _isFormattingCvv = false;
+            }
+        }
+
         private static string FormatCardNumberGroups(string digitsOnly)
         {
             if (string.IsNullOrEmpty(digitsOnly))
@@ -841,7 +1320,7 @@ namespace MiniCapstone_TechStoreApp
 
         private bool IsCreditCardSelected()
         {
-            string selected = cbPaymentMethod.SelectedItem?.ToString()?.Trim() ?? string.Empty;
+            string selected = cbPaymentMethod.SelectedItem != null ? cbPaymentMethod.SelectedItem.ToString().Trim() : string.Empty;
             return selected.IndexOf("Credit", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
@@ -855,29 +1334,31 @@ namespace MiniCapstone_TechStoreApp
             }
 
             // Rename these control names if your Designer names differ
-            string cardholder = txtCardholderName.Text?.Trim() ?? string.Empty;
-            string digitsOnly = new string((txtCardNumber.Text ?? string.Empty).Where(char.IsDigit).ToArray());
-            string cvv = txtCVV.Text?.Trim() ?? string.Empty;
+            string cardholder = new string((txtCardholderName.Text ?? string.Empty).Where(IsAllowedCardholderChar).ToArray()).Trim();
+            string digitsOnly = new string((txtCardNumber.Text ?? string.Empty).Where(char.IsDigit).Take(MaxCardDigits).ToArray());
+            string cvv = txtCVV.Text != null ? txtCVV.Text.Trim() : string.Empty;
 
             if (string.IsNullOrWhiteSpace(cardholder))
             {
-                MessageBox.Show("Please enter a cardholder name.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "Please enter a cardholder name using letters and spaces only.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtCardholderName.Focus();
                 return false;
             }
 
-            if (digitsOnly.Length < 13 || digitsOnly.Length > 19)
+            if (digitsOnly.Length < 13 || digitsOnly.Length > MaxCardDigits)
             {
-                MessageBox.Show("Enter 13 to 19 digits for the simulated card number.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, $"Enter 13 to {MaxCardDigits} digits for the simulated card number.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtCardNumber.Focus();
                 return false;
             }
 
+            int expMonth;
+            int expYear2Digit;
             if (cbExpiryMonth.SelectedItem == null || cbExpiryYear.SelectedItem == null ||
-                !int.TryParse(cbExpiryMonth.SelectedItem.ToString(), out int expMonth) ||
-                !int.TryParse(cbExpiryYear.SelectedItem.ToString(), out int expYear2Digit))
+                !int.TryParse(cbExpiryMonth.SelectedItem.ToString(), out expMonth) ||
+                !int.TryParse(cbExpiryYear.SelectedItem.ToString(), out expYear2Digit))
             {
-                MessageBox.Show("Please select a valid expiry month and year.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "Please select a valid expiry month and year.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
@@ -885,14 +1366,14 @@ namespace MiniCapstone_TechStoreApp
             int currentMonth = DateTime.Now.Month;
             if (expYear2Digit < currentYear2Digit || (expYear2Digit == currentYear2Digit && expMonth < currentMonth))
             {
-                MessageBox.Show("The simulated card expiry date has passed.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "The simulated card expiry date has passed.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 cbExpiryMonth.Focus();
                 return false;
             }
 
             if (cvv.Length < 3 || cvv.Length > 4 || !cvv.All(char.IsDigit))
             {
-                MessageBox.Show("Enter a 3- or 4-digit CVV/CVC.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "Enter a 3- or 4-digit CVV/CVC.", "Simulated Card", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtCVV.Focus();
                 return false;
             }
@@ -903,30 +1384,32 @@ namespace MiniCapstone_TechStoreApp
 
         private void ClearSimulatedCardFields()
         {
-            if (txtCardholderName != null)
+            if (txtCardholderName != null && !txtCardholderName.IsDisposed)
             {
                 txtCardholderName.Text = string.Empty;
             }
 
-            if (txtCardNumber != null)
+            if (txtCardNumber != null && !txtCardNumber.IsDisposed)
             {
                 txtCardNumber.Text = string.Empty;
             }
 
-            if (txtCVV != null)
+            if (txtCVV != null && !txtCVV.IsDisposed)
             {
                 txtCVV.Text = string.Empty;
             }
 
-            if (cbExpiryMonth != null && cbExpiryMonth.Items.Count > 0)
+            if (cbExpiryMonth != null && !cbExpiryMonth.IsDisposed && cbExpiryMonth.Items.Count > 0)
             {
                 cbExpiryMonth.SelectedIndex = 0;
             }
 
-            if (cbExpiryYear != null && cbExpiryYear.Items.Count > 0)
+            if (cbExpiryYear != null && !cbExpiryYear.IsDisposed && cbExpiryYear.Items.Count > 0)
             {
                 cbExpiryYear.SelectedIndex = 0;
             }
+
+            ResetCharacterLimitLabels();
         }
 
         // ==========================================
@@ -935,12 +1418,15 @@ namespace MiniCapstone_TechStoreApp
 
         private async void btnOrder_Click(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return; // ---> ADDED
+
             try
             {
-                string buyerId = UserSession.CurrentUser?.Id;
+                string buyerId = UserSession.CurrentUser != null ? UserSession.CurrentUser.Id : null;
                 if (string.IsNullOrWhiteSpace(buyerId))
                 {
                     MessageBox.Show(
+                        this,
                         "Please log in again before placing an order.",
                         "Session Required",
                         MessageBoxButtons.OK,
@@ -948,10 +1434,11 @@ namespace MiniCapstone_TechStoreApp
                     return;
                 }
 
-                string shippingAddress = txtUserAddress.Text?.Trim() ?? string.Empty;
+                string shippingAddress = txtUserAddress.Text != null ? txtUserAddress.Text.Trim() : string.Empty;
                 if (string.IsNullOrWhiteSpace(shippingAddress))
                 {
                     MessageBox.Show(
+                        this,
                         "Please enter or select a delivery address before placing your order.",
                         "Delivery Address Required",
                         MessageBoxButtons.OK,
@@ -962,12 +1449,13 @@ namespace MiniCapstone_TechStoreApp
 
                 List<DataGridViewRow> checkedRows = dgvUserCart.Rows
                     .Cast<DataGridViewRow>()
-                    .Where(r => !r.IsNewRow && r.Cells["CheckItem"]?.Value is bool b && b)
+                    .Where(r => !r.IsNewRow && r.Cells["CheckItem"] != null && r.Cells["CheckItem"].Value is bool && (bool)r.Cells["CheckItem"].Value)
                     .ToList();
 
                 if (checkedRows.Count == 0)
                 {
                     MessageBox.Show(
+                        this,
                         "Please select at least one item in your cart to place an order.",
                         "No Items Selected",
                         MessageBoxButtons.OK,
@@ -975,8 +1463,9 @@ namespace MiniCapstone_TechStoreApp
                     return;
                 }
 
-                string paymentMethod = cbPaymentMethod.SelectedItem?.ToString()?.Trim() ?? "Cash on Delivery";
-                if (!TryValidateSimulatedCard(out string cardLast4))
+                string paymentMethod = cbPaymentMethod.SelectedItem != null ? cbPaymentMethod.SelectedItem.ToString().Trim() : "Cash on Delivery";
+                string cardLast4;
+                if (!TryValidateSimulatedCard(out cardLast4))
                 {
                     return;
                 }
@@ -995,12 +1484,14 @@ namespace MiniCapstone_TechStoreApp
                         continue;
                     }
 
-                    _productsById.TryGetValue(cartItem.ProductId ?? string.Empty, out ProductDB product);
-                    int availableStock = product?.StockQuantity ?? 0;
+                    ProductDB product;
+                    _productsById.TryGetValue(cartItem.ProductId ?? string.Empty, out product);
+                    int availableStock = product != null ? product.StockQuantity : 0;
 
                     if (product == null || !product.IsActive || availableStock < cartItem.Quantity)
                     {
                         MessageBox.Show(
+                            this,
                             $"Insufficient stock for \"{cartItem.ProductName}\" (Available: {availableStock}, Requested: {cartItem.Quantity}).",
                             "Stock Unavailable",
                             MessageBoxButtons.OK,
@@ -1098,8 +1589,8 @@ namespace MiniCapstone_TechStoreApp
                     UpdatedAt = now
                 };
 
-                btnOrder.Enabled = false;
-                this.Cursor = Cursors.WaitCursor;
+                if (btnOrder != null && !btnOrder.IsDisposed) btnOrder.Enabled = false;
+                if (!this.IsDisposed && !this.Disposing) this.Cursor = Cursors.WaitCursor;
 
                 try
                 {
@@ -1121,40 +1612,58 @@ namespace MiniCapstone_TechStoreApp
                         await _db.Discounts.UpdateOneAsync(discFilter, discUpdate);
                     }
 
-                    if (_currentCart?.Items != null)
+                    if (_currentCart != null && _currentCart.Items != null)
                     {
-                        HashSet<string> orderedProductIds = orderItems
-                            .Select(i => i.ProductId)
-                            .Where(id => !string.IsNullOrWhiteSpace(id))
-                            .ToHashSet();
+                        HashSet<string> orderedProductIds = new HashSet<string>(
+                            orderItems
+                                .Select(i => i.ProductId)
+                                .Where(id => !string.IsNullOrWhiteSpace(id)));
 
                         _currentCart.Items.RemoveAll(i => !string.IsNullOrWhiteSpace(i.ProductId) && orderedProductIds.Contains(i.ProductId));
                         await SaveCartToDatabaseAsync();
                     }
+
+                    if (!IsSafeUi()) return;
 
                     ClearSimulatedCardFields();
 
                     OrderReceiptPdfHelper.OfferSaveAndOpenReceipt(
                         this,
                         newOrder,
-                        UserSession.CurrentUser?.Username,
-                        UserSession.CurrentUser?.Email);
+                        UserSession.CurrentUser != null ? UserSession.CurrentUser.Username : null,
+                        UserSession.CurrentUser != null ? UserSession.CurrentUser.Email : null);
 
+                    if (!IsSafeUi()) return;
                     await LoadCartAsync();
                 }
                 finally
                 {
-                    btnOrder.Enabled = true;
-                    this.Cursor = Cursors.Default;
+                    if (!this.IsDisposed && !this.Disposing)
+                    {
+                        if (btnOrder != null && !btnOrder.IsDisposed) btnOrder.Enabled = true;
+                        this.Cursor = Cursors.Default;
+                    }
                 }
+            }
+            catch (OperationCanceledException)
+            {
+                // Expected when form closes
+            }
+            catch (ObjectDisposedException)
+            {
+                // Form or controls were disposed
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Error placing order: " + ex.Message,
-                    "Checkout Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                if (IsSafeUi())
+                {
+                    MessageBox.Show(
+                        this,
+                        "Error placing order: " + ex.Message,
+                        "Checkout Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
             }
         }
 
@@ -1164,16 +1673,19 @@ namespace MiniCapstone_TechStoreApp
 
         private async void btnRemoveSelected_Click(object sender, EventArgs e) // ---> ADDED
         {
+            if (!IsSafeUi()) return; // ---> ADDED
+
             try
             {
                 List<DataGridViewRow> checkedRows = dgvUserCart.Rows
                     .Cast<DataGridViewRow>()
-                    .Where(r => r.Cells["CheckItem"]?.Value is bool b && b)
+                    .Where(r => r.Cells["CheckItem"] != null && r.Cells["CheckItem"].Value is bool && (bool)r.Cells["CheckItem"].Value)
                     .ToList();
 
                 if (checkedRows.Count == 0)
                 {
                     MessageBox.Show(
+                        this,
                         "Please check at least one item to remove.",
                         "No Item Selected",
                         MessageBoxButtons.OK,
@@ -1182,12 +1694,13 @@ namespace MiniCapstone_TechStoreApp
                 }
 
                 DialogResult confirm = MessageBox.Show(
+                    this,
                     $"Remove {checkedRows.Count} selected item(s) from your cart?",
                     "Confirm Remove",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
 
-                if (confirm != DialogResult.Yes)
+                if (confirm != DialogResult.Yes || !IsSafeUi())
                 {
                     return;
                 }
@@ -1197,7 +1710,7 @@ namespace MiniCapstone_TechStoreApp
                     .Where(i => i != null)
                     .ToList();
 
-                if (_currentCart?.Items != null)
+                if (_currentCart != null && _currentCart.Items != null)
                 {
                     foreach (CartItemDB target in itemsToRemove)
                     {
@@ -1206,11 +1719,13 @@ namespace MiniCapstone_TechStoreApp
                 }
 
                 _isUpdatingGrid = true;
+                dgvUserCart.SuspendLayout();
                 try
                 {
                     foreach (DataGridViewRow row in checkedRows)
                     {
-                        if (row.Cells["Image"]?.Value is System.Drawing.Image img)
+                        System.Drawing.Image img = row.Cells["Image"] != null ? row.Cells["Image"].Value as System.Drawing.Image : null;
+                        if (img != null)
                         {
                             row.Cells["Image"].Value = null;
                             img.Dispose();
@@ -1221,26 +1736,43 @@ namespace MiniCapstone_TechStoreApp
                 }
                 finally
                 {
+                    if (!dgvUserCart.IsDisposed)
+                    {
+                        dgvUserCart.ResumeLayout();
+                    }
                     _isUpdatingGrid = false;
                 }
 
                 await SaveCartToDatabaseAsync();
+                if (!IsSafeUi()) return;
                 SyncSelectAllHeaderCheckBoxState();
                 RecalculatePaymentDetails();
             }
+            catch (OperationCanceledException)
+            {
+                // Expected when form closes
+            }
+            catch (ObjectDisposedException)
+            {
+                // Form or controls were disposed
+            }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Error removing selected items: " + ex.Message,
-                    "Remove Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                if (IsSafeUi())
+                {
+                    MessageBox.Show(
+                        this,
+                        "Error removing selected items: " + ex.Message,
+                        "Remove Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
             }
         }
 
         private async Task SaveCartToDatabaseAsync() // ---> ADDED
         {
-            string buyerId = UserSession.CurrentUser?.Id;
+            string buyerId = UserSession.CurrentUser != null ? UserSession.CurrentUser.Id : null;
             if (string.IsNullOrWhiteSpace(buyerId))
             {
                 return;
@@ -1273,12 +1805,14 @@ namespace MiniCapstone_TechStoreApp
 
         private void cbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e) // ---> ADDED
         {
+            if (!IsSafeUi()) return; // ---> ADDED
             UpdateCardPaymentVisibility();
         }
 
         private void UpdateCardPaymentVisibility() // ---> ADDED
         {
-            string selected = cbPaymentMethod.SelectedItem?.ToString() ?? string.Empty;
+            if (!IsSafeUi() || pnlCardPayment == null || pnlCardPayment.IsDisposed) return;
+            string selected = cbPaymentMethod.SelectedItem != null ? cbPaymentMethod.SelectedItem.ToString() : string.Empty;
             pnlCardPayment.Visible = selected.IndexOf("Credit", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
@@ -1333,9 +1867,12 @@ namespace MiniCapstone_TechStoreApp
 
         private void DisposeExistingRowImages()
         {
+            if (dgvUserCart == null || dgvUserCart.IsDisposed) return;
+
             foreach (DataGridViewRow row in dgvUserCart.Rows)
             {
-                if (row.Cells["Image"]?.Value is System.Drawing.Image img)
+                System.Drawing.Image img = row.Cells["Image"] != null ? row.Cells["Image"].Value as System.Drawing.Image : null;
+                if (img != null)
                 {
                     row.Cells["Image"].Value = null;
                     img.Dispose();
@@ -1349,14 +1886,18 @@ namespace MiniCapstone_TechStoreApp
 
         private void btnReturn_Click(object sender, EventArgs e)
         {
+            _isClosing = true;
+            CancelPendingLoad();
             this.Close();
         }
 
         private void btnSelectAddress_Click(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return;
+
             using (UserAddress popup = new UserAddress())
             {
-                if (popup.ShowDialog(this) == DialogResult.OK)
+                if (popup.ShowDialog(this) == DialogResult.OK && IsSafeUi())
                 {
                     // You can also access popup.SelectedRegion, popup.SelectedProvince,
                     // popup.SelectedCity, and popup.Barangay individually if needed
@@ -1367,12 +1908,15 @@ namespace MiniCapstone_TechStoreApp
 
         private async void btnSaveAddress_Click(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return;
+
             try
             {
-                string userId = UserSession.CurrentUser?.Id;
+                string userId = UserSession.CurrentUser != null ? UserSession.CurrentUser.Id : null;
                 if (string.IsNullOrWhiteSpace(userId))
                 {
                     MessageBox.Show(
+                        this,
                         "Please log in again to load your saved address.",
                         "Session Required",
                         MessageBoxButtons.OK,
@@ -1384,11 +1928,14 @@ namespace MiniCapstone_TechStoreApp
                     .Find(u => u.Id == userId)
                     .FirstOrDefaultAsync();
 
-                string savedAddress = userDoc?.Address?.Trim() ?? string.Empty;
+                if (!IsSafeUi()) return;
+
+                string savedAddress = userDoc != null && userDoc.Address != null ? userDoc.Address.Trim() : string.Empty;
 
                 if (string.IsNullOrWhiteSpace(savedAddress))
                 {
                     MessageBox.Show(
+                        this,
                         "No saved address found in your profile yet.",
                         "No Saved Address",
                         MessageBoxButtons.OK,
@@ -1404,18 +1951,31 @@ namespace MiniCapstone_TechStoreApp
                 txtUserAddress.Text = savedAddress;
 
                 MessageBox.Show(
+                    this,
                     "Loaded your saved address.",
                     "Address Loaded",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
+            catch (OperationCanceledException)
+            {
+                // Expected when form closes
+            }
+            catch (ObjectDisposedException)
+            {
+                // Form or controls were disposed
+            }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Error loading saved address: " + ex.Message,
-                    "Database Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                if (IsSafeUi())
+                {
+                    MessageBox.Show(
+                        this,
+                        "Error loading saved address: " + ex.Message,
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
             }
         }
     }

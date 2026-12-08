@@ -59,11 +59,11 @@ namespace MiniCapstone_TechStoreApp
             this.lblFeedbackHeader = new System.Windows.Forms.Label();
             this.txtFeedback = new System.Windows.Forms.TextBox();
             this.btnSubmitFeedback = new System.Windows.Forms.Button();
-            this.lblFeedbackListHeader = new System.Windows.Forms.Label(); // ---> ADDED
-            this.flpFeedbacks = new System.Windows.Forms.FlowLayoutPanel(); // ---> ADDED
+            this.lblFeedbackListHeader = new System.Windows.Forms.Label();
+            this.flpFeedbacks = new System.Windows.Forms.FlowLayoutPanel();
+            this.loadingIndicatorProductDetails = new ReaLTaiizor.Controls.ProgressIndicator();
             this.pnlActions.SuspendLayout();
             this.pnlScrollContent.SuspendLayout();
-            this.flpFeedbacks.SuspendLayout(); // ---> ADDED
             ((System.ComponentModel.ISupportInitialize)(this.pbProductDetailsImage)).BeginInit();
             this.SuspendLayout();
             // 
@@ -118,8 +118,8 @@ namespace MiniCapstone_TechStoreApp
             this.pnlScrollContent.Controls.Add(this.lblFeedbackHeader);
             this.pnlScrollContent.Controls.Add(this.txtFeedback);
             this.pnlScrollContent.Controls.Add(this.btnSubmitFeedback);
-            this.pnlScrollContent.Controls.Add(this.lblFeedbackListHeader); // ---> ADDED
-            this.pnlScrollContent.Controls.Add(this.flpFeedbacks); // ---> ADDED
+            this.pnlScrollContent.Controls.Add(this.lblFeedbackListHeader);
+            this.pnlScrollContent.Controls.Add(this.flpFeedbacks);
             this.pnlScrollContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlScrollContent.Location = new System.Drawing.Point(0, 0);
             this.pnlScrollContent.Name = "pnlScrollContent";
@@ -287,7 +287,7 @@ namespace MiniCapstone_TechStoreApp
             this.lblFeedbackListHeader.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblFeedbackListHeader.Location = new System.Drawing.Point(14, 694);
             this.lblFeedbackListHeader.Name = "lblFeedbackListHeader";
-            this.lblFeedbackListHeader.Size = new System.Drawing.Size(156, 23);
+            this.lblFeedbackListHeader.Size = new System.Drawing.Size(168, 23);
             this.lblFeedbackListHeader.TabIndex = 16;
             this.lblFeedbackListHeader.Text = "Customer Feedback";
             // 
@@ -301,13 +301,29 @@ namespace MiniCapstone_TechStoreApp
             this.flpFeedbacks.Margin = new System.Windows.Forms.Padding(0);
             this.flpFeedbacks.Name = "flpFeedbacks";
             this.flpFeedbacks.Padding = new System.Windows.Forms.Padding(8);
-            this.flpFeedbacks.Size = new System.Drawing.Size(400, 30);
+            this.flpFeedbacks.Size = new System.Drawing.Size(16, 16);
             this.flpFeedbacks.TabIndex = 17;
             this.flpFeedbacks.WrapContents = false;
+            // 
+            // loadingIndicatorProductDetails
+            // 
+            this.loadingIndicatorProductDetails.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicatorProductDetails.Location = new System.Drawing.Point(160, 290);
+            this.loadingIndicatorProductDetails.Margin = new System.Windows.Forms.Padding(4);
+            this.loadingIndicatorProductDetails.MinimumSize = new System.Drawing.Size(67, 62);
+            this.loadingIndicatorProductDetails.Name = "loadingIndicatorProductDetails";
+            this.loadingIndicatorProductDetails.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicatorProductDetails.P_AnimationSpeed = 100;
+            this.loadingIndicatorProductDetails.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicatorProductDetails.Size = new System.Drawing.Size(140, 140);
+            this.loadingIndicatorProductDetails.TabIndex = 9;
+            this.loadingIndicatorProductDetails.Text = "progressIndicator1";
+            this.loadingIndicatorProductDetails.Visible = false;
             // 
             // UserProductDetails
             // 
             this.ClientSize = new System.Drawing.Size(460, 720);
+            this.Controls.Add(this.loadingIndicatorProductDetails);
             this.Controls.Add(this.pnlScrollContent);
             this.Controls.Add(this.pnlActions);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -316,10 +332,11 @@ namespace MiniCapstone_TechStoreApp
             this.pnlActions.ResumeLayout(false);
             this.pnlScrollContent.ResumeLayout(false);
             this.pnlScrollContent.PerformLayout();
-            this.flpFeedbacks.ResumeLayout(false); // ---> ADDED
             ((System.ComponentModel.ISupportInitialize)(this.pbProductDetailsImage)).EndInit();
             this.ResumeLayout(false);
 
         }
+
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicatorProductDetails;
     }
 }
