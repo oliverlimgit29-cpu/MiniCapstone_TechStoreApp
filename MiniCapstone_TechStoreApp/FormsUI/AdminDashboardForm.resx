@@ -118,6 +118,29 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="btnLogOut.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAKlJREFUSEvt
+        1TEKAjEQheGtvIM38Qw2XsJbeaCtbdRGRBDvsNUvws4gQ3aSB6bSr0t4bwK7gQzD3zcAO+BMmxOwjTNS
+        wCNOqbjGGSlrxf0SJeuUkpJ1SqkpC6yAw8e6XppVs8AaGNNQIj0A2ADPNFSx2AX2wGSBVoU5xf3+B7x1
+        /USm6082Xa9piVJSsk4pKVmnlJSsA+5WbHSLM1Lzg3OJUxYc5Qfnt70AIQoqBIqe2O0AAAAASUVORK5C
+        YII=
+</value>
+  </data>
+  <data name="btnClose.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAgtJREFUSEvN
+        1cuLj1EYB/BRxozGZVw2WMxCCcWGkMUsXZbjkhJFomymcZeFsrKw9XeQxqWs2CiJbCglueSSy4Y1Hz2/
+        nnec35l3MCu+9fZ2vt/veZ7znuc9z+np+R+A1diF4ziGnVhZ+6YFzMMlfDQ1PuAiBur5vwW243MGuYdT
+        2IjBfDbhNO4XiYbrOK3AaE56FoFqvQa24TW+40CtdwF7MvhjLK71qYBleJ5JttR6B/np3/AKi5IbwMza
+        2yC0Zv8xhE94i1m1Nwznc/WdbUE/7uJ6W5IMHlp4OgExkjGO1OYZWajxguvDjZwwjt5C6y20ePcV2kM8
+        asYNOZzm/RUfgW6nFu8Yl1x8wUTinHM2teUleTjJodKcWgS8lnqstln51Tp4+jekPlKS55KcNCFQ7HeD
+        K211CWBhesZK8mSSc7rciZYErYUPYG56TpTkviRXdLl/bVET/GY+gdi2SV+MVanvLcl1SR6qzH8qcoer
+        5hxNbW3Jh/ACt4px/Katf0v1VV1JcCdOdTOeAM7khM05ns5B608u+lJgtPY3xfmKl00fiqK3BW9QtYql
+        2SaiXcyuvR1gR64gTuNgrU8FLMFT/MDWWu9C0a6fYH2t18hteZOd9GCttyIvnC+ZKIo2FskwPzptXj7R
+        Eh6k5/1fXzgNsACXc0+nwjtcmPaVWQNrsLu49KNWkw7lP8FPwS+VWJDmxWsAAAAASUVORK5CYII=
+</value>
+  </data>
   <data name="btnFeedback.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAXRJREFUSEvt
@@ -183,29 +206,6 @@
         4wUTT70inH+HKV5wr+W6lYHli16OSNpUfYtl94MCPTMxbwWgZybmrQD0zMS8FYCemZi3AtAvOaM7gNCX
         f6JN6XPqDiCZT8kGZD4lG0CfrIqFtlpsAKFvIxK6Awg9MzFvBaBnJuatAPTMxLwVgJ6ZmC+rtXafWNfb
         qp/W9TcenGO8oDyZB0kzTwXar5+sivJk7iSt2gU/zQO/fICHClouoQAAAABJRU5ErkJggg==
-</value>
-  </data>
-  <data name="btnLogOut.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAKlJREFUSEvt
-        1TEKAjEQheGtvIM38Qw2XsJbeaCtbdRGRBDvsNUvws4gQ3aSB6bSr0t4bwK7gQzD3zcAO+BMmxOwjTNS
-        wCNOqbjGGSlrxf0SJeuUkpJ1SqkpC6yAw8e6XppVs8AaGNNQIj0A2ADPNFSx2AX2wGSBVoU5xf3+B7x1
-        /USm6082Xa9piVJSsk4pKVmnlJSsA+5WbHSLM1Lzg3OJUxYc5Qfnt70AIQoqBIqe2O0AAAAASUVORK5C
-        YII=
-</value>
-  </data>
-  <data name="btnClose.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAgtJREFUSEvN
-        1cuLj1EYB/BRxozGZVw2WMxCCcWGkMUsXZbjkhJFomymcZeFsrKw9XeQxqWs2CiJbCglueSSy4Y1Hz2/
-        nnec35l3MCu+9fZ2vt/veZ7znuc9z+np+R+A1diF4ziGnVhZ+6YFzMMlfDQ1PuAiBur5vwW243MGuYdT
-        2IjBfDbhNO4XiYbrOK3AaE56FoFqvQa24TW+40CtdwF7MvhjLK71qYBleJ5JttR6B/np3/AKi5IbwMza
-        2yC0Zv8xhE94i1m1Nwznc/WdbUE/7uJ6W5IMHlp4OgExkjGO1OYZWajxguvDjZwwjt5C6y20ePcV2kM8
-        asYNOZzm/RUfgW6nFu8Yl1x8wUTinHM2teUleTjJodKcWgS8lnqstln51Tp4+jekPlKS55KcNCFQ7HeD
-        K211CWBhesZK8mSSc7rciZYErYUPYG56TpTkviRXdLl/bVET/GY+gdi2SV+MVanvLcl1SR6qzH8qcoer
-        5hxNbW3Jh/ACt4px/Katf0v1VV1JcCdOdTOeAM7khM05ns5B608u+lJgtPY3xfmKl00fiqK3BW9QtYql
-        2SaiXcyuvR1gR64gTuNgrU8FLMFT/MDWWu9C0a6fYH2t18hteZOd9GCttyIvnC+ZKIo2FskwPzptXj7R
-        Eh6k5/1fXzgNsACXc0+nwjtcmPaVWQNrsLu49KNWkw7lP8FPwS+VWJDmxWsAAAAASUVORK5CYII=
 </value>
   </data>
   <metadata name="frmRounder.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">

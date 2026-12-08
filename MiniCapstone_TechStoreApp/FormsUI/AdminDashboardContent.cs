@@ -27,24 +27,32 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             ConfigureSalesChart();
         }
 
+        private bool IsSafeUi() => !this.IsDisposed && !this.Disposing;
+
         private async void AdminDashboardContent_Load(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return;
             await LoadRecentOrdersAsync();
+            if (!IsSafeUi()) return;
             await LoadSalesOverviewAsync();
+            if (!IsSafeUi()) return;
             await LoadDashboardStatisticsAsync();
         }
 
         private async Task LoadRecentOrdersAsync()
         {
+            if (!IsSafeUi()) return;
             loadingIndicatorOrder.Visible = true;
             try
             {
                 List<RecentOrderRow> recentOrders = await adminDashboardService.GetRecentOrdersAsync();
+                if (!IsSafeUi() || dgvRecentOrders.Columns.Count == 0) return;
 
                 dgvRecentOrders.Rows.Clear();
 
                 foreach (RecentOrderRow order in recentOrders)
                 {
+                    if (!IsSafeUi()) return;
                     dgvRecentOrders.Rows.Add(
                         order.OrderID,
                         order.CustomerName,
@@ -56,13 +64,20 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to load recent orders: " + ex.Message
-                );
+                if (IsSafeUi())
+                {
+                    MessageBox.Show(
+                        this,
+                        "Unable to load recent orders: " + ex.Message
+                    );
+                }
             }
             finally
             {
-                loadingIndicatorOrder.Visible = false;
+                if (!this.IsDisposed && !this.Disposing)
+                {
+                    loadingIndicatorOrder.Visible = false;
+                }
             }
         }
 
@@ -129,11 +144,13 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async Task LoadSalesOverviewAsync()
         {
+            if (!IsSafeUi()) return;
             loadingIndicatorSales.Visible = true;
             try
             {
                 List<MonthlySalesRow> sales =
                     await adminDashboardService.GetSalesOverviewAsync(monthFilterBy);
+                if (!IsSafeUi() || chartSalesOverview.Series.IndexOf("Sales") < 0) return;
 
                 Series series = chartSalesOverview.Series["Sales"];
 
@@ -141,6 +158,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 foreach (MonthlySalesRow item in sales)
                 {
+                    if (!IsSafeUi()) return;
                     DataPoint point = new DataPoint();
 
                     point.AxisLabel = item.Month;
@@ -158,30 +176,42 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to load sales overview: " + ex.Message,
-                    "Dashboard Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
+                if (IsSafeUi())
+                {
+                    MessageBox.Show(
+                        this,
+                        "Unable to load sales overview: " + ex.Message,
+                        "Dashboard Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+                }
             }
             finally
             {
-                loadingIndicatorSales.Visible = false;
+                if (!this.IsDisposed && !this.Disposing)
+                {
+                    loadingIndicatorSales.Visible = false;
+                }
             }
         }
 
         private async Task LoadDashboardStatisticsAsync()
         {
+            if (!IsSafeUi()) return;
             decimal totalSales = await adminDashboardService.GetTotalSalesAsync(monthFilterBy);
+            if (!IsSafeUi()) return;
             long totalOrders = await adminDashboardService
                 .GetPendingOrdersAsync();
+            if (!IsSafeUi()) return;
 
             long newCustomers = await adminDashboardService
                 .GetNewCustomersAsync(monthFilterBy);
+            if (!IsSafeUi()) return;
 
             long activeDiscounts = await adminDashboardService
                 .GetActiveDiscountsAsync();
+            if (!IsSafeUi()) return;
 
             lblTotalSales.Text = "₱" + totalSales.ToString("N2");
             lblTotalOrders.Text = totalOrders.ToString();
@@ -191,22 +221,28 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async void rbtn3Months_CheckedChanged(object sender, EventArgs e)
         {
+            if (!rbtn3Months.Checked || !IsSafeUi()) return;
             monthFilterBy = 3;
             await LoadSalesOverviewAsync();
+            if (!IsSafeUi()) return;
             await LoadDashboardStatisticsAsync();
         }
 
         private async void rbtn6Months_CheckedChanged(object sender, EventArgs e)
         {
+            if (!rbtn6Months.Checked || !IsSafeUi()) return;
             monthFilterBy = 6;
             await LoadSalesOverviewAsync();
+            if (!IsSafeUi()) return;
             await LoadDashboardStatisticsAsync();
         }
 
         private async void rbtn12Months_CheckedChanged(object sender, EventArgs e)
         {
+            if (!rbtn12Months.Checked || !IsSafeUi()) return;
             monthFilterBy = 12;
             await LoadSalesOverviewAsync();
+            if (!IsSafeUi()) return;
             await LoadDashboardStatisticsAsync();
         }
     }

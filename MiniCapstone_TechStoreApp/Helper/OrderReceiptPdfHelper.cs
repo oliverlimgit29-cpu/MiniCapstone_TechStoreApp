@@ -130,7 +130,7 @@ namespace MiniCapstone_TechStoreApp.Helper
             string safeShippingAddress = SafePdfText(
                 string.IsNullOrWhiteSpace(order.ShippingAddress) ? "N/A" : order.ShippingAddress);
 
-            lines.Add("TECHSTORE - OFFICIAL ORDER RECEIPT");
+            lines.Add("TECHYSHOPY - OFFICIAL ORDER RECEIPT");
             lines.Add(new string('=', MaxLineLength));
             AddWrappedFieldLines(lines, "Order Number   : ", SafePdfText(order.OrderNumber));
             AddWrappedFieldLines(lines, "Date Ordered   : ", SafePdfText(orderedLocal.ToString("yyyy-MM-dd HH:mm:ss")));
@@ -174,7 +174,7 @@ namespace MiniCapstone_TechStoreApp.Helper
             lines.Add(new string('=', MaxLineLength));
             lines.Add($"TOTAL PAYMENT  : PHP {order.TotalAmount:N2}");
             lines.Add(new string('=', MaxLineLength));
-            lines.Add("Thank you for shopping with TechStore!");
+            lines.Add("Thank you for shopping with TechyShopy!");
 
             return CreateSinglePagePdf(lines);
         }

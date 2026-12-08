@@ -58,6 +58,7 @@
             this.cbFilterLaptop = new System.Windows.Forms.CheckBox();
             this.lblFilter = new System.Windows.Forms.Label();
             this.flpProducts = new System.Windows.Forms.FlowLayoutPanel();
+            this.loadingIndicatorFPLProduct = new ReaLTaiizor.Controls.ProgressIndicator();
             this.pnlProductDetails = new System.Windows.Forms.Panel();
             this.pnlControlButton = new System.Windows.Forms.Panel();
             this.panel8 = new System.Windows.Forms.Panel();
@@ -75,6 +76,7 @@
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
+            this.flpProducts.SuspendLayout();
             this.pnlControlButton.SuspendLayout();
             this.panel8.SuspendLayout();
             this.SuspendLayout();
@@ -263,7 +265,7 @@
             this.btnLogOut.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnLogOut.InactiveColor = System.Drawing.Color.Transparent;
             this.btnLogOut.Location = new System.Drawing.Point(13, 4);
-            this.btnLogOut.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLogOut.Margin = new System.Windows.Forms.Padding(4);
             this.btnLogOut.Name = "btnLogOut";
             this.btnLogOut.PressedBorderColor = System.Drawing.Color.Blue;
             this.btnLogOut.PressedColor = System.Drawing.Color.Blue;
@@ -285,7 +287,7 @@
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClose.InactiveColor = System.Drawing.Color.Transparent;
             this.btnClose.Location = new System.Drawing.Point(13, 50);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4);
             this.btnClose.Name = "btnClose";
             this.btnClose.PressedBorderColor = System.Drawing.Color.Blue;
             this.btnClose.PressedColor = System.Drawing.Color.Blue;
@@ -474,13 +476,29 @@
             // flpProducts
             // 
             this.flpProducts.AutoScroll = true;
+            this.flpProducts.Controls.Add(this.loadingIndicatorFPLProduct);
             this.flpProducts.Dock = System.Windows.Forms.DockStyle.Left;
             this.flpProducts.Location = new System.Drawing.Point(252, 48);
             this.flpProducts.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.flpProducts.Name = "flpProducts";
-            this.flpProducts.Padding = new System.Windows.Forms.Padding(12, 12, 12, 12);
+            this.flpProducts.Padding = new System.Windows.Forms.Padding(12);
             this.flpProducts.Size = new System.Drawing.Size(648, 630);
             this.flpProducts.TabIndex = 2;
+            // 
+            // loadingIndicatorFPLProduct
+            // 
+            this.loadingIndicatorFPLProduct.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicatorFPLProduct.Location = new System.Drawing.Point(16, 16);
+            this.loadingIndicatorFPLProduct.Margin = new System.Windows.Forms.Padding(4);
+            this.loadingIndicatorFPLProduct.MinimumSize = new System.Drawing.Size(67, 62);
+            this.loadingIndicatorFPLProduct.Name = "loadingIndicatorFPLProduct";
+            this.loadingIndicatorFPLProduct.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicatorFPLProduct.P_AnimationSpeed = 100;
+            this.loadingIndicatorFPLProduct.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicatorFPLProduct.Size = new System.Drawing.Size(140, 140);
+            this.loadingIndicatorFPLProduct.TabIndex = 8;
+            this.loadingIndicatorFPLProduct.Text = "progressIndicator1";
+            this.loadingIndicatorFPLProduct.Visible = false;
             // 
             // pnlProductDetails
             // 
@@ -665,6 +683,7 @@
             this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
+            this.flpProducts.ResumeLayout(false);
             this.pnlControlButton.ResumeLayout(false);
             this.panel8.ResumeLayout(false);
             this.panel8.PerformLayout();
@@ -713,5 +732,6 @@
         private System.Windows.Forms.Label lblUserPageCount;
         private System.Windows.Forms.Panel panel8;
         private System.Windows.Forms.Label lblTotalPageCount;
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicatorFPLProduct;
     }
 }

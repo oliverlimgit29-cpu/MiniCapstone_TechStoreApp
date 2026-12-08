@@ -8,6 +8,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Threading; // ---> ADDED
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -19,6 +20,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private readonly ServiceHelper services;
         private bool isLoadingFeedbacks;
         private string searchPlaceholder = "Search customer, email, SKU, or order ID...";
+        // ---> ADDED: Track closing/cleanup state and active load cancellation token
+        private CancellationTokenSource loadCts;
+        private bool isClosing;
+        private bool isCleanedUp;
 
         public AdminFeedbackContent(ServiceHelper services)
         {
@@ -26,61 +31,176 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             this.services = services;
             this.adminFeedbackService = services.AdminFeedbackService;
+
+            // ---> ADDED: Hook closing and disposal events for safe teardown
+            this.FormClosing += AdminFeedbackContent_FormClosing;
+            this.Disposed += AdminFeedbackContent_Disposed;
+
             SetupRatingFilter();
             SetupVisibilityFilter();
         }
 
+        // ---> ADDED: Guard UI access when form is closing or already disposed
+        private bool IsSafeUi()
+        {
+            return !this.IsDisposed && !this.Disposing && !isClosing;
+        }
+
+        private void AdminFeedbackContent_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            isClosing = true;
+            CancelPendingLoad();
+        }
+
+        private void AdminFeedbackContent_Disposed(object sender, EventArgs e)
+        {
+            isClosing = true;
+            CleanupFeedbackResources();
+        }
+
+        private void CancelPendingLoad()
+        {
+            if (loadCts != null)
+            {
+                try
+                {
+                    loadCts.Cancel();
+                }
+                catch (ObjectDisposedException)
+                {
+                    // Already disposed
+                }
+            }
+        }
+
+        // ---> ADDED: Clean up CancellationTokenSource without colliding with Designer.cs Dispose(bool)
+        private void CleanupFeedbackResources()
+        {
+            if (isCleanedUp)
+            {
+                return;
+            }
+            isCleanedUp = true;
+
+            CancelPendingLoad();
+            if (loadCts != null)
+            {
+                loadCts.Dispose();
+                loadCts = null;
+            }
+        }
+
         private async Task LoadFeedbacksAsync()
         {
+            if (isLoadingFeedbacks || !IsSafeUi()) return; // ---> CHANGED: added !IsSafeUi()
+
+            if (loadCts != null) // ---> ADDED
+            {
+                try { loadCts.Cancel(); } catch (ObjectDisposedException) { }
+                loadCts.Dispose();
+                loadCts = null;
+            }
+            loadCts = new CancellationTokenSource(); // ---> ADDED
+            CancellationToken token = loadCts.Token; // ---> ADDED
+
             isLoadingFeedbacks = true;
-            loadingIndicator.Visible = true;
+            // ---> CHANGED: Guard loadingIndicator before accessing
+            // loadingIndicator.Visible = true;
+            if (loadingIndicator != null && !loadingIndicator.IsDisposed)
+                loadingIndicator.Visible = true;
             try
             {
                 List<AdminFeedbackRow> feedbackList = await adminFeedbackService.GetFeedbackListAsync();
-                dgvFeedback.Rows.Clear();
 
-                foreach (AdminFeedbackRow feedback in feedbackList)
+                // ---> CHANGED: Verify cancellation, UI safety, and grid readiness before updating rows
+                // dgvFeedback.Rows.Clear();
+                if (token.IsCancellationRequested || !IsSafeUi() || !IsHandleCreated ||
+                    dgvFeedback == null || dgvFeedback.IsDisposed || dgvFeedback.Columns.Count == 0 || feedbackList == null)
+                    return;
+
+                dgvFeedback.SuspendLayout(); // ---> ADDED
+                try // ---> ADDED
                 {
-                    int rowIndex = dgvFeedback.Rows.Add();
-                    DataGridViewRow row = dgvFeedback.Rows[rowIndex];
+                    dgvFeedback.Rows.Clear();
 
-                    row.Cells["feedbackOrder"].Value = feedback.OrderNumber;
-                    row.Cells["feedbackSKU"].Value = feedback.ProductSKU;
-                    row.Cells["feedbackCustomer"].Value = feedback.Customer;
-                    row.Cells["feedbackEmail"].Value = feedback.EmailAddress;
-                    row.Cells["feedbackMessage"].Value = feedback.Comment;
-                    row.Cells["feedbackRating"].Value = feedback.Rating;
-                    row.Cells["feedbackDate"].Value = feedback.DateSubmitted.ToLocalTime().ToString("MMM dd, yyyy");
-                    row.Cells["feedbackView"].Value = Properties.Resources.infoIcon;
-                    row.Cells["feedbackShowHide"].Value = feedback.IsVisible
-                        ? Properties.Resources.eyeShowIcon
-                        : Properties.Resources.eyeHideIcon;
-                    row.Cells["feedbackShow"].Value = feedback.IsVisible;
+                    foreach (AdminFeedbackRow feedback in feedbackList)
+                    {
+                        if (token.IsCancellationRequested || !IsSafeUi() || dgvFeedback.IsDisposed) // ---> ADDED
+                            return;
 
-                    row.Tag = feedback.FeedbackId;
+                        int rowIndex = dgvFeedback.Rows.Add();
+                        DataGridViewRow row = dgvFeedback.Rows[rowIndex];
+
+                        row.Cells["feedbackOrder"].Value = feedback.OrderNumber;
+                        row.Cells["feedbackSKU"].Value = feedback.ProductSKU;
+                        row.Cells["feedbackCustomer"].Value = feedback.Customer;
+                        row.Cells["feedbackEmail"].Value = feedback.EmailAddress;
+                        row.Cells["feedbackMessage"].Value = feedback.Comment;
+                        row.Cells["feedbackRating"].Value = feedback.Rating;
+                        row.Cells["feedbackDate"].Value = feedback.DateSubmitted.ToLocalTime().ToString("MMM dd, yyyy");
+                        row.Cells["feedbackView"].Value = Properties.Resources.infoIcon;
+                        row.Cells["feedbackShowHide"].Value = feedback.IsVisible
+                            ? Properties.Resources.eyeShowIcon
+                            : Properties.Resources.eyeHideIcon;
+                        row.Cells["feedbackShow"].Value = feedback.IsVisible;
+
+                        row.Tag = feedback.FeedbackId;
+                    }
                 }
+                finally // ---> ADDED
+                {
+                    if (!dgvFeedback.IsDisposed)
+                    {
+                        dgvFeedback.ResumeLayout();
+                    }
+                }
+            }
+            catch (OperationCanceledException) // ---> ADDED
+            {
+                // Expected when form closes or switches away
+            }
+            catch (ObjectDisposedException) // ---> ADDED
+            {
+                // Form or controls were disposed
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to load customer feedbacks: " + ex.Message
-                );
+                // ---> CHANGED: Guard and pass owner 'this' before showing MessageBox
+                // MessageBox.Show(
+                //     "Unable to load customer feedbacks: " + ex.Message
+                // );
+                if (IsSafeUi())
+                {
+                    MessageBox.Show(
+                        this,
+                        "Unable to load customer feedbacks: " + ex.Message
+                    );
+                }
             }
             finally
             {
                 isLoadingFeedbacks = false;
-                loadingIndicator.Visible = false;
+                // ---> CHANGED: Guard loadingIndicator in finally
+                // loadingIndicator.Visible = false;
+                if (!this.IsDisposed && !this.Disposing &&
+                    loadingIndicator != null && !loadingIndicator.IsDisposed)
+                    loadingIndicator.Visible = false;
             }
         }
 
         private async void AdminFeedbackContent_Load(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return; // ---> ADDED
             await LoadFeedbacksAsync();
+            if (!IsSafeUi()) return; // ---> ADDED
             await LoadFeedbackSummaryAsync();
         }
 
         private void dgvFeedback_RowPostPaint(object sender, DataGridViewRowPostPaintEventArgs e)
         {
+            if (!IsSafeUi() || dgvFeedback == null || dgvFeedback.IsDisposed) // ---> ADDED
+                return;
+
             dgvFeedback.TopLeftHeaderCell.Value = "No.";
 
             dgvFeedback.TopLeftHeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
@@ -117,7 +237,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private async void dgvFeedback_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 ||
+            if (!IsSafeUi() || e.RowIndex < 0 || e.ColumnIndex < 0 || // ---> CHANGED: added IsSafeUi() and e.ColumnIndex < 0
                 dgvFeedback.Columns[e.ColumnIndex].Name != "feedbackView" &&
                 dgvFeedback.Columns[e.ColumnIndex].Name != "feedbackShowHide")
                 return;
@@ -152,17 +272,19 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             if (!newValue)
             {
                 DialogResult result = MessageBox.Show(
+                    this, // ---> ADDED: owner form
                     "Are you sure you want to hide this feedback from customers?",
                     "Confirm Hide Feedback",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Warning
                 );
 
-                if (result == DialogResult.No)
+                if (result == DialogResult.No || !IsSafeUi()) // ---> CHANGED: added !IsSafeUi()
                     return;
             }
 
-            string feedbackId = row.Tag.ToString();
+            string feedbackId = row.Tag != null ? row.Tag.ToString() : string.Empty; // ---> CHANGED: null-safe Tag conversion
+            if (string.IsNullOrWhiteSpace(feedbackId)) return; // ---> ADDED
 
             try
             {
@@ -170,35 +292,60 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     feedbackId, newValue
                 );
 
+                if (!IsSafeUi()) return; // ---> ADDED
+
                 if (success)
                 {
-                    row.Cells["feedbackShow"].Value = newValue;
-                    row.Cells["feedbackShowHide"].Value = newValue
-                        ? Properties.Resources.eyeShowIcon
-                        : Properties.Resources.eyeHideIcon;
+                    if (!dgvFeedback.IsDisposed && e.RowIndex < dgvFeedback.Rows.Count) // ---> ADDED
+                    {
+                        DataGridViewRow targetRow = dgvFeedback.Rows[e.RowIndex];
+                        targetRow.Cells["feedbackShow"].Value = newValue;
+                        targetRow.Cells["feedbackShowHide"].Value = newValue
+                            ? Properties.Resources.eyeShowIcon
+                            : Properties.Resources.eyeHideIcon;
+                    }
                     await LoadFeedbackSummaryAsync();
                 }
                 else
                 {
-                    MessageBox.Show("Feedback record was not found.");
+                    MessageBox.Show(this, "Feedback record was not found."); // ---> CHANGED: added owner 'this'
                 }
+            }
+            catch (OperationCanceledException) // ---> ADDED
+            {
+                // Expected when form closes or switches away
+            }
+            catch (ObjectDisposedException) // ---> ADDED
+            {
+                // Form or controls were disposed
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Failed to update feedback visibility: " + ex.Message
-                );
+                // ---> CHANGED: Guard and pass owner 'this' before showing MessageBox
+                // MessageBox.Show(
+                //     "Failed to update feedback visibility: " + ex.Message
+                // );
+                if (IsSafeUi())
+                {
+                    MessageBox.Show(
+                        this,
+                        "Failed to update feedback visibility: " + ex.Message
+                    );
+                }
             }
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return; // ---> ADDED
             FilterFeedback();
-            dgvFeedback.Invalidate();
+            if (dgvFeedback != null && !dgvFeedback.IsDisposed) // ---> ADDED
+                dgvFeedback.Invalidate();
         }
 
         private void txtSearch_Enter(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return; // ---> ADDED
             if (txtSearch.Text == searchPlaceholder)
             {
                 txtSearch.Text = "";
@@ -208,6 +355,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void txtSearch_Leave(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return; // ---> ADDED
             if (string.IsNullOrWhiteSpace(txtSearch.Text))
             {
                 txtSearch.Text = searchPlaceholder;
@@ -226,7 +374,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 cbRating.Items.Add(i + " Stars");
             }
 
-            cbRating.SelectedIndex = 0;
+            if (cbRating.Items.Count > 0) // ---> CHANGED: added item count guard
+                cbRating.SelectedIndex = 0;
 
             cbRating.SelectedIndexChanged += cbRating_SelectedIndexChanged;
         }
@@ -239,25 +388,32 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             cbVisibility.Items.Add("Visible");
             cbVisibility.Items.Add("Hidden");
 
-            cbVisibility.SelectedIndex = 0;
+            if (cbVisibility.Items.Count > 0) // ---> CHANGED: added item count guard
+                cbVisibility.SelectedIndex = 0;
 
             cbVisibility.SelectedIndexChanged += cbVisibility_SelectedIndexChanged;
         }
 
         private void cbRating_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return; // ---> ADDED
             FilterFeedback();
-            dgvFeedback.Invalidate();
+            if (dgvFeedback != null && !dgvFeedback.IsDisposed) // ---> ADDED
+                dgvFeedback.Invalidate();
         }
 
         private void cbVisibility_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (!IsSafeUi()) return; // ---> ADDED
             FilterFeedback();
-            dgvFeedback.Invalidate();
+            if (dgvFeedback != null && !dgvFeedback.IsDisposed) // ---> ADDED
+                dgvFeedback.Invalidate();
         }
 
         private void FilterFeedback()
         {
+            if (!IsSafeUi() || dgvFeedback == null || dgvFeedback.IsDisposed) return; // ---> ADDED
+
             string keyword = txtSearch.Text.Trim().ToLower();
 
             if (keyword == searchPlaceholder.ToLower())
@@ -277,48 +433,87 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 selectedVisibility = 3 - cbVisibility.SelectedIndex;
             }
 
-            foreach (DataGridViewRow row in dgvFeedback.Rows)
+            dgvFeedback.SuspendLayout(); // ---> ADDED
+            try // ---> ADDED
             {
-                if (row.IsNewRow)
-                    continue;
+                foreach (DataGridViewRow row in dgvFeedback.Rows)
+                {
+                    if (row.IsNewRow)
+                        continue;
 
-                string email = Convert.ToString(
-                    row.Cells["feedbackEmail"].Value).ToLower();
+                    string email = Convert.ToString(
+                        row.Cells["feedbackEmail"].Value).ToLower();
 
-                string customer = Convert.ToString(
-                    row.Cells["feedbackCustomer"].Value).ToLower();
+                    string customer = Convert.ToString(
+                        row.Cells["feedbackCustomer"].Value).ToLower();
 
-                string sku = Convert.ToString(
-                    row.Cells["feedbackSKU"].Value).ToLower();
+                    string sku = Convert.ToString(
+                        row.Cells["feedbackSKU"].Value).ToLower();
 
-                string orderId = Convert.ToString(
-                    row.Cells["feedbackOrder"].Value).ToLower();
+                    string orderId = Convert.ToString(
+                        row.Cells["feedbackOrder"].Value).ToLower();
 
-                int rating = Convert.ToInt32(
-                    row.Cells["feedbackRating"].Value ?? 0);
+                    int rating = Convert.ToInt32(
+                        row.Cells["feedbackRating"].Value ?? 0);
 
-                int isVisible = Convert.ToBoolean(
-                    row.Cells["feedbackShow"].Value) ? 2 : 1;//2 is visible, 1 is hidden
+                    int isVisible = Convert.ToBoolean(
+                        row.Cells["feedbackShow"].Value) ? 2 : 1;//2 is visible, 1 is hidden
 
-                bool matchesSearch =
-                    string.IsNullOrEmpty(keyword) ||
-                    email.Contains(keyword) ||
-                    customer.Contains(keyword) ||
-                    sku.Contains(keyword) ||
-                    orderId.Contains(keyword);
+                    bool matchesSearch =
+                        string.IsNullOrEmpty(keyword) ||
+                        email.Contains(keyword) ||
+                        customer.Contains(keyword) ||
+                        sku.Contains(keyword) ||
+                        orderId.Contains(keyword);
 
-                bool matchesRating = selectedRating == 0 || rating == selectedRating;
-                bool matchesVisibility = selectedVisibility == 0 || isVisible == selectedVisibility;
+                    bool matchesRating = selectedRating == 0 || rating == selectedRating;
+                    bool matchesVisibility = selectedVisibility == 0 || isVisible == selectedVisibility;
 
-                row.Visible = matchesSearch && matchesRating && matchesVisibility;
+                    if (row.Visible != (matchesSearch && matchesRating && matchesVisibility)) // ---> CHANGED: avoid unnecessary Visible reassignments
+                        row.Visible = matchesSearch && matchesRating && matchesVisibility;
+                }
+            }
+            finally // ---> ADDED
+            {
+                if (!dgvFeedback.IsDisposed)
+                {
+                    dgvFeedback.ResumeLayout();
+                }
             }
         }
         private async Task LoadFeedbackSummaryAsync()
         {
-            var summary = await adminFeedbackService.GetFeedbackSummaryAsync();
+            if (!IsSafeUi()) return; // ---> ADDED
 
-            lblVisibleFeedback.Text = summary.Visible.ToString();
-            lblHiddenFeedback.Text = summary.Hidden.ToString();
+            try // ---> ADDED
+            {
+                var summary = await adminFeedbackService.GetFeedbackSummaryAsync();
+
+                if (!IsSafeUi()) return; // ---> ADDED
+
+                if (lblVisibleFeedback != null && !lblVisibleFeedback.IsDisposed) // ---> ADDED
+                    lblVisibleFeedback.Text = summary.Visible.ToString();
+                if (lblHiddenFeedback != null && !lblHiddenFeedback.IsDisposed) // ---> ADDED
+                    lblHiddenFeedback.Text = summary.Hidden.ToString();
+            }
+            catch (OperationCanceledException) // ---> ADDED
+            {
+                // Expected when form closes or switches away
+            }
+            catch (ObjectDisposedException) // ---> ADDED
+            {
+                // Form or controls were disposed
+            }
+            catch (Exception ex) // ---> ADDED
+            {
+                if (IsSafeUi())
+                {
+                    MessageBox.Show(
+                        this,
+                        "Unable to load feedback summary: " + ex.Message
+                    );
+                }
+            }
         }
     }
 }

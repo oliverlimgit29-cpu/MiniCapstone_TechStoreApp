@@ -28,15 +28,24 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle30 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserCart));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle28 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle29 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel3 = new System.Windows.Forms.Panel();
             this.dgvUserCart = new System.Windows.Forms.DataGridView();
+            this.CheckItem = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.Image = new System.Windows.Forms.DataGridViewImageColumn();
+            this.ItemName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ItemPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MinusButton = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.ItemQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.AddButton = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.ItemSubtotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ItemID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel4 = new System.Windows.Forms.Panel();
             this.lblUserCart = new System.Windows.Forms.Label();
             this.txtSearchCart = new System.Windows.Forms.TextBox();
@@ -44,9 +53,14 @@
             this.btnRemove = new ReaLTaiizor.Controls.Button();
             this.btnReturn = new ReaLTaiizor.Controls.Button();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.dungeonLabel6 = new ReaLTaiizor.Controls.DungeonLabel();
             this.btnSelectAddress = new System.Windows.Forms.Button();
             this.btnSaveAddress = new System.Windows.Forms.Button();
             this.pnlCardPayment = new System.Windows.Forms.Panel();
+            this.dungeonLabel4 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.dungeonLabel3 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.dungeonLabel2 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.dungeonLabel1 = new ReaLTaiizor.Controls.DungeonLabel();
             this.txtCVV = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.cbExpiryYear = new System.Windows.Forms.ComboBox();
@@ -73,20 +87,10 @@
             this.cbPaymentMethod = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.CheckItem = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.Image = new System.Windows.Forms.DataGridViewImageColumn();
-            this.ItemName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MinusButton = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.ItemQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.AddButton = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.ItemSubtotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dungeonLabel6 = new ReaLTaiizor.Controls.DungeonLabel();
-            this.dungeonLabel1 = new ReaLTaiizor.Controls.DungeonLabel();
-            this.dungeonLabel2 = new ReaLTaiizor.Controls.DungeonLabel();
-            this.dungeonLabel3 = new ReaLTaiizor.Controls.DungeonLabel();
-            this.dungeonLabel4 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.lblCharacterLimitCardNumber = new ReaLTaiizor.Controls.DungeonLabel();
+            this.lblCharacterLimitCardholderName = new ReaLTaiizor.Controls.DungeonLabel();
+            this.lblChracterLimitCVV = new ReaLTaiizor.Controls.DungeonLabel();
+            this.loadingIndicatorUserCart = new ReaLTaiizor.Controls.ProgressIndicator();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUserCart)).BeginInit();
             this.panel4.SuspendLayout();
@@ -100,6 +104,7 @@
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Transparent;
+            this.panel3.Controls.Add(this.loadingIndicatorUserCart);
             this.panel3.Controls.Add(this.dgvUserCart);
             this.panel3.Controls.Add(this.panel4);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -115,6 +120,7 @@
             this.dgvUserCart.AllowUserToResizeColumns = false;
             this.dgvUserCart.AllowUserToResizeRows = false;
             this.dgvUserCart.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvUserCart.BackgroundColor = System.Drawing.SystemColors.ButtonHighlight;
             this.dgvUserCart.ColumnHeadersHeight = 36;
             this.dgvUserCart.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.CheckItem,
@@ -126,15 +132,15 @@
             this.AddButton,
             this.ItemSubtotal,
             this.ItemID});
-            dataGridViewCellStyle30.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle30.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle30.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle30.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle30.Padding = new System.Windows.Forms.Padding(6, 4, 6, 4);
-            dataGridViewCellStyle30.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle30.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle30.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvUserCart.DefaultCellStyle = dataGridViewCellStyle30;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle12.Padding = new System.Windows.Forms.Padding(6, 4, 6, 4);
+            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvUserCart.DefaultCellStyle = dataGridViewCellStyle12;
             this.dgvUserCart.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvUserCart.Location = new System.Drawing.Point(0, 64);
             this.dgvUserCart.Margin = new System.Windows.Forms.Padding(4);
@@ -145,6 +151,107 @@
             this.dgvUserCart.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.dgvUserCart.Size = new System.Drawing.Size(894, 656);
             this.dgvUserCart.TabIndex = 0;
+            // 
+            // CheckItem
+            // 
+            this.CheckItem.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.CheckItem.FillWeight = 144.544F;
+            this.CheckItem.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.CheckItem.HeaderText = "";
+            this.CheckItem.MinimumWidth = 6;
+            this.CheckItem.Name = "CheckItem";
+            this.CheckItem.Width = 40;
+            // 
+            // Image
+            // 
+            this.Image.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.Image.FillWeight = 271.0201F;
+            this.Image.HeaderText = "Image";
+            this.Image.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.Image.MinimumWidth = 6;
+            this.Image.Name = "Image";
+            this.Image.ReadOnly = true;
+            this.Image.Width = 75;
+            // 
+            // ItemName
+            // 
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.ItemName.DefaultCellStyle = dataGridViewCellStyle7;
+            this.ItemName.FillWeight = 42.85786F;
+            this.ItemName.HeaderText = "Item Name";
+            this.ItemName.MinimumWidth = 160;
+            this.ItemName.Name = "ItemName";
+            this.ItemName.ReadOnly = true;
+            // 
+            // ItemPrice
+            // 
+            this.ItemPrice.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.ItemPrice.DefaultCellStyle = dataGridViewCellStyle8;
+            this.ItemPrice.FillWeight = 42.85786F;
+            this.ItemPrice.HeaderText = "Item Price";
+            this.ItemPrice.MinimumWidth = 6;
+            this.ItemPrice.Name = "ItemPrice";
+            this.ItemPrice.ReadOnly = true;
+            this.ItemPrice.Width = 105;
+            // 
+            // MinusButton
+            // 
+            this.MinusButton.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.MinusButton.FillWeight = 31.50036F;
+            this.MinusButton.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.MinusButton.HeaderText = "";
+            this.MinusButton.MinimumWidth = 6;
+            this.MinusButton.Name = "MinusButton";
+            this.MinusButton.Text = "-";
+            this.MinusButton.UseColumnTextForButtonValue = true;
+            this.MinusButton.Width = 45;
+            // 
+            // ItemQuantity
+            // 
+            this.ItemQuantity.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.ItemQuantity.DefaultCellStyle = dataGridViewCellStyle9;
+            this.ItemQuantity.FillWeight = 31.50036F;
+            this.ItemQuantity.HeaderText = "QTY";
+            this.ItemQuantity.MinimumWidth = 6;
+            this.ItemQuantity.Name = "ItemQuantity";
+            this.ItemQuantity.ReadOnly = true;
+            this.ItemQuantity.Width = 55;
+            // 
+            // AddButton
+            // 
+            this.AddButton.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.AddButton.FillWeight = 31.50036F;
+            this.AddButton.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.AddButton.HeaderText = "";
+            this.AddButton.MinimumWidth = 6;
+            this.AddButton.Name = "AddButton";
+            this.AddButton.Text = "+";
+            this.AddButton.UseColumnTextForButtonValue = true;
+            this.AddButton.Width = 45;
+            // 
+            // ItemSubtotal
+            // 
+            this.ItemSubtotal.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.ItemSubtotal.DefaultCellStyle = dataGridViewCellStyle10;
+            this.ItemSubtotal.FillWeight = 48.4621F;
+            this.ItemSubtotal.HeaderText = "Subtotal";
+            this.ItemSubtotal.MinimumWidth = 6;
+            this.ItemSubtotal.Name = "ItemSubtotal";
+            this.ItemSubtotal.ReadOnly = true;
+            this.ItemSubtotal.Width = 105;
+            // 
+            // ItemID
+            // 
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.ItemID.DefaultCellStyle = dataGridViewCellStyle11;
+            this.ItemID.HeaderText = "ItemID";
+            this.ItemID.MinimumWidth = 6;
+            this.ItemID.Name = "ItemID";
+            this.ItemID.ReadOnly = true;
+            this.ItemID.Visible = false;
             // 
             // panel4
             // 
@@ -256,6 +363,19 @@
             this.panel2.Size = new System.Drawing.Size(471, 720);
             this.panel2.TabIndex = 1;
             // 
+            // dungeonLabel6
+            // 
+            this.dungeonLabel6.AutoSize = true;
+            this.dungeonLabel6.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel6.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel6.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel6.Location = new System.Drawing.Point(239, 33);
+            this.dungeonLabel6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.dungeonLabel6.Name = "dungeonLabel6";
+            this.dungeonLabel6.Size = new System.Drawing.Size(21, 25);
+            this.dungeonLabel6.TabIndex = 21;
+            this.dungeonLabel6.Text = "*";
+            // 
             // btnSelectAddress
             // 
             this.btnSelectAddress.Location = new System.Drawing.Point(239, 134);
@@ -281,6 +401,9 @@
             // pnlCardPayment
             // 
             this.pnlCardPayment.BackColor = System.Drawing.SystemColors.Highlight;
+            this.pnlCardPayment.Controls.Add(this.lblChracterLimitCVV);
+            this.pnlCardPayment.Controls.Add(this.lblCharacterLimitCardholderName);
+            this.pnlCardPayment.Controls.Add(this.lblCharacterLimitCardNumber);
             this.pnlCardPayment.Controls.Add(this.dungeonLabel4);
             this.pnlCardPayment.Controls.Add(this.dungeonLabel3);
             this.pnlCardPayment.Controls.Add(this.dungeonLabel2);
@@ -297,25 +420,78 @@
             this.pnlCardPayment.Location = new System.Drawing.Point(6, 242);
             this.pnlCardPayment.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCardPayment.Name = "pnlCardPayment";
-            this.pnlCardPayment.Size = new System.Drawing.Size(459, 241);
+            this.pnlCardPayment.Size = new System.Drawing.Size(459, 265);
             this.pnlCardPayment.TabIndex = 11;
             this.pnlCardPayment.Visible = false;
             // 
+            // dungeonLabel4
+            // 
+            this.dungeonLabel4.AutoSize = true;
+            this.dungeonLabel4.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel4.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel4.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel4.Location = new System.Drawing.Point(323, 177);
+            this.dungeonLabel4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.dungeonLabel4.Name = "dungeonLabel4";
+            this.dungeonLabel4.Size = new System.Drawing.Size(21, 25);
+            this.dungeonLabel4.TabIndex = 29;
+            this.dungeonLabel4.Text = "*";
+            // 
+            // dungeonLabel3
+            // 
+            this.dungeonLabel3.AutoSize = true;
+            this.dungeonLabel3.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel3.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel3.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel3.Location = new System.Drawing.Point(156, 173);
+            this.dungeonLabel3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.dungeonLabel3.Name = "dungeonLabel3";
+            this.dungeonLabel3.Size = new System.Drawing.Size(21, 25);
+            this.dungeonLabel3.TabIndex = 28;
+            this.dungeonLabel3.Text = "*";
+            // 
+            // dungeonLabel2
+            // 
+            this.dungeonLabel2.AutoSize = true;
+            this.dungeonLabel2.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel2.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel2.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel2.Location = new System.Drawing.Point(171, 92);
+            this.dungeonLabel2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.dungeonLabel2.Name = "dungeonLabel2";
+            this.dungeonLabel2.Size = new System.Drawing.Size(21, 25);
+            this.dungeonLabel2.TabIndex = 27;
+            this.dungeonLabel2.Text = "*";
+            // 
+            // dungeonLabel1
+            // 
+            this.dungeonLabel1.AutoSize = true;
+            this.dungeonLabel1.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel1.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel1.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel1.Location = new System.Drawing.Point(215, 6);
+            this.dungeonLabel1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.dungeonLabel1.Name = "dungeonLabel1";
+            this.dungeonLabel1.Size = new System.Drawing.Size(21, 25);
+            this.dungeonLabel1.TabIndex = 26;
+            this.dungeonLabel1.Text = "*";
+            // 
             // txtCVV
             // 
-            this.txtCVV.Location = new System.Drawing.Point(258, 207);
+            this.txtCVV.Location = new System.Drawing.Point(229, 207);
             this.txtCVV.Margin = new System.Windows.Forms.Padding(4);
             this.txtCVV.MaxLength = 4;
             this.txtCVV.Name = "txtCVV";
             this.txtCVV.Size = new System.Drawing.Size(79, 22);
             this.txtCVV.TabIndex = 22;
+            this.txtCVV.UseSystemPasswordChar = true;
             // 
             // label11
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label11.Location = new System.Drawing.Point(249, 178);
+            this.label11.Location = new System.Drawing.Point(222, 180);
             this.label11.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(105, 25);
@@ -421,10 +597,10 @@
             this.pnlPaymentDetails.Controls.Add(this.label5);
             this.pnlPaymentDetails.Controls.Add(this.lblShippingCost);
             this.pnlPaymentDetails.Controls.Add(this.lblTotalPayment);
-            this.pnlPaymentDetails.Location = new System.Drawing.Point(6, 485);
+            this.pnlPaymentDetails.Location = new System.Drawing.Point(6, 515);
             this.pnlPaymentDetails.Margin = new System.Windows.Forms.Padding(4);
             this.pnlPaymentDetails.Name = "pnlPaymentDetails";
-            this.pnlPaymentDetails.Size = new System.Drawing.Size(459, 165);
+            this.pnlPaymentDetails.Size = new System.Drawing.Size(459, 135);
             this.pnlPaymentDetails.TabIndex = 1;
             // 
             // lblMerchendiseCost
@@ -432,7 +608,7 @@
             this.lblMerchendiseCost.AutoSize = true;
             this.lblMerchendiseCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMerchendiseCost.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.lblMerchendiseCost.Location = new System.Drawing.Point(314, 54);
+            this.lblMerchendiseCost.Location = new System.Drawing.Point(314, 28);
             this.lblMerchendiseCost.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblMerchendiseCost.Name = "lblMerchendiseCost";
             this.lblMerchendiseCost.Size = new System.Drawing.Size(49, 20);
@@ -444,7 +620,7 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label2.Location = new System.Drawing.Point(90, 25);
+            this.label2.Location = new System.Drawing.Point(90, -1);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(186, 29);
@@ -456,7 +632,7 @@
             this.lblTotalCost.AutoSize = true;
             this.lblTotalCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalCost.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.lblTotalCost.Location = new System.Drawing.Point(126, 54);
+            this.lblTotalCost.Location = new System.Drawing.Point(126, 28);
             this.lblTotalCost.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTotalCost.Name = "lblTotalCost";
             this.lblTotalCost.Size = new System.Drawing.Size(150, 20);
@@ -468,7 +644,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label3.Location = new System.Drawing.Point(127, 79);
+            this.label3.Location = new System.Drawing.Point(127, 53);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(118, 20);
@@ -480,7 +656,7 @@
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label4.Location = new System.Drawing.Point(127, 103);
+            this.label4.Location = new System.Drawing.Point(127, 77);
             this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(118, 20);
@@ -492,7 +668,7 @@
             this.lblItemDiscount.AutoSize = true;
             this.lblItemDiscount.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblItemDiscount.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.lblItemDiscount.Location = new System.Drawing.Point(314, 79);
+            this.lblItemDiscount.Location = new System.Drawing.Point(314, 53);
             this.lblItemDiscount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblItemDiscount.Name = "lblItemDiscount";
             this.lblItemDiscount.Size = new System.Drawing.Size(49, 20);
@@ -504,7 +680,7 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label5.Location = new System.Drawing.Point(127, 134);
+            this.label5.Location = new System.Drawing.Point(127, 108);
             this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(131, 22);
@@ -516,7 +692,7 @@
             this.lblShippingCost.AutoSize = true;
             this.lblShippingCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblShippingCost.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.lblShippingCost.Location = new System.Drawing.Point(314, 103);
+            this.lblShippingCost.Location = new System.Drawing.Point(314, 77);
             this.lblShippingCost.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblShippingCost.Name = "lblShippingCost";
             this.lblShippingCost.Size = new System.Drawing.Size(58, 20);
@@ -528,7 +704,7 @@
             this.lblTotalPayment.AutoSize = true;
             this.lblTotalPayment.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalPayment.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.lblTotalPayment.Location = new System.Drawing.Point(314, 134);
+            this.lblTotalPayment.Location = new System.Drawing.Point(314, 108);
             this.lblTotalPayment.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTotalPayment.Name = "lblTotalPayment";
             this.lblTotalPayment.Size = new System.Drawing.Size(55, 22);
@@ -607,171 +783,63 @@
             this.panel1.Size = new System.Drawing.Size(471, 720);
             this.panel1.TabIndex = 0;
             // 
-            // CheckItem
+            // lblCharacterLimitCardNumber
             // 
-            this.CheckItem.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.CheckItem.FillWeight = 144.544F;
-            this.CheckItem.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.CheckItem.HeaderText = "";
-            this.CheckItem.MinimumWidth = 6;
-            this.CheckItem.Name = "CheckItem";
-            this.CheckItem.Width = 40;
+            this.lblCharacterLimitCardNumber.AutoSize = true;
+            this.lblCharacterLimitCardNumber.BackColor = System.Drawing.Color.Transparent;
+            this.lblCharacterLimitCardNumber.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCharacterLimitCardNumber.ForeColor = System.Drawing.Color.DarkRed;
+            this.lblCharacterLimitCardNumber.Location = new System.Drawing.Point(20, 152);
+            this.lblCharacterLimitCardNumber.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCharacterLimitCardNumber.Name = "lblCharacterLimitCardNumber";
+            this.lblCharacterLimitCardNumber.Size = new System.Drawing.Size(206, 20);
+            this.lblCharacterLimitCardNumber.TabIndex = 30;
+            this.lblCharacterLimitCardNumber.Text = "Must be 13 to 19 digits only";
+            this.lblCharacterLimitCardNumber.Visible = false;
             // 
-            // Image
+            // lblCharacterLimitCardholderName
             // 
-            this.Image.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.Image.FillWeight = 271.0201F;
-            this.Image.HeaderText = "Image";
-            this.Image.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
-            this.Image.MinimumWidth = 6;
-            this.Image.Name = "Image";
-            this.Image.ReadOnly = true;
-            this.Image.Width = 75;
+            this.lblCharacterLimitCardholderName.AutoSize = true;
+            this.lblCharacterLimitCardholderName.BackColor = System.Drawing.Color.Transparent;
+            this.lblCharacterLimitCardholderName.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCharacterLimitCardholderName.ForeColor = System.Drawing.Color.DarkRed;
+            this.lblCharacterLimitCardholderName.Location = new System.Drawing.Point(16, 65);
+            this.lblCharacterLimitCardholderName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCharacterLimitCardholderName.Name = "lblCharacterLimitCardholderName";
+            this.lblCharacterLimitCardholderName.Size = new System.Drawing.Size(347, 20);
+            this.lblCharacterLimitCardholderName.TabIndex = 31;
+            this.lblCharacterLimitCardholderName.Text = "Cardholder name must not exceed 50 characters";
+            this.lblCharacterLimitCardholderName.Visible = false;
             // 
-            // ItemName
+            // lblChracterLimitCVV
             // 
-            dataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.ItemName.DefaultCellStyle = dataGridViewCellStyle25;
-            this.ItemName.FillWeight = 42.85786F;
-            this.ItemName.HeaderText = "Item Name";
-            this.ItemName.MinimumWidth = 160;
-            this.ItemName.Name = "ItemName";
-            this.ItemName.ReadOnly = true;
+            this.lblChracterLimitCVV.AutoSize = true;
+            this.lblChracterLimitCVV.BackColor = System.Drawing.Color.Transparent;
+            this.lblChracterLimitCVV.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblChracterLimitCVV.ForeColor = System.Drawing.Color.DarkRed;
+            this.lblChracterLimitCVV.Location = new System.Drawing.Point(229, 233);
+            this.lblChracterLimitCVV.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblChracterLimitCVV.Name = "lblChracterLimitCVV";
+            this.lblChracterLimitCVV.Size = new System.Drawing.Size(218, 20);
+            this.lblChracterLimitCVV.TabIndex = 32;
+            this.lblChracterLimitCVV.Text = "CVV/CVC can\'t exceed 4 digits";
+            this.lblChracterLimitCVV.Visible = false;
             // 
-            // ItemPrice
+            // loadingIndicatorUserCart
             // 
-            this.ItemPrice.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.ItemPrice.DefaultCellStyle = dataGridViewCellStyle26;
-            this.ItemPrice.FillWeight = 42.85786F;
-            this.ItemPrice.HeaderText = "Item Price";
-            this.ItemPrice.MinimumWidth = 6;
-            this.ItemPrice.Name = "ItemPrice";
-            this.ItemPrice.ReadOnly = true;
-            this.ItemPrice.Width = 105;
-            // 
-            // MinusButton
-            // 
-            this.MinusButton.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.MinusButton.FillWeight = 31.50036F;
-            this.MinusButton.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.MinusButton.HeaderText = "";
-            this.MinusButton.MinimumWidth = 6;
-            this.MinusButton.Name = "MinusButton";
-            this.MinusButton.Text = "-";
-            this.MinusButton.UseColumnTextForButtonValue = true;
-            this.MinusButton.Width = 45;
-            // 
-            // ItemQuantity
-            // 
-            this.ItemQuantity.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            dataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.ItemQuantity.DefaultCellStyle = dataGridViewCellStyle27;
-            this.ItemQuantity.FillWeight = 31.50036F;
-            this.ItemQuantity.HeaderText = "QTY";
-            this.ItemQuantity.MinimumWidth = 6;
-            this.ItemQuantity.Name = "ItemQuantity";
-            this.ItemQuantity.ReadOnly = true;
-            this.ItemQuantity.Width = 55;
-            // 
-            // AddButton
-            // 
-            this.AddButton.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.AddButton.FillWeight = 31.50036F;
-            this.AddButton.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.AddButton.HeaderText = "";
-            this.AddButton.MinimumWidth = 6;
-            this.AddButton.Name = "AddButton";
-            this.AddButton.Text = "+";
-            this.AddButton.UseColumnTextForButtonValue = true;
-            this.AddButton.Width = 45;
-            // 
-            // ItemSubtotal
-            // 
-            this.ItemSubtotal.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            dataGridViewCellStyle28.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.ItemSubtotal.DefaultCellStyle = dataGridViewCellStyle28;
-            this.ItemSubtotal.FillWeight = 48.4621F;
-            this.ItemSubtotal.HeaderText = "Subtotal";
-            this.ItemSubtotal.MinimumWidth = 6;
-            this.ItemSubtotal.Name = "ItemSubtotal";
-            this.ItemSubtotal.ReadOnly = true;
-            this.ItemSubtotal.Width = 105;
-            // 
-            // ItemID
-            // 
-            dataGridViewCellStyle29.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.ItemID.DefaultCellStyle = dataGridViewCellStyle29;
-            this.ItemID.HeaderText = "ItemID";
-            this.ItemID.MinimumWidth = 6;
-            this.ItemID.Name = "ItemID";
-            this.ItemID.ReadOnly = true;
-            this.ItemID.Visible = false;
-            // 
-            // dungeonLabel6
-            // 
-            this.dungeonLabel6.AutoSize = true;
-            this.dungeonLabel6.BackColor = System.Drawing.Color.Transparent;
-            this.dungeonLabel6.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dungeonLabel6.ForeColor = System.Drawing.Color.Red;
-            this.dungeonLabel6.Location = new System.Drawing.Point(239, 33);
-            this.dungeonLabel6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.dungeonLabel6.Name = "dungeonLabel6";
-            this.dungeonLabel6.Size = new System.Drawing.Size(21, 25);
-            this.dungeonLabel6.TabIndex = 21;
-            this.dungeonLabel6.Text = "*";
-            // 
-            // dungeonLabel1
-            // 
-            this.dungeonLabel1.AutoSize = true;
-            this.dungeonLabel1.BackColor = System.Drawing.Color.Transparent;
-            this.dungeonLabel1.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dungeonLabel1.ForeColor = System.Drawing.Color.Red;
-            this.dungeonLabel1.Location = new System.Drawing.Point(215, 6);
-            this.dungeonLabel1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.dungeonLabel1.Name = "dungeonLabel1";
-            this.dungeonLabel1.Size = new System.Drawing.Size(21, 25);
-            this.dungeonLabel1.TabIndex = 26;
-            this.dungeonLabel1.Text = "*";
-            // 
-            // dungeonLabel2
-            // 
-            this.dungeonLabel2.AutoSize = true;
-            this.dungeonLabel2.BackColor = System.Drawing.Color.Transparent;
-            this.dungeonLabel2.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dungeonLabel2.ForeColor = System.Drawing.Color.Red;
-            this.dungeonLabel2.Location = new System.Drawing.Point(171, 92);
-            this.dungeonLabel2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.dungeonLabel2.Name = "dungeonLabel2";
-            this.dungeonLabel2.Size = new System.Drawing.Size(21, 25);
-            this.dungeonLabel2.TabIndex = 27;
-            this.dungeonLabel2.Text = "*";
-            // 
-            // dungeonLabel3
-            // 
-            this.dungeonLabel3.AutoSize = true;
-            this.dungeonLabel3.BackColor = System.Drawing.Color.Transparent;
-            this.dungeonLabel3.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dungeonLabel3.ForeColor = System.Drawing.Color.Red;
-            this.dungeonLabel3.Location = new System.Drawing.Point(156, 173);
-            this.dungeonLabel3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.dungeonLabel3.Name = "dungeonLabel3";
-            this.dungeonLabel3.Size = new System.Drawing.Size(21, 25);
-            this.dungeonLabel3.TabIndex = 28;
-            this.dungeonLabel3.Text = "*";
-            // 
-            // dungeonLabel4
-            // 
-            this.dungeonLabel4.AutoSize = true;
-            this.dungeonLabel4.BackColor = System.Drawing.Color.Transparent;
-            this.dungeonLabel4.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dungeonLabel4.ForeColor = System.Drawing.Color.Red;
-            this.dungeonLabel4.Location = new System.Drawing.Point(347, 175);
-            this.dungeonLabel4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.dungeonLabel4.Name = "dungeonLabel4";
-            this.dungeonLabel4.Size = new System.Drawing.Size(21, 25);
-            this.dungeonLabel4.TabIndex = 29;
-            this.dungeonLabel4.Text = "*";
+            this.loadingIndicatorUserCart.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicatorUserCart.BackColor = System.Drawing.SystemColors.Control;
+            this.loadingIndicatorUserCart.Location = new System.Drawing.Point(339, 233);
+            this.loadingIndicatorUserCart.Margin = new System.Windows.Forms.Padding(4);
+            this.loadingIndicatorUserCart.MinimumSize = new System.Drawing.Size(67, 62);
+            this.loadingIndicatorUserCart.Name = "loadingIndicatorUserCart";
+            this.loadingIndicatorUserCart.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicatorUserCart.P_AnimationSpeed = 100;
+            this.loadingIndicatorUserCart.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicatorUserCart.Size = new System.Drawing.Size(140, 140);
+            this.loadingIndicatorUserCart.TabIndex = 33;
+            this.loadingIndicatorUserCart.Text = "progressIndicator1";
+            this.loadingIndicatorUserCart.Visible = false;
             // 
             // UserCart
             // 
@@ -856,5 +924,9 @@
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel3;
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel2;
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel1;
+        private ReaLTaiizor.Controls.DungeonLabel lblCharacterLimitCardNumber;
+        private ReaLTaiizor.Controls.DungeonLabel lblCharacterLimitCardholderName;
+        private ReaLTaiizor.Controls.DungeonLabel lblChracterLimitCVV;
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicatorUserCart;
     }
 }
