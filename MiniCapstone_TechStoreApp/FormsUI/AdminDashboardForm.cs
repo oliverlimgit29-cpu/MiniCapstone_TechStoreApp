@@ -84,7 +84,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             SetFormEnabled(false);
             sidebarNavigator.SetActiveButton(btnInventory);
 
-            OpenChildForm(new AdminInventoryContent(services));
+            //OpenChildForm(new AdminInventoryContent(services));
+
+            OpenChildForm(new AdminInventoryRevised(services));
 
             SetFormEnabled(true);
         }

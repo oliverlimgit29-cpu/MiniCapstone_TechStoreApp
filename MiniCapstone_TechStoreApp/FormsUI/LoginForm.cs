@@ -132,6 +132,8 @@ namespace MiniCapstone_TechStoreApp
         {
             if (this.Visible)
             {
+                TextBoxHelper.DisableCopyPaste(txtPassword);
+
                 txtPassword.Text = string.Empty;
                 txtUsername.Text = string.Empty;
 

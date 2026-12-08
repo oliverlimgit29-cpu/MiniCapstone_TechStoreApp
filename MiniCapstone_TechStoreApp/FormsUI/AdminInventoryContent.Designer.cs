@@ -458,7 +458,7 @@
             // pnlInventory
             // 
             this.pnlInventory.BackColor = System.Drawing.Color.White;
-            this.tblpanelInventory.SetColumnSpan(this.pnlInventory, 20);
+            this.tblpanelInventory.SetColumnSpan(this.pnlInventory, 12);
             this.pnlInventory.Controls.Add(this.loadingIndicatorInventory);
             this.pnlInventory.Controls.Add(this.dgvInventory);
             this.pnlInventory.Dock = System.Windows.Forms.DockStyle.Fill;

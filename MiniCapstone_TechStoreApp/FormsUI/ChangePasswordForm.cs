@@ -365,6 +365,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         {
             if (this.Visible)
             {
+                TextBoxHelper.DisableCopyPaste(txtNewPassword);
+                TextBoxHelper.DisableCopyPaste(txtConfirmPassword);
+
                 btnChangePassword.Enabled = false;
 
                 txtNewPassword.Text = string.Empty;

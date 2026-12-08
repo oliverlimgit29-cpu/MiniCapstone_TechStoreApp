@@ -259,6 +259,12 @@
     <Compile Include="FormsUI\AdminInventoryManageStock.Designer.cs">
       <DependentUpon>AdminInventoryManageStock.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormsUI\AdminInventoryRevised.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsUI\AdminInventoryRevised.Designer.cs">
+      <DependentUpon>AdminInventoryRevised.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormsUI\AdminOrderContent.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -338,6 +344,7 @@
     <Compile Include="Helper\ImageHelper.cs" />
     <Compile Include="Helper\OrderReceiptPdfHelper.cs" />
     <Compile Include="Helper\ServiceHelper.cs" />
+    <Compile Include="Helper\TextboxHelper.cs" />
     <Compile Include="Helper\UserSession.cs" />
     <Compile Include="Helper\ProductSpecificationsHelper.cs" />
     <Compile Include="Models\CartDB.cs" />
@@ -414,6 +421,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminInventoryManageStock.resx">
       <DependentUpon>AdminInventoryManageStock.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsUI\AdminInventoryRevised.resx">
+      <DependentUpon>AdminInventoryRevised.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormsUI\AdminOrderContent.resx">
       <DependentUpon>AdminOrderContent.cs</DependentUpon>
@@ -540,6 +550,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\bgForm2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Images\Icons\dashboard.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />

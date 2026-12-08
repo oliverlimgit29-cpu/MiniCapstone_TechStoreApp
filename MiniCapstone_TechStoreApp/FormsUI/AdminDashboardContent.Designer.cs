@@ -61,6 +61,8 @@
             this.pnlRecentOrdersHeader = new System.Windows.Forms.Panel();
             this.label11 = new System.Windows.Forms.Label();
             this.pnlHeader = new System.Windows.Forms.Panel();
+            this.pbIcon = new System.Windows.Forms.PictureBox();
+            this.lblHeaderSubtitle = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.pnlFilter = new System.Windows.Forms.Panel();
             this.rbtn12Months = new System.Windows.Forms.RadioButton();
@@ -78,6 +80,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvRecentOrders)).BeginInit();
             this.pnlRecentOrdersHeader.SuspendLayout();
             this.pnlHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).BeginInit();
             this.pnlFilter.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -440,6 +443,8 @@
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(51)))), ((int)(((byte)(63)))));
             this.tblPanelAdminDashboard.SetColumnSpan(this.pnlHeader, 8);
+            this.pnlHeader.Controls.Add(this.pbIcon);
+            this.pnlHeader.Controls.Add(this.lblHeaderSubtitle);
             this.pnlHeader.Controls.Add(this.label1);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(3, 3);
@@ -447,14 +452,37 @@
             this.pnlHeader.Size = new System.Drawing.Size(882, 70);
             this.pnlHeader.TabIndex = 0;
             // 
+            // pbIcon
+            // 
+            this.pbIcon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(51)))), ((int)(((byte)(63)))));
+            this.pbIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.dashboard;
+            this.pbIcon.Location = new System.Drawing.Point(23, 17);
+            this.pbIcon.Margin = new System.Windows.Forms.Padding(2);
+            this.pbIcon.Name = "pbIcon";
+            this.pbIcon.Size = new System.Drawing.Size(24, 24);
+            this.pbIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbIcon.TabIndex = 6;
+            this.pbIcon.TabStop = false;
+            // 
+            // lblHeaderSubtitle
+            // 
+            this.lblHeaderSubtitle.AutoSize = true;
+            this.lblHeaderSubtitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHeaderSubtitle.ForeColor = System.Drawing.Color.LightSkyBlue;
+            this.lblHeaderSubtitle.Location = new System.Drawing.Point(18, 48);
+            this.lblHeaderSubtitle.Name = "lblHeaderSubtitle";
+            this.lblHeaderSubtitle.Size = new System.Drawing.Size(189, 13);
+            this.lblHeaderSubtitle.TabIndex = 5;
+            this.lblHeaderSubtitle.Text = "View sales overview and recent orders";
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(20, 18);
+            this.label1.Location = new System.Drawing.Point(63, 21);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(81, 18);
+            this.label1.Size = new System.Drawing.Size(97, 20);
             this.label1.TabIndex = 4;
             this.label1.Text = "Dashboard";
             // 
@@ -560,6 +588,7 @@
             this.pnlRecentOrdersHeader.PerformLayout();
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbIcon)).EndInit();
             this.pnlFilter.ResumeLayout(false);
             this.pnlFilter.PerformLayout();
             this.ResumeLayout(false);
@@ -601,5 +630,7 @@
         private System.Windows.Forms.RadioButton rbtn6Months;
         private ReaLTaiizor.Controls.ProgressIndicator loadingIndicatorOrder;
         private ReaLTaiizor.Controls.ProgressIndicator loadingIndicatorSales;
+        private System.Windows.Forms.Label lblHeaderSubtitle;
+        private System.Windows.Forms.PictureBox pbIcon;
     }
 }
