@@ -118,8 +118,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void DisplayProducts(List<ProductDB> products)
         {
-            loadCts = new CancellationTokenSource();
-            CancellationToken token = loadCts.Token;
+            //loadCts = new CancellationTokenSource();
+            //CancellationToken token = loadCts.Token;
 
             try
             {
@@ -173,7 +173,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     row.Cells["SKU"].Value = p.SKU;
                     row.Cells["Category"].Value = p.Category;
                     row.Cells["Brand"].Value = p.Brand;
-                    row.Cells["Price"].Value = p.Price;
+                    row.Cells["Price"].Value = p.Price.ToString("₱#,##0.00");
                     row.Cells["Stock"].Value = p.StockQuantity;
                     row.Cells["Status"].Value = stockStatus;
                     row.Cells["Actions"].Value = "🖉";

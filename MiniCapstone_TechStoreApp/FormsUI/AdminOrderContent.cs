@@ -80,7 +80,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                     row.Cells["columnOrderID"].Value = order.OrderNumber;
                     row.Cells["columnOrdercustomer"].Value = order.CustomerName;
-                    row.Cells["columnOrderTotal"].Value = order.TotalAmount.ToString("C2");
+                    row.Cells["columnOrderTotal"].Value = order.TotalAmount.ToString("₱#,##0.00");
 
                     if (order.PaymentStatus.Contains("Paid"))
                     {
