@@ -98,9 +98,10 @@
             this.lblHeaderSubtitle.AutoSize = true;
             this.lblHeaderSubtitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblHeaderSubtitle.ForeColor = System.Drawing.Color.LightSkyBlue;
-            this.lblHeaderSubtitle.Location = new System.Drawing.Point(23, 55);
+            this.lblHeaderSubtitle.Location = new System.Drawing.Point(31, 68);
+            this.lblHeaderSubtitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblHeaderSubtitle.Name = "lblHeaderSubtitle";
-            this.lblHeaderSubtitle.Size = new System.Drawing.Size(243, 13);
+            this.lblHeaderSubtitle.Size = new System.Drawing.Size(325, 17);
             this.lblHeaderSubtitle.TabIndex = 2;
             this.lblHeaderSubtitle.Text = "Manage product discounts and promotional offers.";
             // 
@@ -111,7 +112,7 @@
             this.pbIcon.Location = new System.Drawing.Point(20, 14);
             this.pbIcon.Margin = new System.Windows.Forms.Padding(2);
             this.pbIcon.Name = "pbIcon";
-            this.pbIcon.Size = new System.Drawing.Size(45, 39);
+            this.pbIcon.Size = new System.Drawing.Size(60, 48);
             this.pbIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbIcon.TabIndex = 1;
             this.pbIcon.TabStop = false;
@@ -121,10 +122,9 @@
             this.lblDiscountManagement.AutoSize = true;
             this.lblDiscountManagement.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDiscountManagement.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblDiscountManagement.Location = new System.Drawing.Point(62, 26);
-            this.lblDiscountManagement.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblDiscountManagement.Location = new System.Drawing.Point(83, 32);
             this.lblDiscountManagement.Name = "lblDiscountManagement";
-            this.lblDiscountManagement.Size = new System.Drawing.Size(189, 20);
+            this.lblDiscountManagement.Size = new System.Drawing.Size(227, 25);
             this.lblDiscountManagement.TabIndex = 0;
             this.lblDiscountManagement.Text = "Discount Management";
             // 
@@ -151,7 +151,7 @@
             this.lblID.Location = new System.Drawing.Point(2, 101);
             this.lblID.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblID.Name = "lblID";
-            this.lblID.Size = new System.Drawing.Size(80, 17);
+            this.lblID.Size = new System.Drawing.Size(98, 20);
             this.lblID.TabIndex = 2;
             this.lblID.Text = "Discount ID";
             // 
@@ -288,7 +288,7 @@
             this.dtpStartDate.Location = new System.Drawing.Point(383, 128);
             this.dtpStartDate.Margin = new System.Windows.Forms.Padding(2);
             this.dtpStartDate.Name = "dtpStartDate";
-            this.dtpStartDate.Size = new System.Drawing.Size(252, 23);
+            this.dtpStartDate.Size = new System.Drawing.Size(336, 26);
             this.dtpStartDate.TabIndex = 14;
             // 
             // cmbDiscountType
@@ -315,7 +315,7 @@
             this.dtpEndDate.Location = new System.Drawing.Point(383, 172);
             this.dtpEndDate.Margin = new System.Windows.Forms.Padding(2);
             this.dtpEndDate.Name = "dtpEndDate";
-            this.dtpEndDate.Size = new System.Drawing.Size(252, 23);
+            this.dtpEndDate.Size = new System.Drawing.Size(336, 26);
             this.dtpEndDate.TabIndex = 15;
             // 
             // btnAdd
@@ -631,9 +631,9 @@
             // 
             // AdminDiscountContent
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(896, 432);
+            this.ClientSize = new System.Drawing.Size(1195, 532);
             this.Controls.Add(this.tlpDiscountManagement);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "AdminDiscountContent";
