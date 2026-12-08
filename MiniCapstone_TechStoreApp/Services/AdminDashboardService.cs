@@ -38,16 +38,24 @@ namespace MiniCapstone_TechStoreApp.Services
         }
 
         // TOTAL SALES
+        // TOTAL SALES
         public async Task<decimal> GetTotalSalesAsync(int months)
         {
-            DateTime threeMonthsAgo = DateTime.UtcNow.AddMonths(-months);
-            DateTime now = DateTime.UtcNow;
+            DateTime currentMonth = new DateTime(
+                DateTime.UtcNow.Year,
+                DateTime.UtcNow.Month,
+                1
+            );
+
+            DateTime startDate = currentMonth.AddMonths(-(months - 1));
+            DateTime endDate = currentMonth.AddMonths(1);
 
             List<OrderDB> paidOrders = await orders.Find(
-                x => x.PaymentStatus == "Paid" &&
+                x => (x.PaymentStatus == "Paid" ||
+                      x.PaymentStatus == "Paid (Simulated)") &&
                      x.OrderStatus == "Delivered" &&
-                     x.CreatedAt >= threeMonthsAgo &&
-                     x.CreatedAt <= now
+                     x.CreatedAt >= startDate &&
+                     x.CreatedAt < endDate
             ).ToListAsync();
 
             return paidOrders.Sum(x => x.TotalAmount);
@@ -92,6 +100,7 @@ namespace MiniCapstone_TechStoreApp.Services
         }
 
         // SALES OVERVIEW
+        // SALES OVERVIEW
         public async Task<List<MonthlySalesRow>> GetSalesOverviewAsync(int months)
         {
             DateTime currentMonth = new DateTime(
@@ -100,16 +109,20 @@ namespace MiniCapstone_TechStoreApp.Services
                 1
             );
 
-            DateTime startDate = currentMonth.AddMonths(-months);
+            // Include current month.
+            DateTime startDate = currentMonth.AddMonths(-(months - 1));
+            DateTime endDate = currentMonth.AddMonths(1);
 
             List<OrderDB> paidOrders = await orders.Find(
-                x => x.PaymentStatus == "Paid" &&
+                x => (x.PaymentStatus == "Paid" ||
+                      x.PaymentStatus == "Paid (Simulated)") &&
                      x.OrderStatus == "Delivered" &&
                      x.CreatedAt >= startDate &&
-                     x.CreatedAt < currentMonth
+                     x.CreatedAt < endDate
             ).ToListAsync();
 
-            List<MonthlySalesRow> result = new List<MonthlySalesRow>();
+            List<MonthlySalesRow> result =
+                new List<MonthlySalesRow>();
 
             for (int i = 0; i < months; i++)
             {
