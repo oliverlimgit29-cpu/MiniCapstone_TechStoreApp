@@ -28,13 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminInventoryContent));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminInventoryContent));
             this.tblpanelInventory = new System.Windows.Forms.TableLayoutPanel();
             this.pnlCategories = new System.Windows.Forms.Panel();
             this.cmbCategories = new ReaLTaiizor.Controls.HopeComboBox();
@@ -53,7 +53,9 @@
             this.cmbBrands = new ReaLTaiizor.Controls.HopeComboBox();
             this.pnlSearch = new System.Windows.Forms.Panel();
             this.txtBoxSearch = new ReaLTaiizor.Controls.HopeTextBox();
+            this.btnSearch = new ReaLTaiizor.Controls.Button();
             this.pnlInventory = new System.Windows.Forms.Panel();
+            this.loadingIndicatorInventory = new ReaLTaiizor.Controls.ProgressIndicator();
             this.dgvInventory = new ReaLTaiizor.Controls.PoisonDataGridView();
             this.isActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.ProductImage = new System.Windows.Forms.DataGridViewImageColumn();
@@ -68,6 +70,7 @@
             this.ManageStock = new System.Windows.Forms.DataGridViewButtonColumn();
             this.ArchiveRestoreProduct = new System.Windows.Forms.DataGridViewButtonColumn();
             this.pnlStockHistory = new System.Windows.Forms.Panel();
+            this.loadingIndicatorStockHistory = new ReaLTaiizor.Controls.ProgressIndicator();
             this.dgvStockHistory = new ReaLTaiizor.Controls.PoisonDataGridView();
             this.SKUStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Type = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -77,14 +80,11 @@
             this.pnlStockHistoryHeader = new System.Windows.Forms.Panel();
             this.label12 = new System.Windows.Forms.Label();
             this.pnlHeader = new System.Windows.Forms.Panel();
+            this.picUserIcon = new System.Windows.Forms.PictureBox();
             this.lblHeaderSubtitle = new System.Windows.Forms.Label();
             this.lblHeaderTitle = new System.Windows.Forms.Label();
             this.pnlStockStatus = new System.Windows.Forms.Panel();
             this.cmbStockStatus = new ReaLTaiizor.Controls.HopeComboBox();
-            this.btnSearch = new ReaLTaiizor.Controls.Button();
-            this.picUserIcon = new System.Windows.Forms.PictureBox();
-            this.loadingIndicatorInventory = new ReaLTaiizor.Controls.ProgressIndicator();
-            this.loadingIndicatorStockHistory = new ReaLTaiizor.Controls.ProgressIndicator();
             this.tblpanelInventory.SuspendLayout();
             this.pnlCategories.SuspendLayout();
             this.pnlAddProduct.SuspendLayout();
@@ -99,8 +99,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvStockHistory)).BeginInit();
             this.pnlStockHistoryHeader.SuspendLayout();
             this.pnlHeader.SuspendLayout();
-            this.pnlStockStatus.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).BeginInit();
+            this.pnlStockStatus.SuspendLayout();
             this.SuspendLayout();
             // 
             // tblpanelInventory
@@ -430,6 +430,27 @@
             this.txtBoxSearch.UseSystemPasswordChar = false;
             this.txtBoxSearch.TextChanged += new System.EventHandler(this.txtBoxSearch_TextChanged);
             // 
+            // btnSearch
+            // 
+            this.btnSearch.BackColor = System.Drawing.Color.Transparent;
+            this.btnSearch.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
+            this.btnSearch.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSearch.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnSearch.EnteredBorderColor = System.Drawing.Color.Black;
+            this.btnSearch.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.btnSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnSearch.Image = ((System.Drawing.Image)(resources.GetObject("btnSearch.Image")));
+            this.btnSearch.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnSearch.InactiveColor = System.Drawing.Color.White;
+            this.btnSearch.Location = new System.Drawing.Point(160, 0);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.PressedBorderColor = System.Drawing.Color.Black;
+            this.btnSearch.PressedColor = System.Drawing.Color.Silver;
+            this.btnSearch.Size = new System.Drawing.Size(40, 38);
+            this.btnSearch.TabIndex = 7;
+            this.btnSearch.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.btnSearch.Click += new System.EventHandler(this.filterOrSearchChange);
+            // 
             // pnlInventory
             // 
             this.pnlInventory.BackColor = System.Drawing.Color.White;
@@ -442,6 +463,20 @@
             this.tblpanelInventory.SetRowSpan(this.pnlInventory, 7);
             this.pnlInventory.Size = new System.Drawing.Size(794, 166);
             this.pnlInventory.TabIndex = 5;
+            // 
+            // loadingIndicatorInventory
+            // 
+            this.loadingIndicatorInventory.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicatorInventory.Location = new System.Drawing.Point(345, 45);
+            this.loadingIndicatorInventory.MinimumSize = new System.Drawing.Size(50, 50);
+            this.loadingIndicatorInventory.Name = "loadingIndicatorInventory";
+            this.loadingIndicatorInventory.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicatorInventory.P_AnimationSpeed = 100;
+            this.loadingIndicatorInventory.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicatorInventory.Size = new System.Drawing.Size(105, 105);
+            this.loadingIndicatorInventory.TabIndex = 1;
+            this.loadingIndicatorInventory.Text = "progressIndicator1";
+            this.loadingIndicatorInventory.Visible = false;
             // 
             // dgvInventory
             // 
@@ -623,6 +658,20 @@
             this.pnlStockHistory.Size = new System.Drawing.Size(794, 179);
             this.pnlStockHistory.TabIndex = 6;
             // 
+            // loadingIndicatorStockHistory
+            // 
+            this.loadingIndicatorStockHistory.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicatorStockHistory.Location = new System.Drawing.Point(345, 65);
+            this.loadingIndicatorStockHistory.MinimumSize = new System.Drawing.Size(50, 50);
+            this.loadingIndicatorStockHistory.Name = "loadingIndicatorStockHistory";
+            this.loadingIndicatorStockHistory.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicatorStockHistory.P_AnimationSpeed = 100;
+            this.loadingIndicatorStockHistory.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicatorStockHistory.Size = new System.Drawing.Size(105, 105);
+            this.loadingIndicatorStockHistory.TabIndex = 2;
+            this.loadingIndicatorStockHistory.Text = "progressIndicator1";
+            this.loadingIndicatorStockHistory.Visible = false;
+            // 
             // dgvStockHistory
             // 
             this.dgvStockHistory.AllowUserToAddRows = false;
@@ -757,6 +806,17 @@
             this.pnlHeader.Size = new System.Drawing.Size(794, 54);
             this.pnlHeader.TabIndex = 0;
             // 
+            // picUserIcon
+            // 
+            this.picUserIcon.BackColor = System.Drawing.Color.Transparent;
+            this.picUserIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.inventory;
+            this.picUserIcon.Location = new System.Drawing.Point(21, 11);
+            this.picUserIcon.Name = "picUserIcon";
+            this.picUserIcon.Size = new System.Drawing.Size(24, 24);
+            this.picUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picUserIcon.TabIndex = 5;
+            this.picUserIcon.TabStop = false;
+            // 
             // lblHeaderSubtitle
             // 
             this.lblHeaderSubtitle.AutoSize = true;
@@ -812,66 +872,6 @@
             this.cmbStockStatus.TabIndex = 2;
             this.cmbStockStatus.SelectedIndexChanged += new System.EventHandler(this.filterOrSearchChange);
             // 
-            // btnSearch
-            // 
-            this.btnSearch.BackColor = System.Drawing.Color.Transparent;
-            this.btnSearch.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(34)))), ((int)(((byte)(37)))));
-            this.btnSearch.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSearch.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btnSearch.EnteredBorderColor = System.Drawing.Color.Black;
-            this.btnSearch.EnteredColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.btnSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btnSearch.Image = ((System.Drawing.Image)(resources.GetObject("btnSearch.Image")));
-            this.btnSearch.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.btnSearch.InactiveColor = System.Drawing.Color.White;
-            this.btnSearch.Location = new System.Drawing.Point(160, 0);
-            this.btnSearch.Name = "btnSearch";
-            this.btnSearch.PressedBorderColor = System.Drawing.Color.Black;
-            this.btnSearch.PressedColor = System.Drawing.Color.Silver;
-            this.btnSearch.Size = new System.Drawing.Size(40, 38);
-            this.btnSearch.TabIndex = 7;
-            this.btnSearch.TextAlignment = System.Drawing.StringAlignment.Center;
-            this.btnSearch.Click += new System.EventHandler(this.filterOrSearchChange);
-            // 
-            // picUserIcon
-            // 
-            this.picUserIcon.BackColor = System.Drawing.Color.Transparent;
-            this.picUserIcon.Image = global::MiniCapstone_TechStoreApp.Properties.Resources.inventory;
-            this.picUserIcon.Location = new System.Drawing.Point(21, 11);
-            this.picUserIcon.Name = "picUserIcon";
-            this.picUserIcon.Size = new System.Drawing.Size(24, 24);
-            this.picUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picUserIcon.TabIndex = 5;
-            this.picUserIcon.TabStop = false;
-            // 
-            // loadingIndicatorInventory
-            // 
-            this.loadingIndicatorInventory.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.loadingIndicatorInventory.Location = new System.Drawing.Point(345, 45);
-            this.loadingIndicatorInventory.MinimumSize = new System.Drawing.Size(50, 50);
-            this.loadingIndicatorInventory.Name = "loadingIndicatorInventory";
-            this.loadingIndicatorInventory.P_AnimationColor = System.Drawing.Color.DimGray;
-            this.loadingIndicatorInventory.P_AnimationSpeed = 100;
-            this.loadingIndicatorInventory.P_BaseColor = System.Drawing.Color.DarkGray;
-            this.loadingIndicatorInventory.Size = new System.Drawing.Size(105, 105);
-            this.loadingIndicatorInventory.TabIndex = 1;
-            this.loadingIndicatorInventory.Text = "progressIndicator1";
-            this.loadingIndicatorInventory.Visible = false;
-            // 
-            // loadingIndicatorStockHistory
-            // 
-            this.loadingIndicatorStockHistory.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.loadingIndicatorStockHistory.Location = new System.Drawing.Point(345, 65);
-            this.loadingIndicatorStockHistory.MinimumSize = new System.Drawing.Size(50, 50);
-            this.loadingIndicatorStockHistory.Name = "loadingIndicatorStockHistory";
-            this.loadingIndicatorStockHistory.P_AnimationColor = System.Drawing.Color.DimGray;
-            this.loadingIndicatorStockHistory.P_AnimationSpeed = 100;
-            this.loadingIndicatorStockHistory.P_BaseColor = System.Drawing.Color.DarkGray;
-            this.loadingIndicatorStockHistory.Size = new System.Drawing.Size(105, 105);
-            this.loadingIndicatorStockHistory.TabIndex = 2;
-            this.loadingIndicatorStockHistory.Text = "progressIndicator1";
-            this.loadingIndicatorStockHistory.Visible = false;
-            // 
             // AdminInventoryContent
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -902,8 +902,8 @@
             this.pnlStockHistoryHeader.PerformLayout();
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
-            this.pnlStockStatus.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).EndInit();
+            this.pnlStockStatus.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }

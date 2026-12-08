@@ -394,5 +394,29 @@ namespace MiniCapstone_TechStoreApp.Helper
             char[] invalid = Path.GetInvalidFileNameChars();
             return new string(name.Where(c => !invalid.Contains(c)).ToArray());
         }
+
+
+        public static string SaveReceiptPdfToFile(OrderDB order, string customerUsername, string customerEmail, string filePath)
+        {
+            if (order == null)
+                throw new ArgumentNullException(nameof(order));
+
+            if (string.IsNullOrWhiteSpace(filePath))
+                throw new ArgumentException("File path is required.");
+
+            string directory = Path.GetDirectoryName(filePath);
+
+            if (!string.IsNullOrWhiteSpace(directory))
+                Directory.CreateDirectory(directory);
+
+            byte[] pdfBytes = BuildReceiptPdfBytes(
+                order,
+                customerUsername,
+                customerEmail);
+
+            File.WriteAllBytes(filePath, pdfBytes);
+
+            return filePath;
+        }
     }
 }

@@ -20,6 +20,13 @@ namespace MiniCapstone_TechStoreApp.Services
         public string OrderStatus { get; set; }
         public DateTime CreatedAt { get; set; }
     }
+
+    public class AdminOrderReceiptData
+    {
+        public OrderDB Order { get; set; }
+        public string CustomerUsername { get; set; }
+        public string CustomerEmail { get; set; }
+    }
     public class AdminOrderService
     {
         private readonly IMongoCollection<OrderDB> orders;
@@ -634,6 +641,36 @@ namespace MiniCapstone_TechStoreApp.Services
             await db.StockHistory.InsertOneAsync(
                 session,
                 history);
+        }
+
+
+        public async Task<AdminOrderReceiptData> GetOrderReceiptAsync(string orderId)
+        {
+            if (string.IsNullOrWhiteSpace(orderId))
+                throw new ArgumentException("Order ID is required.");
+
+            OrderDB order = await db.Orders
+                .Find(o => o.Id == orderId)
+                .FirstOrDefaultAsync();
+
+            if (order == null)
+                return null;
+
+            UserDB customer = await db.Users
+                .Find(u => u.Id == order.BuyerId)
+                .FirstOrDefaultAsync();
+
+            return new AdminOrderReceiptData
+            {
+                Order = order,
+                CustomerUsername = customer != null
+                    ? customer.Username
+                    : "Customer",
+
+                CustomerEmail = customer != null
+                    ? customer.Email
+                    : "N/A"
+            };
         }
 
         //public async Task<bool> UpdateOrderStatusesAsync(
