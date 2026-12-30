@@ -83,8 +83,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.txtBarangay.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
             this.txtBarangay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtBarangay.Location = new System.Drawing.Point(112, 196);
+            this.txtBarangay.MaxLength = 100;
             this.txtBarangay.Name = "txtBarangay";
-            this.txtBarangay.Size = new System.Drawing.Size(274, 27);
+            this.txtBarangay.Size = new System.Drawing.Size(274, 23);
             this.txtBarangay.TabIndex = 8;
             // 
             // lblBarangay
@@ -92,7 +93,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblBarangay.AutoSize = true;
             this.lblBarangay.Location = new System.Drawing.Point(22, 169);
             this.lblBarangay.Name = "lblBarangay";
-            this.lblBarangay.Size = new System.Drawing.Size(232, 20);
+            this.lblBarangay.Size = new System.Drawing.Size(185, 15);
             this.lblBarangay.TabIndex = 7;
             this.lblBarangay.Text = "Barangay/Street Name/House no.";
             // 
@@ -102,7 +103,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.cbCity.FormattingEnabled = true;
             this.cbCity.Location = new System.Drawing.Point(112, 129);
             this.cbCity.Name = "cbCity";
-            this.cbCity.Size = new System.Drawing.Size(274, 28);
+            this.cbCity.Size = new System.Drawing.Size(274, 23);
             this.cbCity.TabIndex = 6;
             // 
             // lblCity
@@ -110,7 +111,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblCity.AutoSize = true;
             this.lblCity.Location = new System.Drawing.Point(22, 132);
             this.lblCity.Name = "lblCity";
-            this.lblCity.Size = new System.Drawing.Size(34, 20);
+            this.lblCity.Size = new System.Drawing.Size(28, 15);
             this.lblCity.TabIndex = 5;
             this.lblCity.Text = "City";
             // 
@@ -120,7 +121,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.cbProvince.FormattingEnabled = true;
             this.cbProvince.Location = new System.Drawing.Point(112, 92);
             this.cbProvince.Name = "cbProvince";
-            this.cbProvince.Size = new System.Drawing.Size(274, 28);
+            this.cbProvince.Size = new System.Drawing.Size(274, 23);
             this.cbProvince.TabIndex = 4;
             // 
             // lblProvince
@@ -128,7 +129,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblProvince.AutoSize = true;
             this.lblProvince.Location = new System.Drawing.Point(22, 95);
             this.lblProvince.Name = "lblProvince";
-            this.lblProvince.Size = new System.Drawing.Size(65, 20);
+            this.lblProvince.Size = new System.Drawing.Size(53, 15);
             this.lblProvince.TabIndex = 3;
             this.lblProvince.Text = "Province";
             // 
@@ -138,7 +139,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.cbRegion.FormattingEnabled = true;
             this.cbRegion.Location = new System.Drawing.Point(112, 55);
             this.cbRegion.Name = "cbRegion";
-            this.cbRegion.Size = new System.Drawing.Size(274, 28);
+            this.cbRegion.Size = new System.Drawing.Size(274, 23);
             this.cbRegion.TabIndex = 2;
             // 
             // lblRegion
@@ -146,7 +147,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblRegion.AutoSize = true;
             this.lblRegion.Location = new System.Drawing.Point(22, 58);
             this.lblRegion.Name = "lblRegion";
-            this.lblRegion.Size = new System.Drawing.Size(56, 20);
+            this.lblRegion.Size = new System.Drawing.Size(44, 15);
             this.lblRegion.TabIndex = 1;
             this.lblRegion.Text = "Region";
             // 
@@ -157,13 +158,13 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(85)))), ((int)(((byte)(130)))));
             this.lblTitle.Location = new System.Drawing.Point(20, 16);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(189, 30);
+            this.lblTitle.Size = new System.Drawing.Size(156, 25);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Delivery Address";
             // 
             // UserAddress
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.ClientSize = new System.Drawing.Size(440, 320);

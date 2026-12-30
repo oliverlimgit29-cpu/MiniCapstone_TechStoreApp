@@ -352,6 +352,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 if (lblSendCode != null && !lblSendCode.IsDisposed) lblSendCode.Enabled = false;
                 if (btnUpdatePassword != null && !btnUpdatePassword.IsDisposed) btnUpdatePassword.Enabled = false;
 
+
+                SetLoadingState(true);
+                loadingIndicator.Visible = true;
+                
                 await authService.SendForgotPasswordCodeAsync(email);
 
                 if (!IsSafeUi()) return;
@@ -385,6 +389,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     if (lblSendCode != null && !lblSendCode.IsDisposed) lblSendCode.Enabled = true;
                     if (btnUpdatePassword != null && !btnUpdatePassword.IsDisposed) btnUpdatePassword.Enabled = true;
                 }
+
+                SetLoadingState(false);
+                loadingIndicator.Visible = false;
             }
         }
 
@@ -1232,14 +1239,15 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void btnReturn_Click_1(object sender, EventArgs e)
         {
-            _isClosing = true;
             CancelPendingLoad();
 
             if (_navigator != null)
             {
-                string role = UserSession.CurrentUser != null && !string.IsNullOrWhiteSpace(UserSession.CurrentUser.Role)
+                string role = UserSession.CurrentUser != null &&
+                    !string.IsNullOrWhiteSpace(UserSession.CurrentUser.Role)
                     ? UserSession.CurrentUser.Role
                     : "Buyer";
+
                 _navigator.ShowDashboard(role);
             }
             else if (!this.IsDisposed)
@@ -1363,6 +1371,62 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 lblUserName.Text = string.IsNullOrWhiteSpace(current.Username) ? "N/A" : current.Username;
             if (lblEmail != null && !lblEmail.IsDisposed)
                 lblEmail.Text = string.IsNullOrWhiteSpace(current.Email) ? "N/A" : current.Email;
+        }
+
+
+
+        private void SetLoadingState(bool loading)
+        {
+            SetControlsEnabledRecursive(this, !loading);
+        }
+
+        private void SetControlsEnabledRecursive(Control parent, bool enabled)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control == loadingIndicator)
+                {
+                    control.Enabled = true;
+                    continue;
+                }
+
+                // Keep parent containers of the progress indicator enabled.
+                if (control.Contains(loadingIndicator))
+                {
+                    control.Enabled = true;
+                    SetControlsEnabledRecursive(control, enabled);
+                }
+                else
+                {
+                    control.Enabled = enabled;
+                }
+            }
+        }
+
+        private void VerificationCode_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void txtVerify_TextChanged(object sender, EventArgs e)
+        {
+            TextBox txt = sender as TextBox;
+
+            if (txt == null) return;
+
+            string numbersOnly = new string(
+                txt.Text.Where(char.IsDigit).ToArray()
+            );
+
+            if (txt.Text != numbersOnly)
+            {
+                int cursorPosition = txt.SelectionStart;
+                txt.Text = numbersOnly;
+                txt.SelectionStart = Math.Min(cursorPosition, txt.Text.Length);
+            }
         }
     }
 }

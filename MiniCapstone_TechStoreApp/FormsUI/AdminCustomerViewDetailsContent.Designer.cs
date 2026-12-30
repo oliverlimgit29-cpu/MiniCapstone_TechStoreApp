@@ -44,11 +44,31 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlMain = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.dgvCustomerOrders = new System.Windows.Forms.DataGridView();
+            this.orderNumber = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.orderItems = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.orderTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.orderPaymentStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.orderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.orderDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.dgvCustomerFeedback = new System.Windows.Forms.DataGridView();
+            this.feedbackSKU = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackRating = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackComment = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.feedbackVisibility = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblHeader = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.pnlCustomerInfo = new System.Windows.Forms.Panel();
@@ -69,35 +89,15 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblTotalOrders = new System.Windows.Forms.Label();
             this.lblFeedbackTitle = new System.Windows.Forms.Label();
             this.lblTotalFeedback = new System.Windows.Forms.Label();
-            this.dgvCustomerOrders = new System.Windows.Forms.DataGridView();
             this.btnClose = new ReaLTaiizor.Controls.HopeButton();
             this.hopeForm1 = new ReaLTaiizor.Forms.HopeForm();
-            this.orderNumber = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.orderItems = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.orderTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.orderPaymentStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.orderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.orderDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.dgvCustomerFeedback = new System.Windows.Forms.DataGridView();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.feedbackSKU = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackRating = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackComment = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.feedbackVisibility = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlMain.SuspendLayout();
-            this.pnlCustomerInfo.SuspendLayout();
-            this.pnlFeedback.SuspendLayout();
+            this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerOrders)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerFeedback)).BeginInit();
-            this.panel2.SuspendLayout();
+            this.pnlCustomerInfo.SuspendLayout();
+            this.pnlFeedback.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlMain
@@ -113,9 +113,233 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.pnlMain.Controls.Add(this.btnClose);
             this.pnlMain.Location = new System.Drawing.Point(0, 35);
             this.pnlMain.Name = "pnlMain";
-            this.pnlMain.Padding = new System.Windows.Forms.Padding(19, 19, 19, 19);
+            this.pnlMain.Padding = new System.Windows.Forms.Padding(19);
             this.pnlMain.Size = new System.Drawing.Size(900, 800);
             this.pnlMain.TabIndex = 1;
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.Color.White;
+            this.panel2.Controls.Add(this.dgvCustomerOrders);
+            this.panel2.Controls.Add(this.label3);
+            this.panel2.Controls.Add(this.label4);
+            this.panel2.Location = new System.Drawing.Point(21, 311);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(836, 212);
+            this.panel2.TabIndex = 6;
+            // 
+            // dgvCustomerOrders
+            // 
+            this.dgvCustomerOrders.AllowUserToAddRows = false;
+            this.dgvCustomerOrders.AllowUserToDeleteRows = false;
+            this.dgvCustomerOrders.AllowUserToResizeColumns = false;
+            this.dgvCustomerOrders.AllowUserToResizeRows = false;
+            this.dgvCustomerOrders.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvCustomerOrders.BackgroundColor = System.Drawing.Color.White;
+            this.dgvCustomerOrders.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCustomerOrders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvCustomerOrders.ColumnHeadersHeight = 38;
+            this.dgvCustomerOrders.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.orderNumber,
+            this.orderItems,
+            this.orderTotal,
+            this.orderPaymentStatus,
+            this.orderStatus,
+            this.orderDate});
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(230)))), ((int)(((byte)(245)))));
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvCustomerOrders.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvCustomerOrders.EnableHeadersVisualStyles = false;
+            this.dgvCustomerOrders.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(233)))), ((int)(((byte)(238)))));
+            this.dgvCustomerOrders.Location = new System.Drawing.Point(17, 61);
+            this.dgvCustomerOrders.Name = "dgvCustomerOrders";
+            this.dgvCustomerOrders.ReadOnly = true;
+            this.dgvCustomerOrders.RowHeadersVisible = false;
+            this.dgvCustomerOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvCustomerOrders.Size = new System.Drawing.Size(801, 134);
+            this.dgvCustomerOrders.TabIndex = 0;
+            // 
+            // orderNumber
+            // 
+            this.orderNumber.HeaderText = "Order Number";
+            this.orderNumber.Name = "orderNumber";
+            this.orderNumber.ReadOnly = true;
+            // 
+            // orderItems
+            // 
+            this.orderItems.HeaderText = "Items Ordered";
+            this.orderItems.Name = "orderItems";
+            this.orderItems.ReadOnly = true;
+            // 
+            // orderTotal
+            // 
+            this.orderTotal.HeaderText = "Order Total";
+            this.orderTotal.Name = "orderTotal";
+            this.orderTotal.ReadOnly = true;
+            // 
+            // orderPaymentStatus
+            // 
+            this.orderPaymentStatus.HeaderText = "Payment Status";
+            this.orderPaymentStatus.Name = "orderPaymentStatus";
+            this.orderPaymentStatus.ReadOnly = true;
+            // 
+            // orderStatus
+            // 
+            this.orderStatus.HeaderText = "Order Status";
+            this.orderStatus.Name = "orderStatus";
+            this.orderStatus.ReadOnly = true;
+            // 
+            // orderDate
+            // 
+            this.orderDate.HeaderText = "Date";
+            this.orderDate.Name = "orderDate";
+            this.orderDate.ReadOnly = true;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
+            this.label3.Location = new System.Drawing.Point(15, 14);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(113, 21);
+            this.label3.TabIndex = 2;
+            this.label3.Text = "Order History";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.label4.ForeColor = System.Drawing.Color.Gray;
+            this.label4.Location = new System.Drawing.Point(15, 35);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(174, 15);
+            this.label4.TabIndex = 3;
+            this.label4.Text = "Orders placed by this customer.";
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.White;
+            this.panel1.Controls.Add(this.label1);
+            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.dgvCustomerFeedback);
+            this.panel1.Location = new System.Drawing.Point(21, 532);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(836, 212);
+            this.panel1.TabIndex = 5;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
+            this.label1.Location = new System.Drawing.Point(15, 14);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(142, 21);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "Feedback History";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.label2.ForeColor = System.Drawing.Color.Gray;
+            this.label2.Location = new System.Drawing.Point(15, 35);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(208, 15);
+            this.label2.TabIndex = 1;
+            this.label2.Text = "Feedback submitted by this customer.";
+            // 
+            // dgvCustomerFeedback
+            // 
+            this.dgvCustomerFeedback.AllowUserToAddRows = false;
+            this.dgvCustomerFeedback.AllowUserToDeleteRows = false;
+            this.dgvCustomerFeedback.AllowUserToResizeColumns = false;
+            this.dgvCustomerFeedback.AllowUserToResizeRows = false;
+            this.dgvCustomerFeedback.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvCustomerFeedback.BackgroundColor = System.Drawing.Color.White;
+            this.dgvCustomerFeedback.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCustomerFeedback.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            this.dgvCustomerFeedback.ColumnHeadersHeight = 38;
+            this.dgvCustomerFeedback.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.feedbackSKU,
+            this.feedbackProductName,
+            this.feedbackRating,
+            this.feedbackComment,
+            this.feedbackDate,
+            this.feedbackVisibility});
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(230)))), ((int)(((byte)(245)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvCustomerFeedback.DefaultCellStyle = dataGridViewCellStyle4;
+            this.dgvCustomerFeedback.EnableHeadersVisualStyles = false;
+            this.dgvCustomerFeedback.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(233)))), ((int)(((byte)(238)))));
+            this.dgvCustomerFeedback.Location = new System.Drawing.Point(17, 61);
+            this.dgvCustomerFeedback.Name = "dgvCustomerFeedback";
+            this.dgvCustomerFeedback.ReadOnly = true;
+            this.dgvCustomerFeedback.RowHeadersVisible = false;
+            this.dgvCustomerFeedback.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvCustomerFeedback.Size = new System.Drawing.Size(801, 134);
+            this.dgvCustomerFeedback.TabIndex = 0;
+            // 
+            // feedbackSKU
+            // 
+            this.feedbackSKU.HeaderText = "SKU";
+            this.feedbackSKU.Name = "feedbackSKU";
+            this.feedbackSKU.ReadOnly = true;
+            // 
+            // feedbackProductName
+            // 
+            this.feedbackProductName.HeaderText = "Product Name";
+            this.feedbackProductName.Name = "feedbackProductName";
+            this.feedbackProductName.ReadOnly = true;
+            // 
+            // feedbackRating
+            // 
+            this.feedbackRating.HeaderText = "Rating";
+            this.feedbackRating.Name = "feedbackRating";
+            this.feedbackRating.ReadOnly = true;
+            // 
+            // feedbackComment
+            // 
+            this.feedbackComment.HeaderText = "Comment";
+            this.feedbackComment.Name = "feedbackComment";
+            this.feedbackComment.ReadOnly = true;
+            // 
+            // feedbackDate
+            // 
+            this.feedbackDate.HeaderText = "Date";
+            this.feedbackDate.Name = "feedbackDate";
+            this.feedbackDate.ReadOnly = true;
+            // 
+            // feedbackVisibility
+            // 
+            this.feedbackVisibility.HeaderText = "Visibility";
+            this.feedbackVisibility.Name = "feedbackVisibility";
+            this.feedbackVisibility.ReadOnly = true;
             // 
             // lblHeader
             // 
@@ -347,47 +571,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.lblTotalFeedback.TabIndex = 4;
             this.lblTotalFeedback.Text = "0";
             // 
-            // dgvCustomerOrders
-            // 
-            this.dgvCustomerOrders.AllowUserToAddRows = false;
-            this.dgvCustomerOrders.AllowUserToDeleteRows = false;
-            this.dgvCustomerOrders.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvCustomerOrders.BackgroundColor = System.Drawing.Color.White;
-            this.dgvCustomerOrders.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCustomerOrders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
-            this.dgvCustomerOrders.ColumnHeadersHeight = 38;
-            this.dgvCustomerOrders.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.orderNumber,
-            this.orderItems,
-            this.orderTotal,
-            this.orderPaymentStatus,
-            this.orderStatus,
-            this.orderDate});
-            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(230)))), ((int)(((byte)(245)))));
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
-            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvCustomerOrders.DefaultCellStyle = dataGridViewCellStyle10;
-            this.dgvCustomerOrders.EnableHeadersVisualStyles = false;
-            this.dgvCustomerOrders.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(233)))), ((int)(((byte)(238)))));
-            this.dgvCustomerOrders.Location = new System.Drawing.Point(17, 61);
-            this.dgvCustomerOrders.Name = "dgvCustomerOrders";
-            this.dgvCustomerOrders.ReadOnly = true;
-            this.dgvCustomerOrders.RowHeadersVisible = false;
-            this.dgvCustomerOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCustomerOrders.Size = new System.Drawing.Size(801, 134);
-            this.dgvCustomerOrders.TabIndex = 0;
-            // 
             // btnClose
             // 
             this.btnClose.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
@@ -429,185 +612,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.hopeForm1.Text = "Customer Details";
             this.hopeForm1.ThemeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
             // 
-            // orderNumber
-            // 
-            this.orderNumber.HeaderText = "Order Number";
-            this.orderNumber.Name = "orderNumber";
-            this.orderNumber.ReadOnly = true;
-            // 
-            // orderItems
-            // 
-            this.orderItems.HeaderText = "Items Ordered";
-            this.orderItems.Name = "orderItems";
-            this.orderItems.ReadOnly = true;
-            // 
-            // orderTotal
-            // 
-            this.orderTotal.HeaderText = "Order Total";
-            this.orderTotal.Name = "orderTotal";
-            this.orderTotal.ReadOnly = true;
-            // 
-            // orderPaymentStatus
-            // 
-            this.orderPaymentStatus.HeaderText = "Payment Status";
-            this.orderPaymentStatus.Name = "orderPaymentStatus";
-            this.orderPaymentStatus.ReadOnly = true;
-            // 
-            // orderStatus
-            // 
-            this.orderStatus.HeaderText = "Order Status";
-            this.orderStatus.Name = "orderStatus";
-            this.orderStatus.ReadOnly = true;
-            // 
-            // orderDate
-            // 
-            this.orderDate.HeaderText = "Date";
-            this.orderDate.Name = "orderDate";
-            this.orderDate.ReadOnly = true;
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.dgvCustomerFeedback);
-            this.panel1.Location = new System.Drawing.Point(21, 532);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(836, 212);
-            this.panel1.TabIndex = 5;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
-            this.label1.Location = new System.Drawing.Point(15, 14);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(142, 21);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Feedback History";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.label2.ForeColor = System.Drawing.Color.Gray;
-            this.label2.Location = new System.Drawing.Point(15, 35);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(208, 15);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Feedback submitted by this customer.";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
-            this.label3.Location = new System.Drawing.Point(15, 14);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(113, 21);
-            this.label3.TabIndex = 2;
-            this.label3.Text = "Order History";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.label4.ForeColor = System.Drawing.Color.Gray;
-            this.label4.Location = new System.Drawing.Point(15, 35);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(174, 15);
-            this.label4.TabIndex = 3;
-            this.label4.Text = "Orders placed by this customer.";
-            // 
-            // dgvCustomerFeedback
-            // 
-            this.dgvCustomerFeedback.AllowUserToAddRows = false;
-            this.dgvCustomerFeedback.AllowUserToDeleteRows = false;
-            this.dgvCustomerFeedback.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvCustomerFeedback.BackgroundColor = System.Drawing.Color.White;
-            this.dgvCustomerFeedback.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCustomerFeedback.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
-            this.dgvCustomerFeedback.ColumnHeadersHeight = 38;
-            this.dgvCustomerFeedback.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.feedbackSKU,
-            this.feedbackProductName,
-            this.feedbackRating,
-            this.feedbackComment,
-            this.feedbackDate,
-            this.feedbackVisibility});
-            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(230)))), ((int)(((byte)(245)))));
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(60)))));
-            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvCustomerFeedback.DefaultCellStyle = dataGridViewCellStyle12;
-            this.dgvCustomerFeedback.EnableHeadersVisualStyles = false;
-            this.dgvCustomerFeedback.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(233)))), ((int)(((byte)(238)))));
-            this.dgvCustomerFeedback.Location = new System.Drawing.Point(17, 61);
-            this.dgvCustomerFeedback.Name = "dgvCustomerFeedback";
-            this.dgvCustomerFeedback.ReadOnly = true;
-            this.dgvCustomerFeedback.RowHeadersVisible = false;
-            this.dgvCustomerFeedback.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCustomerFeedback.Size = new System.Drawing.Size(801, 134);
-            this.dgvCustomerFeedback.TabIndex = 0;
-            // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Controls.Add(this.dgvCustomerOrders);
-            this.panel2.Controls.Add(this.label3);
-            this.panel2.Controls.Add(this.label4);
-            this.panel2.Location = new System.Drawing.Point(21, 311);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(836, 212);
-            this.panel2.TabIndex = 6;
-            // 
-            // feedbackSKU
-            // 
-            this.feedbackSKU.HeaderText = "SKU";
-            this.feedbackSKU.Name = "feedbackSKU";
-            this.feedbackSKU.ReadOnly = true;
-            // 
-            // feedbackProductName
-            // 
-            this.feedbackProductName.HeaderText = "Product Name";
-            this.feedbackProductName.Name = "feedbackProductName";
-            this.feedbackProductName.ReadOnly = true;
-            // 
-            // feedbackRating
-            // 
-            this.feedbackRating.HeaderText = "Rating";
-            this.feedbackRating.Name = "feedbackRating";
-            this.feedbackRating.ReadOnly = true;
-            // 
-            // feedbackComment
-            // 
-            this.feedbackComment.HeaderText = "Comment";
-            this.feedbackComment.Name = "feedbackComment";
-            this.feedbackComment.ReadOnly = true;
-            // 
-            // feedbackDate
-            // 
-            this.feedbackDate.HeaderText = "Date";
-            this.feedbackDate.Name = "feedbackDate";
-            this.feedbackDate.ReadOnly = true;
-            // 
-            // feedbackVisibility
-            // 
-            this.feedbackVisibility.HeaderText = "Visibility";
-            this.feedbackVisibility.Name = "feedbackVisibility";
-            this.feedbackVisibility.ReadOnly = true;
-            // 
             // AdminCustomerViewDetailsContent
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -627,16 +631,16 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.Load += new System.EventHandler(this.AdminCustomerViewDetailsContent_Load);
             this.pnlMain.ResumeLayout(false);
             this.pnlMain.PerformLayout();
-            this.pnlCustomerInfo.ResumeLayout(false);
-            this.pnlCustomerInfo.PerformLayout();
-            this.pnlFeedback.ResumeLayout(false);
-            this.pnlFeedback.PerformLayout();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerOrders)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerFeedback)).EndInit();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            this.pnlCustomerInfo.ResumeLayout(false);
+            this.pnlCustomerInfo.PerformLayout();
+            this.pnlFeedback.ResumeLayout(false);
+            this.pnlFeedback.PerformLayout();
             this.ResumeLayout(false);
 
         }

@@ -105,12 +105,12 @@ namespace MiniCapstone_TechStoreApp.Services
             {
                 await emailService.SendVerificationCodeAsync(email, code);
             }
-            catch
+            catch (Exception ex)
             {
                 // Remove only the record created for this code.
                 await db.EmailVerifications.DeleteOneAsync(x => x.Email == email && x.CodeHash == verification.CodeHash);
 
-                throw new Exception("Unable to send verification email. Please try again.");
+                throw new Exception("Email sending failed: " + ex.ToString());
             }
         }
 

@@ -38,11 +38,13 @@ namespace MiniCapstone_TechStoreApp
         private bool _isClosing;
         private bool _isCleanedUp;
 
+        private FormNavigator navigator;
+
         // ==========================================
         // FORM INITIALIZATION & SETUP
         // ==========================================
 
-        public UserCart()
+        public UserCart(FormNavigator navigator)
         {
             InitializeComponent();
             ConfigureCartGrid();
@@ -54,6 +56,8 @@ namespace MiniCapstone_TechStoreApp
             this.Resize += UserCart_Resize;
             this.FormClosing += UserCart_FormClosing; // ---> ADDED
             this.Disposed += UserCart_Disposed; // ---> ADDED
+
+            this.navigator = navigator;
         }
 
         // ---> ADDED: Quick guard for form disposal/closing during or after async operations
@@ -1886,9 +1890,7 @@ namespace MiniCapstone_TechStoreApp
 
         private void btnReturn_Click(object sender, EventArgs e)
         {
-            _isClosing = true;
-            CancelPendingLoad();
-            this.Close();
+            navigator.ShowDashboard("Buyer");
         }
 
         private void btnSelectAddress_Click(object sender, EventArgs e)

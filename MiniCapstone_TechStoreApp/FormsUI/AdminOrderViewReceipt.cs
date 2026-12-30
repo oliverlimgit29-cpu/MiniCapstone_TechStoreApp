@@ -165,7 +165,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     ? "N/A"
                     : order.ShippingAddress;
 
-            sb.AppendLine("TECHSTORE - OFFICIAL ORDER RECEIPT");
+            sb.AppendLine("TECHYSHOPY - OFFICIAL ORDER RECEIPT");
             sb.AppendLine(new string('=', MaxLineLength));
 
             AddWrappedField(sb, "Order Number   : ", order.OrderNumber);
@@ -239,7 +239,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             sb.AppendLine(new string('=', MaxLineLength));
 
-            sb.AppendLine("Thank you for shopping with TechStore!");
+            sb.AppendLine("Thank you for shopping with TechyShopy!");
 
             return sb.ToString();
         }
