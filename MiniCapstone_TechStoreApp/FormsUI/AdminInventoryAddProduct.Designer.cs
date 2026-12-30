@@ -55,9 +55,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.lblProductName = new System.Windows.Forms.Label();
@@ -94,6 +94,14 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.parrotControlEllipse3 = new ReaLTaiizor.Controls.ParrotControlEllipse();
             this.parrotControlEllipse4 = new ReaLTaiizor.Controls.ParrotControlEllipse();
             this.parrotControlEllipse5 = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.loadingIndicator = new ReaLTaiizor.Controls.ProgressIndicator();
+            this.dungeonLabel6 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.dungeonLabel1 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.dungeonLabel2 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.dungeonLabel4 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.dungeonLabel5 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.dungeonLabel7 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.dungeonLabel8 = new ReaLTaiizor.Controls.DungeonLabel();
             ((System.ComponentModel.ISupportInitialize)(this.numStock)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picProduct)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSpecifications)).BeginInit();
@@ -236,6 +244,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.txtProductName.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtProductName.ForeColor = System.Drawing.Color.Black;
             this.txtProductName.Location = new System.Drawing.Point(35, 107);
+            this.txtProductName.MaxLength = 50;
             this.txtProductName.Name = "txtProductName";
             this.txtProductName.Size = new System.Drawing.Size(470, 25);
             this.txtProductName.TabIndex = 3;
@@ -260,9 +269,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.txtPrice.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtPrice.ForeColor = System.Drawing.Color.Black;
             this.txtPrice.Location = new System.Drawing.Point(35, 316);
+            this.txtPrice.MaxLength = 9;
             this.txtPrice.Name = "txtPrice";
             this.txtPrice.Size = new System.Drawing.Size(220, 25);
             this.txtPrice.TabIndex = 12;
+            this.txtPrice.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtDiscountValue_KeyPress);
             // 
             // txtDescription
             // 
@@ -367,7 +378,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.numStock.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.numStock.Location = new System.Drawing.Point(285, 316);
             this.numStock.Maximum = new decimal(new int[] {
-            1000000,
+            999999,
             0,
             0,
             0});
@@ -375,6 +386,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.numStock.Size = new System.Drawing.Size(220, 25);
             this.numStock.TabIndex = 14;
             this.numStock.ThousandsSeparator = true;
+            this.numStock.KeyDown += new System.Windows.Forms.KeyEventHandler(this.nudUsageLimit_KeyDown);
+            this.numStock.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.nudUsageLimit_KeyPress);
+            this.numStock.Leave += new System.EventHandler(this.nudUsageLimit_Leave);
             // 
             // picProduct
             // 
@@ -497,27 +511,27 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.dgvSpecifications.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.dgvSpecifications.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.Raised;
             this.dgvSpecifications.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSpecifications.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSpecifications.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             this.dgvSpecifications.ColumnHeadersHeight = 30;
             this.dgvSpecifications.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colSpecName,
             this.colSpecValue});
             this.dgvSpecifications.Cursor = System.Windows.Forms.Cursors.Default;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvSpecifications.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvSpecifications.DefaultCellStyle = dataGridViewCellStyle8;
             this.dgvSpecifications.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
             this.dgvSpecifications.EnableHeadersVisualStyles = false;
             this.dgvSpecifications.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -526,14 +540,14 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.dgvSpecifications.MultiSelect = false;
             this.dgvSpecifications.Name = "dgvSpecifications";
             this.dgvSpecifications.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSpecifications.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSpecifications.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
             this.dgvSpecifications.RowHeadersVisible = false;
             this.dgvSpecifications.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.dgvSpecifications.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
@@ -593,10 +607,114 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.parrotControlEllipse5.CornerRadius = 10;
             this.parrotControlEllipse5.EffectedControl = this.btnSaveProduct;
             // 
+            // loadingIndicator
+            // 
+            this.loadingIndicator.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicator.Location = new System.Drawing.Point(484, 303);
+            this.loadingIndicator.MinimumSize = new System.Drawing.Size(50, 50);
+            this.loadingIndicator.Name = "loadingIndicator";
+            this.loadingIndicator.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicator.P_AnimationSpeed = 100;
+            this.loadingIndicator.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicator.Size = new System.Drawing.Size(114, 114);
+            this.loadingIndicator.TabIndex = 28;
+            this.loadingIndicator.Text = "progressIndicator1";
+            this.loadingIndicator.Visible = false;
+            // 
+            // dungeonLabel6
+            // 
+            this.dungeonLabel6.AutoSize = true;
+            this.dungeonLabel6.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel6.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel6.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel6.Location = new System.Drawing.Point(128, 79);
+            this.dungeonLabel6.Name = "dungeonLabel6";
+            this.dungeonLabel6.Size = new System.Drawing.Size(16, 20);
+            this.dungeonLabel6.TabIndex = 29;
+            this.dungeonLabel6.Text = "*";
+            // 
+            // dungeonLabel1
+            // 
+            this.dungeonLabel1.AutoSize = true;
+            this.dungeonLabel1.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel1.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel1.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel1.Location = new System.Drawing.Point(97, 152);
+            this.dungeonLabel1.Name = "dungeonLabel1";
+            this.dungeonLabel1.Size = new System.Drawing.Size(16, 20);
+            this.dungeonLabel1.TabIndex = 30;
+            this.dungeonLabel1.Text = "*";
+            // 
+            // dungeonLabel2
+            // 
+            this.dungeonLabel2.AutoSize = true;
+            this.dungeonLabel2.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel2.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel2.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel2.Location = new System.Drawing.Point(324, 152);
+            this.dungeonLabel2.Name = "dungeonLabel2";
+            this.dungeonLabel2.Size = new System.Drawing.Size(16, 20);
+            this.dungeonLabel2.TabIndex = 31;
+            this.dungeonLabel2.Text = "*";
+            // 
+            // dungeonLabel4
+            // 
+            this.dungeonLabel4.AutoSize = true;
+            this.dungeonLabel4.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel4.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel4.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel4.Location = new System.Drawing.Point(363, 288);
+            this.dungeonLabel4.Name = "dungeonLabel4";
+            this.dungeonLabel4.Size = new System.Drawing.Size(16, 20);
+            this.dungeonLabel4.TabIndex = 33;
+            this.dungeonLabel4.Text = "*";
+            // 
+            // dungeonLabel5
+            // 
+            this.dungeonLabel5.AutoSize = true;
+            this.dungeonLabel5.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel5.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel5.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel5.Location = new System.Drawing.Point(93, 289);
+            this.dungeonLabel5.Name = "dungeonLabel5";
+            this.dungeonLabel5.Size = new System.Drawing.Size(16, 20);
+            this.dungeonLabel5.TabIndex = 34;
+            this.dungeonLabel5.Text = "*";
+            // 
+            // dungeonLabel7
+            // 
+            this.dungeonLabel7.AutoSize = true;
+            this.dungeonLabel7.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel7.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel7.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel7.Location = new System.Drawing.Point(128, 362);
+            this.dungeonLabel7.Name = "dungeonLabel7";
+            this.dungeonLabel7.Size = new System.Drawing.Size(16, 20);
+            this.dungeonLabel7.TabIndex = 35;
+            this.dungeonLabel7.Text = "*";
+            // 
+            // dungeonLabel8
+            // 
+            this.dungeonLabel8.AutoSize = true;
+            this.dungeonLabel8.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel8.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dungeonLabel8.ForeColor = System.Drawing.Color.Red;
+            this.dungeonLabel8.Location = new System.Drawing.Point(628, 361);
+            this.dungeonLabel8.Name = "dungeonLabel8";
+            this.dungeonLabel8.Size = new System.Drawing.Size(16, 20);
+            this.dungeonLabel8.TabIndex = 36;
+            this.dungeonLabel8.Text = "*";
+            // 
             // AdminInventoryAddProduct
             // 
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1082, 720);
+            this.Controls.Add(this.dungeonLabel8);
+            this.Controls.Add(this.dungeonLabel7);
+            this.Controls.Add(this.dungeonLabel5);
+            this.Controls.Add(this.dungeonLabel4);
+            this.Controls.Add(this.dungeonLabel2);
+            this.Controls.Add(this.loadingIndicator);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblSubtitle);
@@ -625,6 +743,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             this.Controls.Add(this.dgvSpecifications);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnSaveProduct);
+            this.Controls.Add(this.dungeonLabel6);
+            this.Controls.Add(this.dungeonLabel1);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.ForeColor = System.Drawing.Color.Black;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -648,5 +768,13 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private ReaLTaiizor.Controls.ParrotControlEllipse parrotControlEllipse3;
         private ReaLTaiizor.Controls.ParrotControlEllipse parrotControlEllipse4;
         private ReaLTaiizor.Controls.ParrotControlEllipse parrotControlEllipse5;
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicator;
+        private ReaLTaiizor.Controls.DungeonLabel dungeonLabel5;
+        private ReaLTaiizor.Controls.DungeonLabel dungeonLabel4;
+        private ReaLTaiizor.Controls.DungeonLabel dungeonLabel2;
+        private ReaLTaiizor.Controls.DungeonLabel dungeonLabel6;
+        private ReaLTaiizor.Controls.DungeonLabel dungeonLabel1;
+        private ReaLTaiizor.Controls.DungeonLabel dungeonLabel8;
+        private ReaLTaiizor.Controls.DungeonLabel dungeonLabel7;
     }
 }

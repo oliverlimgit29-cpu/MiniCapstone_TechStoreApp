@@ -129,6 +129,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             try
             {
+                SetLoadingState(true);
+                loadingIndicator.Visible = true;
+
                 bool updated = await UpdatePasswordAsync(verifiedEmail, newPassword);
 
                 if (!updated)
@@ -159,6 +162,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             finally
             {
+                SetLoadingState(false);
+                loadingIndicator.Visible = false;
+
                 btnChangePassword.Enabled = true;
                 this.Cursor = Cursors.Default;
             }
@@ -307,19 +313,12 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void txtPassword_Enter(object sender, EventArgs e)
         {
-            if (txtNewPassword.Text.Length == 20)
-            {
-                lblWarningPassword.Text = "Maximum limit of 20 characters reached";
-                lblWarningPassword.Visible = true;
-            }
+            txtNewPassword_TextChanged(sender, e);
         }
 
         private void txtPassword_Leave(object sender, EventArgs e)
         {
-            if (txtNewPassword.Text == "Maximum limit of 20 characters reached")
-            {
-                lblWarningPassword.Visible = false;
-            }
+            txtNewPassword_TextChanged(sender, e);
         }
 
         private void txtConfirmPassword_TextChanged(object sender, EventArgs e)
@@ -384,6 +383,34 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
                 newPasswordIsValid = false;
                 confirmPasswordIsValid = false;
+            }
+        }
+
+        private void SetLoadingState(bool loading)
+        {
+            SetControlsEnabledRecursive(this, !loading);
+        }
+
+        private void SetControlsEnabledRecursive(Control parent, bool enabled)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control == loadingIndicator)
+                {
+                    control.Enabled = true;
+                    continue;
+                }
+
+                // Keep parent containers of the progress indicator enabled.
+                if (control.Contains(loadingIndicator))
+                {
+                    control.Enabled = true;
+                    SetControlsEnabledRecursive(control, enabled);
+                }
+                else
+                {
+                    control.Enabled = enabled;
+                }
             }
         }
     }

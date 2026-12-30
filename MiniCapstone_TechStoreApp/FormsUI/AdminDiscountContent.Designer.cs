@@ -260,7 +260,7 @@
             this.txtDiscountValue.ForeColor = System.Drawing.SystemColors.ScrollBar;
             this.txtDiscountValue.Location = new System.Drawing.Point(180, 153);
             this.txtDiscountValue.Margin = new System.Windows.Forms.Padding(2);
-            this.txtDiscountValue.MaxLength = 6;
+            this.txtDiscountValue.MaxLength = 9;
             this.txtDiscountValue.Name = "txtDiscountValue";
             this.txtDiscountValue.Size = new System.Drawing.Size(193, 23);
             this.txtDiscountValue.TabIndex = 12;
@@ -298,7 +298,7 @@
             this.cmbDiscountType.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cmbDiscountType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbDiscountType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmbDiscountType.ForeColor = System.Drawing.SystemColors.ScrollBar;
+            this.cmbDiscountType.ForeColor = System.Drawing.Color.Black;
             this.cmbDiscountType.FormattingEnabled = true;
             this.cmbDiscountType.Location = new System.Drawing.Point(2, 153);
             this.cmbDiscountType.Margin = new System.Windows.Forms.Padding(2);
@@ -420,7 +420,6 @@
             // 
             this.dgvProducts.AllowUserToAddRows = false;
             this.dgvProducts.AllowUserToDeleteRows = false;
-            this.dgvProducts.AllowUserToOrderColumns = true;
             this.dgvProducts.AllowUserToResizeColumns = false;
             this.dgvProducts.AllowUserToResizeRows = false;
             this.dgvProducts.BackgroundColor = System.Drawing.SystemColors.Control;
@@ -571,7 +570,7 @@
             // chkSelectAllProducts
             // 
             this.chkSelectAllProducts.AutoSize = true;
-            this.chkSelectAllProducts.Location = new System.Drawing.Point(9, 4);
+            this.chkSelectAllProducts.Location = new System.Drawing.Point(13, 7);
             this.chkSelectAllProducts.Margin = new System.Windows.Forms.Padding(2);
             this.chkSelectAllProducts.Name = "chkSelectAllProducts";
             this.chkSelectAllProducts.Size = new System.Drawing.Size(15, 14);
@@ -609,7 +608,7 @@
             // chkSelectAllDiscounts
             // 
             this.chkSelectAllDiscounts.AutoSize = true;
-            this.chkSelectAllDiscounts.Location = new System.Drawing.Point(9, 10);
+            this.chkSelectAllDiscounts.Location = new System.Drawing.Point(13, 10);
             this.chkSelectAllDiscounts.Margin = new System.Windows.Forms.Padding(2);
             this.chkSelectAllDiscounts.Name = "chkSelectAllDiscounts";
             this.chkSelectAllDiscounts.Size = new System.Drawing.Size(15, 14);
@@ -620,7 +619,6 @@
             // 
             this.dgvDiscounts.AllowUserToAddRows = false;
             this.dgvDiscounts.AllowUserToDeleteRows = false;
-            this.dgvDiscounts.AllowUserToOrderColumns = true;
             this.dgvDiscounts.AllowUserToResizeColumns = false;
             this.dgvDiscounts.AllowUserToResizeRows = false;
             this.dgvDiscounts.BackgroundColor = System.Drawing.SystemColors.Control;

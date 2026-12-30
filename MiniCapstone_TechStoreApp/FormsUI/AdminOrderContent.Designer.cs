@@ -140,7 +140,7 @@
             // 
             this.cbOrderCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbOrderCategory.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbOrderCategory.ForeColor = System.Drawing.SystemColors.ScrollBar;
+            this.cbOrderCategory.ForeColor = System.Drawing.Color.Black;
             this.cbOrderCategory.FormattingEnabled = true;
             this.cbOrderCategory.Items.AddRange(new object[] {
             "All Categories",
@@ -161,7 +161,7 @@
             this.tlpOrder.SetColumnSpan(this.cbOrderBrand, 2);
             this.cbOrderBrand.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbOrderBrand.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbOrderBrand.ForeColor = System.Drawing.SystemColors.ScrollBar;
+            this.cbOrderBrand.ForeColor = System.Drawing.Color.Black;
             this.cbOrderBrand.FormattingEnabled = true;
             this.cbOrderBrand.Items.AddRange(new object[] {
             "All Brands",
@@ -181,7 +181,7 @@
             // 
             this.cbOrderStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbOrderStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbOrderStatus.ForeColor = System.Drawing.SystemColors.ScrollBar;
+            this.cbOrderStatus.ForeColor = System.Drawing.Color.Black;
             this.cbOrderStatus.FormattingEnabled = true;
             this.cbOrderStatus.Items.AddRange(new object[] {
             "All Status",
@@ -265,6 +265,7 @@
             this.dgvOrders.MultiSelect = false;
             this.dgvOrders.Name = "dgvOrders";
             this.dgvOrders.RowHeadersWidth = 51;
+            this.dgvOrders.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.dgvOrders.RowTemplate.DefaultCellStyle.ForeColor = System.Drawing.Color.Black;
             this.dgvOrders.RowTemplate.Height = 28;
             this.dgvOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;

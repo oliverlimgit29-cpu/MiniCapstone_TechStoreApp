@@ -142,7 +142,7 @@ namespace MiniCapstone_TechStoreApp.Services
 
             if (!user.IsActive)
             {
-                throw new Exception("Your account has been deactivated. Please contact the administrator.");
+                throw new Exception("Your account has been deactivated. Please contact the administrator at techyshopyadmin@gmail.com.");
             }
 
             return user;

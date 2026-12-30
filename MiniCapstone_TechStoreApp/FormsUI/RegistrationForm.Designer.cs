@@ -37,7 +37,9 @@
             this.btnRegister = new ReaLTaiizor.Controls.DungeonButtonLeft();
             this.linkLblLogin = new ReaLTaiizor.Controls.DungeonLinkLabel();
             this.Register = new ReaLTaiizor.Forms.AirForm();
+            this.foreverClose1 = new ReaLTaiizor.Controls.ForeverClose();
             this.pnlRegister = new ReaLTaiizor.Controls.Panel();
+            this.loadingIndicator = new ReaLTaiizor.Controls.ProgressIndicator();
             this.label1 = new System.Windows.Forms.Label();
             this.lblWarningUsername = new ReaLTaiizor.Controls.SkyLabel();
             this.lblWarningEmail = new ReaLTaiizor.Controls.SkyLabel();
@@ -54,7 +56,6 @@
             this.dungeonLabel9 = new ReaLTaiizor.Controls.DungeonLabel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
-            this.foreverClose1 = new ReaLTaiizor.Controls.ForeverClose();
             this.Register.SuspendLayout();
             this.pnlRegister.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picBoxShowConfirmPassword)).BeginInit();
@@ -163,7 +164,6 @@
             this.btnRegister.BackColor = System.Drawing.Color.Transparent;
             this.btnRegister.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
             this.btnRegister.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnRegister.Enabled = false;
             this.btnRegister.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.btnRegister.Image = null;
             this.btnRegister.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -179,6 +179,7 @@
             this.btnRegister.TabIndex = 6;
             this.btnRegister.Text = "Register";
             this.btnRegister.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.btnRegister.EnabledChanged += new System.EventHandler(this.btnRegister_EnabledChanged);
             this.btnRegister.Click += new System.EventHandler(this.btnRegister_Click);
             // 
             // linkLblLogin
@@ -223,9 +224,29 @@
             this.Register.TransparencyKey = System.Drawing.Color.Fuchsia;
             this.Register.Transparent = false;
             // 
+            // foreverClose1
+            // 
+            this.foreverClose1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.foreverClose1.BackColor = System.Drawing.Color.White;
+            this.foreverClose1.BaseColor = System.Drawing.Color.Red;
+            this.foreverClose1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.foreverClose1.DefaultLocation = true;
+            this.foreverClose1.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.foreverClose1.Font = new System.Drawing.Font("Marlett", 10F);
+            this.foreverClose1.Location = new System.Drawing.Point(888, 16);
+            this.foreverClose1.Name = "foreverClose1";
+            this.foreverClose1.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.foreverClose1.Size = new System.Drawing.Size(18, 18);
+            this.foreverClose1.TabIndex = 13;
+            this.foreverClose1.Text = "foreverClose1";
+            this.foreverClose1.TextColor = System.Drawing.Color.White;
+            // 
             // pnlRegister
             // 
             this.pnlRegister.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.pnlRegister.Controls.Add(this.loadingIndicator);
             this.pnlRegister.Controls.Add(this.label1);
             this.pnlRegister.Controls.Add(this.lblWarningUsername);
             this.pnlRegister.Controls.Add(this.lblWarningEmail);
@@ -256,6 +277,21 @@
             this.pnlRegister.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlRegister.TabIndex = 9;
             this.pnlRegister.Text = "panel1";
+            // 
+            // loadingIndicator
+            // 
+            this.loadingIndicator.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicator.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.loadingIndicator.Location = new System.Drawing.Point(141, 189);
+            this.loadingIndicator.MinimumSize = new System.Drawing.Size(50, 50);
+            this.loadingIndicator.Name = "loadingIndicator";
+            this.loadingIndicator.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicator.P_AnimationSpeed = 100;
+            this.loadingIndicator.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicator.Size = new System.Drawing.Size(114, 114);
+            this.loadingIndicator.TabIndex = 14;
+            this.loadingIndicator.Text = "progressIndicator2";
+            this.loadingIndicator.Visible = false;
             // 
             // label1
             // 
@@ -444,25 +480,6 @@
             this.parrotControlEllipse1.CornerRadius = 15;
             this.parrotControlEllipse1.EffectedControl = this.pnlRegister;
             // 
-            // foreverClose1
-            // 
-            this.foreverClose1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.foreverClose1.BackColor = System.Drawing.Color.White;
-            this.foreverClose1.BaseColor = System.Drawing.Color.Red;
-            this.foreverClose1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.foreverClose1.DefaultLocation = true;
-            this.foreverClose1.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.foreverClose1.Font = new System.Drawing.Font("Marlett", 10F);
-            this.foreverClose1.Location = new System.Drawing.Point(900, 0);
-            this.foreverClose1.Name = "foreverClose1";
-            this.foreverClose1.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.foreverClose1.Size = new System.Drawing.Size(18, 18);
-            this.foreverClose1.TabIndex = 13;
-            this.foreverClose1.Text = "foreverClose1";
-            this.foreverClose1.TextColor = System.Drawing.Color.White;
-            // 
             // RegistrationForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -518,5 +535,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.PictureBox pictureBox1;
         private ReaLTaiizor.Controls.ForeverClose foreverClose1;
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicator;
     }
 }

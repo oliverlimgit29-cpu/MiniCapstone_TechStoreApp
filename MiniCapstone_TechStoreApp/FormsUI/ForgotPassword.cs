@@ -1,6 +1,9 @@
 ﻿using MiniCapstone_TechStoreApp.Helper;
 using MiniCapstone_TechStoreApp.Services;
+using ReaLTaiizor.Controls;
 using System;
+using System.Linq;
+using System.Text;
 using System.Windows.Forms;
 
 namespace MiniCapstone_TechStoreApp.FormsUI
@@ -53,6 +56,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             {
                 lblSendCode.Enabled = false;
 
+                btnVerify.Enabled = false;
+                SetLoadingState(true);
+                loadingIndicator.Visible = true;
+
                 await authService.SendForgotPasswordCodeAsync(email);
 
                 MessageBox.Show(
@@ -71,6 +78,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             finally
             {
                 lblSendCode.Enabled = true;
+
+                btnVerify.Enabled = true;
+                SetLoadingState(false);
+                loadingIndicator.Visible = false;
             }
         }
 
@@ -109,6 +120,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             try
             {
+                SetLoadingState(true);
+                loadingIndicator.Visible = true;
+
                 await authService.VerifyForgotPasswordCodeAsync(email, code);
 
                 MessageBox.Show(
@@ -128,6 +142,10 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             {
                 btnVerify.Enabled = true;
                 lblSendCode.Enabled = true;
+
+                SetLoadingState(false);
+                loadingIndicator.Visible = false;
+
                 txtVerify.Text = string.Empty;
                 txtEmail.Text = string.Empty;
             }
@@ -136,6 +154,93 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private void linkLblBackToLogin_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             navigator.ShowLogin();
+        }
+
+        private void VerificationCode_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar))
+                return;
+
+            // Allow digits only.
+            if (!char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+                return;
+            }
+
+            string currentText = txtVerify.Text;
+
+            //string newText = currentText.Remove(
+            //    txtVerify.SelectionStart,
+            //    txtVerify.SelectionLength
+            //).Insert(
+            //    txtVerify.SelectionStart,
+            //    e.KeyChar.ToString()
+            //);
+
+            //int value;
+
+            //if (!int.TryParse(newText, out value) || value > 999999)
+            //{
+            //    e.Handled = true;
+            //}
+        }
+
+
+
+        private void SetLoadingState(bool loading)
+        {
+            SetControlsEnabledRecursive(this, !loading);
+        }
+
+        private void SetControlsEnabledRecursive(Control parent, bool enabled)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control == loadingIndicator)
+                {
+                    control.Enabled = true;
+                    continue;
+                }
+
+                // Keep parent containers of the progress indicator enabled.
+                if (control.Contains(loadingIndicator))
+                {
+                    control.Enabled = true;
+                    SetControlsEnabledRecursive(control, enabled);
+                }
+                else
+                {
+                    control.Enabled = enabled;
+                }
+            }
+        }
+
+        private bool isFilteringVerify = false;
+
+        private void txtVerify_TextChanged(object sender, EventArgs e)
+        {
+            if (isFilteringVerify) return;
+
+            DungeonTextBox txt = sender as DungeonTextBox;
+            if (txt == null) return;
+
+            StringBuilder numbersOnly = new StringBuilder();
+
+            foreach (char c in txt.Text)
+            {
+                if (c >= '0' && c <= '9')
+                    numbersOnly.Append(c);
+            }
+
+            string result = numbersOnly.ToString();
+
+            if (txt.Text != result)
+            {
+                isFilteringVerify = true;
+                txt.Text = result;
+                isFilteringVerify = false;
+            }
         }
     }
 }

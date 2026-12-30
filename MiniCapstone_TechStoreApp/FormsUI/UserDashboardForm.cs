@@ -1345,18 +1345,19 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             try
             {
-                UserCart cartForm = new UserCart();
+                navigator.ShowUserCart();
+                //UserCart cartForm = new UserCart(navigator);
 
-                cartForm.FormClosed += (s, args) =>
-                {
-                    if (IsSafeUi())
-                    {
-                        this.Show();
-                    }
-                };
+                //cartForm.FormClosed += (s, args) =>
+                //{
+                //    if (IsSafeUi())
+                //    {
+                //        this.Show();
+                //    }
+                //};
 
-                this.Hide();
-                cartForm.Show();
+                //this.Hide();
+                //cartForm.Show();
             }
             catch (Exception ex)
             {

@@ -36,13 +36,6 @@
             this.lblHeaderTitle = new System.Windows.Forms.Label();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.dgvCustomers = new System.Windows.Forms.DataGridView();
-            this.customerName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.customerEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.customerAddress = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.customerStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.customerDeactivatedUntil = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.customerViewDetails = new System.Windows.Forms.DataGridViewImageColumn();
-            this.customerChangeStatus = new System.Windows.Forms.DataGridViewImageColumn();
             this.lblRegCustomer = new System.Windows.Forms.Label();
             this.pnlActive = new System.Windows.Forms.Panel();
             this.lblTotalActive = new System.Windows.Forms.Label();
@@ -62,6 +55,13 @@
             this.cbAccountStatus = new System.Windows.Forms.ComboBox();
             this.panel4 = new System.Windows.Forms.Panel();
             this.loadingIndicator = new ReaLTaiizor.Controls.ProgressIndicator();
+            this.customerName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.customerEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.customerAddress = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.customerStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.customerDeactivatedUntil = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.customerViewDetails = new System.Windows.Forms.DataGridViewImageColumn();
+            this.customerChangeStatus = new System.Windows.Forms.DataGridViewImageColumn();
             this.pnlCustomerHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).BeginInit();
@@ -85,7 +85,7 @@
             this.pnlCustomerHeader.EdgeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(41)))), ((int)(((byte)(50)))));
             this.pnlCustomerHeader.Location = new System.Drawing.Point(3, 3);
             this.pnlCustomerHeader.Name = "pnlCustomerHeader";
-            this.pnlCustomerHeader.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.pnlCustomerHeader.Padding = new System.Windows.Forms.Padding(5);
             this.pnlCustomerHeader.Size = new System.Drawing.Size(734, 64);
             this.pnlCustomerHeader.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.pnlCustomerHeader.TabIndex = 0;
@@ -177,6 +177,7 @@
             this.dgvCustomers.Name = "dgvCustomers";
             this.dgvCustomers.ReadOnly = true;
             this.dgvCustomers.RowHeadersWidth = 51;
+            this.dgvCustomers.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.dgvCustomers.RowTemplate.DefaultCellStyle.ForeColor = System.Drawing.Color.Black;
             this.dgvCustomers.RowTemplate.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.LightGray;
             this.dgvCustomers.RowTemplate.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.Black;
@@ -187,62 +188,6 @@
             this.dgvCustomers.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCustomers_CellContentClick);
             this.dgvCustomers.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvCustomers_CellFormatting);
             this.dgvCustomers.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgvCustomers_RowPostPaint);
-            // 
-            // customerName
-            // 
-            this.customerName.HeaderText = "Username";
-            this.customerName.MinimumWidth = 6;
-            this.customerName.Name = "customerName";
-            this.customerName.ReadOnly = true;
-            // 
-            // customerEmail
-            // 
-            this.customerEmail.HeaderText = "Email";
-            this.customerEmail.MinimumWidth = 6;
-            this.customerEmail.Name = "customerEmail";
-            this.customerEmail.ReadOnly = true;
-            // 
-            // customerAddress
-            // 
-            this.customerAddress.HeaderText = "Address";
-            this.customerAddress.MinimumWidth = 6;
-            this.customerAddress.Name = "customerAddress";
-            this.customerAddress.ReadOnly = true;
-            // 
-            // customerStatus
-            // 
-            this.customerStatus.HeaderText = "Account Status";
-            this.customerStatus.MinimumWidth = 6;
-            this.customerStatus.Name = "customerStatus";
-            this.customerStatus.ReadOnly = true;
-            // 
-            // customerDeactivatedUntil
-            // 
-            this.customerDeactivatedUntil.HeaderText = "Deactivated Until";
-            this.customerDeactivatedUntil.MinimumWidth = 6;
-            this.customerDeactivatedUntil.Name = "customerDeactivatedUntil";
-            this.customerDeactivatedUntil.ReadOnly = true;
-            // 
-            // customerViewDetails
-            // 
-            this.customerViewDetails.FillWeight = 40F;
-            this.customerViewDetails.HeaderText = "View Details";
-            this.customerViewDetails.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
-            this.customerViewDetails.MinimumWidth = 6;
-            this.customerViewDetails.Name = "customerViewDetails";
-            this.customerViewDetails.ReadOnly = true;
-            this.customerViewDetails.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.customerViewDetails.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            // 
-            // customerChangeStatus
-            // 
-            this.customerChangeStatus.FillWeight = 40F;
-            this.customerChangeStatus.HeaderText = "Manage Status";
-            this.customerChangeStatus.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
-            this.customerChangeStatus.MinimumWidth = 6;
-            this.customerChangeStatus.Name = "customerChangeStatus";
-            this.customerChangeStatus.ReadOnly = true;
-            this.customerChangeStatus.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             // 
             // lblRegCustomer
             // 
@@ -486,6 +431,62 @@
             this.loadingIndicator.Text = "progressIndicator1";
             this.loadingIndicator.Visible = false;
             // 
+            // customerName
+            // 
+            this.customerName.HeaderText = "Username";
+            this.customerName.MinimumWidth = 6;
+            this.customerName.Name = "customerName";
+            this.customerName.ReadOnly = true;
+            // 
+            // customerEmail
+            // 
+            this.customerEmail.HeaderText = "Email";
+            this.customerEmail.MinimumWidth = 6;
+            this.customerEmail.Name = "customerEmail";
+            this.customerEmail.ReadOnly = true;
+            // 
+            // customerAddress
+            // 
+            this.customerAddress.HeaderText = "Address";
+            this.customerAddress.MinimumWidth = 6;
+            this.customerAddress.Name = "customerAddress";
+            this.customerAddress.ReadOnly = true;
+            // 
+            // customerStatus
+            // 
+            this.customerStatus.HeaderText = "Account Status";
+            this.customerStatus.MinimumWidth = 6;
+            this.customerStatus.Name = "customerStatus";
+            this.customerStatus.ReadOnly = true;
+            // 
+            // customerDeactivatedUntil
+            // 
+            this.customerDeactivatedUntil.HeaderText = "Deactivated Until";
+            this.customerDeactivatedUntil.MinimumWidth = 6;
+            this.customerDeactivatedUntil.Name = "customerDeactivatedUntil";
+            this.customerDeactivatedUntil.ReadOnly = true;
+            // 
+            // customerViewDetails
+            // 
+            this.customerViewDetails.FillWeight = 40F;
+            this.customerViewDetails.HeaderText = "View Details";
+            this.customerViewDetails.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.customerViewDetails.MinimumWidth = 6;
+            this.customerViewDetails.Name = "customerViewDetails";
+            this.customerViewDetails.ReadOnly = true;
+            this.customerViewDetails.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.customerViewDetails.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            // 
+            // customerChangeStatus
+            // 
+            this.customerChangeStatus.FillWeight = 40F;
+            this.customerChangeStatus.HeaderText = "Manage Status";
+            this.customerChangeStatus.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.customerChangeStatus.MinimumWidth = 6;
+            this.customerChangeStatus.Name = "customerChangeStatus";
+            this.customerChangeStatus.ReadOnly = true;
+            this.customerChangeStatus.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            // 
             // AdminCustomerContent
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -538,6 +539,11 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label lblTemporaryDeactivated;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.ComboBox cbAccountStatus;
+        private System.Windows.Forms.Panel panel4;
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicator;
         private System.Windows.Forms.DataGridViewTextBoxColumn customerName;
         private System.Windows.Forms.DataGridViewTextBoxColumn customerEmail;
         private System.Windows.Forms.DataGridViewTextBoxColumn customerAddress;
@@ -545,10 +551,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn customerDeactivatedUntil;
         private System.Windows.Forms.DataGridViewImageColumn customerViewDetails;
         private System.Windows.Forms.DataGridViewImageColumn customerChangeStatus;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.ComboBox cbAccountStatus;
-        private System.Windows.Forms.Panel panel4;
-        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicator;
     }
 }

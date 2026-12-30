@@ -47,6 +47,7 @@
             this.lblWarningVerificationCode = new ReaLTaiizor.Controls.SkyLabel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.parrotControlEllipse1 = new ReaLTaiizor.Controls.ParrotControlEllipse();
+            this.loadingIndicator = new ReaLTaiizor.Controls.ProgressIndicator();
             this.AirFormEmailVerify.SuspendLayout();
             this.pnlVerifyEmail.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -149,6 +150,7 @@
             // pnlVerifyEmail
             // 
             this.pnlVerifyEmail.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.pnlVerifyEmail.Controls.Add(this.loadingIndicator);
             this.pnlVerifyEmail.Controls.Add(this.linkLblResendCode);
             this.pnlVerifyEmail.Controls.Add(this.dungeonLabel5);
             this.pnlVerifyEmail.Controls.Add(this.txtCode6);
@@ -329,6 +331,21 @@
             this.parrotControlEllipse1.CornerRadius = 15;
             this.parrotControlEllipse1.EffectedControl = this.pnlVerifyEmail;
             // 
+            // loadingIndicator
+            // 
+            this.loadingIndicator.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.loadingIndicator.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.loadingIndicator.Location = new System.Drawing.Point(114, 156);
+            this.loadingIndicator.MinimumSize = new System.Drawing.Size(50, 50);
+            this.loadingIndicator.Name = "loadingIndicator";
+            this.loadingIndicator.P_AnimationColor = System.Drawing.Color.DimGray;
+            this.loadingIndicator.P_AnimationSpeed = 100;
+            this.loadingIndicator.P_BaseColor = System.Drawing.Color.DarkGray;
+            this.loadingIndicator.Size = new System.Drawing.Size(114, 114);
+            this.loadingIndicator.TabIndex = 15;
+            this.loadingIndicator.Text = "progressIndicator2";
+            this.loadingIndicator.Visible = false;
+            // 
             // VerifyEmailForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -377,5 +394,6 @@
         private ReaLTaiizor.Controls.DungeonLinkLabel linkLblResendCode;
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel5;
         private ReaLTaiizor.Controls.ForeverClose foreverClose1;
+        private ReaLTaiizor.Controls.ProgressIndicator loadingIndicator;
     }
 }

@@ -72,6 +72,9 @@ namespace MiniCapstone_TechStoreApp
             try
             {
                 // Authenticate username and password
+                SetLoadingState(true);
+                loadingIndicator.Visible = true;
+                
                 UserDB user = await authService.LoginAsync(username, password);
 
                 // Store the logged-in user
@@ -93,6 +96,9 @@ namespace MiniCapstone_TechStoreApp
             }
             finally
             {
+                SetLoadingState(false);
+                loadingIndicator.Visible = false;
+
                 btnLogin.Enabled = true;
                 //txtPassword.Text = string.Empty;
                 //txtUsername.Text = string.Empty;
@@ -201,6 +207,33 @@ namespace MiniCapstone_TechStoreApp
             }
         }
 
-       
+
+        private void SetLoadingState(bool loading)
+        {
+            SetControlsEnabledRecursive(this, !loading);
+        }
+
+        private void SetControlsEnabledRecursive(Control parent, bool enabled)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control == loadingIndicator)
+                {
+                    control.Enabled = true;
+                    continue;
+                }
+
+                // Keep parent containers of the progress indicator enabled.
+                if (control.Contains(loadingIndicator))
+                {
+                    control.Enabled = true;
+                    SetControlsEnabledRecursive(control, enabled);
+                }
+                else
+                {
+                    control.Enabled = enabled;
+                }
+            }
+        }
     }
 }

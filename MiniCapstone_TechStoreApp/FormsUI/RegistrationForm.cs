@@ -1,5 +1,6 @@
 ﻿using MiniCapstone_TechStoreApp.Helper;
 using MiniCapstone_TechStoreApp.Services;
+using ReaLTaiizor.Controls;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -128,6 +129,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             {
                 btnRegister.Enabled = false;
 
+                SetLoadingState(true);
+                loadingIndicator.Visible = true;
+
                 await authService.SendRegistrationCodeAsync(email);
 
                 MessageBox.Show("Verification code has been succesfully sent to your email.");
@@ -140,6 +144,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             }
             finally
             {
+                SetLoadingState(false);
+                loadingIndicator.Visible = false;
                 EnableRegister();
             }
         }
@@ -241,18 +247,20 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void txtUsername_Enter(object sender, EventArgs e)
         {
-            if (txtUsername.Text.Trim().Length == 20)
-            {
-                lblWarningUsername.Text = "Maximum limit of 20 characters reached";
-                lblWarningUsername.Visible = true;
-            }
+            txtUsername_TextChanged(sender, e);
+            //if (txtUsername.Text.Trim().Length == 20)
+            //{
+            //    lblWarningUsername.Text = "Maximum limit of 20 characters reached";
+            //    lblWarningUsername.Visible = true;
+            //}
         }
         private void txtUsername_Leave(object sender, EventArgs e)
         {
-            if (lblWarningUsername.Text.Trim() == "Maximum limit of 20 characters reached")
-            {
-                lblWarningUsername.Visible = false;
-            }
+            txtUsername_TextChanged(sender, e);
+            //if (lblWarningUsername.Text.Trim() == "Maximum limit of 20 characters reached")
+            //{
+            //    lblWarningUsername.Visible = false;
+            //}
         }
 
         private void txtPassword_TextChanged(object sender, EventArgs e)
@@ -309,19 +317,27 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void txtPassword_Enter(object sender, EventArgs e)
         {
-            if (lblWarningPassword.Text.Trim().Length == 20)
-            {
-                lblWarningPassword.Text = "Maximum limit of 20 characters reached";
-                lblWarningPassword.Visible = true;
-            }
+            txtPassword_TextChanged(sender, e);
+            //if (lblWarningPassword.Text.Length == 20)
+            //{
+            //    lblWarningPassword.Text = "Maximum limit of 20 characters reached";
+            //    lblWarningPassword.Visible = true;
+            //}
         }
 
         private void txtPassword_Leave(object sender, EventArgs e)
         {
-            if (lblWarningPassword.Text.Trim() == "Maximum limit of 20 characters reached")
-            {
-                lblWarningPassword.Visible = false;
-            }
+            txtPassword_TextChanged(sender, e);
+            //if (string.IsNullOrWhiteSpace(lblWarningPassword.Text))
+            //{
+            //    lblWarningPassword.Text = "Password is required";
+            //    lblWarningPassword.Visible = true;
+            //}
+
+            //if (lblWarningPassword.Text == "Maximum limit of 20 characters reached")
+            //{
+            //    lblWarningPassword.Visible = false;
+            //}
         }
 
         private void txtConfirmPassword_TextChanged(object sender, EventArgs e)
@@ -460,11 +476,54 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
         private void EnableRegister()
         {
+
             btnRegister.Enabled =
                 usernameIsValid &&
                 passwordIsValid &&
                 confirmPasswordIsValid &&
                 emailIsValid;
+        }
+
+        private void SetLoadingState(bool loading)
+        {
+            SetControlsEnabledRecursive(this, !loading);
+        }
+
+        private void SetControlsEnabledRecursive(Control parent, bool enabled)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control == loadingIndicator)
+                {
+                    control.Enabled = true;
+                    continue;
+                }
+
+                // Keep parent containers of the progress indicator enabled.
+                if (control.Contains(loadingIndicator))
+                {
+                    control.Enabled = true;
+                    SetControlsEnabledRecursive(control, enabled);
+                }
+                else
+                {
+                    control.Enabled = enabled;
+                }
+            }
+        }
+
+        private void btnRegister_EnabledChanged(object sender, EventArgs e)
+        {
+            //if (!btnRegister.Enabled)
+            //{
+            //    btnRegister.InactiveColorA = Color.Red;
+            //    btnRegister.InactiveColorB = Color.Red;
+            //}
+            //else
+            //{
+            //    btnRegister.InactiveColorA = Color.Blue;
+            //    btnRegister.InactiveColorB = Color.Blue;
+            //}
         }
     }
 }

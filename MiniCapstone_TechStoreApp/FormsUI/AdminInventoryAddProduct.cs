@@ -9,6 +9,7 @@ using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Linq;
 
 namespace MiniCapstone_TechStoreApp.FormsUI
 {
@@ -20,6 +21,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private ServiceHelper services;
         private bool isEditMode;
         private string editingProductId;
+
+
 
         //add
         public AdminInventoryAddProduct(ServiceHelper services)
@@ -34,6 +37,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
 
             cbBrand.SelectedIndex = -1;
             cbCategory.SelectedIndex = -1;
+
+            txtPrice.Leave += (s, e) => ValidateDiscountValueInput();
         }
 
         //edit
@@ -51,6 +56,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             LoadProductData(product);
 
             btnSaveProduct.Text = "Save Changes";
+
+            txtPrice.Leave += (s, e) => ValidateDiscountValueInput();
         }
 
         public AdminInventoryAddProduct()
@@ -393,6 +400,8 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     UpdatedAt = DateTime.Now
                 };
 
+                SetLoadingState(true);
+                loadingIndicator.Visible = true;
                 if (isEditMode)
                 {
                     await adminProductService.UpdateProductAsync(
@@ -403,6 +412,9 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 {
                     await adminProductService.AddProductAsync(product);
                 }
+
+                SetLoadingState(false);
+                loadingIndicator.Visible = false;
 
                 this.DialogResult = DialogResult.OK;
                 this.Close();
@@ -519,6 +531,146 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                     MessageBoxIcon.Error
                 );
             }
+        }
+
+
+        private void SetLoadingState(bool loading)
+        {
+            SetControlsEnabledRecursive(this, !loading);
+        }
+
+        private void SetControlsEnabledRecursive(Control parent, bool enabled)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control == loadingIndicator)
+                {
+                    control.Enabled = true;
+                    continue;
+                }
+
+                // Keep parent containers of the progress indicator enabled.
+                if (control.Contains(loadingIndicator))
+                {
+                    control.Enabled = true;
+                    SetControlsEnabledRecursive(control, enabled);
+                }
+                else
+                {
+                    control.Enabled = enabled;
+                }
+            }
+        }
+
+        private void ValidateDiscountValueInput()
+        {
+            decimal maxValue = 999999.99m;
+
+            decimal value;
+            if (decimal.TryParse(txtPrice.Text, out value) && value > maxValue)
+            {
+                txtPrice.Text = maxValue.ToString();
+                txtPrice.SelectionStart = txtPrice.Text.Length;
+            }
+        }
+
+        private void txtDiscountValue_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar))
+                return;
+
+            if (!char.IsDigit(e.KeyChar) && e.KeyChar != '.')
+            {
+                e.Handled = true;
+                return;
+            }
+
+            string currentText = txtPrice.Text;
+
+            string newText = currentText.Remove(
+                txtPrice.SelectionStart,
+                txtPrice.SelectionLength
+            ).Insert(
+                txtPrice.SelectionStart,
+                e.KeyChar.ToString()
+            );
+
+            // Allow only one decimal point.
+            if (e.KeyChar == '.' && currentText.Contains("."))
+            {
+                e.Handled = true;
+                return;
+            }
+
+            // Limit to 2 decimal places.
+            int decimalIndex = newText.IndexOf('.');
+
+            if (decimalIndex >= 0 &&
+                newText.Length - decimalIndex - 1 > 2)
+            {
+                e.Handled = true;
+                return;
+            }
+
+            decimal value;
+
+            if (decimal.TryParse(newText, out value) &&
+                value > 999999.99m)
+            {
+                e.Handled = true;
+            }
+        }
+
+
+
+        private void nudUsageLimit_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar))
+                return;
+
+            if (!char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+                return;
+            }
+
+            TextBox textBox = numStock.Controls[1] as TextBox;
+
+            if (textBox == null)
+                return;
+
+            string currentText = textBox.Text;
+
+            string newText = currentText.Remove(
+                textBox.SelectionStart,
+                textBox.SelectionLength
+            ).Insert(
+                textBox.SelectionStart,
+                e.KeyChar.ToString()
+            );
+
+            decimal value;
+
+            if (decimal.TryParse(newText, out value) && value > 9999)
+                e.Handled = true;
+        }
+
+        private void nudUsageLimit_KeyDown(object sender, KeyEventArgs e)
+        {
+            // Prevent pasting unrestricted values.
+            if (e.Control && e.KeyCode == Keys.V)
+            {
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void nudUsageLimit_Leave(object sender, EventArgs e)
+        {
+            if (numStock.Value > 999999)
+                numStock.Value = 999999;
+
+            if (numStock.Value < 1)
+                numStock.Value = 1;
         }
     }
 }

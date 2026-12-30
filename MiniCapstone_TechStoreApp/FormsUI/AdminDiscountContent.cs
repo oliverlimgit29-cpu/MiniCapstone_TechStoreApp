@@ -260,6 +260,7 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 HeaderText = "",
                 Width = 35,
                 ReadOnly = false,
+                Frozen = true,
                 SortMode = DataGridViewColumnSortMode.NotSortable
             });
 
@@ -1150,11 +1151,11 @@ namespace MiniCapstone_TechStoreApp.FormsUI
         private decimal GetDiscountValueLimit()
         {
             if (cmbDiscountType.SelectedItem == null)
-                return 99999m;
+                return 99999.99m;
 
             return cmbDiscountType.SelectedItem.ToString() == "Percentage"
                 ? 100m
-                : 99999m;
+                : 99999.99m;
         }
 
         private void ValidateDiscountValueInput()
@@ -1174,7 +1175,6 @@ namespace MiniCapstone_TechStoreApp.FormsUI
             if (char.IsControl(e.KeyChar))
                 return;
 
-            // Allow digits and one decimal point.
             if (!char.IsDigit(e.KeyChar) && e.KeyChar != '.')
             {
                 e.Handled = true;
@@ -1191,9 +1191,26 @@ namespace MiniCapstone_TechStoreApp.FormsUI
                 e.KeyChar.ToString()
             );
 
+            // Allow only one decimal point.
+            if (e.KeyChar == '.' && currentText.Contains("."))
+            {
+                e.Handled = true;
+                return;
+            }
+
+            // Limit to 2 decimal places.
+            int decimalIndex = newText.IndexOf('.');
+
+            if (decimalIndex >= 0 &&
+                newText.Length - decimalIndex - 1 > 2)
+            {
+                e.Handled = true;
+                return;
+            }
+
             decimal value;
 
-            if (!decimal.TryParse(newText, out value) ||
+            if (decimal.TryParse(newText, out value) &&
                 value > GetDiscountValueLimit())
             {
                 e.Handled = true;
